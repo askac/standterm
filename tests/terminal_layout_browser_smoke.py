@@ -191,6 +191,103 @@ def test_fixed_columns_and_narrow_pane_actions(browser, url):
         fixture.close_context(context)
 
 
+def test_overflowing_tab_strip(browser, url):
+    context, page = fixture.new_page(browser, url)
+    try:
+        left, right = page.locator('#tabs-left'), page.locator('#tabs-right')
+        assert left.is_hidden() and right.is_hidden()
+        page.set_viewport_size({'width': 960, 'height': 620})
+        for _ in range(5):
+            last = connect_tab(page)
+        strip = page.locator('#tabs-list')
+        assert strip.evaluate("""e => e.scrollWidth > e.clientWidth &&
+            e.clientHeight >= e.querySelector('.terminal-tab').offsetHeight""")
+        active_visible = """() => {
+            const list = document.getElementById('tabs-list').getBoundingClientRect();
+            const tab = document.querySelector('.terminal-tab.active').getBoundingClientRect();
+            return tab.left >= list.left - 1 && tab.right <= list.right + 1;
+        }"""
+        page.wait_for_function(active_visible)
+        page.set_viewport_size({'width': 800, 'height': 620})
+        page.wait_for_function(active_visible)
+        assert left.is_enabled() and right.is_disabled()
+        left.click()
+        assert right.is_enabled() and tabs(page)['activeTerminalId'] == last
+        right.click()
+        page.wait_for_function(active_visible)
+        strip.hover()
+        distance = strip.evaluate('e => e.scrollWidth')
+        page.mouse.wheel(0, -distance)
+        page.wait_for_function("document.getElementById('tabs-list').scrollLeft === 0")
+        assert tabs(page)['activeTerminalId'] == last
+        page.locator('.terminal-tab').first.click()
+        assert tabs(page)['activeTerminalId'] == 'main'
+        page.mouse.wheel(distance, 0)
+        page.wait_for_function("document.getElementById('tabs-list').scrollLeft > 0")
+        page.locator('.terminal-tab').last.click()
+        assert tabs(page)['activeTerminalId'] == last
+        page.locator('.terminal-tab.active .tab-close').click()
+        page.wait_for_function(active_visible)
+        page.set_viewport_size({'width': 1280, 'height': 620})
+        left.wait_for(state='hidden')
+        assert right.is_hidden()
+    finally:
+        fixture.close_context(context)
+
+
+def test_tab_drag(browser, url):
+    context, page = fixture.new_page(browser, url, ui_language='zh-TW')
+    strip = page.locator('#tabs-list')
+    items = page.locator('.terminal-tab')
+
+    def drag_to_edge(item, right=False):
+        box = strip.bounding_box()
+        item.locator('.tab-title').hover()
+        page.mouse.down()
+        x = box['x'] + (box['width'] - 2 if right else 2)
+        page.mouse.move(x, box['y'] + box['height'] / 2, steps=10)
+
+    try:
+        second = connect_tab(page)
+        third = connect_tab(page)
+        layout(page, 'layoutVertical')
+        original = tabs(page)
+        fixture.clear_emitted(page)
+        drag_to_edge(items.last)
+        page.mouse.up()
+        assert items.first.get_attribute('data-terminal-id') == third
+        assert pane(page, third).bounding_box()['x'] < pane(page, 'main').bounding_box()['x']
+        drag_to_edge(items.last)
+        page.mouse.up()
+        assert items.first.get_attribute('data-terminal-id') == second
+        drag_to_edge(items.first, right=True)
+        page.mouse.move(300, 100)
+        page.mouse.up()
+        assert items.first.get_attribute('data-terminal-id') == second
+        assert tabs(page)['activeTerminalId'] == third
+        assert {t['instanceId'] for t in tabs(page)['tabs']} == {t['instanceId'] for t in original['tabs']}
+        assert not fixture.get_emitted(page, 'close_terminal')
+        layout(page, 'layoutFull')
+        page.set_viewport_size({'width': 800, 'height': 620})
+        for _ in range(4):
+            last = connect_tab(page)
+        assert page.locator('#tabs-left').get_attribute('title') == page.evaluate(
+            "StandTermMessages['zh-TW']['browser.chrome.tabs_left']")
+        page.wait_for_function("document.getElementById('tabs-list').scrollLeft > 0")
+        drag_to_edge(items.last)
+        page.wait_for_function("document.getElementById('tabs-list').scrollLeft === 0", timeout=5000)
+        page.mouse.up()
+        assert items.first.get_attribute('data-terminal-id') == last
+        assert items.nth(1).get_attribute('data-terminal-id') == second
+        drag_to_edge(items.first, right=True)
+        page.wait_for_function("document.getElementById('tabs-right').disabled", timeout=5000)
+        page.mouse.up()
+        assert items.last.get_attribute('data-terminal-id') == last
+        assert not page.locator('#tab-items .dragging, #tab-items .drop-before, #tab-items .drop-after').count()
+    finally:
+        fixture.close_context(context)
+
+
 def test_layout_tab_lifecycle_and_popout(browser, url):
     context, page = fixture.new_page(browser, url)
     try:
@@ -242,10 +339,10 @@ def main():
     proc, url = fixture.start_server(desktop=True)
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(headless=True, ignore_default_args=['--hide-scrollbars'])
             try:
                 for test in [test_all_tabs_layout_focus_and_resize, test_fixed_columns_and_narrow_pane_actions,
-                             test_layout_tab_lifecycle_and_popout]:
+                             test_layout_tab_lifecycle_and_popout, test_overflowing_tab_strip, test_tab_drag]:
                     test(browser, url)
                     print(f'{test.__name__}: ok', flush=True)
             finally:
