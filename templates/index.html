@@ -18,7 +18,14 @@
         #terminal-tabs { position: absolute; top: 0; left: 0; right: 0; height: var(--tab-bar-height); box-sizing: border-box; background: #151515; border-bottom: 1px solid #2a2a2a; display: none; align-items: center; gap: 6px; padding: 4px 8px; z-index: 40; }
         body.has-terminal-tabs #terminal-tabs { display: flex; }
         #tab-strip { display: flex; min-width: 0; flex: 0 1 auto; align-items: center; gap: 4px; height: 100%; }
-        #tabs-list { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; overflow-y: hidden; height: 100%; }
+        #tabs-list { min-width: 0; overflow-x: auto; overflow-y: hidden; height: 100%; scrollbar-width: none; }
+        #tabs-list::-webkit-scrollbar { display: none; }
+        #tab-items { display: flex; align-items: center; gap: 4px; width: max-content; height: 100%; }
+        #tab-strip > button { width: 22px; padding: 0; font-size: 18px; }
+        #tab-strip.dragging { cursor: grabbing; }
+        #tab-items .dragging { opacity: 0.5; }
+        #tab-items .drop-before { box-shadow: inset 3px 0 #64a9ff; }
+        #tab-items .drop-after { box-shadow: inset -3px 0 #64a9ff; }
         #tabs-list .terminal-tab { flex-shrink: 0; }
         #terminal-tools { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
         body.has-split-terminals #terminal-tabs [data-terminal-action] { display: none !important; }
@@ -1580,9 +1587,11 @@
     
     <div id="terminal-tabs">
         <div id="tab-strip">
-            <div id="tabs-list"></div>
-            <button id="new-tab-btn" class="status-action" type="button" title="New terminal tab" aria-label="New terminal tab" data-i18n-aria-label="browser.chrome.new_terminal" data-i18n-title="browser.chrome.new_terminal">+</button>
+            <button id="tabs-left" class="status-action" type="button" hidden title="Scroll tabs left" aria-label="Scroll tabs left" data-i18n-title="browser.chrome.tabs_left" data-i18n-aria-label="browser.chrome.tabs_left">&#8249;</button>
+            <div id="tabs-list"><div id="tab-items"></div></div>
+            <button id="tabs-right" class="status-action" type="button" hidden title="Scroll tabs right" aria-label="Scroll tabs right" data-i18n-title="browser.chrome.tabs_right" data-i18n-aria-label="browser.chrome.tabs_right">&#8250;</button>
         </div>
+        <button id="new-tab-btn" class="status-action" type="button" title="New terminal tab" aria-label="New terminal tab" data-i18n-aria-label="browser.chrome.new_terminal" data-i18n-title="browser.chrome.new_terminal">+</button>
         <button id="agent-pause-btn" data-terminal-action class="status-action" type="button" title="Pause Agent access" data-i18n="agent.pause.action">Pause Agent</button>
         <button id="agent-status-mint-btn" data-terminal-action class="status-action agent-status-mint" title="Create a standard token for the active terminal">Create token</button>
         <button id="agent-status-mint-3x-btn" data-terminal-action class="status-action agent-status-mint" title="Create a token with 3× idle time for the active terminal">Create token 3&times;</button>
@@ -2652,7 +2661,11 @@
             const pasteReviewPreview = document.getElementById('paste-review-preview');
             const pasteReviewApproveBtn = document.getElementById('paste-review-approve');
             const pasteReviewCancelBtn = document.getElementById('paste-review-cancel');
+            const tabStrip = document.getElementById('tab-strip');
             const tabsList = document.getElementById('tabs-list');
+            const tabItems = document.getElementById('tab-items');
+            const tabsLeft = document.getElementById('tabs-left');
+            const tabsRight = document.getElementById('tabs-right');
             const agentPauseBtn = document.getElementById('agent-pause-btn');
             const agentToggleBtn = document.getElementById('agent-toggle-btn');
             const newTabBtn = document.getElementById('new-tab-btn');
@@ -7103,8 +7116,118 @@
                 }
             }
 
+            function updateTabArrows() {
+                tabsLeft.disabled = tabsList.scrollLeft <= 0;
+                tabsRight.disabled = tabsList.scrollLeft + tabsList.clientWidth >= tabsList.scrollWidth - 1;
+            }
+
+            const TAB_DRAG_THRESHOLD = 5;
+            const TAB_SCROLL_PER_SECOND = 3;
+            let tabDrag = null;
+
+            function revealActiveTab() {
+                if (!tabDrag) getActiveTerminalState()?.tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }
+
+            const tabResizeObserver = new ResizeObserver(() => {
+                // Compare against the full strip so the arrows never cause their own overflow.
+                tabsLeft.hidden = tabsRight.hidden = tabItems.offsetWidth <= tabStrip.clientWidth;
+                revealActiveTab();
+                updateTabArrows();
+            });
+            tabResizeObserver.observe(tabStrip);
+            tabResizeObserver.observe(tabItems);
+            tabsList.addEventListener('scroll', updateTabArrows);
+            tabsLeft.onclick = () => { tabsList.scrollLeft -= tabsList.clientWidth; };
+            tabsRight.onclick = () => { tabsList.scrollLeft += tabsList.clientWidth; };
+
+            function clearTabDrop() {
+                cancelAnimationFrame(tabDrag.frame);
+                tabDrag.frame = null;
+                tabDrag.marker?.classList.remove('drop-before', 'drop-after');
+                tabDrag.marker = null;
+            }
+
+            function endTabDrag() {
+                if (!tabDrag) return;
+                clearTabDrop();
+                tabStrip.classList.remove('dragging');
+                tabDrag.state.tabEl.classList.remove('dragging');
+                tabDrag = null;
+            }
+
+            function markTabDrop() {
+                const tabs = getVisibleTerminalStates().map(state => state.tabEl);
+                const before = tabs.find(tab => {
+                    const rect = tab.getBoundingClientRect();
+                    return tabDrag.x < rect.left + rect.width / 2;
+                });
+                const marker = before || tabs.at(-1);
+                tabDrag.marker?.classList.remove('drop-before', 'drop-after');
+                marker.classList.add(before ? 'drop-before' : 'drop-after');
+                tabDrag.marker = marker;
+                return before || null;
+            }
+
+            function scrollDraggedTab(time) {
+                tabDrag.frame = null;
+                const rect = tabsList.getBoundingClientRect();
+                const edge = Math.min(tabsLeft.offsetWidth, rect.width / 2);
+                const direction = tabDrag.x < rect.left + edge ? -1 : tabDrag.x > rect.right - edge ? 1 : 0;
+                if (!direction) return;
+                const previous = tabsList.scrollLeft;
+                const elapsed = Math.max(0, time - tabDrag.time) / 1000;
+                tabsList.scrollLeft += direction * tabDrag.state.tabEl.offsetWidth * TAB_SCROLL_PER_SECOND * elapsed;
+                tabDrag.time = time;
+                if (tabsList.scrollLeft !== previous) markTabDrop();
+                if (direction < 0 ? tabsList.scrollLeft > 0 : tabsList.scrollLeft + tabsList.clientWidth < tabsList.scrollWidth) {
+                    tabDrag.frame = requestAnimationFrame(scrollDraggedTab);
+                }
+            }
+
+            tabStrip.addEventListener('pointermove', event => {
+                if (tabDrag?.pointerId !== event.pointerId) return;
+                if (!tabStrip.hasPointerCapture(event.pointerId)) {
+                    if (Math.abs(event.clientX - tabDrag.x) < TAB_DRAG_THRESHOLD) return;
+                    // Capture on the strip so releasing a drag cannot click a tab or its buttons.
+                    tabStrip.setPointerCapture(event.pointerId);
+                    tabStrip.classList.add('dragging');
+                    tabDrag.state.tabEl.classList.add('dragging');
+                }
+                const rect = tabStrip.getBoundingClientRect();
+                if (event.clientY < rect.top || event.clientY > rect.bottom) {
+                    clearTabDrop();
+                    return;
+                }
+                tabDrag.x = event.clientX;
+                markTabDrop();
+                if (!tabDrag.frame) {
+                    tabDrag.time = performance.now();
+                    tabDrag.frame = requestAnimationFrame(scrollDraggedTab);
+                }
+            });
+            tabStrip.addEventListener('lostpointercapture', event => {
+                if (tabDrag?.pointerId === event.pointerId && !tabStrip.hasPointerCapture(event.pointerId)) endTabDrag();
+            });
+            tabStrip.addEventListener('pointercancel', endTabDrag);
+            tabStrip.addEventListener('pointerup', event => {
+                if (tabDrag?.pointerId !== event.pointerId) return;
+                if (!tabDrag.marker) return endTabDrag();
+                tabDrag.x = event.clientX;
+                const before = markTabDrop();
+                const { state } = tabDrag;
+                endTabDrag();
+                tabItems.insertBefore(state.tabEl, before);
+                updateTerminalLayout();
+                state.tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            });
+
             function updateTabState(state) {
-                state.tabEl.classList.toggle('active', state.id === activeTerminalId);
+                const active = state.id === activeTerminalId;
+                if (active && !state.tabEl.classList.contains('active')) {
+                    requestAnimationFrame(revealActiveTab);
+                }
+                state.tabEl.classList.toggle('active', active);
                 state.tabEl.classList.toggle('connected', state.connected);
                 state.tabEl.classList.toggle('connecting', state.connecting);
                 state.tabEl.classList.toggle('error', state.error);
@@ -7115,7 +7238,8 @@
             }
 
             function getVisibleTerminalStates() {
-                return [...terminals.values()].filter(state => !state.inPip);
+                return [...tabItems.children].map(tab => terminals.get(tab.dataset.terminalId))
+                    .filter(state => state && !state.inPip);
             }
 
             function getTerminalIndex(terminalId) {
@@ -7250,7 +7374,6 @@
                 if (previousState) previousState.container.classList.remove('active');
                 activeTerminalId = terminalId;
                 nextState.container.classList.add('active');
-                nextState.tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 hideActionPrompt();
                 hideError();
                 updateActiveTerminalUi();
@@ -7275,6 +7398,7 @@
 
             function setTerminalPipMode(state, inPip) {
                 if (!state || state.inPip === inPip) return;
+                if (tabDrag?.state === state) endTabDrag();
                 state.inPip = inPip;
                 if (inPip && state.id === activeTerminalId) {
                     state.container.classList.remove('active');
@@ -7367,7 +7491,13 @@
                 closeBtn.title = t('browser.chrome.close_terminal');
                 closeBtn.innerText = '×';
                 tabEl.append(stateEl, titleEl, agentCountdownEl, tabAuthorize, closeBtn);
-                tabsList.appendChild(tabEl);
+                tabEl.addEventListener('pointerdown', event => {
+                    if (tabDrag || event.button !== 0 || event.pointerType === 'touch' || event.target.closest('button')) return;
+                    if (getVisibleTerminalStates().length <= 1) return;
+                    tabDrag = { state, pointerId: event.pointerId, x: event.clientX };
+                    tabEl.setPointerCapture(event.pointerId);
+                });
+                tabItems.appendChild(tabEl);
 
                 const term = new Terminal({
                     allowProposedApi: true,
@@ -7512,6 +7642,7 @@
             }
 
             function removeTerminalState(state, options = {}) {
+                if (tabDrag?.state === state) endTabDrag();
                 if (state.id === activeTerminalId) tabMore.open = false;
                 pendingSshConnectionDrafts.delete(state.id);
                 discardSshLogin(state.id);
@@ -9741,6 +9872,14 @@
                 resetSshFormFields();
             }
             newTabBtn.onclick = newTerminalTab;
+            tabsList.addEventListener('wheel', event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.deltaX || !event.deltaY) return;
+                if (tabsList.scrollWidth <= tabsList.clientWidth) return;
+                const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? tabsList.clientHeight
+                    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? tabsList.clientWidth : 1;
+                event.preventDefault();
+                tabsList.scrollLeft += event.deltaY * unit;
+            }, { passive: false });
             function closeAllTerminalTabs() {
                 document.getElementById('tab-more').open = false;
                 const hasCloseableTerminal = [...terminals.values()].some(state => state.connected || state.connecting) || terminals.size > 1;
