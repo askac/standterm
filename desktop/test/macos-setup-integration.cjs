@@ -59,6 +59,7 @@ async function main() {
   assert.equal(preparations, 1, 'ready reuse must not run pip again');
   assert.equal(confirmations, 1);
   assert.equal(electron.BrowserWindow.getAllWindows().length, 0);
+  assert.equal(syncFs.existsSync(path.join(stage, 'bundle', '__pycache__')), false);
   console.log(`macOS setup integration passed: real progress window, dependency install and reuse; ${runtime}`);
   app.exit(0);
 }

@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { stagedReleaseIdentity, artifactNames } = require('./release-identity.cjs');
 const identity = stagedReleaseIdentity(__dirname);
+const { bundleFiles, verifyBundle } = require('./bundle-files.cjs');
+const expected = bundleFiles(require('./bundle/manifest.json'));
 
 module.exports = {
   appId: 'org.standterm.desktop',
@@ -22,8 +24,11 @@ module.exports = {
   },
   asar: true,
   files: ['*.cjs', '*.html', 'recorder.js', 'toolbar.js', 'toolbar.css', 'messages.js', 'i18n.js', 'package.json', 'release-identity.json', 'README.md', 'LICENSE',
-    'test/capture-smoke.cjs', 'test/floating-smoke.cjs', 'test/external-links-smoke.cjs', 'test/toolbar-smoke.cjs', '!electron-builder.cjs', '!stage-windows.cjs', '!build-icon.cjs', '!release-identity.cjs'],
-  extraResources: [{ from: 'bundle', to: 'bundle' }],
+    'test/capture-smoke.cjs', 'test/floating-smoke.cjs', 'test/external-links-smoke.cjs', 'test/toolbar-smoke.cjs', '!electron-builder.cjs', '!stage-windows.cjs', '!build-icon.cjs', '!release-identity.cjs', '!bundle-files.cjs'],
+  extraResources: [{ from: 'bundle', to: 'bundle', filter: [...expected] }],
+  afterPack({ packager, appOutDir }) {
+    verifyBundle(path.join(packager.getResourcesDir(appOutDir), 'bundle'), expected);
+  },
   mac: {
     icon: 'standterm.icns',
     target: [{ target: 'dmg', arch: ['arm64'] }],
