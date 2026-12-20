@@ -43,6 +43,7 @@ LOCAL_FILE_REFERENCE_TTL_SECONDS = 5 * 60
 LOCAL_FILE_REFERENCE_MAX_RECORDS = 4096
 LOCAL_FILE_REFERENCE_TOKEN_BYTES = 12
 LOCAL_SHELL_READ_SIZE = 64 * 1024
+LOCAL_SHELL_READ_BATCH_SECONDS = 0.002
 LOCAL_SHELL_IDLE_WAIT_SECONDS = 0.01
 
 
@@ -766,15 +767,7 @@ class LocalShellBridge(TerminalBridge):
                         break
                     continue
 
-                data = self.process.read(size=LOCAL_SHELL_READ_SIZE)
-                if data:
-                    decoded = decode_local_shell_output(data, self._output_decoder)
-                    if not decoded:
-                        continue
-                    self.emit_output({
-                        'message_type': 'terminal',
-                        'data': decoded,
-                    })
+                self._read_posix_batch()
             except EOFError:
                 if self.closing:
                     break
@@ -796,6 +789,27 @@ class LocalShellBridge(TerminalBridge):
 
         log_message(f"[*] Local shell read loop terminated for {self.sid}")
         self.runtime.unregister_bridge(self.owner_session, self.terminal_id, self)
+
+    def _read_posix_batch(self):
+        # A ready PTY can return only a few KiB per read even for a large write.
+        # Drain readily available bytes without waiting for the next keystroke.
+        remaining = LOCAL_SHELL_READ_SIZE
+        deadline = time.monotonic() + LOCAL_SHELL_READ_BATCH_SECONDS
+        chunks = []
+        try:
+            while remaining > 0:
+                data = self.process.read(size=remaining)
+                if not data:
+                    break
+                chunks.append(decode_local_shell_output(data, self._output_decoder))
+                remaining -= len(data)
+                if not remaining or time.monotonic() >= deadline or not select.select([self.process.fd], [], [], 0)[0]:
+                    break
+        finally:
+            # Preserve the tail even if a subsequent read reports EOF or fails.
+            decoded = ''.join(chunks)
+            if decoded:
+                self.emit_output({'message_type': 'terminal', 'data': decoded})
 
     def _read_windows_once(self):
         try:

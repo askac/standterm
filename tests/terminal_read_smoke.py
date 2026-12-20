@@ -8,7 +8,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from terminal_backends.base import TerminalBridge
-from terminal_backends.local_shell import LocalShellBridge, LOCAL_SHELL_IDLE_WAIT_SECONDS
+from terminal_backends.local_shell import (
+    LocalShellBridge, LOCAL_SHELL_IDLE_WAIT_SECONDS, LOCAL_SHELL_READ_BATCH_SECONDS, LOCAL_SHELL_READ_SIZE,
+)
 from terminal_backends.ssh import SSHBridge, SSH_READ_IDLE_SECONDS
 
 
@@ -138,16 +140,50 @@ class TerminalReadTests(unittest.TestCase):
         self.assertEqual(self.terminal_text(runtime), 'head')
         self.assertEqual(runtime.events[-1].get('error_code'), 'ssh_read_error')
 
-    def test_posix_ready_output_has_no_timed_sleep(self):
-        encoded = '\u4e2d\u6587'.encode('utf-8')
-        bridge, runtime = local_bridge(Process([encoded[:2], encoded[2:]]))
+    def test_posix_batches_ready_output_and_preserves_split_utf8_before_eof(self):
+        text = '\x1b[?2026h\u4e2d\u6587\x1b[?2026l'
+        bridge, runtime = local_bridge(Process([bytes([byte]) for byte in text.encode()]))
         with patch('terminal_backends.local_shell.sys.platform', 'linux'), \
+                patch('terminal_backends.local_shell.time.monotonic', return_value=0), \
                 patch('terminal_backends.local_shell.select.select', return_value=([999], [], [])) as ready:
             bridge.read_loop()
-        self.assertEqual(self.terminal_text(runtime), '\u4e2d\u6587')
+        self.assertEqual(runtime.events[0]['data'], text)
         self.assert_closed_last(runtime)
-        self.assertEqual(runtime.sleeps, [0, 0, 0])
-        self.assertTrue(all(call.args[-1] == LOCAL_SHELL_IDLE_WAIT_SECONDS for call in ready.call_args_list))
+        self.assertEqual(runtime.sleeps, [0])
+        self.assertEqual(ready.call_args_list[0].args[-1], LOCAL_SHELL_IDLE_WAIT_SECONDS)
+        self.assertTrue(all(call.args[-1] == 0 for call in ready.call_args_list[1:]))
+
+    def test_posix_batches_respect_byte_and_time_limits(self):
+        lead = b'x' * (LOCAL_SHELL_READ_SIZE - 2)
+        glyph = '\u4e2d'.encode()
+        process = Process([lead, glyph[:2], glyph[2:], b'tail'])
+        bridge, runtime = local_bridge(process)
+        deadline = LOCAL_SHELL_READ_BATCH_SECONDS
+        with patch('terminal_backends.local_shell.sys.platform', 'linux'), \
+                patch('terminal_backends.local_shell.select.select', return_value=([999], [], [])), \
+                patch('terminal_backends.local_shell.time.monotonic', side_effect=[0, 0, 0, deadline, deadline, deadline]):
+            bridge.read_loop()
+        self.assertEqual(process.sizes[1], 2)
+        self.assertEqual([event['data'] for event in runtime.events[:-1]], [lead.decode(), '\u4e2d', 'tail'])
+        self.assert_closed_last(runtime)
+
+    def test_posix_flushes_interactive_output_without_waiting_for_more(self):
+        bridge, runtime = local_bridge(Process([b'prompt']))
+        with patch('terminal_backends.local_shell.time.monotonic', return_value=0), \
+                patch('terminal_backends.local_shell.select.select', return_value=([], [], [])) as ready:
+            bridge._read_posix_batch()
+        self.assertEqual(ready.call_args.args[-1], 0)
+        self.assertEqual(self.terminal_text(runtime), 'prompt')
+
+    def test_posix_read_error_preserves_prior_data(self):
+        process = Process([])
+        process.read = unittest.mock.Mock(side_effect=[b'head', OSError('fixture read failure')])
+        bridge, runtime = local_bridge(process)
+        with patch('terminal_backends.local_shell.sys.platform', 'linux'), \
+                patch('terminal_backends.local_shell.select.select', return_value=([999], [], [])):
+            bridge.read_loop()
+        self.assertEqual(self.terminal_text(runtime), 'head')
+        self.assertEqual(runtime.events[-1].get('error_code'), 'local_shell_read_error')
 
     def test_posix_idle_uses_readiness_wait(self):
         bridge, runtime = local_bridge(Process([]))

@@ -64,6 +64,15 @@ def test_cursor_hint_preferences_and_geometry(browser, url):
         expect_position(page, 10, 3)
         write(page, '\x1b[?25l')
         page.wait_for_function("document.querySelector('.terminal-pane.active .terminal-cursor-hint').hidden")
+        page.evaluate("""selector => {
+            window.hintChanges = 0;
+            window.hintObserver = new MutationObserver(records => window.hintChanges += records.length);
+            window.hintObserver.observe(document.querySelector(selector), {attributes: true});
+        }""", HINT)
+        write(page, '\x1b[?2026h\x1b[H\x1b[48;2;3;10;24m\u2580\x1b[0m\x1b[?2026l')
+        page.evaluate("window.terminalTest.captureTerminalIoForTest()")
+        assert page.evaluate("() => { window.hintObserver.disconnect(); return window.hintChanges; }") == 0
+        write(page, '\x1b[4;11H')
         write(page, '\x1b[?25h\x1b[?1049h\x1b[8;5H')
         expect_position(page, 4, 7)
         write(page, '\x1b[?1049l')

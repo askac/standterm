@@ -18,14 +18,22 @@ Source checkout:
 - tag: `6.0.0`
 - commit: `f447274f430fd22513f6adbf9862d19524471c04`
 
-StandTerm carries a downstream change in `xterm-addon-webgl.js`: custom
-Block Elements snap shared absolute octant boundaries to integer device pixels
-when the glyph's used boundaries remain distinct, while unsafe axes retain
-fractional coverage. This keeps composite quadrant glyphs seamless without
-collapsing thin strokes or expanding intentional gaps. The change is proposed
-upstream in xterm.js PR
-[#6138](https://github.com/xtermjs/xterm.js/pull/6138); all other addon behavior
-remains from the official 0.19.0 bundle.
+StandTerm carries these downstream changes in `xterm-addon-webgl.js`.
+
+- Custom Block Elements snap shared octant boundaries to integer device pixels
+  when the used boundaries remain distinct. Unsafe axes retain fractional
+  coverage to preserve thin strokes and gaps. See xterm.js PR
+  [#6138](https://github.com/xtermjs/xterm.js/pull/6138).
+- The rectangle renderer draws plain truecolor spaces, full blocks, halves
+  and quadrants directly. This avoids caching a new glyph for every color
+  pair in a terminal animation. Styled cells and disabled custom glyphs keep
+  the normal glyph path. Clearing the model also clears old rectangles.
+- Each renderer tracks changes to its shared atlas layout. A merge invalidates
+  texture bindings and cell coordinates, including cells prepared earlier in
+  that frame. Merging large pages avoids the JavaScript argument count limit.
+
+Run `tests/webgl_stream_browser_smoke.py` when updating the bundle. It checks
+the rendered pixels, a blank alternate buffer and shared atlas invalidation.
 
 The JavaScript bundles are copied from the npm package `lib/` output. The
 matching stylesheet is copied to `../css/xterm.css` from `@xterm/xterm`.

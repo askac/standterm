@@ -1179,8 +1179,12 @@ pixel-aligns shared WebGL Block Element boundaries whenever the glyph's used
 octant boundaries remain distinct, while preserving fractional coverage on
 unsafe axes. This keeps composite quadrant glyphs seamless without collapsing
 thin strokes or expanding intentional gaps.
-The change is proposed upstream in xterm.js PR
-[#6138](https://github.com/xtermjs/xterm.js/pull/6138). A matching source checkout
+The alignment change is proposed upstream in xterm.js PR
+[#6138](https://github.com/xtermjs/xterm.js/pull/6138). StandTerm also draws
+plain truecolor quadrants, halves and full blocks as rectangles and refreshes
+cached glyph positions when WebGL texture pages merge. This keeps animated
+terminal output from corrupting text in tabs that share the cache.
+A matching source checkout
 is kept at `/mnt/d/workspace/github/xterm.js`, tag `6.0.0` / commit
 `f447274f430fd22513f6adbf9862d19524471c04`, for auditing and future upgrades.
 
