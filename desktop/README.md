@@ -436,7 +436,24 @@ Permanent disposal of recovery files is a separate, explicit user action.
 
 ### Build on Windows
 
-Build tools need Windows Node.js 22.12+ and Git. From the repository:
+For a checked local build, use Windows x64 Node.js 22.12+, Git and 7-Zip
+in Program Files or on PATH. From a clean checkout, pass the Core release
+tag and, when different, the pinned Core source revision. For example,
+Desktop 0.5.8-dev includes the WSL fix after Core 2.18.0:
+
+```powershell
+node desktop/build-windows.cjs v2.18.0 2ceef5db06597a9b2e31d4c1452583f30cd89cc5
+```
+
+The script creates a fresh stage, checks the Core source, installs the locked
+build tools and builds without publishing. It rejects Python cache directories
+and bytecode in the staged bundle, extracted NSIS application and app.asar.
+Only after package inspection succeeds does it copy the installer and update
+files into `desktop/dist/release/<stage-name>/`. Run setup tests on separate
+copies after packaging. A checked build still needs runtime and installation tests.
+
+For manual development builds, the lower-level steps below skip the final
+installer check:
 
 ```powershell
 node desktop/stage-windows.cjs --core-ref v2.13.0
