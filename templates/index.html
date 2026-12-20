@@ -4267,30 +4267,33 @@
                 hint.setAttribute('aria-hidden', 'true');
                 hint.hidden = true;
                 screen.appendChild(hint);
-                const update = () => {
-                    const triangle = prefs.cursorHintStyle === 'triangle';
-                    // Leave room for the marker below the last row and left of column zero.
-                    term.element.classList.toggle('cursor-hint-triangle', prefs.cursorHint && triangle);
+                const hide = () => {
+                    if (!hint.hidden) hint.hidden = true;
+                };
+                const position = () => {
+                    // xterm 6.0 has no public DECTCEM visibility property.
+                    if (!prefs.cursorHint || term._core?.coreService?.isCursorHidden) return hide();
                     const buffer = term.buffer.active;
                     const row = buffer.baseY + buffer.cursorY - buffer.viewportY;
-                    // xterm 6.0 has no public DECTCEM visibility property.
-                    hint.hidden = !prefs.cursorHint || !!term._core?.coreService?.isCursorHidden
-                        || row < 0 || row >= term.rows;
-                    if (hint.hidden) return;
+                    if (row < 0 || row >= term.rows) return hide();
                     const width = parseFloat(screen.style.width) / term.cols;
                     const height = parseFloat(screen.style.height) / term.rows;
-                    if (!(width > 0 && height > 0)) {
-                        hint.hidden = true;
-                        return;
-                    }
+                    if (!(width > 0 && height > 0)) return hide();
+                    const triangle = prefs.cursorHintStyle === 'triangle';
                     const left = Math.min(buffer.cursorX, term.cols - 1) * width;
-                    hint.dataset.style = prefs.cursorHintStyle;
                     hint.style.left = (triangle ? left - 5 : Math.max(0, left - 3)) + 'px';
                     hint.style.top = Math.max(0, triangle ? (row + 1) * height : row * height - 7) + 'px';
-                    hint.style.backgroundColor = prefs.cursorHintColor;
+                    if (hint.hidden) hint.hidden = false;
                 };
-                const listeners = [term.onRender(update), term.onWriteParsed(update), term.onScroll(update)];
-                const observer = new ResizeObserver(update);
+                const update = () => {
+                    // Leave room for the marker below the last row and left of column zero.
+                    term.element.classList.toggle('cursor-hint-triangle', prefs.cursorHint && prefs.cursorHintStyle === 'triangle');
+                    hint.dataset.style = prefs.cursorHintStyle;
+                    hint.style.backgroundColor = prefs.cursorHintColor;
+                    position();
+                };
+                const listeners = [term.onRender(position), term.onWriteParsed(position), term.onScroll(position)];
+                const observer = new ResizeObserver(position);
                 observer.observe(screen);
                 update();
                 return {

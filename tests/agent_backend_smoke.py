@@ -1052,6 +1052,14 @@ def test_external_agent_can_attach_and_read_authorized_screen():
     client.disconnect()
 
 
+def test_headless_grid_skips_color_parameters_and_keeps_cursor_controls():
+    grid = standterm.HeadlessTerminalGrid(12, 4)
+    with patch.object(grid, '_csi_numbers', wraps=grid._csi_numbers) as parsed:
+        grid.feed('\x1b[2;3H\x1b[38;2;12;34;56;48;2;3;10;24m\u259a\x1b[0m\x1b[1CX')
+        assert [call.args[0] for call in parsed.call_args_list] == ['2;3', '1']
+    assert grid.snapshot('main')['lines'] == ['', '  \u259a X', '', '']
+
+
 def test_external_agent_screen_falls_back_to_headless_grid_without_browser_snapshot():
     client = make_client()
     session_token = current_session_token()
@@ -8806,6 +8814,7 @@ def main():
         test_invalid_provider_proposal_is_rejected_before_action_creation,
         test_external_agent_token_requires_enabled_agent_panel,
         test_external_agent_can_attach_and_read_authorized_screen,
+        test_headless_grid_skips_color_parameters_and_keeps_cursor_controls,
         test_external_agent_screen_falls_back_to_headless_grid_without_browser_snapshot,
         test_external_agent_screen_tail_lines_and_region_reduce_viewport_payload,
         test_external_agent_render_requests_browser_viewport_png,

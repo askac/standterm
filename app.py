@@ -3090,6 +3090,11 @@ class HeadlessTerminalGrid:
         if prefix == ']':
             return self._consume_osc(data, index + 2)
         if prefix == '[':
+            # The text-only mirror ignores SGR. Skip complete color sequences
+            # before scanning and converting every parameter in Python.
+            sequence = ANSI_CSI_PATTERN.match(data, index)
+            if sequence and data[sequence.end() - 1] == 'm':
+                return sequence.end()
             return self._consume_csi(data, index + 2)
         if prefix == '7':
             self.saved_cursor = (self.cursor_x, self.cursor_y)
