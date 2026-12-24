@@ -6,11 +6,8 @@ source-run workflow, an unsigned Windows x64 evaluation installer and a native
 Apple Silicon macOS evaluation app/DMG. It is not
 a production release or a replacement for `run.sh` / `run.bat`.
 
-The published [Windows 0.5.5-dev / Core 2.16.0 evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.5.5-dev-2.16.0)
-adds split layouts and experimental shell images, with packaged startup checks
-for Windows and WSL modes. The [macOS 0.5.4-dev / Core 2.15.0-dev evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.5.4-dev-2.15.0-dev)
-remains the latest Mac package. Its full packaged capture smoke did not pass,
-and the prior window-position drift remains unresolved. See each release's notes
+The published [0.6.0-dev / Core 2.19.0 evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.6.0-dev-2.19.0)
+provides installers for Windows x64 and Apple Silicon Macs. See its release notes
 for validation and signing limits.
 
 Desktop copy and localization are planned in the
@@ -111,7 +108,7 @@ The published [Windows **0.5.1 / Core 2.13.0-dev** evaluation](https://github.co
 includes ordered SSH jump routes, per-site login cards, shared Direct/node key
 controls and opt-in
 profile/route saving on Connect. It retains its original development identity.
-The current Windows **0.5.5-dev / Core 2.16.0** installer has been built and
+The Windows **0.5.5-dev / Core 2.16.0** installer was built and
 validated with that exact Core identity. The 0.5.0 candidates remain local.
 
 Staging writes `release-identity.json` from the staged package/lock versions and
@@ -564,8 +561,10 @@ on another machine.
 - A second launch focuses the existing app in the same packaged backend mode.
 - With a supported system tray, closing the window hides it and keeps the
   backend and connections alive. Use the tray's **Open StandTerm** to return.
+  Windows shows one tray notice per run the first time this happens.
 - **Quit StandTerm** or Ctrl/Cmd+Q ends the owned backend and terminal bridges.
-- Without a usable tray, closing the last window exits the app.
+  It asks first while Core reports open terminals, including Browser Access ones.
+- Without a usable tray, closing the window quits the app with the same prompt.
 - A parent crash closes the control pipe; the Python process detects EOF and
   cleans up its bridges. Browser-window reload can reattach while the parent
   remains alive. This prototype does not preserve sessions across app exit.

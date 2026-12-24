@@ -6074,6 +6074,7 @@
             function setConnectionType(mode) {
                 refreshPolicyState();
                 const normalized = getPolicyConnection(mode, defaultConnectionType);
+                const changed = normalized !== selectedConnectionType;
                 selectedConnectionType = normalized;
                 modeInputs.forEach(input => {
                     const allowed = isConnectionAllowed(input.value);
@@ -6098,6 +6099,8 @@
                 if (normalized === 'uart') requestFreshUartPorts('select_uart');
                 updateBrowserAuthUi();
                 connectBtn.innerText = getConnectButtonText();
+                // A policy refresh reapplies the same type and must keep the current prompt or error.
+                if (!changed) return;
                 hideActionPrompt();
                 hideError();
             }
@@ -8656,6 +8659,7 @@
                     configureImagePreview();
                     stopBrowserPairingAutoCheck();
                     userSelectedConnectionType = null;
+                    hideError();
                     updateBrowserAuthUi(t('browser.auth.authorized'));
                     updatePolicyDebugPanel('browser_authorized', data);
                     if (socket && socket.connected) socket.emit('refresh_terminal_policy');
@@ -8705,6 +8709,7 @@
                 clearBrowserPairingResponseTimer();
                 setBrowserAuthBusy(false);
                 pendingSshConnectionDrafts.clear();
+                hideActionPrompt();
                 for (const terminalId of [...sshLoginFlows.keys()]) discardSshLogin(terminalId);
                 handledSshSignRequestIds.clear();
                 agentDecisionActionIds.clear();
@@ -12045,7 +12050,7 @@
                 requestAnimationFrame(() => { const r = contextMenu.getBoundingClientRect(); if (r.right > window.innerWidth) contextMenu.style.left = `${x - r.width}px`; if (r.bottom > window.innerHeight) contextMenu.style.top = `${y - r.height}px`; });
             }
             window.addEventListener('contextmenu', (e) => { 
-                if (e.shiftKey || !prefs.useCustomMenu) return; 
+                if (e.shiftKey || !(prefs.useCustomMenu || useDesktopFloatingWindows)) return;
                 e.preventDefault(); 
                 setTimeout(() => showContextMenu(e.clientX, e.clientY, e.target), 50);
             });
@@ -12062,7 +12067,8 @@
             });
 
             const nativeMenuOption = document.getElementById('native-menu-option');
-            // Desktop has no browser context menu to fall back to.
+            // Desktop has no browser context menu to fall back to, so a stored opt-out is ignored there.
+            document.getElementById('pref-useCustomMenu').closest('.settings-row').style.display = useDesktopFloatingWindows ? 'none' : '';
             nativeMenuOption.classList.toggle('hidden', useDesktopFloatingWindows);
             nativeMenuOption.previousElementSibling.hidden = useDesktopFloatingWindows;
             nativeMenuOption.onclick = (e) => {

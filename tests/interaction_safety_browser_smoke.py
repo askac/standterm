@@ -116,6 +116,29 @@ def test_default_connection_applies_without_a_choice(browser, url):
         fixture.close_context(context)
 
 
+def test_connection_prompt_survives_policy_refresh(browser, url):
+    context, page = fixture.new_page(browser, url)
+    refresh = 'window.terminalTest.applyTerminalPolicy(window.terminalTest.getTerminalPolicy())'
+    try:
+        page.click('#new-tab-btn')
+        page.click('label[data-mode=ssh]')
+        page.evaluate("id => window.terminalTest.handleSshOutput(" + """{
+            terminal_id: id, message_type: 'connection_error', error_code: 'ssh_host_key_unknown',
+            message: 'Host key is unknown', action_type: 'confirm_ssh_host_key', action_id: 'fixture',
+            action_message: 'Fingerprint fixture', action_question: 'Trust this key?'})""", active_id(page))
+        page.locator('#actionNoBtn').wait_for()
+        page.evaluate(refresh)
+        assert page.locator('#actionNoBtn').is_visible(), 'A policy refresh hid the host-key prompt'
+        assert page.locator('#actionMessage').inner_text() == 'Fingerprint fixture'
+        assert page.locator('#errorBox').inner_text() == 'Host key is unknown'
+
+        # Another connection type makes both obsolete.
+        page.click('label[data-mode=local_shell]')
+        assert page.locator('#actionNoBtn').is_hidden() and page.locator('#errorBox').is_hidden()
+    finally:
+        fixture.close_context(context)
+
+
 def test_settings_keeps_typing_out_of_the_terminal(browser, url):
     context, page = fixture.new_page(browser, url)
     try:
@@ -256,6 +279,16 @@ def test_desktop_links_and_context_menu(browser, url, desktop):
             option.click();
         }""")
         assert page.locator('#url-overlay').is_visible() is not desktop
+        # A stored opt-out would leave Desktop without any context menu.
+        page.click('#quick-settings')
+        assert page.locator('#pref-useCustomMenu').is_visible() is not desktop
+        page.evaluate("document.getElementById('pref-useCustomMenu').checked = false")
+        page.click('#settings-save')
+        if not desktop:
+            page.click('#close-overlay')
+        page.locator('.terminal-pane.active .xterm-screen').click(button='right')
+        page.wait_for_timeout(300)  # The custom menu opens after a short delay.
+        assert page.locator('#context-menu').is_visible() is desktop
         opened = page.evaluate('window.openedUrls')
         assert opened == (['https://example.invalid/docs'] if desktop else []), (desktop, opened)
     finally:
@@ -285,6 +318,7 @@ def main():
                         test_connection_choice_survives_page_startup(browser, url)
                         test_connection_choice_survives_policy_refresh(browser, url)
                         test_default_connection_applies_without_a_choice(browser, url)
+                        test_connection_prompt_survives_policy_refresh(browser, url)
                         test_settings_keeps_typing_out_of_the_terminal(browser, url)
                         for locale in ('en', 'zh-TW'):
                             test_hidden_approval_is_visible(browser, url, locale)

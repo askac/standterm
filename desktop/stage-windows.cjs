@@ -39,7 +39,7 @@ const shellFiles = [
   'window-state.cjs', 'startup-window.cjs',
   'test/toolbar-smoke.cjs',
   'browser-access.cjs',
-  'context-paste.cjs',
+  'context-paste.cjs', 'session-lifetime.cjs',
   'release-identity.cjs',
   'core-source.cjs', 'backend-stop.cjs',
 ];

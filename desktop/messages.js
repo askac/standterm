@@ -210,6 +210,8 @@
         "desktop.port.startup_canceled": "Desktop startup canceled. The saved port was not changed.",
         "desktop.port.use_and_remember": "Use and remember",
         "desktop.port.use_once": "Use once",
+        "desktop.quit.confirm_detail": "Open terminals: {count}. Programs running in them may stop.",
+        "desktop.quit.confirm_message": "Quit StandTerm and disconnect all terminals?",
         "desktop.setup.cancel_detail": "Keep this window open or minimize it to continue. Canceling stops this setup\u2019s installation processes and keeps prepared files. Relaunch StandTerm to try again.",
         "desktop.setup.cancel_message": "The Python environment is still being prepared.",
         "desktop.setup.cancel_setup": "Cancel setup",
@@ -302,7 +304,9 @@
         "desktop.toolbar.record_start": "Start recording (WebM, no audio)",
         "desktop.toolbar.record_stop": "Stop and save recording",
         "desktop.toolbar.screenshot_copy": "Copy screenshot to clipboard",
-        "desktop.toolbar.screenshot_save": "Save screenshot (PNG)"
+        "desktop.toolbar.screenshot_save": "Save screenshot (PNG)",
+        "desktop.tray.hidden_message": "Terminal connections stay open. Use the tray icon to reopen or quit.",
+        "desktop.tray.hidden_title": "StandTerm is still running"
     },
     "zh-TW": {
         "desktop.about.backend": "\u5f8c\u7aef\uff1a{backend}",
@@ -512,6 +516,8 @@
         "desktop.port.startup_canceled": "\u5df2\u53d6\u6d88\u555f\u52d5 Desktop\u3002\u5df2\u5132\u5b58\u7684\u9023\u63a5\u57e0\u8a2d\u5b9a\u672a\u8b8a\u66f4\u3002",
         "desktop.port.use_and_remember": "\u4f7f\u7528\u4e26\u8a18\u4f4f",
         "desktop.port.use_once": "\u50c5\u672c\u6b21\u4f7f\u7528",
+        "desktop.quit.confirm_detail": "\u958b\u555f\u4e2d\u7684\u7d42\u7aef\uff1a{count} \u500b\u3002\u5176\u4e2d\u57f7\u884c\u7684\u7a0b\u5f0f\u53ef\u80fd\u6703\u505c\u6b62\u3002",
+        "desktop.quit.confirm_message": "\u8981\u7d50\u675f StandTerm \u4e26\u4e2d\u65b7\u6240\u6709\u7d42\u7aef\u9023\u7dda\u55ce\uff1f",
         "desktop.setup.cancel_detail": "\u4fdd\u6301\u6b64\u8996\u7a97\u958b\u555f\u6216\u6700\u5c0f\u5316\u5373\u53ef\u7e7c\u7e8c\u3002\u53d6\u6d88\u6703\u505c\u6b62\u6b64\u6b21\u5b89\u88dd\u7684\u8655\u7406\u7a0b\u5e8f\uff0c\u4e26\u4fdd\u7559\u5df2\u6e96\u5099\u7684\u6a94\u6848\u3002\u8acb\u91cd\u65b0\u555f\u52d5 StandTerm \u4ee5\u91cd\u8a66\u3002",
         "desktop.setup.cancel_message": "Python \u74b0\u5883\u4ecd\u5728\u6e96\u5099\u4e2d\u3002",
         "desktop.setup.cancel_setup": "\u53d6\u6d88\u6e96\u5099",
@@ -604,7 +610,9 @@
         "desktop.toolbar.record_start": "\u958b\u59cb\u9304\u5f71\uff08WebM\uff0c\u7121\u97f3\u8a0a\uff09",
         "desktop.toolbar.record_stop": "\u505c\u6b62\u4e26\u5132\u5b58\u9304\u5f71",
         "desktop.toolbar.screenshot_copy": "\u8907\u88fd\u622a\u5716\u81f3\u526a\u8cbc\u7c3f",
-        "desktop.toolbar.screenshot_save": "\u5132\u5b58\u622a\u5716\uff08PNG\uff09"
+        "desktop.toolbar.screenshot_save": "\u5132\u5b58\u622a\u5716\uff08PNG\uff09",
+        "desktop.tray.hidden_message": "\u7d42\u7aef\u9023\u7dda\u6703\u4fdd\u6301\u958b\u555f\u3002\u53ef\u5f9e\u7cfb\u7d71\u5323\u5716\u793a\u91cd\u65b0\u958b\u555f\u6216\u7d50\u675f\u3002",
+        "desktop.tray.hidden_title": "StandTerm \u4ecd\u5728\u57f7\u884c"
     }
 };
     if (typeof module === 'object' && module.exports) module.exports = messages;

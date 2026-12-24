@@ -29,6 +29,7 @@ const { installContextPaste } = require('./context-paste.cjs');
 const { createLanguage } = require('./language.cjs');
 const { loadWindowState, trackWindowState } = require('./window-state.cjs');
 const { createStartupWindow } = require('./startup-window.cjs');
+const { createQuitGuard, createHiddenNotice } = require('./session-lifetime.cjs');
 
 let maintenance;
 try { maintenance = installerRequest(process.argv); } catch (error) {
@@ -103,6 +104,8 @@ let coreStore;
 let coreManager;
 let restartRequest;
 let failurePending;
+let confirmSessionQuit = async () => true;
+let signaled = false;
 const diagnostics = createDiagnostics(path.join(app.getPath('userData'), 'diagnostics'), {
   mode, version: app.getVersion(),
 });
@@ -204,7 +207,7 @@ function requestBackendStatus(handoff) {
           const data = JSON.parse(body);
           if (res.statusCode !== 200 || data.status !== 'ok'
               || data.instance_id !== handoff.instance_id) throw new Error();
-          resolve();
+          resolve(data);
         } catch { reject(new Error('The HTTP backend does not match the launched instance.')); }
       });
     });
@@ -333,6 +336,17 @@ async function start() {
   // Browser Access actions; it is never passed to either renderer or persisted.
   const launcherToken = handoff.launcher_token;
   handoff.launcher_token = '';
+  confirmSessionQuit = createQuitGuard({
+    status: () => requestBackendStatus({ origin: handoff.origin, instance_id: handoff.instance_id, launcher_token: launcherToken }),
+    confirm: async count => {
+      if (!win || win.isDestroyed()) return true;
+      showWindow();
+      const answer = await dialog.showMessageBox(win, { type: 'warning', title: t('desktop.menu.quit'),
+        message: t('desktop.quit.confirm_message'), detail: t('desktop.quit.confirm_detail', { count }),
+        buttons: [t('desktop.common.cancel'), t('desktop.menu.quit')], defaultId: 0, cancelId: 0, noLink: true });
+      return answer.response === 1;
+    },
+  });
   let icon;
   if (!smoke) {
     try { icon = createTray(); } catch { tray = null; }
@@ -516,6 +530,7 @@ async function start() {
     if (!allowedNavigation(url, handoff.origin)) event.preventDefault();
   });
   contents.on('will-attach-webview', event => event.preventDefault());
+  const notifyHidden = createHiddenNotice({ tray, platform: process.platform, t });
   win.on('close', event => {
     if (capture.active || capture.confirming || closePending) {
       event.preventDefault();
@@ -528,9 +543,12 @@ async function start() {
       }
       return;
     }
-    if (!quitting && tray && !smoke) {
+    if (!quitting && !smoke) {
       event.preventDefault();
+      // Without a tray, quit while the window still exists so the operator can cancel.
+      if (!tray) { app.quit(); return; }
       win.hide();
+      notifyHidden();
     }
   });
   // A hidden/minimized page may stop producing frames. Finalize rather than
@@ -617,6 +635,8 @@ app.on('before-quit', event => {
   diagnostics.write('shutdown');
   (async () => {
     if (!await confirmSetupQuit()) { restartRequest = null; quitting = false; return; }
+    // Restarts already warned about sessions; signals and automation cannot answer a prompt.
+    if (!restartRequest && !signaled && !smoke && !await confirmSessionQuit()) { quitting = false; return; }
     if (capture?.active || capture?.confirming) {
       const allowed = smoke ? (await capture.stop(), true) : await capture.confirmStop('quit').catch(() => false);
       if (!allowed) { restartRequest = null; quitting = false; return; }
@@ -653,5 +673,4 @@ if (!app.requestSingleInstanceLock()) {
     void handleCoreFailure(error);
   });
 }
-process.on('SIGINT', () => app.quit());
-process.on('SIGTERM', () => app.quit());
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { signaled = true; app.quit(); });

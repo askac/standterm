@@ -176,8 +176,8 @@ def test_editor_scope_copy_and_reference_preserve_topology(browser, url):
                             onDone:draft => {editorResult = structuredClone(draft);}});
                     }""", original)
                     editor = page.locator('#ssh-route-editor')
-                    editor.locator(':scope > details > summary').click()
-                    selector = editor.locator(':scope > details > select')
+                    editor.locator(':scope > details:not(.ssh-network-settings) > summary').click()
+                    selector = editor.locator(':scope > details:not(.ssh-network-settings) > select')
                     assert selector.locator('option').evaluate_all('items => items.map(item => item.value)') == ['entry','all']
                     assert selector.locator('option').all_text_contents() == [
                         message(page, 'ssh.editor.scope_entry'), message(page, 'ssh.editor.scope_all')]
