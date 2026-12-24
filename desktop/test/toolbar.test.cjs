@@ -37,7 +37,7 @@ function fixture(platform = 'win32', locale = 'en') {
   contents.mainFrame.url = toolbar.url;
   const event = { sender: contents, senderFrame: contents.mainFrame };
   return { invoke: (action, source = event) => handler(source, action), event, win, core, contents, toolbar,
-    unfocus: () => { focused = null; }, calls: () => calls, popup: () => popup, edits, actions, sent,
+    unfocus: () => { focused = null; }, refocus: () => { focused = win; win.emit('focus'); }, calls: () => calls, popup: () => popup, edits, actions, sent,
     filter: url => new Promise(resolve => requestFilter({ url }, resolve)),
     permission: () => new Promise(resolve => permission(contents, 'media', resolve)), device: () => device() };
 }
@@ -108,4 +108,35 @@ test('toolbar readiness sends only a normalized locale alongside existing state'
     assert.equal(f.sent[0].state, 'idle');
     assert.equal(f.calls(), 0);
   }
+});
+
+test('a notice action runs only for the current notice and only from the trusted toolbar', async () => {
+  const f = fixture();
+  let revealed = 0;
+  assert.equal(await f.invoke('notice-action'), false);
+  await f.toolbar.notifyWhenFocused('Downloaded a.txt', () => { revealed++; });
+  assert.deepEqual([f.sent.at(-1).notice, f.sent.at(-1).noticeAction, f.sent.at(-1).error], ['Downloaded a.txt', true, false]);
+  assert.equal(await f.invoke('notice-action', { sender: f.core.webContents, senderFrame: f.event.senderFrame }), false);
+  assert.equal(await f.invoke('notice-action'), true);
+  assert.equal(revealed, 1);
+  await f.toolbar.notify('Copied.');
+  assert.equal(f.sent.at(-1).noticeAction, false);
+  assert.equal(await f.invoke('notice-action'), false);
+  assert.equal(revealed, 1);
+});
+
+test('background results wait for focus and show the latest one', async () => {
+  const f = fixture();
+  f.unfocus();
+  const before = f.sent.length, runs = [];
+  await f.toolbar.notifyWhenFocused('Downloaded a.txt', () => runs.push('a'));
+  await f.toolbar.notifyWhenFocused('Downloaded b.txt', () => runs.push('b'));
+  assert.equal(f.sent.length, before);
+  f.refocus();
+  assert.equal(f.sent.length, before + 1);
+  assert.equal(f.sent.at(-1).notice, 'Downloaded b.txt');
+  assert.equal(await f.invoke('notice-action'), true);
+  assert.deepEqual(runs, ['b']);
+  f.refocus();
+  assert.equal(f.sent.length, before + 1);
 });

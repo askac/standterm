@@ -43,6 +43,7 @@ COMPILE_TARGETS = [
     'tests/browser_popout_smoke.py',
     'tests/ime_anchor_browser_smoke.py',
     'tests/interaction_safety_browser_smoke.py',
+    'tests/daily_use_browser_smoke.py',
 ]
 
 HEADLESS_SMOKE_TESTS = [

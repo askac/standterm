@@ -893,10 +893,11 @@ The URL itself can contain private information, so review it before approval.
 Non-HTTP(S), credential-bearing URLs, loopback links and POST popups are rejected;
 pending confirmations are coalesced and owner lifetime is checked again after
 approval. Owned Files download tickets retain their existing download path.
-Completed Files downloads show the actual saved path in a native dialog with a
-**Show in folder** button. The folder belongs to the Desktop computer, including
-when Core runs in WSL or the source is an SSH host. Cancelled downloads do not
-show a completion notice; interrupted downloads offer a retry hint.
+Completed Files downloads show the saved file name in the toolbar for ten seconds
+with a **Show in folder** button. If StandTerm is in the background, the latest
+result appears when its window is active again. The folder belongs to the Desktop
+computer, including when Core runs in WSL or the source is an SSH host. Cancelled
+downloads do not show a notice; interrupted downloads open a dialog with a retry hint.
 An OS browser-launch failure displays an error. Normal Web preview/popup behavior
 is unchanged. This follows the restrictive handling required by
 [Electron's external-link security guidance](https://www.electronjs.org/docs/latest/tutorial/security#15-do-not-use-shellopenexternal-with-untrusted-content).

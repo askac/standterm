@@ -61,7 +61,9 @@
         .status-action:hover { color: #fff; border-color: #0a84ff; background: #252b33; }
         .status-action:disabled { opacity: 0.28; cursor: default; border-color: #262626; background: transparent; color: #777; }
         .status-action:disabled:hover { border-color: #262626; background: transparent; color: #777; }
-        .status-action.tab-agent-authorize { width: 22px; height: 19px; padding: 0; }
+        .status-action.tab-agent-authorize { width: 22px; height: 19px; margin-right: 6px; padding: 0; }
+        .tab-title:focus { outline: none; }
+        .terminal-tab:has(.tab-title:focus-visible) { outline: 2px solid #0a84ff; outline-offset: 1px; }
         .status-sftp { min-width: 28px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; }
         .status-sftp[hidden] { display: none; }
         .status-sftp.unavailable:disabled { opacity: 1; }
@@ -170,12 +172,18 @@
             display: none; position: fixed; z-index: 3000; background: #2c2c2e; color: white;
             border: 1px solid #555; border-radius: 6px; padding: 4px 0; min-width: 210px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 13px; user-select: none;
+            max-height: 100vh; overflow-y: auto; box-sizing: border-box;
         }
         #context-menu .menu-item { padding: 8px 16px; cursor: pointer; }
-        #context-menu .menu-item:hover { background: #0a84ff; }
+        #context-menu .menu-item:hover, #context-menu .menu-item:focus { background: #0a84ff; outline: none; }
         #context-menu .menu-item.hidden { display: none; }
         #context-menu .menu-item.disabled { color: #777; cursor: default; }
         #context-menu .menu-item.disabled:hover { background: transparent; }
+        #context-menu .menu-item.disabled:focus { background: #444; }
+        #terminal-search { position: fixed; z-index: 90; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 6px; background: #2c2c2e; border: 1px solid #555; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 12px; color: #ddd; }
+        #terminal-search[hidden] { display: none; }
+        #terminal-search input { width: 180px; min-width: 60px; flex: 1; padding: 5px 7px; background: #1c1c1e; border: 1px solid #555; border-radius: 4px; color: #fff; }
+        #terminal-search-status { min-width: 62px; text-align: center; white-space: nowrap; }
         #context-menu .menu-separator { height: 1px; background: #444; margin: 4px 0; }
 
         .sftp-pip-shell {
@@ -411,6 +419,7 @@
         .settings-nav-item { padding: 9px 16px; cursor: pointer; color: #888; }
         .settings-nav-item:hover { color: #fff; background: #2c2c2e; }
         .settings-nav-item.active { color: #0a84ff; background: #2c2c2e; }
+        .settings-nav-item:focus-visible { outline: 2px solid #0a84ff; outline-offset: -2px; }
         .settings-content { flex: 1; padding: 16px 20px; overflow-y: auto; }
         .settings-tab { display: none; }
         .settings-tab.active { display: block; }
@@ -605,7 +614,9 @@
         .mode-selector { display: flex; border: 1px solid #555; border-radius: 6px; overflow: hidden; margin-bottom: 15px; background: #161616; }
         .mode-selector label { flex: 1; padding: 9px 8px; text-align: center; cursor: pointer; font-size: 13px; color: #aaa; border-right: 1px solid #444; user-select: none; }
         .mode-selector label:last-child { border-right: none; }
-        .mode-selector input { display: none !important; }
+        .mode-selector label { position: relative; }
+        #controls .mode-selector input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+        .mode-selector label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: -3px; }
         .mode-selector label.active { background: #0a84ff; color: #fff; }
         .mode-selector.locked label { cursor: default; opacity: 0.55; }
         .mode-selector.locked label.active { opacity: 1; }
@@ -1172,6 +1183,7 @@
     </div>
 
     <div id="context-menu">
+        <div class="menu-item hidden" id="copy-option" data-i18n="browser.chrome.copy_menu">&#x1F4C4; Copy</div>
         <div class="menu-item" id="paste-option" data-i18n="browser.chrome.paste_menu">&#x1F4CB; Paste</div>
         <div class="menu-separator"></div>
         <div class="menu-item hidden" id="open-overlay-option" data-i18n="browser.chrome.overlay_menu">&#x1F517; Open in Overlay</div>
@@ -1179,9 +1191,18 @@
         <div class="menu-separator" id="menu-sep-sel" style="display:none"></div>
         <div class="menu-item" id="pip-option" data-i18n="browser.chrome.pip_menu">&#x29C9; Terminal to PiP</div>
         <div class="menu-item hidden" id="sftp-send-option" data-i18n="browser.chrome.files_menu">&#x1F4C1; Files&hellip;</div>
+        <div class="menu-item" id="search-terminal-option" data-i18n="browser.search.menu">&#x1F50E; Find in terminal</div>
         <div class="menu-item" id="settings-option" data-i18n="browser.chrome.settings_menu">&#x2699;&#xFE0F; Settings</div>
         <div class="menu-separator"></div>
         <div class="menu-item" id="native-menu-option" data-i18n="browser.chrome.native_menu">&#x1F6AA; Use browser context menu</div>
+    </div>
+
+    <div id="terminal-search" role="search" aria-label="Find in terminal" data-i18n-aria-label="browser.search.label" hidden>
+        <input type="text" id="terminal-search-input" autocomplete="off" spellcheck="false" placeholder="Find in terminal" aria-label="Find in terminal" data-i18n-placeholder="browser.search.label" data-i18n-aria-label="browser.search.label">
+        <span id="terminal-search-status" role="status"></span>
+        <button type="button" class="status-action" id="terminal-search-older" title="Older match (Enter)" aria-label="Older match (Enter)" data-i18n-title="browser.search.older" data-i18n-aria-label="browser.search.older">&#x25B2;</button>
+        <button type="button" class="status-action" id="terminal-search-newer" title="Newer match (Shift+Enter)" aria-label="Newer match (Shift+Enter)" data-i18n-title="browser.search.newer" data-i18n-aria-label="browser.search.newer">&#x25BC;</button>
+        <button type="button" class="status-action" id="terminal-search-close" title="Close search (Esc)" aria-label="Close search (Esc)" data-i18n-title="browser.search.close" data-i18n-aria-label="browser.search.close">&times;</button>
     </div>
 
     <div id="url-overlay">
@@ -1234,6 +1255,10 @@
                             <div class="settings-status" data-i18n="settings.language.hint">Applies next time you open this page. Some areas remain in English.</div>
                             <div class="settings-row"><label for="pref-useCustomMenu" data-i18n="settings.general.custom_menu">Use StandTerm context menu</label><input type="checkbox" id="pref-useCustomMenu"></div>
                             <div class="settings-row"><label for="pref-copyOnSelect" title="On mouse release, copies terminal selection without surrounding whitespace, then clears it." data-i18n-title="settings.general.copy_on_select_hint" data-i18n="settings.general.copy_on_select">Copy terminal selection automatically</label><input type="checkbox" id="pref-copyOnSelect"></div>
+                            <div class="settings-row"><label for="pref-scrollback" data-i18n="settings.general.scrollback">Scrollback lines</label>
+                                <select id="pref-scrollback" aria-describedby="scrollback-hint"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option><option value="50000">50,000</option></select>
+                            </div>
+                            <div class="settings-status" id="scrollback-hint" data-i18n="settings.general.scrollback_hint">Applies to every tab. Higher values use more memory; lowering the value removes older lines.</div>
                             <div class="settings-row"><label for="pref-enablePicPreview" data-i18n="settings.general.picture_preview">Preview image links in page overlay</label><input type="checkbox" id="pref-enablePicPreview"></div>
                             <div class="settings-row"><label for="pref-enableShellImages" data-i18n="settings.images.shell">Show images in local shells (experimental)</label><input type="checkbox" id="pref-enableShellImages" aria-describedby="terminal-images-hint"></div>
                             <div class="settings-row"><label for="pref-allowAgentImagePreview" data-i18n="settings.preview.allow">Allow agents to show images</label><input type="checkbox" id="pref-allowAgentImagePreview" aria-describedby="image-preview-hint"><select id="pref-agentImagePreviewSize" aria-label="Image preview size" data-i18n-aria-label="settings.preview.size"><option value="large" data-i18n="settings.preview.large">Large</option><option value="medium" data-i18n="settings.preview.medium">Medium</option><option value="small" data-i18n="settings.preview.small">Small</option></select></div>
@@ -1944,6 +1969,7 @@
             uiLanguage: 'en',
             useCustomMenu: true,
             copyOnSelect: false,
+            scrollback: 1000,
             enablePicPreview: true,
             enableShellImages: true,
             allowAgentImagePreview: false,
@@ -2001,6 +2027,10 @@
             if (!Number.isFinite(parsed)) return fallback;
             return Math.min(32, Math.max(8, parsed));
         }
+        const SCROLLBACK_OPTIONS = [1000, 5000, 10000, 50000];
+        function normalizeScrollback(value, fallback = PREF_DEFAULTS.scrollback) {
+            return SCROLLBACK_OPTIONS.includes(Number(value)) ? Number(value) : fallback;
+        }
         const FONT_WEIGHT_OPTIONS = ['normal', '500', '600', 'bold'];
         function normalizeFontWeight(value, fallback = PREF_DEFAULTS.fontWeight) {
             const text = String(value).trim();
@@ -2028,6 +2058,7 @@
         document.getElementById('settings-theme-group-windows-terminal').label = t('settings.appearance.group_windows_terminal');
         document.documentElement.lang = uiText.locale;
         prefs.fontSize = normalizeFontSize(prefs.fontSize);
+        prefs.scrollback = normalizeScrollback(prefs.scrollback);
         prefs.fontWeight = normalizeFontWeight(prefs.fontWeight);
         prefs.cursorStyle = normalizeCursorStyle(prefs.cursorStyle);
         prefs.cursorHint = prefs.cursorHint === true;
@@ -2522,6 +2553,8 @@
                 await loadScript('/static/js/xterm-addon-fit.js');
                 document.getElementById('progress-bar').style.width = '80%';
                 await loadScript('/static/js/xterm-addon-web-links.js');
+                try { await loadScript('/static/js/xterm-addon-search.js'); }
+                catch { console.warn('Terminal search unavailable.'); }
                 try { await loadScript('/static/js/xterm-addon-image.js'); }
                 catch { console.warn('Terminal image rendering unavailable; continuing without images.'); }
                 document.getElementById('progress-bar').style.width = '100%';
@@ -2797,6 +2830,7 @@
             let pipTerminalState = null;
             let sftpPipState = null;
             let contextMenuTerminalId = null;
+            let terminalSearchState = null;
             let pendingPasteReview = null;
             let pendingContextPaste = null;
             let reviewedClipboardPasteState = null;
@@ -6567,6 +6601,7 @@
                 if (result.colorScheme && !SCHEMES[result.colorScheme]) delete result.colorScheme;
                 if (result.fontFace) result.fontFace = result.fontFace.slice(0, 240);
                 if ('fontSize' in result) result.fontSize = normalizeFontSize(result.fontSize);
+                if ('scrollback' in result) result.scrollback = normalizeScrollback(result.scrollback);
                 if ('fontWeight' in result) result.fontWeight = normalizeFontWeight(result.fontWeight);
                 if ('cursorStyle' in result) result.cursorStyle = normalizeCursorStyle(result.cursorStyle);
                 if ('cursorHintColor' in result) result.cursorHintColor = normalizeCursorHintColor(result.cursorHintColor);
@@ -7162,6 +7197,7 @@
                 if (state.tabEl.title !== title) {
                     state.tabEl.title = title;
                     state.tabEl.setAttribute('aria-label', title);
+                    state.titleEl.setAttribute('aria-label', title);
                 }
             }
 
@@ -7277,6 +7313,8 @@
                     requestAnimationFrame(revealActiveTab);
                 }
                 state.tabEl.classList.toggle('active', active);
+                state.titleEl.tabIndex = active ? 0 : -1;
+                state.titleEl.setAttribute('aria-current', String(active));
                 state.tabEl.classList.toggle('connected', state.connected);
                 state.tabEl.classList.toggle('connecting', state.connecting);
                 state.tabEl.classList.toggle('error', state.error);
@@ -7385,6 +7423,7 @@
                 flushSshHistory();
                 const state = getActiveTerminalState();
                 if (pendingContextPaste && pendingContextPaste.state !== state) pendingContextPaste = null;
+                if (terminalSearchState && (terminalSearchState !== state || !state.connected || state.inPip)) closeTerminalSearch(false);
                 updateTabBarVisibility();
                 terminals.forEach(updateTabState);
                 updateTerminalActions();
@@ -7436,6 +7475,12 @@
                     }
                     scheduleAgentViewportSnapshot(nextState);
                 });
+            }
+
+            function cycleTerminal(offset) {
+                const states = getVisibleTerminalStates();
+                const index = states.indexOf(getActiveTerminalState());
+                if (index >= 0 && states.length > 1) switchTerminal(states[(index + offset + states.length) % states.length].id);
             }
 
             function getNextVisibleTerminalState(excludeTerminalId = null) {
@@ -7525,6 +7570,7 @@
                 stateEl.className = 'tab-state';
                 const titleEl = document.createElement('span');
                 titleEl.className = 'tab-title';
+                titleEl.setAttribute('role', 'button');
                 titleEl.innerText = title;
                 const agentCountdownEl = document.createElement('span');
                 agentCountdownEl.className = 'tab-agent-countdown';
@@ -7562,6 +7608,7 @@
                     fontFamily: getTerminalFontFace(),
                     fontSize: prefs.fontSize,
                     fontWeight: prefs.fontWeight,
+                    scrollback: prefs.scrollback,
                     theme: SCHEMES[prefs.colorScheme] || SCHEMES.vintage
                 });
                 term.onWriteParsed(() => {
@@ -7661,10 +7708,17 @@
                 });
                 configureWebLinks(state);
                 paneSelect.onclick = () => { switchTerminal(state.id); state.term.focus(); };
-                paneAuthorize.onclick = () => runTerminalPaneAction(state, 'agent-access-mint-btn');
+                // Icon-only buttons are easy to hit by accident, so they confirm before granting direct input.
+                const authorizeFromIcon = () => {
+                    const grantsDirectInput = prefs.agentAccessMintMode === AGENT_MODE_DIRECT_ACTIVE
+                        && (state.agent.mode !== AGENT_MODE_DIRECT_ACTIVE || state.agent.paused);
+                    if (grantsDirectInput && !window.confirm(t('agent.access.confirm_direct', { target: getTerminalDisplayLabel(state) }))) return;
+                    runTerminalPaneAction(state, 'agent-access-mint-btn');
+                };
+                paneAuthorize.onclick = authorizeFromIcon;
                 tabAuthorize.onclick = event => {
                     event.stopPropagation();
-                    runTerminalPaneAction(state, 'agent-access-mint-btn');
+                    authorizeFromIcon();
                 };
                 paneAgent.onclick = () => {
                     // A panel already open for another pane follows the switch; do not toggle it closed.
@@ -7697,7 +7751,22 @@
                 });
                 tabEl.addEventListener('click', () => {
                     if (!isCurrentTerminalState(state)) return;
-                    switchTerminal(state.id);
+                    if (state.id === activeTerminalId) { if (state.connected) state.term.focus(); }
+                    else switchTerminal(state.id);
+                });
+                titleEl.addEventListener('keydown', event => {
+                    if (['Enter', ' '].includes(event.key)) titleEl.click();
+                    else if (event.key === 'Delete') requestCloseTerminal(state);
+                    else {
+                        const states = getVisibleTerminalStates();
+                        const index = { ArrowLeft: states.indexOf(state) - 1, ArrowRight: states.indexOf(state) + 1,
+                            Home: 0, End: states.length - 1 }[event.key];
+                        if (index === undefined) return;
+                        const next = states[(index + states.length) % states.length];
+                        switchTerminal(next.id, false);
+                        next.titleEl.focus();
+                    }
+                    event.preventDefault();
                 });
                 closeBtn.addEventListener('click', (event) => {
                     event.stopPropagation();
@@ -12149,6 +12218,7 @@
                 openSftpPip(state);
             }
 
+            const OPEN_DIALOG_SELECTOR = '#settings-modal.open, #paste-review-modal.open, #session-recovery-modal.open, #browser-auth-help-modal.open, #agent-tunnel-dialog[open], #agent-connect-dialog[open], #ssh-tunnels-dialog[open]';
             const contextMenu = document.getElementById('context-menu');
             const urlOverlay = document.getElementById('url-overlay');
             const openOption = document.getElementById('open-overlay-option');
@@ -12156,6 +12226,12 @@
             const pipOption = document.getElementById('pip-option');
             const sftpSendOption = document.getElementById('sftp-send-option');
             const menuSepSel = document.getElementById('menu-sep-sel');
+            const copyOption = document.getElementById('copy-option');
+            const searchTerminalOption = document.getElementById('search-terminal-option');
+            let contextMenuFocus = null;
+            contextMenu.setAttribute('role', 'menu');
+            contextMenu.querySelectorAll('.menu-item').forEach(item => { item.setAttribute('role', 'menuitem'); item.tabIndex = -1; });
+            contextMenu.querySelectorAll('.menu-separator').forEach(item => item.setAttribute('role', 'separator'));
             const overlayIframe = document.getElementById('overlay-iframe');
             const overlayImg = document.getElementById('overlay-img');
             const overlayFallback = document.getElementById('overlay-fallback');
@@ -12165,7 +12241,8 @@
             const OVERLAY_MIN_WIDTH = 200;
             const OVERLAY_MIN_HEIGHT = 150;
             const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.bmp'];
-            function showContextMenu(x, y, target = null) {
+            function showContextMenu(x, y, target = null, focusFirst = false) {
+                contextMenuFocus = document.activeElement;
                 pipOption.textContent = usesBrowserPopup() ? t('browser.chrome.popout_menu') : t('browser.chrome.pip_menu');
                 pipOption.title = usesBrowserPopup() ? t('browser.chrome.pip_hint') : '';
                 if (useDesktopFloatingWindows) openOption.textContent = t('browser.chrome.open_browser_menu');
@@ -12175,6 +12252,8 @@
                 const contextState = terminals.get(contextMenuTerminalId);
                 const sel = activeTerm ? activeTerm.getSelection().trim() : '';
                 const hasSel = !!sel;
+                copyOption.classList.toggle('hidden', !activeTerm?.hasSelection());
+                searchTerminalOption.classList.toggle('hidden', !canSearchTerminal());
                 openOption.classList.toggle('hidden', !hasSel); searchOption.classList.toggle('hidden', !hasSel); menuSepSel.style.display = hasSel ? 'block' : 'none';
                 pipOption.classList.toggle('hidden', !canMoveActiveTerminalToPip());
                 const showSftp = shouldShowSftpAction(contextState);
@@ -12197,17 +12276,50 @@
                 ));
                 if (hasSel) { openOption.dataset.url = sel; searchOption.dataset.query = sel; }
                 contextMenu.style.left = `${x}px`; contextMenu.style.top = `${y}px`; contextMenu.style.display = 'block';
-                requestAnimationFrame(() => { const r = contextMenu.getBoundingClientRect(); if (r.right > window.innerWidth) contextMenu.style.left = `${x - r.width}px`; if (r.bottom > window.innerHeight) contextMenu.style.top = `${y - r.height}px`; });
+                requestAnimationFrame(() => { const r = contextMenu.getBoundingClientRect(); if (r.right > window.innerWidth) contextMenu.style.left = `${Math.max(0, x - r.width)}px`; if (r.bottom > window.innerHeight) contextMenu.style.top = `${Math.max(0, Math.min(y, window.innerHeight) - r.height)}px`; });
+                if (focusFirst) getContextMenuItems()[0]?.focus();
             }
+            function getContextMenuItems() {
+                return [...contextMenu.querySelectorAll('.menu-item')].filter(item => item.getClientRects().length);
+            }
+            function closeContextMenu() {
+                // Actions such as Paste check that focus still belongs to the original target.
+                if (contextMenu.contains(document.activeElement) && contextMenuFocus?.isConnected) contextMenuFocus.focus();
+                contextMenu.style.display = 'none';
+            }
+            window.addEventListener('keydown', event => {
+                if (contextMenu.style.display !== 'block' || event.isComposing) return;
+                const items = getContextMenuItems();
+                const index = items.indexOf(document.activeElement);
+                const next = { ArrowDown: index + 1, ArrowUp: index < 0 ? items.length - 1 : index - 1, Home: 0, End: items.length - 1 }[event.key];
+                if (next !== undefined) items[(next + items.length) % items.length].focus();
+                else if (index >= 0 && ['Enter', ' '].includes(event.key)) {
+                    if (items[index].classList.contains('disabled')) { event.preventDefault(); event.stopPropagation(); return; }
+                    closeContextMenu();
+                    items[index].click();
+                } else {
+                    // Escape and Tab only close the menu; other keys still reach the terminal.
+                    if (!['Control', 'Shift', 'Alt', 'Meta'].includes(event.key)) closeContextMenu();
+                    if (!['Escape', 'Tab'].includes(event.key)) return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+            }, true);
+            let menuKeyPressed = false;
+            window.addEventListener('keydown', event => { menuKeyPressed = event.key === 'ContextMenu'; }, true);
+            window.addEventListener('pointerdown', () => { menuKeyPressed = false; }, true);
             window.addEventListener('contextmenu', (e) => { 
                 if (e.shiftKey || !(prefs.useCustomMenu || useDesktopFloatingWindows)) return;
                 e.preventDefault(); 
-                setTimeout(() => showContextMenu(e.clientX, e.clientY, e.target), 50);
+                // Chromium reports -1 for the menu key; other browsers report an ordinary button.
+                const fromKeyboard = e.button === -1 || menuKeyPressed;
+                setTimeout(() => showContextMenu(e.clientX, e.clientY, e.target, fromKeyboard), 50);
             });
             window.addEventListener('mousedown', (e) => { if (!contextMenu.contains(e.target)) contextMenu.style.display = 'none'; });
             
             window.addEventListener('mouseup', (e) => {
-                if (e.button === 0) {
+                // Search selects each match; using its controls must not copy and clear that selection.
+                if (e.button === 0 && !terminalSearch.contains(e.target)) {
                     setTimeout(() => {
                         const activeTerm = getActiveTerm();
                         const sel = activeTerm ? activeTerm.getSelection().trim() : '';
@@ -12215,6 +12327,114 @@
                     }, 50);
                 }
             });
+
+            copyOption.onclick = async event => {
+                event.stopPropagation();
+                closeContextMenu();
+                const state = getActiveTerminalState();
+                const text = state?.term.getSelection();
+                if (!text) return;
+                if (!await copyToClipboard(text)) alert(t('browser.chrome.copy_failed'));
+                if (state === getActiveTerminalState() && state.connected) state.term.focus();
+            };
+
+            const terminalSearch = document.getElementById('terminal-search');
+            const terminalSearchInput = document.getElementById('terminal-search-input');
+            const terminalSearchStatus = document.getElementById('terminal-search-status');
+            const TERMINAL_SEARCH_COLORS = { matchBackground: '#665500', matchOverviewRuler: '#ffcc00',
+                activeMatchBackground: '#c04f00', activeMatchBorder: '#ff9f0a', activeMatchColorOverviewRuler: '#ff9f0a' };
+            function canSearchTerminal() {
+                const state = getActiveTerminalState();
+                return typeof SearchAddon !== 'undefined' && !!state && !state.inPip && state.connected;
+            }
+            function positionTerminalSearch() {
+                if (!terminalSearchState) return;
+                const rect = terminalSearchState.surface.getBoundingClientRect();
+                terminalSearch.style.top = `${rect.top + 8}px`;
+                terminalSearch.style.right = `${Math.max(8, window.innerWidth - rect.right + 20)}px`;
+            }
+            function renderTerminalSearchStatus(result = null) {
+                terminalSearchStatus.textContent = !terminalSearchInput.value ? ''
+                    : !result?.resultCount ? t('browser.search.none')
+                        : result.resultIndex < 0 ? t('browser.search.many', { total: result.resultCount })
+                            : t('browser.search.position', { current: result.resultIndex + 1, total: result.resultCount });
+            }
+            function openTerminalSearch() {
+                if (!canSearchTerminal()) return;
+                const state = getActiveTerminalState();
+                if (terminalSearchState !== state) {
+                    closeTerminalSearch(false);
+                    terminalSearchState = state;
+                    if (!state.searchAddon) {
+                        state.searchAddon = new SearchAddon.SearchAddon();
+                        state.term.loadAddon(state.searchAddon);
+                        state.searchAddon.onDidChangeResults(result => {
+                            if (terminalSearchState === state) renderTerminalSearchStatus(result);
+                        });
+                    }
+                    const selection = state.term.getSelection();
+                    if (selection && !/[\r\n]/.test(selection)) terminalSearchInput.value = selection;
+                }
+                terminalSearch.hidden = false;
+                positionTerminalSearch();
+                terminalSearchInput.focus();
+                terminalSearchInput.select();
+                if (terminalSearchInput.value) runTerminalSearch('restart');
+            }
+            function closeTerminalSearch(focus = true) {
+                const state = terminalSearchState;
+                if (!state) return;
+                terminalSearchState = null;
+                terminalSearch.hidden = true;
+                state.searchAddon.clearDecorations();
+                if (focus && state === getActiveTerminalState() && state.connected) state.term.focus();
+            }
+            function runTerminalSearch(direction) {
+                const state = terminalSearchState;
+                if (!state) return;
+                const query = terminalSearchInput.value;
+                if (direction === 'restart') state.term.clearSelection();
+                if (!query) {
+                    state.searchAddon.clearDecorations();
+                    renderTerminalSearchStatus();
+                    return;
+                }
+                // Start from the latest output and move toward older lines.
+                const options = { decorations: TERMINAL_SEARCH_COLORS };
+                if (direction === 'newer') state.searchAddon.findNext(query, options);
+                else state.searchAddon.findPrevious(query, options);
+            }
+            terminalSearchInput.oninput = () => runTerminalSearch('restart');
+            document.getElementById('terminal-search-older').onclick = () => runTerminalSearch('older');
+            document.getElementById('terminal-search-newer').onclick = () => runTerminalSearch('newer');
+            document.getElementById('terminal-search-close').onclick = () => closeTerminalSearch();
+            terminalSearch.addEventListener('keydown', event => {
+                if (event.isComposing) return;
+                if (event.key === 'Escape') closeTerminalSearch();
+                else if (event.key === 'Enter' && event.target === terminalSearchInput) runTerminalSearch(event.shiftKey ? 'newer' : 'older');
+                else return;
+                event.preventDefault();
+            });
+            window.addEventListener('resize', () => requestAnimationFrame(positionTerminalSearch));
+            searchTerminalOption.onclick = event => {
+                event.stopPropagation();
+                closeContextMenu();
+                openTerminalSearch();
+            };
+
+            window.addEventListener('keydown', event => {
+                if (event.isComposing || event.metaKey && !isApplePlatform() || document.querySelector(OPEN_DIALOG_SELECTOR)) return;
+                const { ctrlKey: ctrl, altKey: alt, shiftKey: shift, metaKey: meta, code } = event;
+                let action = null;
+                if (code === 'KeyF' && !alt && (ctrl && shift && !meta || meta && !ctrl && !shift) && canSearchTerminal()) action = openTerminalSearch;
+                else if (ctrl && alt && !shift && !meta && ['PageUp', 'PageDown'].includes(code)) action = () => cycleTerminal(code === 'PageUp' ? -1 : 1);
+                // Browsers reserve Ctrl+Tab for their own tabs.
+                else if (useDesktopFloatingWindows && ctrl && !alt && !meta && code === 'Tab') action = () => cycleTerminal(shift ? -1 : 1);
+                if (!action) return;
+                event.preventDefault();
+                event.stopPropagation();
+                action();
+            }, true);
 
             const nativeMenuOption = document.getElementById('native-menu-option');
             // Desktop has no browser context menu to fall back to, so a stored opt-out is ignored there.
@@ -12316,7 +12536,7 @@
                 return !!request && request.state === getActiveTerminalState()
                     && isCurrentTerminalState(request.state) && !request.state.inPip && request.state.connected && socket.connected
                     && document.activeElement === request.focus
-                    && !document.querySelector('#settings-modal.open, #paste-review-modal.open, #session-recovery-modal.open, #browser-auth-help-modal.open, #agent-tunnel-dialog[open], #agent-connect-dialog[open], #ssh-tunnels-dialog[open]');
+                    && !document.querySelector(OPEN_DIALOG_SELECTOR);
             }
             document.addEventListener('focusin', () => {
                 if (pendingContextPaste && document.activeElement !== pendingContextPaste.focus) pendingContextPaste = null;
@@ -13276,6 +13496,7 @@
                 document.getElementById('pref-uiLanguage').value = prefs.uiLanguage;
                 document.getElementById('pref-useCustomMenu').checked = prefs.useCustomMenu;
                 document.getElementById('pref-copyOnSelect').checked = prefs.copyOnSelect;
+                document.getElementById('pref-scrollback').value = String(prefs.scrollback);
                 document.getElementById('pref-enablePicPreview').checked = prefs.enablePicPreview;
                 document.getElementById('pref-enableShellImages').checked = prefs.enableShellImages;
                 document.getElementById('pref-allowAgentImagePreview').checked = prefs.allowAgentImagePreview;
@@ -13389,6 +13610,11 @@
                 resetFontRecommendations();
                 closeSettings();
             };
+            settingsModal.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+                event.preventDefault();
+                document.getElementById('settings-close').click();
+            });
             if (sessionRecoveryForm) {
                 sessionRecoveryForm.onsubmit = event => {
                     event.preventDefault();
@@ -13525,9 +13751,32 @@
             if (connectionDiagnosticsClearBtn) {
                 connectionDiagnosticsClearBtn.onclick = clearConnectionDiagnostics;
             }
-            document.querySelectorAll('.settings-nav-item').forEach(item => {
+            const settingsNavItems = [...document.querySelectorAll('.settings-nav-item')];
+            settingsNavItems[0].parentElement.setAttribute('role', 'tablist');
+            settingsNavItems.forEach((item, index) => {
+                const panel = document.getElementById('tab-' + item.dataset.tab);
+                item.id = 'settings-nav-' + item.dataset.tab;
+                item.setAttribute('role', 'tab');
+                item.setAttribute('aria-controls', panel.id);
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', item.id);
+                const markSelected = () => settingsNavItems.forEach(other => {
+                    other.setAttribute('aria-selected', String(other === item));
+                    other.tabIndex = other === item ? 0 : -1;
+                });
+                if (item.classList.contains('active')) markSelected();
+                item.onkeydown = event => {
+                    const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1,
+                        Home: 0, End: settingsNavItems.length - 1, Enter: index, ' ': index }[event.key];
+                    if (next === undefined) return;
+                    const target = settingsNavItems[(next + settingsNavItems.length) % settingsNavItems.length];
+                    target.click();
+                    target.focus();
+                    event.preventDefault();
+                };
                 item.onclick = () => {
-                    document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+                    markSelected();
+                    settingsNavItems.forEach(i => i.classList.remove('active'));
                     document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
                     item.classList.add('active'); document.getElementById('tab-' + item.dataset.tab).classList.add('active');
                     if (item.dataset.tab === 'ssh-sessions') renderSshProfileManager();
@@ -13550,6 +13799,7 @@
                 prefs.uiLanguage = window.StandTermI18n.normalizeLocale(document.getElementById('pref-uiLanguage').value);
                 prefs.useCustomMenu = document.getElementById('pref-useCustomMenu').checked;
                 prefs.copyOnSelect = document.getElementById('pref-copyOnSelect').checked;
+                prefs.scrollback = normalizeScrollback(document.getElementById('pref-scrollback').value, prefs.scrollback);
                 prefs.enablePicPreview = document.getElementById('pref-enablePicPreview').checked;
                 prefs.enableShellImages = document.getElementById('pref-enableShellImages').checked;
                 prefs.allowAgentImagePreview = document.getElementById('pref-allowAgentImagePreview').checked;
@@ -13577,6 +13827,7 @@
                 savePrefs(prefs);
                 terminals.forEach(state => {
                     configureTerminalImages(state);
+                    state.term.options.scrollback = prefs.scrollback;
                     state.term.options.cursorStyle = prefs.cursorStyle;
                     state.term.options.cursorBlink = prefs.cursorBlink;
                     state.cursorHint.update();

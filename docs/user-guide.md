@@ -273,9 +273,26 @@ warnings take priority. Background tabs update without opening the Agent panel.
 The **🤖 Authorize agent** action is the leftmost action in the right-side tab tools.
 It applies the permission selected in **Settings > General > Agent access** to
 the active terminal, waits for Core to confirm it, and mints a standard token.
-The default is **Direct input + token**. The tab-row Create token and Create
+The default is **Direct input + token**. The smaller 🤖 button on a tab or pane asks
+for confirmation before it newly grants direct input. The tab-row Create token and Create
 token 3× buttons remain beside Pause Agent when the Agent panel is hidden, and always target the active
 terminal; compact windows keep those actions in the Agent panel.
+
+**Find, copy and keyboard control**
+
+- **Find in terminal** in the right-click menu, or `Ctrl+Shift+F` (`Cmd+F` on
+  macOS), searches the active terminal's retained output. Enter moves to older
+  matches and Shift+Enter to newer ones. Escape closes the search bar.
+- **Copy** in the right-click menu copies the current selection unchanged.
+- `Ctrl+Alt+PageUp` and `Ctrl+Alt+PageDown` switch tabs. Desktop also accepts
+  `Ctrl+Shift+Tab` and `Ctrl+Tab`, which browsers reserve for their own tabs.
+- Tab, arrow, Home, End and Enter keys work on terminal tabs, connection types,
+  Settings sections and the right-click menu. On a focused terminal tab, Delete
+  closes it. Escape closes Settings and the right-click menu.
+- **Settings > General > Scrollback lines** keeps 1,000 lines by default and up
+  to 50,000. Higher values use more memory in every tab. Older lines that were
+  already removed cannot be recovered by raising it. Agent observation keeps its
+  own history and is not affected.
 
 **Settings > General > Language (preview)** selects English or Traditional
 Chinese (Taiwan) for the browser interface, including access and device recovery,
@@ -1185,6 +1202,7 @@ without a CDN:
 - `@xterm/addon-webgl` 0.19.0: `static/js/xterm-addon-webgl.js`
 - `@xterm/addon-fit` 0.11.0: `static/js/xterm-addon-fit.js`
 - `@xterm/addon-web-links` 0.12.0: `static/js/xterm-addon-web-links.js`
+- `@xterm/addon-search` 0.16.0: `static/js/xterm-addon-search.js`
 - Powerline Symbols: `static/fonts/PowerlineSymbols.otf` (optional prompt-symbol fallback)
 
 The browser bundles are copied from official npm release packages. StandTerm

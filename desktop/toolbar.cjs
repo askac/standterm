@@ -14,10 +14,27 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
   const contents = win.webContents;
   let state = { mac: process.platform === 'darwin', state: 'idle', label: '', locale: normalizeLocale(locale) };
   let noticeId = 0;
+  let noticeAction = null;
+  let waitingNotice = null;
   let layoutRefreshing = false;
   const send = value => {
     state = { ...state, ...value };
     if (!contents.isDestroyed() && contents.mainFrame.url === TOOLBAR_URL) contents.send('standterm-toolbar-state', state);
+  };
+  const notify = async (notice, error = false, onAction = null) => {
+    noticeAction = onAction;
+    send({ notice, error, noticeAction: !!onAction, noticeId: ++noticeId });
+  };
+  // Notices expire, so results of background work wait until the user is back in StandTerm.
+  const notifyWhenFocused = (notice, onAction) => {
+    if (BrowserWindow.getFocusedWindow()) return notify(notice, false, onAction);
+    if (!waitingNotice) win.once('focus', () => {
+      const waiting = waitingNotice;
+      waitingNotice = null;
+      void notify(waiting.notice, false, waiting.onAction);
+    });
+    waitingNotice = { notice, onAction };
+    return Promise.resolve();
   };
   const refreshLayout = async () => {
     if (layoutRefreshing || !commands.snapshot) return;
@@ -66,6 +83,7 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
       return true;
     }
     switch (action) {
+      case 'notice-action': if (!noticeAction) return false; noticeAction(); return true;
       case 'copy-text': return commands.edit('copy');
       case 'paste-text': return commands.edit('paste');
       case 'layout-full':
@@ -92,7 +110,7 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
     ipcMain.removeHandler('standterm-toolbar-action');
     if (!coreView.webContents.isDestroyed()) coreView.webContents.close();
   });
-  return { send, layout, url: TOOLBAR_URL, notify: async (notice, error = false) => send({ notice, error, noticeId: ++noticeId }) };
+  return { send, layout, url: TOOLBAR_URL, notify, notifyWhenFocused };
 }
 
 module.exports = { installToolbar, TOOLBAR_URL, TOOLBAR_HEIGHT };

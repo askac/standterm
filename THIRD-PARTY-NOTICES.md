@@ -6,11 +6,11 @@ This project incorporates components from the following projects:
 - **License**: MIT
 - **Copyright**: (c) 2017-2026 The xterm.js authors
 - **Project**: https://github.com/xtermjs/xterm.js
-- **Vendored files**: `static/js/xterm.js`, `static/js/xterm-addon-unicode11.js`, `static/js/xterm-addon-webgl.js`, `static/js/xterm-addon-fit.js`, `static/js/xterm-addon-web-links.js`, `static/js/xterm-addon-image.js`, `static/css/xterm.css`
-- **Versions**: `@xterm/xterm` 6.0.0, `@xterm/addon-unicode11` 0.9.0, `@xterm/addon-webgl` 0.19.0, `@xterm/addon-fit` 0.11.0, `@xterm/addon-web-links` 0.12.0, `@xterm/addon-image` 0.9.0
+- **Vendored files**: `static/js/xterm.js`, `static/js/xterm-addon-unicode11.js`, `static/js/xterm-addon-webgl.js`, `static/js/xterm-addon-fit.js`, `static/js/xterm-addon-web-links.js`, `static/js/xterm-addon-image.js`, `static/js/xterm-addon-search.js`, `static/css/xterm.css`
+- **Versions**: `@xterm/xterm` 6.0.0, `@xterm/addon-unicode11` 0.9.0, `@xterm/addon-webgl` 0.19.0, `@xterm/addon-fit` 0.11.0, `@xterm/addon-web-links` 0.12.0, `@xterm/addon-image` 0.9.0, `@xterm/addon-search` 0.16.0
 - **WebGL addon modification**: StandTerm pixel-aligns Block Elements, draws plain truecolor blocks as rectangles, and refreshes glyph positions and textures when shared atlas pages merge or clear. Large merges avoid the JavaScript argument limit.
 - **Image addon modification**: StandTerm consumes failed iTerm2 bitmap decodes, releases fallback object URLs on completion/error/timeout, and discards pending decodes after addon disposal.
-- **License texts**: `static/licenses/xtermjs-MIT-LICENSE.txt`, `static/licenses/xterm-addon-webgl-MIT-LICENSE.txt`, `static/licenses/xterm-addon-image-MIT-LICENSE.txt`
+- **License texts**: `static/licenses/xtermjs-MIT-LICENSE.txt`, `static/licenses/xterm-addon-webgl-MIT-LICENSE.txt`, `static/licenses/xterm-addon-image-MIT-LICENSE.txt`, `static/licenses/xterm-addon-search-MIT-LICENSE.txt`
 
 ## SIXEL and xterm-wasm-parts
 - **License**: MIT

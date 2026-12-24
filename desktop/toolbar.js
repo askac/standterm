@@ -5,12 +5,13 @@ let i18n = window.StandTermDesktopI18n.create('en');
 let appliedLocale;
 let lastNoticeId = 0;
 let noticeTimer;
-function showNotice(message, error = false) {
+function showNotice(message, error = false, action = false) {
   clearTimeout(noticeTimer);
   const area = byId('notice-area');
   byId('notice').textContent = message;
   byId('notice-indicator').textContent = error ? '!' : '\u2713';
   area.title = message;
+  byId('notice-action').hidden = !action;
   area.classList.toggle('error', error);
   area.classList.add('visible');
   noticeTimer = setTimeout(() => {
@@ -19,8 +20,9 @@ function showNotice(message, error = false) {
       byId('notice').textContent = '';
       byId('notice-indicator').textContent = '';
       area.title = '';
+      byId('notice-action').hidden = true;
     }, 350);
-  }, error ? 10000 : 5000);
+  }, error || action ? 10000 : 5000);
 }
 for (const button of document.querySelectorAll('[data-action], [data-menu]')) {
   button.addEventListener('click', () => {
@@ -50,7 +52,7 @@ window.desktopToolbar.onState(state => {
   }
   if (typeof state.notice === 'string' && Number.isSafeInteger(state.noticeId) && state.noticeId !== lastNoticeId) {
     lastNoticeId = state.noticeId;
-    showNotice(state.notice, state.error === true);
+    showNotice(state.notice, state.error === true, state.noticeAction === true);
   }
   if (!['idle', 'starting', 'recording', 'paused', 'stopping'].includes(state.state)) return;
   const active = state.state !== 'idle';

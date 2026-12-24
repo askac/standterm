@@ -123,3 +123,15 @@ test('macOS keeps the system menu layout while notices use the shared renderer',
   f.receive({ mac: false });
   assert.equal(f.element('menus').hidden, false);
 });
+
+test('an actionable notice keeps its button for ten seconds and removes it with the notice', () => {
+  const f = fixture();
+  const button = f.element('notice-action');
+  f.receive({ notice: 'Downloaded a.txt', noticeId: 1, noticeAction: true });
+  assert.equal(button.hidden, false);
+  f.tick(9900); assert.ok(f.element('notice-area').classList.contains('visible'));
+  f.tick(450); assert.equal(button.hidden, true);
+  f.receive({ notice: 'Downloaded b.txt', noticeId: 2, noticeAction: true });
+  f.receive({ notice: 'Copied.', noticeId: 3, noticeAction: false });
+  assert.equal(button.hidden, true);
+});

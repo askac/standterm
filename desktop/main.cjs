@@ -512,15 +512,16 @@ async function start() {
       detail: t('desktop.external_browser.failure_hint') }),
   });
   installFloatingWindows(win, handoff.origin, openExternal, contents, (result, owner) => {
-    const completed = result.state === 'completed' && !!result.path;
+    if (result.state === 'completed' && result.path) {
+      void toolbar.notifyWhenFocused(t('desktop.download.complete', { name: path.basename(result.path) }),
+        () => shell.showItemInFolder(result.path));
+      return;
+    }
+    // An unconfirmed download needs attention, so it stays a dialog.
     void dialog.showMessageBox(owner, {
-      type: completed ? 'info' : 'warning', title: t('desktop.download.title'),
-      message: t(completed ? 'desktop.download.complete' : 'desktop.download.incomplete'),
-      detail: completed ? t('desktop.download.saved_to', { path: result.path }) : t('desktop.download.retry'),
-      buttons: completed ? [t('desktop.download.close'), t('desktop.download.show_in_folder')] : [t('desktop.download.close')],
+      type: 'warning', title: t('desktop.download.title'), message: t('desktop.download.incomplete'),
+      detail: t('desktop.download.retry'), buttons: [t('desktop.download.close')],
       defaultId: 0, cancelId: 0, noLink: true,
-    }).then(answer => {
-      if (completed && answer.response === 1) shell.showItemInFolder(result.path);
     }).catch(() => diagnostics.write('download_notice_failed'));
   });
   contents.on('will-navigate', (event, url) => {

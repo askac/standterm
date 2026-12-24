@@ -150,6 +150,8 @@ def test_saved_profiles(browser, url):
             window.terminalTest.applyTerminalPolicy(policy);
             window.terminalTest.setConnectionTypeForTest('telnet');
         }""", windows)
+        # The debug log can cover the save button when shell output arrives late.
+        page.add_style_tag(content='#debug-hud, #payload-log, #policy-debug-panel { display: none !important; }')
 
     try:
         page.click('#new-tab-btn')

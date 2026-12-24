@@ -14,6 +14,7 @@ button:disabled { opacity: .4; cursor: default; }
 #notice-area.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
 #notice-area.error { border-color: #995453; background: #4b2c2d; color: #ffd9d6; }
 #notice { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#notice-action { flex-shrink: 0; height: 20px; padding: 0 6px; background: #3b556d; white-space: nowrap; }
 #notice-indicator { flex-shrink: 0; font-weight: bold; }
 #recording-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ff9393; }
 #capture-tools { border-left: 1px solid #555; padding-left: 6px; margin-left: auto; }

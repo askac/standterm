@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { dialog, shell } = require('electron');
+const { BrowserWindow, dialog, shell } = require('electron');
 
 async function run(win, origin, contents = win.webContents) {
   const evaluate = async script => {
@@ -105,12 +105,18 @@ async function run(win, origin, contents = win.webContents) {
       try {
         await child.webContents.executeJavaScript("document.querySelector('.sftp-file-download').click()", true);
         result = await completed;
-        await new Promise(resolve => setImmediate(resolve));
-        assert.equal(notices.length, 1, 'Files download must show one completion notice');
-        assert.equal(notices[0].owner, child, 'notice must appear over the Files window');
-        assert.equal(notices[0].options.message, 'Download complete');
-        assert.equal(notices[0].options.detail, `Saved to:\n${output}`);
-        assert.deepEqual(notices[0].options.buttons, ['Close', 'Show in folder']);
+        assert.equal(result, 'completed');
+        win.focus();
+        const noticeEnd = Date.now() + 10000;
+        const readNotice = () => win.webContents.executeJavaScript(
+          "[document.getElementById('notice').textContent, document.getElementById('notice-action').hidden]");
+        while ((await readNotice())[1] || BrowserWindow.getFocusedWindow() !== win) {
+          assert.ok(Date.now() < noticeEnd, 'Files download must show a toolbar notice');
+          await new Promise(resolve => setTimeout(resolve, 50));
+        }
+        assert.deepEqual(await readNotice(), ['Downloaded downloaded.bin', false]);
+        assert.deepEqual(notices, [], 'a completed download must not open a dialog');
+        assert.equal(await win.webContents.executeJavaScript("window.desktopToolbar.invoke('notice-action')"), true);
         assert.deepEqual(revealed, [output], 'reveal must use the actual renamed download path');
       } finally {
         clearTimeout(timer);
