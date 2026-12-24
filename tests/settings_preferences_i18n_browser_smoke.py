@@ -76,6 +76,13 @@ def test_close_discards_draft_and_save_applies_without_reload(browser, url):
             next_locale = 'zh-TW' if locale == 'en' else 'en'
             edit_preferences(page, next_locale)
             assert page.evaluate('() => window.terminalTest.getActiveTerminalOptions()') == before_options
+            prompts = []
+            page.once('dialog', lambda dialog: (prompts.append(dialog.message), dialog.dismiss()))
+            page.click('#settings-close')
+            assert prompts == [message(page, 'settings.confirm_discard')]
+            assert page.locator('#settings-modal.open').is_visible(), 'Declining discarded the draft'
+            assert page.input_value('#pref-fontSize') == '22'
+            page.once('dialog', lambda dialog: dialog.accept())
             page.click('#settings-close')
             page.wait_for_selector('#settings-modal.open', state='hidden')
             page.click('#quick-settings')
@@ -149,6 +156,12 @@ def test_reset_reloads_only_preference_defaults(browser, url):
             page.evaluate("() => localStorage.setItem('fixture.unrelated', 'Keep <b>& {value}')")
             before = snapshot(page)
             assert preferences(page) != defaults
+            prompts = []
+            page.once('dialog', lambda dialog: (prompts.append(dialog.message), dialog.dismiss()))
+            page.click('#settings-reset')
+            assert prompts == [message(page, 'settings.confirm_reset')]
+            assert snapshot(page) == before, 'Declining the reset changed stored preferences'
+            page.once('dialog', lambda dialog: dialog.accept())
             with page.expect_navigation(wait_until='domcontentloaded'):
                 page.click('#settings-reset')
             page.wait_for_function('() => !!window.terminalTest')

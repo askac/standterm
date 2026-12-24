@@ -1,0 +1,301 @@
+"""Guard keyboard focus, connection choice, approval visibility and destructive actions."""
+
+from unittest.mock import patch
+
+import agent_browser_smoke as fixture
+
+
+def text(page, key, params=None):
+    value = page.evaluate("""({key, params}) =>
+        StandTermI18n.create(StandTermMessages, document.documentElement.lang).t(key, params)
+    """, {'key': key, 'params': params or {}})
+    assert value != key, f'Missing reviewed translation: {key}'
+    return value
+
+
+def selected_type(page):
+    return page.evaluate("document.querySelector('input[name=connection_type]:checked').value")
+
+
+def answer_dialog(page, accept):
+    """Answer the next dialog and record its message."""
+    messages = []
+
+    def handle(dialog):
+        messages.append(dialog.message)
+        if accept:
+            dialog.accept()
+        else:
+            dialog.dismiss()
+
+    page.once('dialog', handle)
+    return messages
+
+
+def tab(page, terminal_id):
+    return page.locator(f'.terminal-tab[data-terminal-id="{terminal_id}"]')
+
+
+def active_id(page):
+    return page.evaluate('window.terminalTest.getTerminalTabsState().activeTerminalId')
+
+
+def connect_new_tab(page):
+    page.click('#new-tab-btn')
+    page.click('label[data-mode=local_shell]')
+    page.click('#connectBtn')
+    page.wait_for_function('window.terminalTest.getActiveAgentState()?.connected === true')
+    return active_id(page)
+
+
+def focus_terminal(page):
+    page.locator('.terminal-pane.active .xterm-screen').click()
+    page.wait_for_function('window.terminalTest.activeTerminalHasFocus()')
+
+
+def input_events(page):
+    return [item for item in fixture.get_emitted(page) if item['event'] == 'ssh_input']
+
+
+def test_connection_choice_survives_policy_refresh(browser, url):
+    context, page = fixture.new_page(browser, url)
+    refreshes = []
+    page.on('console', lambda message: refreshes.append(message) if '[standterm policy]' in message.text else None)
+    try:
+        page.click('#new-tab-btn')
+        assert selected_type(page) == 'local_shell'
+
+        # Selecting UART requests a port scan whose reply is a policy refresh.
+        page.click('label[data-mode=uart]')
+        for _ in range(100):
+            if refreshes:
+                break
+            page.wait_for_timeout(100)
+        assert refreshes, 'The UART port scan did not refresh the policy'
+        assert selected_type(page) == 'uart', 'A port scan replaced the chosen connection type'
+        assert page.locator('#uart-fields').is_visible()
+
+        page.click('label[data-mode=ssh]')
+        page.fill('#host', 'chosen.test')
+        page.evaluate('window.terminalTest.applyTerminalPolicy(window.terminalTest.getTerminalPolicy())')
+        assert selected_type(page) == 'ssh'
+        assert page.locator('#host').is_visible() and page.input_value('#host') == 'chosen.test'
+
+        # A choice the policy no longer allows still falls back to the default.
+        page.evaluate("""() => {
+            const policy = structuredClone(window.terminalTest.getTerminalPolicy());
+            policy.connection_options.find(option => option.connection_type === 'ssh').allowed = false;
+            window.terminalTest.applyTerminalPolicy(policy);
+        }""")
+        assert selected_type(page) == 'local_shell'
+    finally:
+        fixture.close_context(context)
+
+
+def test_connection_choice_survives_page_startup(browser, url):
+    context = browser.new_context(locale='en-US')
+    page = context.new_page()
+    try:
+        # The initial policy refresh arrives after the form is already usable.
+        page.goto(fixture.debug_url(url), wait_until='domcontentloaded')
+        page.locator('label[data-mode=ssh]').click()
+        page.wait_for_function('window.terminalTest.getActiveAgentState() !== null')
+        page.wait_for_timeout(3000)
+        assert selected_type(page) == 'ssh', 'Page startup replaced the chosen connection type'
+    finally:
+        fixture.close_context(context)
+
+
+def test_default_connection_applies_without_a_choice(browser, url):
+    context, page = fixture.new_page(browser, url)
+    try:
+        page.click('#new-tab-btn')
+        page.evaluate('window.terminalTest.applyTerminalPolicy(window.terminalTest.getTerminalPolicy())')
+        assert selected_type(page) == 'local_shell'
+    finally:
+        fixture.close_context(context)
+
+
+def test_settings_keeps_typing_out_of_the_terminal(browser, url):
+    context, page = fixture.new_page(browser, url)
+    try:
+        page.click('#agent-toggle-btn')
+        focus_terminal(page)
+        # Desktop opens Settings through this interface while the terminal has focus.
+        page.evaluate("window.standtermUi.run('settings', window.standtermUi.snapshot().terminalId)")
+        page.locator('.settings-box').wait_for()
+        fixture.clear_emitted(page)
+        page.keyboard.type('echo LEAKED\n')
+        # Delayed work, such as another connection finishing, may ask xterm for focus.
+        page.evaluate("document.querySelector('.terminal-pane.active .xterm-helper-textarea').focus()")
+        page.keyboard.type('echo LEAKED\n')
+        for _ in range(60):
+            page.keyboard.press('Tab')
+            assert page.evaluate("""!document.activeElement.closest(
+                '#terminal, #terminal-tabs, #controls, #status-bar, #agent-panel')"""), 'Tab reached the page behind Settings'
+        assert not input_events(page), 'Typing in Settings reached the terminal'
+
+        # A repeated request must keep the open draft.
+        page.click('.settings-nav-item[data-tab="appearance"]')
+        page.fill('#pref-fontSize', '21')
+        page.evaluate("window.standtermUi.run('settings', window.standtermUi.snapshot().terminalId)")
+        assert page.input_value('#pref-fontSize') == '21'
+        answer_dialog(page, True)
+        page.click('#settings-close')
+        page.locator('.settings-box').wait_for(state='hidden')
+        page.wait_for_function('window.terminalTest.activeTerminalHasFocus()')
+        page.keyboard.type('x')
+        assert input_events(page), 'The terminal stayed blocked after Settings closed'
+
+        # Unchanged preferences close without a prompt.
+        page.click('#quick-settings')
+        unexpected = answer_dialog(page, True)
+        page.click('#settings-close')
+        page.locator('.settings-box').wait_for(state='hidden')
+        assert not unexpected
+    finally:
+        fixture.close_context(context)
+
+
+def propose_input(page):
+    """Submit through the page's own mock control, whose reply is a real approval action."""
+    page.evaluate("""() => {
+        document.getElementById('agent-mock-input').value = 'whoami\\\\n';
+        document.getElementById('agent-mock-send-btn').click();
+    }""")
+
+
+def test_hidden_approval_is_visible(browser, url, locale):
+    context, page = fixture.new_page(browser, url, ui_language=locale)
+    try:
+        title = page.title()
+        first = active_id(page)
+        toggle = page.locator('#agent-toggle-btn')
+        page.click('#agent-toggle-btn')
+        page.click('#agent-access-toggle-btn')
+        page.click('button[data-agent-mode="approval_pending"]:not([disabled])')
+        page.wait_for_function("window.terminalTest.getActiveAgentState().mode === 'approval_pending'")
+        page.click('#agent-panel-close-btn')
+        assert toggle.inner_text() == text(page, 'agent.panel.show')
+        assert tab(page, first).locator('.tab-agent-approval').is_hidden()
+
+        propose_input(page)
+        tab(page, first).locator('.tab-agent-approval').wait_for()
+        assert toggle.inner_text() == text(page, 'agent.approval.review')
+        assert page.title() == f"{text(page, 'agent.approval.needed')} - {title}"
+
+        # The signal stays with its tab when another terminal is active.
+        second = connect_new_tab(page)
+        assert tab(page, first).locator('.tab-agent-approval').is_visible()
+        assert text(page, 'agent.approval.needed') in tab(page, first).get_attribute('aria-label')
+        assert tab(page, second).locator('.tab-agent-approval').is_hidden()
+        assert toggle.inner_text() == text(page, 'agent.panel.show')
+        assert page.title().startswith(text(page, 'agent.approval.needed'))
+
+        tab(page, first).click()
+        fixture.clear_emitted(page)
+        toggle.click()
+        assert page.locator('#agent-action-box').is_visible()
+        assert not fixture.get_emitted(page, 'agent_action_approve'), 'Reviewing approved the proposal'
+        page.click('#agent-reject-btn')
+        tab(page, first).locator('.tab-agent-approval').wait_for(state='hidden')
+        assert page.title() == title
+
+        # Closing the tab that waits must not leave a stale page title.
+        propose_input(page)
+        tab(page, first).locator('.tab-agent-approval').wait_for()
+        tab(page, second).click()
+        answer_dialog(page, True)
+        tab(page, first).locator('.tab-close').click()
+        assert page.title() == title
+    finally:
+        fixture.close_context(context)
+
+
+def test_closing_a_connected_tab_asks_first(browser, url):
+    context, page = fixture.new_page(browser, url)
+    try:
+        second = connect_new_tab(page)
+        fixture.clear_emitted(page)
+        label = tab(page, second).locator('.tab-title').inner_text()
+        expected = [text(page, 'browser.chrome.confirm_close_terminal', {'target': label})]
+        for close in (lambda: tab(page, second).locator('.tab-close').click(),
+                      lambda: page.evaluate("id => window.standtermUi.run('closeTab', id)", second)):
+            messages = answer_dialog(page, False)
+            close()
+            assert messages == expected
+            assert tab(page, second).count() == 1
+            assert not fixture.get_emitted(page, 'close_terminal')
+        answer_dialog(page, True)
+        tab(page, second).locator('.tab-close').click()
+        tab(page, second).wait_for(state='detached')
+        assert fixture.get_emitted(page, 'close_terminal')
+
+        # Nothing is lost by closing a tab that never connected.
+        page.click('#new-tab-btn')
+        unused = active_id(page)
+        messages = answer_dialog(page, False)
+        tab(page, unused).locator('.tab-close').click()
+        tab(page, unused).wait_for(state='detached')
+        assert not messages
+    finally:
+        fixture.close_context(context)
+
+
+def test_desktop_links_and_context_menu(browser, url, desktop):
+    context, page = fixture.new_page(browser, url)
+    try:
+        page.evaluate('() => { window.openedUrls = []; window.open = value => { window.openedUrls.push(value); return null; }; }')
+        page.locator('.terminal-pane.active .xterm-screen').click(button='right')
+        page.locator('#context-menu').wait_for()
+        assert page.locator('#native-menu-option').is_visible() is not desktop
+        assert page.locator('#settings-option').is_visible()
+        page.evaluate("""() => {
+            const option = document.getElementById('open-overlay-option');
+            option.dataset.url = 'https://example.invalid/docs';
+            option.click();
+        }""")
+        assert page.locator('#url-overlay').is_visible() is not desktop
+        opened = page.evaluate('window.openedUrls')
+        assert opened == (['https://example.invalid/docs'] if desktop else []), (desktop, opened)
+    finally:
+        fixture.close_context(context)
+
+
+def start_server(desktop=False):
+    """Start with Local Shell as an unforced default, as a normal launch does."""
+    original_popen = fixture.subprocess.Popen
+
+    def launch(args, **kwargs):
+        args = ['--default-connection' if value == '--force-connection' else value for value in args]
+        return original_popen(args, **kwargs)
+
+    with patch.object(fixture.subprocess, 'Popen', side_effect=launch):
+        return fixture.start_server(desktop=desktop)
+
+
+def main():
+    with fixture.load_playwright()[0]() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            for desktop in (False, True):
+                process, url = start_server(desktop)
+                try:
+                    if not desktop:
+                        test_connection_choice_survives_page_startup(browser, url)
+                        test_connection_choice_survives_policy_refresh(browser, url)
+                        test_default_connection_applies_without_a_choice(browser, url)
+                        test_settings_keeps_typing_out_of_the_terminal(browser, url)
+                        for locale in ('en', 'zh-TW'):
+                            test_hidden_approval_is_visible(browser, url, locale)
+                        test_closing_a_connected_tab_asks_first(browser, url)
+                    test_desktop_links_and_context_menu(browser, url, desktop)
+                finally:
+                    fixture.stop_server(process)
+        finally:
+            browser.close()
+    print('Interaction safety browser smoke passed.')
+
+
+if __name__ == '__main__':
+    main()

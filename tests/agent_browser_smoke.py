@@ -2123,6 +2123,7 @@ def test_restored_terminal_list_allocates_next_new_tab_id(browser, access_url):
             f'terminal panes have inconsistent active state: {dom["panes"]}',
         )
 
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator('.terminal-tab[data-terminal-id="term-2"] .tab-close').click()
         page.wait_for_function(
             "() => !window.terminalTest.getTerminalTabsState().tabs.some(tab => tab.id === 'term-2')",

@@ -493,6 +493,7 @@ async function start() {
       return answer.response === 1;
     },
     open: url => shell.openExternal(url),
+    reject: () => { void toolbar.notify(t('desktop.external_browser.blocked'), true); },
     notify: () => dialog.showMessageBox(win, { type: 'warning', message: t('desktop.external_browser.failed'),
       detail: t('desktop.external_browser.failure_hint') }),
   });

@@ -49,6 +49,9 @@
         .terminal-tab.agent-token-expired .tab-state { background: #47736e; }
         .terminal-tab.operator-observing { border-color: #ff453a; box-shadow: inset 0 -2px 0 #ff453a; }
         .terminal-tab.in-pip { display: none; }
+        .terminal-tab.agent-approval-pending { border-color: #ff9f0a; }
+        .tab-agent-approval { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; background: #ff9f0a; color: #1c1c1e; font-weight: 800; font-size: 11px; line-height: 15px; text-align: center; }
+        .tab-agent-approval[hidden] { display: none; }
         .tab-state { width: 7px; height: 7px; border-radius: 50%; background: #777; flex: 0 0 auto; }
         .tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
         .tab-agent-countdown { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
@@ -68,6 +71,7 @@
         #agent-pause-btn:hover { border-color: #ff453a; background: #4a1616; color: #fff; }
         #agent-pause-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
         #agent-toggle-btn.shifted { margin-left: 0; }
+        .status-action.approval-pending:not(:disabled) { border-color: #ff9f0a; background: #3a2a0c; color: #ffc46b; font-weight: bold; }
         .agent-status-mint { display: none; }
         .agent-status-mint.visible { display: inline-flex; align-items: center; justify-content: center; }
         #agent-access-mint-btn { border-color: #2d756e; color: #8ce9df; }
@@ -399,6 +403,7 @@
             width: min(680px, calc(100vw - 24px)); max-height: 80vh; display: flex; flex-direction: column;
             box-shadow: 0 20px 60px rgba(0,0,0,0.9); color: #ddd; font-size: 13px; overflow: hidden;
         }
+        .settings-box:focus { outline: none; }
         .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #3a3a3c; }
         .settings-header h3 { margin: 0; color: #0a84ff; font-size: 1rem; }
         .settings-body { display: flex; flex: 1; overflow: hidden; }
@@ -1202,9 +1207,9 @@
     </div>
 
     <div id="settings-modal">
-        <div class="settings-box">
+        <div class="settings-box" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
             <div class="settings-header">
-                <h3 data-i18n="settings.title">Settings</h3>
+                <h3 id="settings-title" data-i18n="settings.title">Settings</h3>
                 <button class="header-btn" id="settings-close" style="background:#ff453a;" aria-label="Close settings" title="Close settings" data-i18n-aria-label="settings.close" data-i18n-title="settings.close">&times;</button>
             </div>
             <div class="settings-body">
@@ -1418,7 +1423,7 @@
             </div>
             <div class="settings-footer">
                 <div class="settings-status" id="settings-save-hint" data-i18n="settings.save_scope_hint">Saves General and Appearance preferences. Other settings have separate actions.</div>
-                <div class="settings-status" id="settings-reset-hint" data-i18n="settings.reset_hint">Immediately restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.</div>
+                <div class="settings-status" id="settings-reset-hint" data-i18n="settings.reset_hint">Restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.</div>
                 <div class="settings-footer-actions">
                     <button class="settings-btn" id="settings-reset" style="background:#3a3a3c; color:#aaa;" aria-describedby="settings-reset-hint" data-i18n="settings.reset">Reset preferences</button>
                     <button class="settings-btn" id="settings-save" style="background:#0a84ff; color:white;" aria-describedby="settings-save-hint" data-i18n="settings.save">Save preferences</button>
@@ -2732,6 +2737,7 @@
             let defaultConnectionType = 'ssh';
             let forcedConnectionType = null;
             let selectedConnectionType = null;
+            const PAGE_TITLE = document.title;
             let userSelectedConnectionType = null;
             const userEditedConnectionFields = new Set();
             const pendingSshConnectionDrafts = new Map();
@@ -4178,6 +4184,7 @@
 
             function updateAgentPanel() {
                 terminals.forEach(updateTabAgentIndicator);
+                updateAgentApprovalTitle();
                 const state = getAgentPanelTerminalState();
                 const usable = canUseAgentPanel(state);
                 if (!usable) {
@@ -4187,8 +4194,11 @@
                 agentPanel.classList.toggle('visible', usable && agentPanelVisible);
                 const mainPanelVisible = agentPanelVisible && !agentPanelTerminalIdOverride;
                 agentToggleBtn.disabled = !canUseAgentPanel(getActiveTerminalState());
-                agentToggleBtn.innerText = t(mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
-                agentToggleBtn.title = t(mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
+                const reviewApproval = !mainPanelVisible && hasPendingAgentApproval(getActiveTerminalState());
+                agentToggleBtn.classList.toggle('approval-pending', reviewApproval);
+                agentToggleBtn.innerText = t(reviewApproval ? 'agent.approval.review'
+                    : mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
+                agentToggleBtn.title = agentToggleBtn.innerText;
                 const agent = state ? state.agent : null;
                 const mode = agent ? agent.mode : AGENT_MODE_DISABLED;
                 const pending = agent ? agent.pendingActions : 0;
@@ -6151,10 +6161,12 @@
                     && isConnectionAllowed('local_shell')
                     && !(activeState && (activeState.connected || activeState.connecting))
                 );
-                const nextConnection = canFollowLocalShellDefault
-                    ? 'local_shell'
-                    : userSelectedConnectionType && isConnectionAllowed(userSelectedConnectionType)
+                // Policy refreshes also happen while the form is in use (for example,
+                // a UART port scan), so an explicit choice outranks the default.
+                const nextConnection = userSelectedConnectionType && isConnectionAllowed(userSelectedConnectionType)
                     ? userSelectedConnectionType
+                    : canFollowLocalShellDefault
+                    ? 'local_shell'
                     : (forcedConnectionType || defaultConnectionType);
                 setConnectionType(nextConnection);
                 refreshQuickConnectSshKey(false);
@@ -6799,7 +6811,6 @@
                     state.paneFocus.textContent = t('terminal.layout.focused');
                     state.paneAuthorize.textContent = t('agent.access.grant');
                     state.paneAuthorize.disabled = !canUseAgentPanel(state);
-                    state.paneAgent.textContent = t('agent.panel.show');
                     state.paneAgent.disabled = !canUseAgentPanel(state);
                     state.paneFiles.hidden = !shouldShowSftpAction(state);
                     state.paneFiles.disabled = !canUseSftpFileManager(state);
@@ -6958,7 +6969,7 @@
                 close.disabled = terminals.size <= 1;
                 close.onclick = () => {
                     tabMore.open = false;
-                    if (isCurrentTerminalState(state) && getActiveTerminalState() === state) closeTerminalState(state);
+                    if (isCurrentTerminalState(state) && getActiveTerminalState() === state) requestCloseTerminal(state);
                 };
                 terminalMoreActions.appendChild(close);
             }
@@ -7090,8 +7101,27 @@
                 terminalTitleItem.title = title;
             }
 
+            function hasPendingAgentApproval(state) {
+                const action = getPendingAgentAction(state);
+                return !!(state && state.connected && action && action.action_id
+                    && action.status === 'pending_approval'
+                    && !agentDecisionActionIds.has(action.action_id));
+            }
+
+            function updateAgentApprovalTitle() {
+                // Desktop mirrors this title, so it also reaches the OS window list.
+                const pending = [...terminals.values()].some(hasPendingAgentApproval);
+                const title = pending ? `${t('agent.approval.needed')} - ${PAGE_TITLE}` : PAGE_TITLE;
+                if (document.title !== title) document.title = title;
+            }
+
             function updateTabAgentIndicator(state) {
                 const token = getCurrentAgentExternalToken(state);
+                const approvalPending = hasPendingAgentApproval(state);
+                state.tabEl.classList.toggle('agent-approval-pending', approvalPending);
+                state.tabApproval.hidden = !approvalPending;
+                state.paneAgent.classList.toggle('approval-pending', approvalPending);
+                state.paneAgent.textContent = t(approvalPending ? 'agent.approval.review' : 'agent.panel.show');
                 state.tabAuthorize.hidden = !state.connected;
                 state.tabAuthorize.disabled = !canUseAgentPanel(state) || agentAccessMintPending.has(state.id)
                     || token?.status === 'minting';
@@ -7110,9 +7140,10 @@
                 const countdown = active ? `(${secondsRemaining})` : '';
                 if (state.agentCountdownEl.textContent !== countdown) state.agentCountdownEl.textContent = countdown;
                 state.agentCountdownEl.hidden = !active;
-                const title = active
+                const tokenTitle = active
                     ? `${label}\n${t('agent.token.tab_active', { permission: formatAgentModeLabel(state.agent.mode), seconds: secondsRemaining })}`
                     : expired ? `${label}\n${t('agent.token.tab_expired')}` : label;
+                const title = approvalPending ? `${tokenTitle}\n${t('agent.approval.needed')}` : tokenTitle;
                 if (state.tabEl.title !== title) {
                     state.tabEl.title = title;
                     state.tabEl.setAttribute('aria-label', title);
@@ -7481,6 +7512,11 @@
                 const agentCountdownEl = document.createElement('span');
                 agentCountdownEl.className = 'tab-agent-countdown';
                 agentCountdownEl.hidden = true;
+                const tabApproval = document.createElement('span');
+                tabApproval.className = 'tab-agent-approval';
+                tabApproval.textContent = '!';
+                tabApproval.setAttribute('aria-hidden', 'true');
+                tabApproval.hidden = true;
                 const tabAuthorize = document.createElement('button');
                 tabAuthorize.type = 'button';
                 tabAuthorize.className = 'status-action tab-agent-authorize';
@@ -7493,7 +7529,7 @@
                 closeBtn.className = 'tab-close';
                 closeBtn.title = t('browser.chrome.close_terminal');
                 closeBtn.innerText = '×';
-                tabEl.append(stateEl, titleEl, agentCountdownEl, tabAuthorize, closeBtn);
+                tabEl.append(stateEl, titleEl, tabApproval, agentCountdownEl, tabAuthorize, closeBtn);
                 tabEl.addEventListener('pointerdown', event => {
                     if (tabDrag || event.button !== 0 || event.pointerType === 'touch' || event.target.closest('button')) return;
                     if (getVisibleTerminalStates().length <= 1) return;
@@ -7560,6 +7596,7 @@
                     tabEl,
                     titleEl,
                     agentCountdownEl,
+                    tabApproval,
                     tabAuthorize,
                     term,
                     cursorHint: createCursorHint(term),
@@ -7609,7 +7646,14 @@
                     event.stopPropagation();
                     runTerminalPaneAction(state, 'agent-access-mint-btn');
                 };
-                paneAgent.onclick = () => runTerminalPaneAction(state, 'agent-toggle-btn');
+                paneAgent.onclick = () => {
+                    // A panel already open for another pane follows the switch; do not toggle it closed.
+                    if (hasPendingAgentApproval(state)) {
+                        switchTerminal(state.id, false);
+                        if (agentPanelVisible && !agentPanelTerminalIdOverride) return;
+                    }
+                    runTerminalPaneAction(state, 'agent-toggle-btn');
+                };
                 paneFiles.onclick = () => runTerminalPaneAction(state, 'sftp-status-btn');
                 panePause.onclick = () => pauseAgentForState(state);
                 const focusPane = () => { if (!state.inPip) switchTerminal(state.id, false); };
@@ -7637,7 +7681,7 @@
                 });
                 closeBtn.addEventListener('click', (event) => {
                     event.stopPropagation();
-                    closeTerminalState(state);
+                    requestCloseTerminal(state);
                 });
                 updateTabBarVisibility();
                 updateTabState(state);
@@ -7665,6 +7709,7 @@
                 state.container.remove();
                 state.tabEl.remove();
                 if (terminals.get(state.id) === state) terminals.delete(state.id);
+                updateAgentApprovalTitle();
             }
 
             function resetTerminalWorkspace() {
@@ -7706,6 +7751,13 @@
                         if (nextState) nextState.term.focus();
                     });
                 }
+            }
+
+            // User-facing close actions. Internal cleanup calls closeTerminalState directly.
+            function requestCloseTerminal(state) {
+                if (isCurrentTerminalState(state) && terminals.size > 1 && state.connected
+                        && !window.confirm(t('browser.chrome.confirm_close_terminal', { target: getTerminalDisplayLabel(state) }))) return;
+                closeTerminalState(state);
             }
 
             function closeTerminalTab(terminalId) {
@@ -8278,6 +8330,8 @@
                         return cloneForTest(await prepareSshConnection(getConnectionFormData(), false, commit));
                     },
                     setConnectionTypeForTest(connectionType) {
+                        // Record the choice as a click does, so a late policy refresh keeps it.
+                        userSelectedConnectionType = normalizeConnectionType(connectionType);
                         setConnectionType(connectionType);
                         forcedConnectionType = null;
                         selectedConnectionType = normalizeConnectionType(connectionType);
@@ -11959,6 +12013,7 @@
             function showContextMenu(x, y, target = null) {
                 pipOption.textContent = usesBrowserPopup() ? t('browser.chrome.popout_menu') : t('browser.chrome.pip_menu');
                 pipOption.title = usesBrowserPopup() ? t('browser.chrome.pip_hint') : '';
+                if (useDesktopFloatingWindows) openOption.textContent = t('browser.chrome.open_browser_menu');
                 const activeTerm = getActiveTerm();
                 const targetTab = target && target.closest ? target.closest('.terminal-tab') : null;
                 contextMenuTerminalId = targetTab ? targetTab.dataset.terminalId : activeTerminalId;
@@ -12006,7 +12061,11 @@
                 }
             });
 
-            document.getElementById('native-menu-option').onclick = (e) => {
+            const nativeMenuOption = document.getElementById('native-menu-option');
+            // Desktop has no browser context menu to fall back to.
+            nativeMenuOption.classList.toggle('hidden', useDesktopFloatingWindows);
+            nativeMenuOption.previousElementSibling.hidden = useDesktopFloatingWindows;
+            nativeMenuOption.onclick = (e) => {
                 e.stopPropagation();
                 contextMenu.style.display = 'none';
                 prefs.useCustomMenu = false;
@@ -12030,25 +12089,17 @@
 
             function openUrlInOverlay(url) {
                 if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+                if (useDesktopFloatingWindows) {
+                    // Desktop blocks embedded external pages; its native prompt shows the destination.
+                    openExternalUrl(url);
+                    return;
+                }
                 clearOverlayFallbackTimer();
                 document.getElementById('external-link').onclick = () => openExternalUrl(url);
                 overlayFallback.style.display = 'none';
                 overlayFallbackUrl.innerText = url;
                 overlayFallbackOpen.onclick = () => openExternalUrl(url);
                 overlayFallbackPopup.onclick = () => openUrlPopup(url);
-                if (useDesktopFloatingWindows) {
-                    document.getElementById('overlay-fallback-message').textContent = 'External previews are disabled in Desktop. Open this link in your browser.';
-                    document.getElementById('external-link').title = 'Open in browser';
-                    overlayIframe.src = 'about:blank';
-                    overlayImg.removeAttribute('src');
-                    overlayIframe.style.display = 'none';
-                    overlayImg.style.display = 'none';
-                    overlayFallbackPopup.style.display = 'none';
-                    overlayFallbackOpen.textContent = 'Open in browser \u2197';
-                    overlayFallback.style.display = 'flex';
-                    urlOverlay.style.display = 'flex';
-                    return;
-                }
                 const isImg = IMAGE_EXTENSIONS.some(ext => url.toLowerCase().includes(ext));
                 if (isImg && !prefs.enablePicPreview) { openExternalUrl(url); return; }
                 overlayIframe.style.display = isImg ? 'none' : 'block';
@@ -12217,7 +12268,10 @@
                 );
                 if (state.pipAgentBtn) {
                     state.pipAgentBtn.disabled = !usable;
-                    state.pipAgentBtn.innerText = t(showing ? 'agent.panel.hide' : 'agent.panel.show');
+                    const reviewApproval = !showing && hasPendingAgentApproval(state);
+                    state.pipAgentBtn.classList.toggle('approval-pending', reviewApproval);
+                    state.pipAgentBtn.innerText = t(reviewApproval ? 'agent.approval.review'
+                        : showing ? 'agent.panel.hide' : 'agent.panel.show');
                     state.pipAgentBtn.title = usable ? state.pipAgentBtn.innerText : t('browser.chrome.agent_connect');
                 }
                 const agent = state.agent;
@@ -12256,6 +12310,7 @@
             function restoreAgentPanelToMainDocument() {
                 if (agentPanel.ownerDocument === document) return;
                 document.body.appendChild(agentPanel);
+                updateSettingsBackground();
                 applyAgentPanelPosition();
             }
 
@@ -12276,6 +12331,7 @@
                 agentPanelTerminalIdOverride = state.id;
                 agentPanelVisible = true;
                 state.pipWindow.document.body.appendChild(agentPanel);
+                updateSettingsBackground();
                 updateAgentPanel();
                 updatePipStatus(state);
             }
@@ -13034,7 +13090,32 @@
                 }
             }
             document.getElementById('pref-colorScheme').onchange = renderColorSchemePreview;
+            const settingsBox = settingsModal.querySelector('.settings-box');
+            const settingsBackground = ['terminal-tabs', 'controls', 'terminal', 'status-bar', 'agent-panel'].map(id => document.getElementById(id));
+            let settingsBaseline = '';
+            let settingsReturnFocus = null;
+            function updateSettingsBackground() {
+                // Keep keystrokes, including delayed terminal focus requests, out of the page behind the dialog.
+                // The Agent panel stays usable while it is hosted by a PiP window.
+                const open = settingsModal.classList.contains('open');
+                settingsBackground.forEach(element => { element.inert = open && element.ownerDocument === document; });
+            }
+            const readSettingsDraft = () => JSON.stringify([...settingsModal.querySelectorAll('[id^="pref-"]')]
+                .map(control => control.type === 'checkbox' ? control.checked : control.value));
+            const closeSettings = () => {
+                settingsModal.classList.remove('open');
+                updateSettingsBackground();
+                const state = getActiveTerminalState();
+                if (state?.connected && !state.inPip) state.term.focus();
+                else if (settingsReturnFocus?.isConnected) settingsReturnFocus.focus();
+                settingsReturnFocus = null;
+            };
             const openSettings = () => {
+                // Desktop can request Settings again while a draft is open.
+                if (settingsModal.classList.contains('open')) {
+                    if (!settingsBox.contains(document.activeElement)) settingsBox.focus({ preventScroll: true });
+                    return;
+                }
                 resetFontRecommendations();
                 document.getElementById('pref-uiLanguage').value = prefs.uiLanguage;
                 document.getElementById('pref-useCustomMenu').checked = prefs.useCustomMenu;
@@ -13065,7 +13146,11 @@
                 document.getElementById('pref-showTerminalTitleInStatusBar').checked = prefs.showTerminalTitleInStatusBar;
                 syncSshProfileEditorContext();
                 renderSshProfileManager();
+                settingsBaseline = readSettingsDraft();
+                settingsReturnFocus = document.activeElement;
                 settingsModal.classList.add('open');
+                updateSettingsBackground();
+                settingsBox.focus({ preventScroll: true });
                 renderConnectionDiagnostics();
                 requestServerSettingsSnapshot();
                 requestPlatformRecoveryStatus();
@@ -13129,7 +13214,7 @@
                     switch (action) {
                         case 'settings': openSettings(); break;
                         case 'newTab': newTerminalTab(); break;
-                        case 'closeTab': closeTerminalState(state); break;
+                        case 'closeTab': requestCloseTerminal(state); break;
                         case 'closeAll': closeAllTerminalTabs(); break;
                         case 'files': await openSftpPip(state); break;
                         case 'agentPanel': toggleMainAgentPanel(); break;
@@ -13144,8 +13229,9 @@
                 },
             });
             document.getElementById('settings-close').onclick = () => {
+                if (readSettingsDraft() !== settingsBaseline && !window.confirm(t('settings.confirm_discard'))) return;
                 resetFontRecommendations();
-                settingsModal.classList.remove('open');
+                closeSettings();
             };
             if (sessionRecoveryForm) {
                 sessionRecoveryForm.onsubmit = event => {
@@ -13352,9 +13438,9 @@
                         applyCjkWidthPreference(state.agentTerminalMirror);
                     }
                 });
-                updateActiveTerminalUi(); fitAndNotifyResize(); applyDetectUrls(); settingsModal.classList.remove('open');
+                updateActiveTerminalUi(); fitAndNotifyResize(); applyDetectUrls(); closeSettings();
             };
-            document.getElementById('settings-reset').onclick = () => { prefs = { ...PREF_DEFAULTS }; savePrefs(prefs); location.reload(); };
+            document.getElementById('settings-reset').onclick = () => { if (!window.confirm(t('settings.confirm_reset'))) return; prefs = { ...PREF_DEFAULTS }; savePrefs(prefs); location.reload(); };
             setTimeout(fitAndNotifyResize, 500);
         }
         initApp();

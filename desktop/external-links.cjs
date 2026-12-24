@@ -15,13 +15,14 @@ function externalUrl(raw, origin) {
   } catch { return null; }
 }
 
-function createExternalOpener({ origin, owner, confirm, open, notify }) {
+function createExternalOpener({ origin, owner, confirm, open, notify, reject = () => {} }) {
   let pending = false;
   return async (raw, source) => {
     const url = externalUrl(raw, origin);
     const valid = () => !owner.isDestroyed() && !source.isDestroyed()
       && allowedNavigation(owner.getURL(), origin);
-    if (!url || pending || !valid()) return false;
+    if (pending || !valid()) return false;
+    if (!url) { reject(); return false; }
     pending = true;
     try {
       if (await confirm(url) !== true || !valid()) return false;

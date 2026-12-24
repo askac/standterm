@@ -226,6 +226,7 @@ def test_overflowing_tab_strip(browser, url):
         page.wait_for_function("document.getElementById('tabs-list').scrollLeft > 0")
         page.locator('.terminal-tab').last.click()
         assert tabs(page)['activeTerminalId'] == last
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator('.terminal-tab.active .tab-close').click()
         page.wait_for_function(active_visible)
         page.set_viewport_size({'width': 1280, 'height': 620})
@@ -298,6 +299,7 @@ def test_layout_tab_lifecycle_and_popout(browser, url):
         layout(page, 'layoutVertical')
         third = connect_tab(page)
         assert page.locator('.terminal-pane.split-pane:visible').count() == 3
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator(f'.terminal-tab[data-terminal-id="{second}"] .tab-close').click()
         assert page.locator('.terminal-pane.split-pane:visible').count() == 2
         assert page.locator('.terminal-splitter').count() == 1
@@ -321,6 +323,7 @@ def test_layout_tab_lifecycle_and_popout(browser, url):
         assert page.locator('.terminal-splitter').count() == 1
         assert_mirrors(page)
         assert not page.evaluate("window.standtermUi.run('layoutVertical', 'stale-terminal')")
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator(f'.terminal-tab[data-terminal-id="{third}"] .tab-close').click()
         assert page.evaluate('window.standtermUi.snapshot().layout') == 'single'
         assert page.locator('.terminal-splitter').count() == 0

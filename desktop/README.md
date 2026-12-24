@@ -883,10 +883,11 @@ limited to the owned loopback HTTP/WebSocket origin and local data/blob images.
 Other navigation, arbitrary page-created child windows, webviews and device permissions are denied.
 There is no certificate-error bypass.
 
-Desktop link previews show **Open in browser** immediately instead of attempting
-blocked external embedding. The preview header button, fallback action and
-HTTP(S) links opened from Terminal PiP use a native destination confirmation,
-defaulting to Cancel, before handing the canonical URL to the OS default browser.
+Desktop skips the in-page link preview because external embedding is blocked.
+HTTP(S) links opened from the terminal, its context menu or Terminal PiP go
+straight to a native destination confirmation, defaulting to Cancel, before
+handing the canonical URL to the OS default browser. A refused address, such as
+a loopback link, shows a toolbar notice instead.
 Windows Electron + WSL therefore opens the Windows browser. Its login/cookies
 are separate; Desktop does not append its access token or transfer credentials.
 The URL itself can contain private information, so review it before approval.

@@ -221,7 +221,9 @@ StandTerm has four terminal backends:
 
 Local Shell is selected by default when the browser is allowed to access
 host-local resources, but no shell starts automatically. Use the UI's connect
-button for the selected backend.
+button for the selected backend. A connection type you choose stays selected when
+Core refreshes its policy or serial-port list. Closing a connected tab asks for
+confirmation because it ends that session.
 
 Local Shell processes keep the broadly compatible `TERM=xterm-256color` and
 also receive `COLORTERM=truecolor` plus `TERM_PROGRAM=StandTerm`. This advertises
@@ -285,7 +287,9 @@ The choice
 applies the next time the page opens; saving it does not reload the current
 page or change its connections and grants. Other areas remain in English.
 **Save preferences** stores the General and Appearance preference fields.
-Other settings have separate actions. **Reset preferences** immediately restores
+Other settings have separate actions. Closing Settings with changed preference
+fields asks before discarding them. While Settings is open, keyboard input stays
+out of the terminal behind it. After confirmation, **Reset preferences** restores
 all browser preference defaults and reloads the page, losing unsaved edits and
 stopping this page's temporary SSH tunnels. Saved SSH profiles, history and keys,
 and the Agent panel position remain stored.
@@ -915,7 +919,9 @@ dedicated browser approval card showing the backend-canonical source,
 destination, size, and conflict behavior; Direct input mode does not bypass this
 per-operation approval. File-copy approval appears even when a different
 terminal tab is active, while ordinary command approvals remain terminal
-scoped. Approved copies expose typed byte progress through the browser card and
+scoped. When a command proposal waits outside the visible Agent panel, its tab
+shows **!**, the panel button of that tab reads **Review approval**, and the page
+title starts with **Approval needed**. Approved copies expose typed byte progress through the browser card and
 `agent_scp.py`. Execution runs as a backend background action; use
 `agent_scp.py --no-wait` and `agent_cli.py action-status` for an explicitly
 non-blocking query workflow. Background workers are bounded; `file_copy_busy`
