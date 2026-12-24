@@ -44,6 +44,7 @@ class Channel:
     def __init__(self, data, *, exited=True):
         self.data = data
         self.exited = exited
+        self.exit_status = 0 if exited else -1
         self.reads = 0
 
     def recv_ready(self): return bool(self.data)
@@ -130,6 +131,18 @@ class TerminalReadTests(unittest.TestCase):
         self.assertEqual(runtime.sleeps, [0, SSH_READ_IDLE_SECONDS, 0])
         self.assertFalse(runtime.events)
         self.assertTrue(runtime.unregistered)
+
+    def test_ssh_close_reason_needs_a_closed_channel_without_status(self):
+        # EOF can arrive before the exit status; only a closed channel proves the status is missing.
+        for exited, status, lost in ((True, 0, False), (True, 7, False), (True, -1, True), (False, -1, False)):
+            with self.subTest(exited=exited, status=status):
+                channel = Channel(b'', exited=exited)
+                channel.exit_status = status
+                channel.recv_ready = unittest.mock.Mock(side_effect=[True, False, False])
+                bridge, runtime = ssh_bridge(channel)
+                bridge.read_loop()
+                self.assertEqual(runtime.events[-1]['message_type'], 'ssh_closed')
+                self.assertEqual(runtime.events[-1].get('error_code'), 'ssh_connection_lost' if lost else None)
 
     def test_ssh_read_error_preserves_prior_data(self):
         channel = Channel(b'head')

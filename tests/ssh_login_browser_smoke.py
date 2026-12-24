@@ -3,6 +3,7 @@ import contextlib
 from pathlib import Path
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,6 +64,116 @@ def test_real_login_cards_preserve_completed_hops(browser, url):
             assert 'login-secret-' not in diagnostic and 'wrong-password' not in diagnostic
         finally:
             fixture.close_context(context)
+
+
+def wait_for(predicate, message, timeout=10):
+    deadline = time.monotonic() + timeout
+    while not predicate():
+        assert time.monotonic() < deadline, message
+        time.sleep(0.05)
+
+
+def test_lost_connection_explains_itself_and_reconnects(browser, url, ui_language='en'):
+    with contextlib.ExitStack() as stack:
+        server = stack.enter_context(password_server('login-secret'))
+        context, page = fixture.new_page(browser, url, ui_language=ui_language)
+        try:
+            alias = f'reconnect-{ui_language}'
+            page.evaluate("""({port, alias}) => window.terminalTest.setSshSessionState({version:2,revision:0,history:[],
+                profiles:[{id:'entry',name:'Build host',startNodeId:'node'}],
+                nodes:[{id:'node',endpoint:{host:'127.0.0.1',port:String(port),username:'builder'},
+                    authentication:{method:'password'},hostKeyAlias:alias,nextNodeId:null}]})""",
+                {'port': server['port'], 'alias': alias})
+            text = lambda key: page.evaluate(
+                'key => StandTermI18n.create(StandTermMessages, document.documentElement.lang).t(key)', key)
+            password = page.locator('#ssh-login-panel input[type=password]')
+
+            def log_in():
+                password.fill('login-secret')
+                password.press('Enter')
+                page.wait_for_function('() => window.terminalTest.getActiveAgentState()?.connected === true')
+
+            page.click('#new-tab-btn')
+            tab_id = page.evaluate('window.terminalTest.getTerminalTabsState().activeTerminalId')
+            routes_fixture.show_ssh(page)
+            assert page.locator('#reconnect-box').is_hidden(), 'A tab without a past connection offered Reconnect'
+            routes_fixture.select(page, 'entry', direct=True)
+            page.click('#connectBtn')
+            page.locator('#ssh-login-panel button', has_text=text('ssh.login.trust')).click()
+            log_in()
+            wait_for(lambda: server['shells'], 'The server did not open a shell')
+
+            # Drop the network while another tab is open and the shared form was reset.
+            page.click('#new-tab-btn')
+            assert page.input_value('#port') == '22'
+            server['transports'][0].close()
+            page.wait_for_selector(f'.terminal-tab[data-terminal-id="{tab_id}"]:not(.connected)')
+            assert page.locator('#errorBox').is_hidden(), 'A background tab changed the visible form'
+            page.evaluate('id => window.terminalTest.switchTerminalForTest(id)', tab_id)
+            assert page.locator('#errorBox').inner_text() == text('connection.ssh_lost')
+            assert page.locator('#reconnect-target').inner_text() == f"Build host · builder@127.0.0.1:{server['port']}"
+
+            assert page.locator('#ssh-session-message').inner_text() == '', 'Finished login progress stayed visible'
+
+            page.click('#reconnect-edit-btn')
+            assert (page.input_value('#host'), page.input_value('#port'), page.input_value('#username')) == (
+                '127.0.0.1', str(server['port']), 'builder')
+            page.set_viewport_size({'width': 900, 'height': 600})
+            bounds = page.locator('#controls').bounding_box()
+            assert bounds['y'] >= page.locator('#new-tab-btn').bounding_box()['y'] + page.locator('#new-tab-btn').bounding_box()['height'] and bounds['y'] + bounds['height'] <= 600, bounds
+            page.locator('#connectBtn').scroll_into_view_if_needed()
+            assert page.locator('#connectBtn').bounding_box()['y'] < 600, 'Connect cannot be reached in a short window'
+            assert page.input_value('#ssh-direct-alias') == alias and page.input_value('#password') == ''
+
+            first = page.evaluate("() => window.terminalTest.getEmitted().filter(item => item.event === 'start_ssh').at(-1).args[0]")
+            page.click('#reconnect-btn')
+            password.wait_for()
+            assert page.locator('#reconnect-box').is_hidden()
+            log_in()
+            again = page.evaluate("() => window.terminalTest.getEmitted().filter(item => item.event === 'start_ssh').at(-1).args[0]")
+            assert again['attempt_id'] != first['attempt_id'] and not again['route'][0].get('password')
+            assert len(server['attempts']) == 2, 'Reconnect skipped or repeated the password step'
+            assert again['route'][0]['host_key_alias'] == alias
+            assert len(server['transports']) == 2
+            assert 'login-secret' not in page.evaluate('() => JSON.stringify(window.terminalTest.getEmitted())')
+        finally:
+            fixture.close_context(context)
+
+
+def test_typed_password_reconnect_returns_to_the_form(browser, url):
+    with contextlib.ExitStack() as stack:
+        server = stack.enter_context(password_server('login-secret'))
+        context, page = fixture.new_page(browser, url)
+        try:
+            routes_fixture.show_ssh(page)
+            page.click('#new-tab-btn')
+            page.uncheck('#ssh-save-history')
+            for field, value in (('host', '127.0.0.1'), ('port', str(server['port'])), ('username', 'typed'), ('password', 'login-secret')):
+                page.fill('#' + field, value)
+            page.click('#connectBtn')
+            page.wait_for_function('() => window.terminalTest.getActiveAgentState()?.connected === true')
+            wait_for(lambda: server['shells'], 'The server did not open a shell')
+            server['shells'][0].send_exit_status(0)
+            server['shells'][0].close()
+            page.wait_for_function('() => window.terminalTest.getActiveAgentState()?.connected === false')
+            assert page.locator('#errorBox').inner_text() == 'SSH session closed.'
+            page.fill('#host', 'changed.test')
+            page.click('#reconnect-btn')
+            assert (page.input_value('#host'), page.input_value('#port'), page.input_value('#username')) == (
+                '127.0.0.1', str(server['port']), 'typed')
+            assert page.input_value('#password') == '' and len(server['transports']) == 1
+            page.wait_for_timeout(200)  # Outlive delayed terminal focus from the ended session.
+            assert page.evaluate('document.activeElement.id') == 'password'
+            page.keyboard.type('login-secret')
+            page.keyboard.press('Enter')
+            page.wait_for_function('() => window.terminalTest.getActiveAgentState()?.connected === true')
+            assert len(server['transports']) == 2
+        finally:
+            fixture.close_context(context)
+
+
+def test_localized_lost_connection(browser, url):
+    test_lost_connection_explains_itself_and_reconnects(browser, url, ui_language='zh-TW')
 
 
 def test_background_and_stale_prompts_cannot_steal_focus(browser, url, ui_language='en'):
@@ -254,6 +365,8 @@ runpy.run_path('app.py', run_name='__main__')
                 try:
                     for test in (test_real_login_cards_preserve_completed_hops, test_background_and_stale_prompts_cannot_steal_focus,
                                  test_localized_background_and_stale_prompts,
+                                 test_lost_connection_explains_itself_and_reconnects, test_localized_lost_connection,
+                                 test_typed_password_reconnect_returns_to_the_form,
                                  test_login_translation_preserves_prompt_binding_and_safe_focus,
                                  test_local_key_setup_retries_keep_cards_and_original_attempt_binding):
                         test(browser, url)

@@ -464,6 +464,13 @@ Core host's localhost key setup. Terminal, Files, and Agent Tunnel all use the
 final SSH transport. **Cancel connection**, closing the tab, closing all tabs,
 or disconnecting the initiating browser cancels pending hops.
 
+After a connected terminal ends, its tab shows why and offers **Reconnect** for
+the same connection, or **Edit details** to load it into the form. Reconnect
+starts a new session through the usual host-key and login checks; it does not
+restore programs from the old one. Passwords are not kept, so StandTerm asks for
+them again. The last connection is kept only until the page reloads. Core sends
+an SSH keepalive to every hop after 30 idle seconds.
+
 Routes and keys are read from one IndexedDB snapshot for each connection attempt.
 Concurrent settings saves reject stale revisions. Migration preserves the old
 direct-profile record for older Core installations; subsequent route edits use

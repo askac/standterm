@@ -265,6 +265,73 @@ def test_closing_a_connected_tab_asks_first(browser, url):
         fixture.close_context(context)
 
 
+def test_ended_shell_can_be_reopened(browser, url):
+    context, page = fixture.new_page(browser, url)
+    try:
+        second = connect_new_tab(page)
+        focus_terminal(page)
+        page.keyboard.type('sleep 1; exit\n')
+        tab(page, 'main').click()
+        page.wait_for_selector(f'.terminal-tab[data-terminal-id="{second}"]:not(.connected)')
+        tab(page, second).click()
+        assert page.locator('#errorBox').is_visible() and page.locator('#errorBox').inner_text()
+        page.click('#reconnect-btn')
+        page.wait_for_function('window.terminalTest.getActiveAgentState()?.connected === true')
+        assert page.locator('#errorBox').is_hidden() and page.locator('#reconnect-box').is_hidden()
+    finally:
+        fixture.close_context(context)
+
+
+def test_reconnect_repeats_device_settings(browser, url):
+    context, page = fixture.new_page(browser, url)
+    cases = {
+        'telnet': [('#telnet-host', 'switch.test', 'other.test'), ('#telnet-port', '2323', '24'), ('#telnet-encoding', 'big5', 'utf-8')],
+        'uart': [('#uart-port', '/dev/ttyFIXTURE', '/dev/ttyOTHER'), ('#uart-baud', '9600', '115200')],
+    }
+
+    def fill(fields, column):
+        for field in fields:
+            control = page.locator(field[0])
+            if control.evaluate("element => element.tagName === 'SELECT'"):
+                control.select_option(field[column])
+            else:
+                control.fill(field[column])
+
+    def started():
+        start = fixture.get_emitted(page, 'start_ssh')[-1]['args'][0]
+        page.evaluate('''({id, type}) => {
+            for (const message_type of ['ssh_connected', 'ssh_closed']) window.terminalTest.handleSshOutput(
+                {terminal_id: id, connection_type: type, message_type, message: 'Device closed'});
+        }''', {'id': start['terminal_id'], 'type': start['connection_type']})
+        return start
+
+    try:
+        page.click('#new-tab-btn')
+        page.evaluate('() => window.terminalTest.captureSshStartsForTest()')
+        for kind, fields in cases.items():
+            page.click(f'label[data-mode={kind}]')
+            if kind == 'uart':
+                page.evaluate('''() => {
+                    const select = document.getElementById('uart-port-select');
+                    if (!select.options.length) return;  // Without detected ports the manual field is already shown.
+                    select.value = [...select.options].at(-1).value;
+                    select.dispatchEvent(new Event('change'));
+                }''')
+            fill(fields, 1)
+            page.click('#connectBtn')
+            first = started()
+            assert first['connection_type'] == kind and page.locator('#reconnect-box').is_visible()
+            fill(fields, 2)
+            page.click('#reconnect-btn')
+            assert started() == first, 'Reconnect used the edited form'
+            page.click('label[data-mode=local_shell]')
+            page.click('#reconnect-edit-btn')
+            assert selected_type(page) == kind
+            assert [page.input_value(field[0]) for field in fields] == [field[1] for field in fields]
+    finally:
+        fixture.close_context(context)
+
+
 def test_desktop_links_and_context_menu(browser, url, desktop):
     context, page = fixture.new_page(browser, url)
     try:
@@ -323,6 +390,8 @@ def main():
                         for locale in ('en', 'zh-TW'):
                             test_hidden_approval_is_visible(browser, url, locale)
                         test_closing_a_connected_tab_asks_first(browser, url)
+                        test_ended_shell_can_be_reopened(browser, url)
+                        test_reconnect_repeats_device_settings(browser, url)
                     test_desktop_links_and_context_menu(browser, url, desktop)
                 finally:
                     fixture.stop_server(process)

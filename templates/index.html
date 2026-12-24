@@ -551,7 +551,7 @@
         .settings-btn { padding: 7px 18px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; }
 
         /* Controls */
-        #controls { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; background: #222; padding: 30px; border-radius: 8px; color: white; border: 1px solid #444; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: min(380px, calc(100vw - 24px)); box-sizing: border-box; }
+        #controls { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; background: #222; padding: 30px; border-radius: 8px; color: white; border: 1px solid #444; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 76px); overflow: auto; box-sizing: border-box; }
         .controls-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
         #controls .controls-title h2 { margin: 0; color: #0a84ff; font-size: 1.2rem; }
         #launcher-session-id { color: #777; font: 10px/1.2 Consolas, "Courier New", monospace; text-align: right; overflow-wrap: anywhere; }
@@ -688,6 +688,10 @@
             font-size: 13px;
             line-height: 1.45;
         }
+        #reconnect-box { margin-bottom: 16px; padding: 12px; background: #1f2a36; border: 1px solid #35506b; border-radius: 6px; font-size: 13px; color: #ddd; }
+        #reconnect-box[hidden] { display: none; }
+        #reconnect-target { color: #fff; overflow-wrap: anywhere; }
+        #reconnect-box .action-buttons button[hidden] { display: none; }
         .action-question {
             margin-top: 10px;
             color: #fff;
@@ -1482,6 +1486,14 @@
             </div>
         </div>
         <div id="connection-form">
+            <div id="reconnect-box" role="group" aria-labelledby="reconnect-title" hidden>
+                <div id="reconnect-title" data-i18n="connection.last_connection">Last connection in this tab</div>
+                <div id="reconnect-target"></div>
+                <div class="action-buttons">
+                    <button type="button" id="reconnect-btn" data-i18n="connection.reconnect" class="action-primary">Reconnect</button>
+                    <button type="button" id="reconnect-edit-btn" data-i18n="connection.edit_details" class="action-secondary">Edit details</button>
+                </div>
+            </div>
             <div class="mode-selector" id="modeSelector">
                 <label data-mode="ssh"><input type="radio" name="connection_type" value="ssh">SSH</label>
                 <label data-mode="local_shell" title="Runs on the StandTerm host." data-i18n-title="connection.local_shell_hint"><input type="radio" name="connection_type" value="local_shell"><span data-i18n="connection.local_shell">Local Shell</span></label>
@@ -7397,6 +7409,7 @@
                 if (state.connecting) {
                     connectBtn.innerText = t('connection.connecting');
                     connectBtn.disabled = true;
+                    renderReconnect();
                 } else {
                     resetConnectButton();
                 }
@@ -7414,6 +7427,7 @@
                 hideActionPrompt();
                 hideError();
                 updateActiveTerminalUi();
+                showCloseNotice(nextState);
                 requestAnimationFrame(() => {
                     fitAndNotifyResize();
                     if (focus) {
@@ -7571,6 +7585,9 @@
                     applicationTitle: '',
                     connectionType: null,
                     sshTarget: null,
+                    startedConnection: null,
+                    lastConnection: null,
+                    closeNotice: '',
                     connected: false,
                     connecting: false,
                     error: false,
@@ -7749,6 +7766,7 @@
                         nextState.container.classList.add('active');
                     }
                     updateActiveTerminalUi();
+                    if (nextState) showCloseNotice(nextState);
                     requestAnimationFrame(() => {
                         fitAndNotifyResize();
                         if (nextState) nextState.term.focus();
@@ -8775,6 +8793,7 @@
                     socketStatusEl.style.color = '#ffcc00';
                 }
                 connectBtn.disabled = state !== 'available';
+                renderReconnect();
             }
 
             function retryServerConnectionNow() {
@@ -9183,8 +9202,122 @@
                 const unavailableRoute = getSelectedConnectionType() === 'ssh' && sshPreparationMode === 'route'
                     && (!entry || !!SshRoutes.resolve(sshRouteDraft?.state || sshSessionState, entry.startNodeId).error);
                 connectBtn.disabled = serverConnectionState !== 'available' || unavailableRoute || sshPreparing || directKeyPending > 0;
+                renderReconnect();
                 updatePolicyDebugPanel('reset_connect_button');
             }
+
+            function showCloseNotice(state) {
+                if (state.closeNotice && !state.connected && !state.connecting) showError(state.closeNotice);
+            }
+
+            function describeConnection(form) {
+                if (form.connection_type === 'ssh') {
+                    const target = `${form.username}@${form.host}:${form.port}`;
+                    return form.profile_name ? `${form.profile_name} · ${target}` : target;
+                }
+                if (form.connection_type === 'telnet') return `Telnet · ${form.host}:${form.port}`;
+                if (form.connection_type === 'uart') return `UART · ${form.serial_port} · ${form.baud_rate}`;
+                return CONNECTION_LABELS[form.connection_type] || t('browser.chrome.terminal');
+            }
+
+            function findLastSshEntry(form) {
+                if (!form._routePath) return null;
+                const key = SshRoutes.routeKey(form._routePath);
+                for (const [type, entries] of [['profile', sshSessionState.profiles], ['history', sshSessionState.history]]) {
+                    const entry = entries.find(item => {
+                        const route = SshRoutes.resolve(sshSessionState, item.startNodeId);
+                        return !route.error && SshRoutes.routeKey(route.path) === key
+                            && (item.networkOrigin || 'core') === (form.network_origin || 'core');
+                    });
+                    if (entry) return { type, id: entry.id };
+                }
+                return null;
+            }
+
+            function renderReconnect() {
+                const state = getActiveTerminalState();
+                const form = state?.lastConnection?.form;
+                const box = document.getElementById('reconnect-box');
+                box.hidden = !form || state.connected || state.connecting || !isConnectionAllowed(form.connection_type);
+                if (box.hidden) return;
+                document.getElementById('reconnect-target').textContent = describeConnection(form);
+                document.getElementById('reconnect-btn').disabled = serverConnectionState !== 'available' || sshPreparing || directKeyPending > 0;
+                // A jump route can be edited only through its saved entry.
+                document.getElementById('reconnect-edit-btn').hidden = form.connection_type === 'ssh'
+                    && (form._routePath?.length || 1) > 1 && !findLastSshEntry(form);
+            }
+
+            async function reconnectTerminal(state) {
+                const connection = state?.lastConnection;
+                if (!connection || state.connected || state.connecting || serverConnectionState !== 'available'
+                        || !socket?.connected || sshPreparing || directKeyPending) return;
+                if (connection.form.connection_type !== 'ssh') { submitConnection({ ...connection.form }); return; }
+                if (connection.typedPassword) {
+                    // An empty password selects local keys for a localhost target, so ask in the form first.
+                    editLastConnection(state);
+                    setSshSessionMessage(t('connection.enter_password'));
+                    sshPasswordInput.focus();
+                    return;
+                }
+                sshPreparing = true;
+                resetConnectButton();
+                pendingReconnect = null;
+                try {
+                    const revision = ++sshConnectionFormRevision;
+                    // Signing checks saved keys against this revision, so removed keys still fail.
+                    await sshSessionWriteQueue.catch(() => {});
+                    const current = await loadSshSessionState();
+                    if (revision !== sshConnectionFormRevision || state !== getActiveTerminalState()
+                            || state.connected || state.connecting) return;
+                    submitConnection({ ...connection.form, _revision: current.revision,
+                        ...(connection.form.interactive_login ? { attempt_id: createSshSessionId('attempt') } : {}) },
+                        connection.temporaryKeys);
+                    const draft = pendingSshConnectionDrafts.get(state.id);
+                    draft.saveHistory = state.startedConnection.saveHistory = connection.saveHistory;
+                } catch (err) { setSshSessionMessage(err.message, true); }
+                finally { sshPreparing = false; if (!getActiveTerminalState()?.connecting) resetConnectButton(); flushSshHistory(); }
+            }
+
+            function editLastConnection(state) {
+                const form = state?.lastConnection?.form;
+                if (!form) return;
+                userSelectedConnectionType = normalizeConnectionType(form.connection_type);
+                setConnectionType(form.connection_type);
+                if (form.connection_type === 'ssh') {
+                    const entry = findLastSshEntry(form);
+                    if (entry) applySshPickerEntry(entry.type, entry.id);
+                    else {
+                        invalidateSshRetry();
+                        resetSshFormFields();
+                        sshHostInput.value = form.host;
+                        sshPortInput.value = form.port;
+                        sshUsernameInput.value = form.username;
+                        document.getElementById('ssh-direct-alias').value = form.host_key_alias || '';
+                        applySshNetworkOrigin({ networkOrigin: form.network_origin });
+                        ['host', 'port', 'username'].forEach(name => userEditedConnectionFields.add(getConnectionFieldKey('ssh', name)));
+                        renderCurrentSshRoute();
+                    }
+                } else if (form.connection_type === 'telnet') {
+                    telnetHost.value = form.host;
+                    telnetPort.value = form.port;
+                    telnetEncoding.value = form.encoding;
+                    telnetNetworkOrigin.checked = form.network_origin === 'windows';
+                } else if (form.connection_type === 'uart') {
+                    const listed = [...uartPortSelect.options].some(option => option.value === form.serial_port);
+                    uartPortSelect.value = listed ? form.serial_port : UART_MANUAL_PORT_VALUE;
+                    if (!listed) uartPortInput.value = form.serial_port;
+                    setUartManualPortVisible(!listed);
+                    uartBaudSelect.value = form.baud_rate;
+                    ['uart-port-select', 'uart-port', 'uart-baud'].forEach(markConnectionFieldEditedById);
+                } else if (form.local_shell_kind) {
+                    localShellKindSelect.value = form.local_shell_kind;
+                    markConnectionFieldEditedById('local-shell-kind');
+                }
+                resetConnectButton();
+                connectBtn.focus();
+            }
+            document.getElementById('reconnect-btn').onclick = () => reconnectTerminal(getActiveTerminalState());
+            document.getElementById('reconnect-edit-btn').onclick = () => editLastConnection(getActiveTerminalState());
 
             function getConnectionFormData() {
                 const connectionType = forcedConnectionType || getSelectedConnectionType();
@@ -9355,6 +9488,7 @@
                 if (!state) return;
                 hideError();
                 hideActionPrompt();
+                state.closeNotice = '';
                 state.connected = false;
                 state.connecting = true;
                 state.error = false;
@@ -9400,6 +9534,14 @@
                     draft.payload = { ...draft.payload, password: '', route: draft.payload.route.map(node => ({ ...node, password: '' })) };
                     sshPreparedKeys.set(draft.payload, temporaryKeys);
                 }
+                // Page-local and password-free: reconnecting asks for passwords again.
+                const reusable = { ...(pendingSshConnectionDrafts.get(formData.terminal_id)?.payload || formData) };
+                if (reusable.connection_type === 'ssh') {
+                    reusable.password = '';
+                    if (reusable.route) reusable.route = reusable.route.map(node => ({ ...node, password: '' }));
+                }
+                state.startedConnection = { form: reusable, temporaryKeys, saveHistory: !!sshSaveHistoryInput.checked,
+                    typedPassword: formData.connection_type === 'ssh' && !!formData.password };
                 document.getElementById('ssh-cancel-start').hidden = formData.connection_type !== 'ssh';
                 connectBtn.innerText = t('connection.connecting');
                 connectBtn.disabled = true;
@@ -10070,8 +10212,9 @@
                         state.connecting = false;
                         state.error = true;
                         state.connectedAt = null;
+                        state.closeNotice = data.message || t('connection.failed');
                         if (state.id === activeTerminalId) {
-                            showError(data.message || t('connection.failed'));
+                            showError(state.closeNotice);
                             resetConnectButton();
                             if (['offer_localhost_key_setup', 'confirm_ssh_host_key'].includes(data.action_type) && data.action_id) {
                                 showActionPrompt(data.action_message, data.action_question, data.action_type, data.action_id, state.id);
@@ -10129,6 +10272,9 @@
                         sshLoginFlows.get(state.id)?.finish(true);
                         discardSshLogin(state.id);
                         pendingSshConnectionDrafts.delete(state.id);
+                        state.lastConnection = state.startedConnection;
+                        state.startedConnection = null;
+                        state.closeNotice = '';
                         state.connected = true;
                         state.connecting = false;
                         state.error = false;
@@ -10155,9 +10301,11 @@
                         }
                         requestOperatorObservationState(state);
                         if (state.id === activeTerminalId) {
+                            setSshSessionMessage('');
                             updateActiveTerminalUi();
                             fitAndNotifyResize();
-                            setTimeout(() => state.term.focus(), 100);
+                            // A session that ends at once must not take focus from the connection form.
+                            setTimeout(() => { if (state.connected && state.id === activeTerminalId) state.term.focus(); }, 100);
                             scheduleAgentViewportSnapshot(state);
                         } else {
                             updateTabState(state);
@@ -10175,9 +10323,11 @@
                         state.sftpEndpoint = null;
                         state.connectedAt = null;
                         resetAgentClientState(state);
+                        state.closeNotice = data.error_code === 'ssh_connection_lost' ? t('connection.ssh_lost')
+                            : (data.message || t('browser.chrome.terminal_closed'));
                         if (state.id === activeTerminalId) {
                             updateActiveTerminalUi();
-                            showError(data.message || t('browser.chrome.terminal_closed'));
+                            showError(state.closeNotice);
                         } else {
                             updateTabState(state);
                         }

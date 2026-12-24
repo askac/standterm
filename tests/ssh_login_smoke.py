@@ -7,6 +7,8 @@ import socket
 import sys
 import tempfile
 import threading
+import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -21,7 +23,7 @@ from terminal_backends.ssh_host_keys import SSHHostKeyStore
 def password_server(password='test-password', deny_shell=False, keyboard_prompts=0):
     key = paramiko.RSAKey.generate(2048)
     stopped = threading.Event()
-    transports, threads, attempts = [], [], []
+    transports, threads, attempts, shells, global_requests = [], [], [], [], []
     listener = socket.socket()
     listener.bind(('127.0.0.1', 0))
     listener.listen(5)
@@ -31,6 +33,10 @@ def password_server(password='test-password', deny_shell=False, keyboard_prompts
     class Server(paramiko.ServerInterface):
         def __init__(self):
             self.destinations = {}
+
+        def check_global_request(self, kind, message):
+            global_requests.append(kind)
+            return False
 
         def get_allowed_auths(self, username):
             return 'keyboard-interactive' if keyboard_prompts else 'password'
@@ -94,6 +100,7 @@ def password_server(password='test-password', deny_shell=False, keyboard_prompts
                         threads.append(thread)
                         thread.start()
                     else:
+                        shells.append(channel)
                         stopped.wait(15)
                         channel.close()
             except (paramiko.SSHException, EOFError, OSError):
@@ -114,7 +121,8 @@ def password_server(password='test-password', deny_shell=False, keyboard_prompts
     accept_thread = threading.Thread(target=accept)
     accept_thread.start()
     try:
-        yield {'port': port, 'key': key, 'attempts': attempts, 'transports': transports}
+        yield {'port': port, 'key': key, 'attempts': attempts, 'transports': transports,
+               'shells': shells, 'global_requests': global_requests}
     finally:
         stopped.set()
         listener.close()
@@ -236,6 +244,48 @@ class SSHLoginTests(unittest.TestCase):
         self.thread.join(5)
         self.assertFalse(self.result[0][0])
         self.assertEqual(self.result[0][1]['route_context']['phase'], 'shell')
+
+    def connect_shell(self, servers):
+        self.start(servers)
+        for i in range(len(servers)):
+            self.answer(self.prompt(i, 'host_key'), accept=True)
+            self.answer(self.prompt(i, 'password'), password=f'password-{i}')
+        self.thread.join(10)
+        self.assertEqual(self.result, [(True, None)])
+        deadline = time.monotonic() + 5
+        while not servers[-1]['shells'] and time.monotonic() < deadline:
+            time.sleep(0.02)
+        return servers[-1]['shells'][0]
+
+    def test_every_hop_sends_keepalives_while_idle(self):
+        servers = [self.stack.enter_context(password_server(f'password-{i}')) for i in range(2)]
+        with patch('terminal_backends.ssh.SSH_KEEPALIVE_SECONDS', 0.2):
+            self.connect_shell(servers)
+        deadline = time.monotonic() + 10
+        while not all(server['global_requests'] for server in servers) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        for server in servers:
+            self.assertIn('keepalive@lag.net', server['global_requests'])
+
+    def test_close_reason_separates_exit_from_a_lost_connection(self):
+        for lost in (False, True):
+            with self.subTest(lost=lost):
+                self.outputs.clear()
+                server = self.stack.enter_context(password_server('password-0'))
+                shell = self.connect_shell([server])
+                self.bridge.runtime = SimpleNamespace(sleep=time.sleep, unregister_bridge=lambda *_args: None)
+                reader = threading.Thread(target=self.bridge.read_loop, daemon=True)
+                reader.start()
+                if lost:
+                    server['transports'][0].close()
+                else:
+                    shell.send_exit_status(0)
+                    shell.close()
+                reader.join(5)
+                self.assertFalse(reader.is_alive())
+                closed = [item for item in self.outputs if item['message_type'] == 'ssh_closed']
+                self.assertEqual([item.get('error_code') for item in closed], ['ssh_connection_lost' if lost else None])
+                self.result.clear()
 
     def test_prompt_timeout_is_bounded(self):
         server = self.stack.enter_context(password_server())
