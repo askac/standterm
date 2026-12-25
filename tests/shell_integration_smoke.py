@@ -1,10 +1,12 @@
 import os
+import select
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest import SkipTest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -71,7 +73,9 @@ def run_shell(config, home, startup, extra=None):
         nonlocal output
         deadline = time.monotonic() + 15
         while not ready():
-            assert time.monotonic() < deadline, repr(output[-800:])
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([process.fd], [], [], remaining)[0]:
+                raise AssertionError(f'Timed out waiting for shell marks: {output[-800:]!r}')
             data = process.read(4096).decode('utf-8', 'replace')
             output += data
             tracker.feed(data, 1)
@@ -92,9 +96,18 @@ def run_shell(config, home, startup, extra=None):
 
 
 def test_bash():
+    bash = shutil.which('bash')
+    if not bash:
+        raise SkipTest('bash is not installed')
+    version = subprocess.check_output(
+        [bash, '--noprofile', '--norc', '-c', 'echo "$((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1]))"'],
+        env={}, timeout=5,
+    )
+    if int(version) < 404:
+        raise SkipTest('shell marks require Bash 4.4 or newer')
     with tempfile.TemporaryDirectory() as home:
         # The user's own prompt hook and startup file keep working, and still see the exit code.
-        results, output = run_shell({'shell_kind': 'bash', 'shell_command': [shutil.which('bash')]}, home, {
+        results, output = run_shell({'shell_kind': 'bash', 'shell_command': [bash]}, home, {
             '.bashrc': 'USER_RC=loaded\nPROMPT_COMMAND=\'PS1="<$?> "\'\n'})
         assert results == [0, 1, 42, 0, 127], results
         assert '[loaded]' in output and '<42> ' in output, repr(output)
@@ -103,8 +116,7 @@ def test_bash():
 def test_zsh():
     zsh = os.environ.get('STANDTERM_TEST_ZSH') or shutil.which('zsh')
     if not zsh:
-        print('test_zsh: skipped, zsh is not installed')
-        return
+        raise SkipTest('zsh is not installed')
     with tempfile.TemporaryDirectory() as home:
         results, output = run_shell({'shell_kind': 'zsh', 'shell_command': [zsh]}, home, {
             '.zshenv': 'USER_ENV=1\n', '.zshrc': 'USER_RC=loaded$USER_ENV\nPS1="<%?> "\n'})
@@ -118,8 +130,12 @@ def main():
         test_commands()
         return
     for test in (test_tracker, test_commands, test_bash, test_zsh):
-        test()
-        print(f'{test.__name__}: ok')
+        try:
+            test()
+        except SkipTest as reason:
+            print(f'{test.__name__}: skipped, {reason}')
+        else:
+            print(f'{test.__name__}: ok')
 
 
 if __name__ == '__main__':
