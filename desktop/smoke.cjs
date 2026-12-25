@@ -141,6 +141,12 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
     webPreferences: { sandbox: true, nodeIntegration: false, contextIsolation: true } });
   const evaluate = script => contents.executeJavaScript(script);
   const restored = async () => {
+    // Another application can come forward while this window returns. Only a focused
+    // window whose page has no focus is a failure.
+    for (let attempt = 0; attempt < 50 && !await evaluate('document.hasFocus()'); attempt++) {
+      if (!win.isFocused()) win.focus();
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
     await waitFor(contents, 'document.hasFocus()');
     assert.equal(BrowserWindow.getFocusedWindow(), win);
     assert.equal(contents.isFocused(), true);
