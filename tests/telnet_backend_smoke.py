@@ -130,6 +130,8 @@ def test_negotiation_and_keepalive():
             assert bytes((IAC, WILL, NAWS)) in bridge.protocol.feed(bytes((IAC, DO, NAWS)))[1]
     for keepalive, idle, expected in (('0', 9999, b''), ('30', 29, b''), ('30', 30, bytes((IAC, NOP)))):
         bridge = make_bridge(keepalive=keepalive)
+        # A fixed whole second keeps the exact limit free of floating-point rounding.
+        bridge.last_sent_at = 1000.0
         with patch.object(telnet.time, 'monotonic', return_value=bridge.last_sent_at + idle):
             bridge._send_keepalive_if_idle()
             bridge._send_keepalive_if_idle()
