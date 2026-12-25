@@ -7665,9 +7665,12 @@
                 hideError();
                 updateActiveTerminalUi();
                 showCloseNotice(nextState);
+                const focusTarget = document.activeElement;
                 requestAnimationFrame(() => {
                     fitAndNotifyResize();
-                    if (focus) {
+                    // A newer tab switch or keyboard navigation takes priority over this frame.
+                    if (focus && nextState === getActiveTerminalState()
+                            && [focusTarget, document.body].includes(document.activeElement)) {
                         if (sshLoginFlows.has(nextState.id) && nextState.connecting) sshLoginFlows.get(nextState.id).focus();
                         else nextState.term.focus();
                     }
@@ -10758,8 +10761,12 @@
                             setSshSessionMessage('');
                             updateActiveTerminalUi();
                             fitAndNotifyResize();
-                            // A session that ends at once must not take focus from the connection form.
-                            setTimeout(() => { if (state.connected && state.id === activeTerminalId) state.term.focus(); }, 100);
+                            // Leave the connection form and any newly focused control alone.
+                            const focusTarget = document.activeElement;
+                            setTimeout(() => {
+                                if (state.connected && state === getActiveTerminalState()
+                                        && [focusTarget, document.body].includes(document.activeElement)) state.term.focus();
+                            }, 100);
                             scheduleAgentViewportSnapshot(state);
                         } else {
                             updateTabState(state);

@@ -204,11 +204,26 @@ def test_keyboard_control(browser, url, desktop):
         main = active_id(page)
         second = connect_new_tab(page)
         third = connect_new_tab(page)
+        tab(page, third).locator('.tab-title').focus()
+        page.wait_for_timeout(150)  # The connection success handler requests focus after 100 ms.
+        assert page.evaluate("document.activeElement.matches('.tab-title')"), 'Connection stole tab focus'
         focus_terminal(page)
         fixture.clear_emitted(page)
 
         def expect_tab(expected):
             page.wait_for_function('id => window.terminalTest.getTerminalTabsState().activeTerminalId === id', arg=expected)
+
+        # Move to a tab title before the pending terminal switch has painted.
+        # A stale animation frame must not redirect the next navigation key to the shell.
+        assert page.evaluate("""async ([second, third]) => {
+            window.terminalTest.switchTerminalForTest(second);
+            window.terminalTest.switchTerminalForTest(third);
+            const title = document.querySelector('.terminal-tab.active .tab-title');
+            title.focus();
+            await new Promise(requestAnimationFrame);
+            return document.activeElement === title;
+        }""", [second, third]), 'A delayed terminal switch stole focus from the tab title'
+        focus_terminal(page)
 
         for keys, expected in (('Control+Alt+PageUp', second), ('Control+Alt+PageUp', main),
                                ('Control+Alt+PageUp', third), ('Control+Alt+PageDown', main), ('Control+Alt+PageUp', third)):
