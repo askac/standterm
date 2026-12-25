@@ -1326,5 +1326,61 @@
   "desktop.toolbar.layout_horizontal": {
     "en": "Horizontal: show all tabs stacked",
     "text": "水平分割：上下排列所有标签页"
+  },
+  "desktop.external_browser.choose_title": {
+    "en": "Open website",
+    "text": "打开网站"
+  },
+  "desktop.external_browser.choose_message": {
+    "en": "Open {host}?",
+    "text": "要打开 {host} 吗？"
+  },
+  "desktop.external_browser.choose_detail": {
+    "en": "{url}\n\nYour browser uses its own login. The experimental StandTerm window forgets sign-ins when it closes. Neither receives your StandTerm token or cookies.",
+    "text": "{url}\n\n浏览器使用自己的登录状态。实验性的 StandTerm 窗口关闭后会清除登录状态。两者都不会收到您的 StandTerm 令牌或 Cookie。"
+  },
+  "desktop.external_browser.open_internal": {
+    "en": "Open in StandTerm",
+    "text": "在 StandTerm 中打开"
+  },
+  "desktop.menu.web_browser": {
+    "en": "Web window (experimental)",
+    "text": "网页窗口（实验性）"
+  },
+  "desktop.web.title": {
+    "en": "StandTerm web window",
+    "text": "StandTerm 网页窗口"
+  },
+  "desktop.web.page": {
+    "en": "Page",
+    "text": "页面"
+  },
+  "desktop.web.back": {
+    "en": "Back",
+    "text": "后退"
+  },
+  "desktop.web.forward": {
+    "en": "Forward",
+    "text": "前进"
+  },
+  "desktop.web.reload": {
+    "en": "Reload",
+    "text": "重新加载"
+  },
+  "desktop.web.copy_address": {
+    "en": "Copy address",
+    "text": "复制网址"
+  },
+  "desktop.web.copy_link": {
+    "en": "Copy link",
+    "text": "复制链接"
+  },
+  "desktop.web.close": {
+    "en": "Close window",
+    "text": "关闭窗口"
+  },
+  "desktop.web.failed": {
+    "en": "This page could not be opened. Your browser may show more details.",
+    "text": "无法打开此页面。浏览器可能会显示更多信息。"
   }
 }

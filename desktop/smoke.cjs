@@ -210,6 +210,7 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
     .then(() => false, () => true)`);
   assert.equal(denied, true);
   await require('./test/floating-smoke.cjs').run(win, origin, contents);
+  await require('./test/web-browser-smoke.cjs').run(win, origin, contents);
   await require('./test/toolbar-smoke.cjs').run(win, contents, browserAccess);
 }
 

@@ -5,7 +5,7 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 
 // Desktop-only choices for one backend mode. Core never reads this file.
-const DEFAULTS = Object.freeze({ developerItems: false, checkUpdates: false, lastUpdateCheck: 0, latestTag: '' });
+const DEFAULTS = Object.freeze({ developerItems: false, webBrowser: false, checkUpdates: false, lastUpdateCheck: 0, latestTag: '' });
 
 function createPreferences(file) {
   let values = { ...DEFAULTS };

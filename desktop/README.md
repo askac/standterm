@@ -816,6 +816,8 @@ and arm64 DMG packaging alongside these additions.
 - **Show developer items** is off by default. It adds the items below, **Core
   source**, and the raw access URL and token under **Browser access**. The choice is
   saved per backend mode.
+- **Web window (experimental)** is a developer item and off by default. See
+  [Experimental web window](#experimental-web-window).
 - **About** shows the versions. **Copy details** copies the full build information
   for a bug report.
 
@@ -917,6 +919,28 @@ downloads do not show a notice; interrupted downloads open a dialog with a retry
 An OS browser-launch failure displays an error. Normal Web preview/popup behavior
 is unchanged. This follows the restrictive handling required by
 [Electron's external-link security guidance](https://www.electronjs.org/docs/latest/tutorial/security#15-do-not-use-shellopenexternal-with-untrusted-content).
+
+### Experimental web window
+
+With **Help > Show developer items** and **Web window (experimental)** on, the link
+confirmation adds **Open in StandTerm**. Core is unchanged; it only asks to open a
+link, as it does in any browser. Turning either option off closes the window.
+
+- There is one window. Links that ask for a new window replace the current page.
+  The title always starts with the page's address.
+- Each window has its own temporary session. Cookies and sign-ins are gone when it
+  closes, and it never shares the Core session, token or cookies.
+- Pages have no Node, preload or developer tools. Device, location, notification,
+  clipboard and other permissions and client certificates are refused.
+- Every download asks where to save, and nothing opens by itself. Windows files keep
+  the mark that makes the system warn before running a downloaded program. A download
+  continues after the window closes, but stops when StandTerm quits.
+- Requests to `localhost`, loopback addresses and local files are blocked,
+  including those from scripts, redirects and names that resolve to this computer.
+  Devices on your network still open.
+- Invalid certificates and HTTP password prompts are not supported. The notice
+  offers your browser instead.
+- A page on a remote host's `localhost` needs a tunnel and is not supported.
 
 Since 0.3.2, Terminal PiP and Files use one controlled, always-on-top native
 floating window in Desktop. The Core launcher advertises this typed capability;

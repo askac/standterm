@@ -20,6 +20,7 @@ const { installFloatingWindows } = require('./floating-windows.cjs');
 const { createDiagnostics, diagnosticsItems, agentConnectionInfo, openDeveloperTools } = require('./diagnostics.cjs');
 const { agentMenu } = require('./agent-menu.cjs');
 const { helpMenu } = require('./help-menu.cjs');
+const { createWebBrowser } = require('./web-browser.cjs');
 const { browserSessionOptions, resetBrowserAuthentication } = require('./browser-session.cjs');
 const { createStatusWindow } = require('./diagnostics-window.cjs');
 const { createExternalOpener } = require('./external-links.cjs');
@@ -444,6 +445,9 @@ async function start() {
       await toolbar.notify(t('desktop.about.details_copied'));
     }
   };
+  const webBrowser = createWebBrowser({ owner: win, origin: handoff.origin, t,
+    openExternal: url => shell.openExternal(url), copyText: text => clipboard.writeText(text),
+    showItem: file => shell.showItemInFolder(file) });
   const updateSession = session.fromPartition('standterm-updates', { cache: false });
   updateSession.setUserAgent('StandTerm-Desktop');
   const updates = createUpdates({ current: installedRelease(), platform: process.platform, arch: process.arch,
@@ -544,13 +548,17 @@ async function start() {
         checkForUpdates,
         openRelease: () => openReleasePage(updates.available),
         setAutomatic: checkUpdates => { preferences.set({ checkUpdates }); rebuildMenu(); void updates.checkWhenDue(); },
-        setDeveloper: developerItems => { preferences.set({ developerItems }); rebuildMenu(); },
+        setDeveloper: developerItems => { preferences.set({ developerItems }); if (!developerItems) webBrowser.close(); rebuildMenu(); },
         openLogs, showAbout,
         // Git mode is already an advanced setup, so its manager stays reachable.
         coreSource: coreManager && (developer || prepared?.source === 'git') ? () => {
           void coreManager.showManager().catch(error => dialog.showErrorBox(t('desktop.startup.management_unavailable'), error.message));
         } : null,
-        developerItems: developer ? diagnosticsItems({ origin: handoff.origin, mode, instanceId: handoff.instance_id,
+        developerItems: developer ? [{ id: 'web-browser', label: t('desktop.menu.web_browser'), type: 'checkbox',
+          checked: preferences.get('webBrowser'), click: item => {
+            preferences.set({ webBrowser: item.checked });
+            if (!item.checked) webBrowser.close();
+          } }, ...diagnosticsItems({ origin: handoff.origin, mode, instanceId: handoff.instance_id,
         t,
         version: app.getVersion(), coreVersion: handoff.core_version, logger: diagnostics, persistent: !smoke,
         copyText: text => clipboard.writeText(text),
@@ -566,20 +574,30 @@ async function start() {
           });
           if (opened) diagnostics.write('devtools_opened');
         },
-        }) : [] }),
+        })] : [] }),
     ]));
     capture.update();
   }
   showUpdateState();
+  const webBrowserEnabled = () => preferences.get('developerItems') && preferences.get('webBrowser');
   const openExternal = createExternalOpener({ origin: handoff.origin, owner: contents,
     confirm: async url => {
+      const { host } = new URL(url);
+      if (webBrowserEnabled()) {
+        const answer = await dialog.showMessageBox(win, { type: 'question', title: t('desktop.external_browser.choose_title'),
+          message: t('desktop.external_browser.choose_message', { host }),
+          detail: t('desktop.external_browser.choose_detail', { url }),
+          buttons: [t('desktop.common.cancel'), t('desktop.external_browser.open'), t('desktop.external_browser.open_internal')],
+          defaultId: 0, cancelId: 0, noLink: true });
+        return [false, true, 'internal'][answer.response];
+      }
       const answer = await dialog.showMessageBox(win, { type: 'question', title: t('desktop.external_browser.title'),
-        message: t('desktop.external_browser.message', { host: new URL(url).host }),
+        message: t('desktop.external_browser.message', { host }),
         detail: t('desktop.external_browser.detail', { url }),
         buttons: [t('desktop.common.cancel'), t('desktop.external_browser.open')], defaultId: 0, cancelId: 0, noLink: true });
       return answer.response === 1;
     },
-    open: url => shell.openExternal(url),
+    open: (url, choice) => choice === 'internal' ? webBrowser.open(url) : shell.openExternal(url),
     reject: () => { void toolbar.notify(t('desktop.external_browser.blocked'), true); },
     notify: () => dialog.showMessageBox(win, { type: 'warning', message: t('desktop.external_browser.failed'),
       detail: t('desktop.external_browser.failure_hint') }),

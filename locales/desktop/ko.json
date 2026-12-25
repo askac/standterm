@@ -1326,5 +1326,61 @@
   "desktop.toolbar.layout_horizontal": {
     "en": "Horizontal: show all tabs stacked",
     "text": "상하 분할: 모든 탭을 위아래로 표시"
+  },
+  "desktop.external_browser.choose_title": {
+    "en": "Open website",
+    "text": "웹사이트 열기"
+  },
+  "desktop.external_browser.choose_message": {
+    "en": "Open {host}?",
+    "text": "{host}을(를) 열까요?"
+  },
+  "desktop.external_browser.choose_detail": {
+    "en": "{url}\n\nYour browser uses its own login. The experimental StandTerm window forgets sign-ins when it closes. Neither receives your StandTerm token or cookies.",
+    "text": "{url}\n\n브라우저는 자체 로그인 상태를 사용합니다. 실험적 StandTerm 창은 닫으면 로그인 상태를 지웁니다. 어느 쪽에도 StandTerm 토큰이나 쿠키는 전달되지 않습니다."
+  },
+  "desktop.external_browser.open_internal": {
+    "en": "Open in StandTerm",
+    "text": "StandTerm에서 열기"
+  },
+  "desktop.menu.web_browser": {
+    "en": "Web window (experimental)",
+    "text": "웹 창(실험적)"
+  },
+  "desktop.web.title": {
+    "en": "StandTerm web window",
+    "text": "StandTerm 웹 창"
+  },
+  "desktop.web.page": {
+    "en": "Page",
+    "text": "페이지"
+  },
+  "desktop.web.back": {
+    "en": "Back",
+    "text": "뒤로"
+  },
+  "desktop.web.forward": {
+    "en": "Forward",
+    "text": "앞으로"
+  },
+  "desktop.web.reload": {
+    "en": "Reload",
+    "text": "새로 고침"
+  },
+  "desktop.web.copy_address": {
+    "en": "Copy address",
+    "text": "주소 복사"
+  },
+  "desktop.web.copy_link": {
+    "en": "Copy link",
+    "text": "링크 복사"
+  },
+  "desktop.web.close": {
+    "en": "Close window",
+    "text": "창 닫기"
+  },
+  "desktop.web.failed": {
+    "en": "This page could not be opened. Your browser may show more details.",
+    "text": "이 페이지를 열 수 없습니다. 브라우저에서 자세한 정보를 볼 수도 있습니다."
   }
 }

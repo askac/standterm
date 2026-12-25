@@ -1658,5 +1658,75 @@
     "text": "Horizontal: show all tabs stacked",
     "context": "Desktop terminal layout and pane controls.",
     "constraints": "Use typed layout values; display text is not control data."
+  },
+  "desktop.external_browser.choose_title": {
+    "text": "Open website",
+    "context": "Confirmation title when the experimental web window is on.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.external_browser.choose_message": {
+    "text": "Open {host}?",
+    "context": "Confirmation question when the experimental web window is on.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.external_browser.choose_detail": {
+    "text": "{url}\n\nYour browser uses its own login. The experimental StandTerm window forgets sign-ins when it closes. Neither receives your StandTerm token or cookies.",
+    "context": "Confirmation detail. Explains both choices.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.external_browser.open_internal": {
+    "text": "Open in StandTerm",
+    "context": "Third confirmation button. Opens the experimental window.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.menu.web_browser": {
+    "text": "Web window (experimental)",
+    "context": "Developer item in the Help menu, shown as a checkbox.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.title": {
+    "text": "StandTerm web window",
+    "context": "Window title before a page loads, and title of its notices.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.page": {
+    "text": "Page",
+    "context": "Menu name in the web window.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.back": {
+    "text": "Back",
+    "context": "Go to the previous page.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.forward": {
+    "text": "Forward",
+    "context": "Go to the next page.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.reload": {
+    "text": "Reload",
+    "context": "Load the current page again.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.copy_address": {
+    "text": "Copy address",
+    "context": "Copy the address of the current page.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.copy_link": {
+    "text": "Copy link",
+    "context": "Copy the address of the clicked link.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.close": {
+    "text": "Close window",
+    "context": "Close the web window.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
+  },
+  "desktop.web.failed": {
+    "text": "This page could not be opened. Your browser may show more details.",
+    "context": "A page did not load. The address follows on the next line.",
+    "constraints": "Display text only. Preserve typed action IDs and button order. {url} and {host} stay unchanged."
   }
 }

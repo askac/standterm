@@ -105,8 +105,22 @@ def test_copy_shortcut_and_mouse_programs(browser, url):
             page.keyboard.press('Control+Shift+C')
             page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
             assert input_events(page) == [], 'Copying typed into the terminal'
+        # Ctrl+C copies once; holding it does nothing more and the next press interrupts.
+        select('\x1b[?1003h\x1b[?1006h', True)
+        page.evaluate("navigator.clipboard.writeText('')")
+        fixture.clear_emitted(page)
+        page.keyboard.down('Control')
+        page.keyboard.down('c')
+        page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
+        page.wait_for_timeout(100)
+        page.keyboard.down('c')
+        page.keyboard.up('c')
+        assert input_events(page) == [], 'Copying with Ctrl+C interrupted the program'
+        page.keyboard.press('c')
+        page.keyboard.up('Control')
+        page.wait_for_function("window.terminalTest.getEmitted().some(item => item.event === 'ssh_input' && item.args[0].data === '\\x03')")
+        assert sum(item['args'][0]['data'] == '\x03' for item in input_events(page)) == 1
         # Without a selection the program still gets the pointer and the right button.
-        page.keyboard.press('ArrowLeft')
         fixture.clear_emitted(page)
         page.locator('.terminal-pane.active .xterm-screen').click(button='right', position={'x': 40, 'y': 40})
         page.wait_for_function("window.terminalTest.getEmitted().some(item => item.event === 'ssh_input' && item.args[0].data.startsWith('\\x1b[<2;'))")

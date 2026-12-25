@@ -12687,11 +12687,12 @@
                 }
             });
 
-            async function copyTerminalSelection() {
+            async function copyTerminalSelection(clear = false) {
                 const state = getActiveTerminalState();
                 const text = state?.term.getSelection();
                 if (!text) return;
                 if (!await copyToClipboard(text)) alert(t('browser.chrome.copy_failed'));
+                else if (clear && state.term.getSelection() === text) state.term.clearSelection();
                 if (state === getActiveTerminalState() && state.connected) state.term.focus();
             }
             copyOption.onclick = event => {
@@ -12784,13 +12785,22 @@
                 openTerminalSearch();
             };
 
+            let copyKeyHeld = false;
+            window.addEventListener('keyup', event => { if (event.code === 'KeyC') copyKeyHeld = false; }, true);
+            window.addEventListener('blur', () => { copyKeyHeld = false; });
             window.addEventListener('keydown', event => {
                 if (event.isComposing || event.metaKey && !isApplePlatform() || document.querySelector(OPEN_DIALOG_SELECTOR)) return;
                 const { ctrlKey: ctrl, altKey: alt, shiftKey: shift, metaKey: meta, code } = event;
                 let action = null;
                 if (code === 'KeyF' && !alt && (ctrl && shift && !meta || meta && !ctrl && !shift) && canSearchTerminal()) action = openTerminalSearch;
-                else if (code === 'KeyC' && ctrl && shift && !alt && !meta && getActiveTerm()?.hasSelection()
-                    && [document.body, getActiveTerm().textarea].includes(document.activeElement)) action = copyTerminalSelection;
+                // Holding Ctrl+C after a copy must not interrupt the program.
+                else if (code === 'KeyC' && event.repeat && copyKeyHeld) action = () => {};
+                // Ctrl+C clears the selection, so pressing it again interrupts. macOS copies with Cmd+C.
+                else if (code === 'KeyC' && ctrl && !alt && !meta && (shift || !isApplePlatform()) && getActiveTerm()?.hasSelection()
+                    && [document.body, getActiveTerm().textarea].includes(document.activeElement)) {
+                    copyKeyHeld = true;
+                    action = () => copyTerminalSelection(!shift);
+                }
                 else if (ctrl && alt && !shift && !meta && ['PageUp', 'PageDown'].includes(code)) action = () => cycleTerminal(code === 'PageUp' ? -1 : 1);
                 // Browsers reserve Ctrl+Tab for their own tabs.
                 else if (useDesktopFloatingWindows && ctrl && !alt && !meta && code === 'Tab') action = () => cycleTerminal(shift ? -1 : 1);
