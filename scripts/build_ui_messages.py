@@ -1,89 +1,149 @@
 #!/usr/bin/env python3
-"""Validate the translation table and generate the browser/CommonJS catalog."""
+"""Validate the locale files and generate the browser/CommonJS catalogs."""
 
 import argparse
 from collections import Counter
-import csv
 import json
 from pathlib import Path
 import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'docs' / 'ui_copy_review.tsv'
-OUTPUT = ROOT / 'static' / 'js' / 'standterm-messages.js'
-FIELDS = ['key', 'current_en', 'en', 'zh-TW', 'context', 'placeholders', 'constraints', 'status', 'source']
-STATUSES = {'proposed', 'retain', 'remove', 'source-approved', 'translation-reviewed'}
+LOCALES = ROOT / 'locales'
+OUTPUTS = {
+    'core': (ROOT / 'static' / 'js' / 'standterm-messages.js', 'StandTermMessages'),
+    'desktop': (ROOT / 'desktop' / 'messages.js', 'StandTermDesktopMessages'),
+}
+SOURCE_LANGUAGE = 'en'
+# Maintained together with the English source. Other languages may lag behind it.
+REFERENCE_LANGUAGE = 'zh-TW'
+LANGUAGE_CODE = re.compile(r'[a-z]{2,3}(?:-[A-Z][A-Za-z]{1,3})?')
+KEY = re.compile(r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+')
 PLACEHOLDER = re.compile(r'\{[A-Za-z_][A-Za-z0-9_]*\}')
 
 
-def build_catalog(source):
-    messages = {'en': {}, 'zh-TW': {}}
-    seen = set()
-    with source.open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle, delimiter='\t')
-        if reader.fieldnames != FIELDS:
-            raise ValueError('Unexpected translation table columns')
-        for row in reader:
-            key = row['key']
-            if None in row or any(value is None for value in row.values()):
-                raise ValueError(f'Invalid columns for {key}')
-            if not re.fullmatch(r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+', key) or key in seen:
-                raise ValueError(f'Invalid or duplicate key: {key}')
-            seen.add(key)
-            if any(any(char in value for char in '\t\r\n') for value in row.values()):
-                raise ValueError(f'Use escaped line breaks in {key}')
-            if row['status'] not in STATUSES:
-                raise ValueError(f'Unknown status for {key}')
-            if row['status'] == 'remove':
-                if row['en'] or row['zh-TW']:
-                    raise ValueError(f'Removal row must have empty text: {key}')
+def read_json(path):
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError(f'Duplicate key in {path.name}')
+        return result
+
+    try:
+        return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f'Invalid JSON in {path.name}: {exc}') from exc
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
+def text_error(text, source=None):
+    """Return why text cannot be displayed, or why it does not match its English source."""
+    if not isinstance(text, str) or not text.strip():
+        return 'Missing text'
+    if any((ord(char) < 32 and char != '\n') or ord(char) == 127 for char in text):
+        return 'Control character'
+    if source is not None and Counter(PLACEHOLDER.findall(text)) != Counter(PLACEHOLDER.findall(source)):
+        return 'Placeholder mismatch'
+    return None
+
+
+def load_languages(locales):
+    languages = read_json(locales / 'languages.json')
+    for code, entry in languages.items():
+        if not LANGUAGE_CODE.fullmatch(code) or not isinstance(entry, dict) \
+                or set(entry) != {'name', 'enabled'} or type(entry['enabled']) is not bool \
+                or text_error(entry['name']):
+            raise ValueError(f'Invalid language: {code}')
+    if not languages.get(SOURCE_LANGUAGE, {}).get('enabled'):
+        raise ValueError('English must be enabled')
+    return languages
+
+
+def load_source(locales, catalog):
+    source = read_json(locales / catalog / f'{SOURCE_LANGUAGE}.json')
+    for key, entry in source.items():
+        if not KEY.fullmatch(key):
+            raise ValueError(f'Invalid key: {key}')
+        if not isinstance(entry, dict) or not {'text', 'context'} <= set(entry) <= {'text', 'context', 'constraints'}:
+            raise ValueError(f'Invalid fields for {key}')
+        error = text_error(entry['text'])
+        if error:
+            raise ValueError(f'{error} for {key}')
+    return source
+
+
+def load_translation(locales, catalog, language, source):
+    """Return {key: {'en', 'text'}}. 'en' records the English that was translated."""
+    path = locales / catalog / f'{language}.json'
+    translation = read_json(path) if path.is_file() else {}
+    for key, entry in translation.items():
+        if key not in source:
+            raise ValueError(f'Unknown key in {catalog}/{language}: {key}')
+        if not isinstance(entry, dict) or set(entry) != {'en', 'text'}:
+            raise ValueError(f'Invalid fields in {catalog}/{language}: {key}')
+        error = text_error(entry['text'], entry['en'])
+        if error:
+            raise ValueError(f'{error} in {catalog}/{language}: {key}')
+    return translation
+
+
+def is_current(source, translation, key):
+    return key in translation and translation[key]['en'] == source[key]['text']
+
+
+def build_catalog(locales, catalog):
+    languages = load_languages(locales)
+    source = load_source(locales, catalog)
+    messages = {}
+    for language, entry in languages.items():
+        if language == SOURCE_LANGUAGE:
+            texts = {key: value['text'] for key, value in source.items()}
+        else:
+            # Draft languages are validated too, but ship only after they are enabled.
+            translation = load_translation(locales, catalog, language, source)
+            if not entry['enabled']:
                 continue
-            if not row['en'].strip():
-                raise ValueError(f'Missing English source: {key}')
-            expected = Counter(PLACEHOLDER.findall(row['placeholders']))
-            for language in ('en', 'zh-TW'):
-                text = row[language]
-                if text and Counter(PLACEHOLDER.findall(text)) != expected:
-                    raise ValueError(f'Placeholder mismatch in {key}: {language}')
-            if row['status'] not in {'source-approved', 'translation-reviewed'}:
-                continue
-            messages['en'][key] = row['en'].replace('\\n', '\n')
-            if row['status'] == 'translation-reviewed' and row['zh-TW'].strip():
-                messages['zh-TW'][key] = row['zh-TW'].replace('\\n', '\n')
+            outdated = [key for key in translation if not is_current(source, translation, key)]
+            if outdated and language == REFERENCE_LANGUAGE:
+                raise ValueError(f'English changed since {catalog}/{language} was translated: {", ".join(outdated[:5])}')
+            texts = {key: value['text'] for key, value in translation.items() if key not in outdated}
+        messages[language] = {**texts, 'language.name': entry['name']}
     return messages
 
 
-def render_catalog(messages, desktop=False):
+def render_catalog(messages, catalog):
     payload = json.dumps(messages, ensure_ascii=True, indent=4, sort_keys=True)
-    source = 'desktop_ui_copy_review.tsv' if desktop else 'ui_copy_review.tsv'
-    global_name = 'StandTermDesktopMessages' if desktop else 'StandTermMessages'
     return (
-        f'// Generated by scripts/build_ui_messages.py. Edit docs/{source}.\n'
+        f'// Generated by scripts/build_ui_messages.py. Edit locales/{catalog}/.\n'
         '(function (root) {\n'
         "    'use strict';\n"
         f'    const messages = {payload};\n'
         "    if (typeof module === 'object' && module.exports) module.exports = messages;\n"
-        f'    else root.{global_name} = messages;\n'
+        f'    else root.{OUTPUTS[catalog][1]} = messages;\n'
         '})(globalThis);\n'
     )
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Fail if the committed catalog is stale')
-    parser.add_argument('--desktop', action='store_true', help='Build the independent Desktop catalog')
+    parser.add_argument('--check', action='store_true', help='Fail if a committed catalog is stale')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--desktop', dest='catalogs', action='store_const', const=['desktop'], help='Only the Desktop catalog')
+    group.add_argument('--core', dest='catalogs', action='store_const', const=['core'], help='Only the Core catalog')
     args = parser.parse_args(argv)
-    source = ROOT / 'docs' / 'desktop_ui_copy_review.tsv' if args.desktop else SOURCE
-    output = ROOT / 'desktop' / 'messages.js' if args.desktop else OUTPUT
     try:
-        expected = render_catalog(build_catalog(source), desktop=args.desktop)
-        if args.check:
-            if not output.is_file() or output.read_text(encoding='utf-8') != expected:
-                command = 'scripts/build_ui_messages.py' + (' --desktop' if args.desktop else '')
-                raise ValueError(f'UI catalog is stale; run {command}')
-        else:
-            output.write_text(expected, encoding='utf-8')
+        for catalog in args.catalogs or OUTPUTS:
+            output = OUTPUTS[catalog][0]
+            expected = render_catalog(build_catalog(LOCALES, catalog), catalog)
+            if args.check:
+                if not output.is_file() or output.read_text(encoding='utf-8') != expected:
+                    raise ValueError('UI catalog is stale; run scripts/build_ui_messages.py')
+            else:
+                output.write_text(expected, encoding='utf-8', newline='\n')
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{exc}\n')
     return 0

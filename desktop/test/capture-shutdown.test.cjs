@@ -33,6 +33,7 @@ function fixture(confirmStop, restartRequest = { action: 'recover' }, confirmSes
     './installer.cjs': { installerRequest: () => null },
     './desktop-mode.cjs': { APP_ID: 'fixture', desktopMode: () => 'windows' },
     './language.cjs': { createLanguage: () => ({ t: key => key, locale: 'en' }) },
+    './preferences.cjs': { createPreferences: () => ({ get: () => false, set: () => true }) },
     './diagnostics.cjs': { createDiagnostics: () => ({ write: () => {} }) },
     './setup.cjs': { confirmSetupQuit: async () => true,
       cancelSetup: () => { calls.cancelSetup++; } },

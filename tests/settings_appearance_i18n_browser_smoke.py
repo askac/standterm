@@ -5,7 +5,7 @@ from settings_transfer_i18n_browser_smoke import message, new_page, snapshot
 
 
 SELECT_VALUES = {
-    'pref-uiLanguage':['en','zh-TW'],
+    'pref-uiLanguage':['en','ja','ko','zh-CN','zh-TW'],
     'pref-urlClickAction':['overlay','popup','newtab'],
     'pref-agentAccessMintMode':['observe','approval_pending','direct_active'],
     'pref-colorScheme':['ibm5153','campbell','campbellPowershell','vintage','oneHalfDark',
@@ -68,6 +68,10 @@ def test_translated_controls_and_palette_keep_typed_values(browser, url):
                 page.click(f'.settings-nav-item[data-tab="{tab}"]')
                 labels = page.locator(f'#tab-{tab} .settings-row label[for]')
                 for index in range(labels.count()):
+                    # The language label stays the same in every language.
+                    if labels.nth(index).get_attribute('for') == 'pref-uiLanguage':
+                        assert labels.nth(index).text_content() == '🌐 Language/語言'
+                        continue
                     assert labels.nth(index).get_attribute('data-i18n'), 'A preference label lost localization or its control binding'
                 assert_translated_attributes(page, tab)
             for scheme in PALETTES:

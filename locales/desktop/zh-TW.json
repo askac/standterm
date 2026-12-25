@@ -1,0 +1,1330 @@
+{
+  "desktop.toolbar.application_menu": {
+    "en": "Application menu",
+    "text": "應用程式選單"
+  },
+  "desktop.toolbar.clipboard_actions": {
+    "en": "Clipboard actions",
+    "text": "剪貼簿操作"
+  },
+  "desktop.toolbar.copy_hint": {
+    "en": "Copy selected text (not Ctrl+C)",
+    "text": "複製選取文字（不送出 Ctrl+C）"
+  },
+  "desktop.toolbar.copy_label": {
+    "en": "Copy selected text",
+    "text": "複製選取文字"
+  },
+  "desktop.toolbar.paste": {
+    "en": "Paste clipboard text",
+    "text": "貼上剪貼簿文字"
+  },
+  "desktop.toolbar.capture_scope": {
+    "en": "Capture the terminal view",
+    "text": "擷取終端畫面"
+  },
+  "desktop.toolbar.screenshot_save": {
+    "en": "Save screenshot (PNG)",
+    "text": "儲存截圖（PNG）"
+  },
+  "desktop.toolbar.screenshot_copy": {
+    "en": "Copy screenshot to clipboard",
+    "text": "複製截圖至剪貼簿"
+  },
+  "desktop.toolbar.record_start": {
+    "en": "Start recording (WebM, no audio)",
+    "text": "開始錄影（WebM，無音訊）"
+  },
+  "desktop.toolbar.record_pause": {
+    "en": "Pause recording",
+    "text": "暫停錄影"
+  },
+  "desktop.toolbar.record_stop": {
+    "en": "Stop and save recording",
+    "text": "停止並儲存錄影"
+  },
+  "desktop.toolbar.record_resume": {
+    "en": "Resume recording",
+    "text": "繼續錄影"
+  },
+  "desktop.toolbar.action_unavailable": {
+    "en": "Action unavailable in the current window state.",
+    "text": "目前的視窗狀態無法執行此操作。"
+  },
+  "desktop.toolbar.action_unconfirmed": {
+    "en": "Could not confirm the action result. Check the current state.",
+    "text": "無法確認操作結果。請檢查目前狀態。"
+  },
+  "desktop.menu.settings": {
+    "en": "Settings...",
+    "text": "設定…"
+  },
+  "desktop.menu.new_tab": {
+    "en": "New terminal tab",
+    "text": "新增終端分頁"
+  },
+  "desktop.menu.close_tab": {
+    "en": "Close terminal tab",
+    "text": "關閉終端分頁"
+  },
+  "desktop.menu.close_all": {
+    "en": "Close all terminal tabs...",
+    "text": "關閉所有終端分頁…"
+  },
+  "desktop.menu.files": {
+    "en": "Files...",
+    "text": "檔案…"
+  },
+  "desktop.menu.pip": {
+    "en": "Open terminal in PiP",
+    "text": "以子母畫面開啟終端"
+  },
+  "desktop.menu.agent_panel": {
+    "en": "Show / hide Agent Panel",
+    "text": "顯示／隱藏 Agent 面板"
+  },
+  "desktop.menu.pause_agent": {
+    "en": "Pause Agent for current terminal",
+    "text": "暫停目前終端的 Agent"
+  },
+  "desktop.agent.help_title": {
+    "en": "Connect your agent to StandTerm",
+    "text": "讓 Agent 連線至 StandTerm"
+  },
+  "desktop.agent.help_permissions": {
+    "en": "Select the tab where your agent runs. In Agent Panel, enable access and choose permissions for each tab it may operate.",
+    "text": "選取 Agent 所在的分頁。在 Agent 面板（Agent Panel）中，逐一為 Agent 可操作的分頁啟用存取並選擇權限。"
+  },
+  "desktop.agent.help_connection": {
+    "en": "Open Agent connection, choose Copy Prompt, and paste it into your agent with the task. Follow the environment shown in the dialog.",
+    "text": "開啟「Agent 連線」（Agent connection），選擇「複製連線指引」（Copy Prompt），再將指引連同任務貼給 Agent。請依對話框顯示的環境操作。"
+  },
+  "desktop.capture.folder_policy": {
+    "en": "Files of this capture type save here automatically. If the other capture folder is unset, this choice sets it too. Change either folder in Capture Settings.",
+    "text": "此類擷取檔案之後會自動儲存於此。若另一類擷取的資料夾尚未設定，也會採用此資料夾。之後可在「畫面擷取設定」分別變更。"
+  },
+  "desktop.capture.settings_detail": {
+    "en": "Screenshots: {screenshot_folder}\nRecordings: {recording_folder}\n\nPNG screenshots and WebM recordings save to these folders. Recordings have no audio.",
+    "text": "截圖：{screenshot_folder}\n錄影：{recording_folder}\n\nPNG 截圖與 WebM 錄影會儲存至上述資料夾。錄影不含音訊。"
+  },
+  "desktop.capture.capture_failed": {
+    "en": "Could not capture the terminal view. Bring StandTerm to the foreground and try again. If it still fails, open the diagnostics log folder from the Help menu.",
+    "text": "無法擷取終端畫面。請將 StandTerm 切換至前景後再試一次；若仍失敗，請從「說明」選單開啟診斷紀錄資料夾。"
+  },
+  "desktop.capture.partial_file": {
+    "en": "Partial screenshot kept at:\n{path}",
+    "text": "未完成的截圖已保留於：\n{path}"
+  },
+  "desktop.capture.partial_recording": {
+    "en": "Partial recording kept at:\n{path}",
+    "text": "未完成的錄影已保留於：\n{path}"
+  },
+  "desktop.setup.cancel_detail": {
+    "en": "Keep this window open or minimize it to continue. Canceling stops this setup’s installation processes and keeps prepared files. Relaunch StandTerm to try again.",
+    "text": "保持此視窗開啟或最小化即可繼續。取消會停止此次安裝的處理程序，並保留已準備的檔案。請重新啟動 StandTerm 以重試。"
+  },
+  "desktop.setup.cleanup_detail": {
+    "en": "{paths}\n\nThis move does not free disk space. Core and settings stay in place. Busy or unverified environments are kept. Cancel keeps every listed venv.",
+    "text": "{paths}\n\n移動不會釋放磁碟空間。Core 與設定會留在原處。使用中或未通過驗證的環境會保留。取消會保留清單中的所有 venv。"
+  },
+  "desktop.setup.cleanup_unconfirmed": {
+    "en": "Cleanup completion was not confirmed. Check venv-recovery before retrying.",
+    "text": "無法確認清理是否完成。重試前，請先檢查 venv-recovery。"
+  },
+  "desktop.core_source.restart_notice": {
+    "en": "StandTerm will restart and close terminal sessions. Python dependencies may be downloaded and installed.",
+    "text": "StandTerm 將重新啟動並關閉終端工作階段。可能會下載並安裝 Python 相依套件。"
+  },
+  "desktop.core_source.recovery_retention": {
+    "en": "The previous environment’s Core files and data are kept. Restoring bundled Core does not roll back user data.",
+    "text": "原環境的 Core 檔案與資料會保留。還原隨附 Core 不會回復使用者資料。"
+  },
+  "desktop.core_source.git_policy": {
+    "en": "Git Core uses askac/standterm on the main branch. Its files are not verified against the installed bundle hashes. Updates refuse to overwrite local changes. The Desktop shell stays installed.",
+    "text": "Git Core 使用 askac/standterm 的 main 分支。其檔案不會依已安裝套件的雜湊值驗證。更新時不會覆寫本機變更。Desktop 應用程式會保留。"
+  },
+  "desktop.core_source.reauthorization": {
+    "en": "Each Core source has separate authorization and recovery data. Switching may require reauthorization.",
+    "text": "各 Core 來源的授權與復原資料互相獨立。切換後可能需要重新授權。"
+  },
+  "desktop.core_source.failure_choices": {
+    "en": "Choose Retry to restart StandTerm and try again, or restore bundled Core. Existing files are kept.",
+    "text": "選擇「重試」以重新啟動 StandTerm 再試一次，或還原隨附 Core。現有檔案會保留。"
+  },
+  "desktop.browser_access.opened": {
+    "en": "Authorization link opened in the default browser.",
+    "text": "已在預設瀏覽器開啟授權連結。"
+  },
+  "desktop.browser_access.copied": {
+    "en": "Access information copied. Keep it private, like a password.",
+    "text": "已複製存取資訊。請像保管密碼一樣妥善保密。"
+  },
+  "desktop.browser_access.failed": {
+    "en": "Could not prepare browser access. Check that this Desktop backend is running.",
+    "text": "無法準備瀏覽器存取資訊。請確認此 Desktop 的後端仍在執行。"
+  },
+  "desktop.toolbar.menu_standterm": {
+    "en": "StandTerm",
+    "text": "StandTerm"
+  },
+  "desktop.toolbar.menu_edit": {
+    "en": "Edit",
+    "text": "編輯"
+  },
+  "desktop.toolbar.menu_agent": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "desktop.toolbar.menu_view": {
+    "en": "View",
+    "text": "檢視"
+  },
+  "desktop.toolbar.menu_help": {
+    "en": "Help",
+    "text": "說明"
+  },
+  "desktop.agent.menu_title": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "desktop.agent.getting_started": {
+    "en": "Getting started…",
+    "text": "開始使用…"
+  },
+  "desktop.agent.help_environment": {
+    "en": "For an Agent running on an SSH host, start Agent Tunnel on its SSH tab. Agent connection appears after setup succeeds. For a local Agent, use Authorize agent on each intended tab.",
+    "text": "若 Agent 在 SSH 遠端執行，請在其 SSH 分頁啟動 Agent 通道（Agent Tunnel）。設定成功後會出現「Agent 連線」（Agent connection）。若 Agent 在本機執行，請在每個預定操作的分頁選擇「授權 Agent」（Authorize agent）。"
+  },
+  "desktop.agent.help_skills": {
+    "en": "Skills do not need to be installed first. The prompt leads to bundled skills and helpers. Agent Info also provides installation instructions for persistent skills.",
+    "text": "不必先安裝技能（skills）。連線指引會引導 Agent 使用隨附的技能與輔助工具；若希望安裝後持續使用技能，Agent Info 也提供安裝說明。"
+  },
+  "desktop.common.cancel": {
+    "en": "Cancel",
+    "text": "取消"
+  },
+  "desktop.common.ok": {
+    "en": "OK",
+    "text": "確定"
+  },
+  "desktop.menu.open": {
+    "en": "Open StandTerm",
+    "text": "開啟 StandTerm"
+  },
+  "desktop.menu.show": {
+    "en": "Show window",
+    "text": "顯示視窗"
+  },
+  "desktop.menu.quit": {
+    "en": "Quit StandTerm",
+    "text": "結束 StandTerm"
+  },
+  "desktop.quit.confirm_message": {
+    "en": "Quit StandTerm and disconnect all terminals?",
+    "text": "要結束 StandTerm 並中斷所有終端連線嗎？"
+  },
+  "desktop.quit.confirm_detail": {
+    "en": "Open terminals: {count}. Programs running in them may stop.",
+    "text": "開啟中的終端：{count} 個。其中執行的程式可能會停止。"
+  },
+  "desktop.tray.hidden_title": {
+    "en": "StandTerm is still running",
+    "text": "StandTerm 仍在執行"
+  },
+  "desktop.tray.hidden_message": {
+    "en": "Terminal connections stay open. Use the tray icon to reopen or quit.",
+    "text": "終端連線會保持開啟。可從系統匣圖示重新開啟或結束。"
+  },
+  "desktop.menu.about": {
+    "en": "About StandTerm Desktop",
+    "text": "關於 StandTerm Desktop"
+  },
+  "desktop.menu.developer_items": {
+    "en": "Show developer items",
+    "text": "顯示開發者項目"
+  },
+  "desktop.menu.role_undo": {
+    "en": "Undo",
+    "text": "復原"
+  },
+  "desktop.menu.role_redo": {
+    "en": "Redo",
+    "text": "取消復原"
+  },
+  "desktop.menu.role_cut": {
+    "en": "Cut",
+    "text": "剪下"
+  },
+  "desktop.menu.role_copy": {
+    "en": "Copy",
+    "text": "複製"
+  },
+  "desktop.menu.role_paste": {
+    "en": "Paste",
+    "text": "貼上"
+  },
+  "desktop.menu.role_delete": {
+    "en": "Delete",
+    "text": "刪除"
+  },
+  "desktop.menu.role_selectall": {
+    "en": "Select All",
+    "text": "全選"
+  },
+  "desktop.menu.role_resetzoom": {
+    "en": "Actual Size",
+    "text": "實際大小"
+  },
+  "desktop.menu.role_zoomin": {
+    "en": "Zoom In",
+    "text": "放大"
+  },
+  "desktop.menu.role_zoomout": {
+    "en": "Zoom Out",
+    "text": "縮小"
+  },
+  "desktop.menu.role_togglefullscreen": {
+    "en": "Toggle Full Screen",
+    "text": "切換全螢幕"
+  },
+  "desktop.menu.core_source": {
+    "en": "Core source (Advanced)...",
+    "text": "Core 來源（進階）…"
+  },
+  "desktop.menu.capture_settings": {
+    "en": "Capture Settings...",
+    "text": "畫面擷取設定…"
+  },
+  "desktop.browser_access.menu": {
+    "en": "Browser access",
+    "text": "瀏覽器存取"
+  },
+  "desktop.browser_access.open": {
+    "en": "Open in browser…",
+    "text": "在瀏覽器開啟…"
+  },
+  "desktop.browser_access.copy_authorization": {
+    "en": "Copy browser authorization URL…",
+    "text": "複製瀏覽器授權網址…"
+  },
+  "desktop.browser_access.copy_url": {
+    "en": "Copy access URL (sensitive)",
+    "text": "複製存取網址（敏感資訊）"
+  },
+  "desktop.browser_access.copy_token": {
+    "en": "Copy access token (sensitive)",
+    "text": "複製存取權杖（敏感資訊）"
+  },
+  "desktop.browser_access.confirm_title": {
+    "en": "Authorize another browser",
+    "text": "授權其他瀏覽器"
+  },
+  "desktop.browser_access.confirm_message": {
+    "en": "Allow another browser to access this StandTerm instance?",
+    "text": "允許其他瀏覽器存取此 StandTerm 執行個體嗎？"
+  },
+  "desktop.browser_access.confirm_detail": {
+    "en": "The authorization URL contains sensitive access information. Use it only in your own trusted browser. Opening it may save it in browser history. A new link replaces the previous unused authorization link.",
+    "text": "授權網址含有敏感的存取資訊，請僅在自己信任的瀏覽器中使用。開啟後可能留存在瀏覽紀錄中。新的授權連結會取代先前尚未使用的授權連結。"
+  },
+  "desktop.browser_access.continue": {
+    "en": "Continue",
+    "text": "繼續"
+  },
+  "desktop.about.desktop_version": {
+    "en": "StandTerm Desktop {version}",
+    "text": "StandTerm Desktop {version}"
+  },
+  "desktop.about.core_version": {
+    "en": "Core version: {version}",
+    "text": "Core 版本：{version}"
+  },
+  "desktop.about.backend": {
+    "en": "Backend: {backend}",
+    "text": "後端：{backend}"
+  },
+  "desktop.about.unknown_version": {
+    "en": "Unknown (older Core)",
+    "text": "未知（舊版 Core）"
+  },
+  "desktop.about.unmanaged_source": {
+    "en": "Source checkout / no managed bundle identity",
+    "text": "原始碼工作目錄／無受管理的套件識別資訊"
+  },
+  "desktop.about.git_revision": {
+    "en": "Core Git revision",
+    "text": "Core Git 修訂版本"
+  },
+  "desktop.about.bundle_sha256": {
+    "en": "Core bundle SHA-256",
+    "text": "Core 套件 SHA-256"
+  },
+  "desktop.about.details": {
+    "en": "Core version: {core_version}\n{build_label}: {core_build}\nBackend: {backend}\nPython: {python_version}\nElectron: {electron_version}\nChromium: {chromium_version}\nNode.js: {node_version}\nPlatform: {platform} / {arch}\n\nEvaluation build. Install updates manually.",
+    "text": "Core 版本：{core_version}\n{build_label}：{core_build}\n後端：{backend}\nPython：{python_version}\nElectron：{electron_version}\nChromium：{chromium_version}\nNode.js：{node_version}\n平台：{platform} / {arch}\n\n評估版本，更新需手動安裝。"
+  },
+  "desktop.about.summary": {
+    "en": "Core version: {core_version}\nBackend: {backend}\n\nEvaluation build. Install updates manually.",
+    "text": "Core 版本：{core_version}\n後端：{backend}\n\n評估版本，更新需手動安裝。"
+  },
+  "desktop.about.copy_details": {
+    "en": "Copy details",
+    "text": "複製詳細資訊"
+  },
+  "desktop.about.details_copied": {
+    "en": "Version details copied.",
+    "text": "已複製版本詳細資訊。"
+  },
+  "desktop.update.menu_check": {
+    "en": "Check for updates…",
+    "text": "檢查更新…"
+  },
+  "desktop.update.menu_automatic": {
+    "en": "Check for updates daily",
+    "text": "每天檢查更新"
+  },
+  "desktop.update.menu_available": {
+    "en": "Get version {version}…",
+    "text": "取得 {version} 版…"
+  },
+  "desktop.update.title": {
+    "en": "StandTerm updates",
+    "text": "StandTerm 更新"
+  },
+  "desktop.update.checking": {
+    "en": "Checking for updates…",
+    "text": "正在檢查更新…"
+  },
+  "desktop.update.current": {
+    "en": "StandTerm Desktop is up to date.",
+    "text": "StandTerm Desktop 已是最新版本。"
+  },
+  "desktop.update.available": {
+    "en": "StandTerm Desktop {version} is available.",
+    "text": "StandTerm Desktop {version} 已推出。"
+  },
+  "desktop.update.available_detail": {
+    "en": "You have {current}. Download the installer from the release page. Installing it closes StandTerm and its terminal sessions.",
+    "text": "目前版本為 {current}。請從發布頁面下載安裝程式。安裝時會關閉 StandTerm 與終端工作階段。"
+  },
+  "desktop.update.open_page": {
+    "en": "Open release page",
+    "text": "開啟發布頁面"
+  },
+  "desktop.update.failed": {
+    "en": "Could not check for updates.",
+    "text": "無法檢查更新。"
+  },
+  "desktop.update.failed_detail": {
+    "en": "Check your internet connection and try again.",
+    "text": "請檢查網路連線後再試一次。"
+  },
+  "desktop.update.notice": {
+    "en": "{version} is available",
+    "text": "{version} 版已推出"
+  },
+  "desktop.update.view": {
+    "en": "View",
+    "text": "查看"
+  },
+  "desktop.update.help_hint": {
+    "en": "A new version is available",
+    "text": "有新版本"
+  },
+  "desktop.diagnostics.show_status": {
+    "en": "Status and recent events…",
+    "text": "狀態與近期事件…"
+  },
+  "desktop.diagnostics.origin": {
+    "en": "URL: {origin}",
+    "text": "網址：{origin}"
+  },
+  "desktop.diagnostics.copy_backend_url": {
+    "en": "Copy backend URL",
+    "text": "複製後端網址"
+  },
+  "desktop.diagnostics.web_settings_persistent": {
+    "en": "Web settings: saved per origin (same as Core)",
+    "text": "網頁設定：依來源儲存（與 Core 相同）"
+  },
+  "desktop.diagnostics.web_settings_temporary": {
+    "en": "Web settings: temporary test profile",
+    "text": "網頁設定：暫存測試設定檔"
+  },
+  "desktop.diagnostics.open_logs": {
+    "en": "Open diagnostics log folder",
+    "text": "開啟診斷紀錄資料夾"
+  },
+  "desktop.diagnostics.log_unwritable": {
+    "en": "Could not write the diagnostic log",
+    "text": "無法寫入診斷紀錄"
+  },
+  "desktop.diagnostics.devtools_menu": {
+    "en": "Developer Tools…",
+    "text": "開發人員工具…"
+  },
+  "desktop.diagnostics.window_title": {
+    "en": "StandTerm Desktop - Diagnostics",
+    "text": "StandTerm Desktop - 診斷"
+  },
+  "desktop.diagnostics.title": {
+    "en": "Desktop diagnostics",
+    "text": "Desktop 診斷"
+  },
+  "desktop.diagnostics.read_only_hint": {
+    "en": "Read-only snapshot. Use View > Refresh (Ctrl/Cmd+R) to update.",
+    "text": "唯讀快照。請選擇「檢視 > 重新整理」（Ctrl/Cmd+R）取得最新資料。"
+  },
+  "desktop.diagnostics.runtime_heading": {
+    "en": "Runtime and storage",
+    "text": "執行環境與儲存"
+  },
+  "desktop.diagnostics.handoff_heading": {
+    "en": "Preview and browser handoff",
+    "text": "預覽與外部瀏覽器"
+  },
+  "desktop.diagnostics.handoff_hint": {
+    "en": "Desktop blocks external embedded previews. Choose Open in browser in the preview and confirm the destination. Your default browser uses separate cookies and login. Desktop credentials are not added to the URL.",
+    "text": "Desktop 會封鎖外部網頁的內嵌預覽。請在預覽中選擇「在瀏覽器開啟」（Open in browser）並確認目的地。預設瀏覽器使用獨立的 Cookie 與登入狀態，網址不會加入 Desktop 憑證。"
+  },
+  "desktop.diagnostics.events_heading": {
+    "en": "Recent startup events",
+    "text": "近期啟動事件"
+  },
+  "desktop.diagnostics.events_hint": {
+    "en": "Up to 200 structured events from this run. No terminal content, private keys, tokens or external URLs. Find previous runs in the diagnostics log folder.",
+    "text": "顯示本次執行最多 200 筆結構化事件，不含終端內容、私密金鑰、權杖或外部網址。先前執行的紀錄可在診斷紀錄資料夾中查看。"
+  },
+  "desktop.diagnostics.no_events": {
+    "en": "No events yet.",
+    "text": "目前沒有事件。"
+  },
+  "desktop.diagnostics.refresh": {
+    "en": "Refresh",
+    "text": "重新整理"
+  },
+  "desktop.diagnostics.desktop_version": {
+    "en": "Desktop version",
+    "text": "Desktop 版本"
+  },
+  "desktop.diagnostics.backend_mode": {
+    "en": "Backend mode",
+    "text": "後端模式"
+  },
+  "desktop.diagnostics.core_version": {
+    "en": "Core version",
+    "text": "Core 版本"
+  },
+  "desktop.diagnostics.python_version": {
+    "en": "Python version",
+    "text": "Python 版本"
+  },
+  "desktop.diagnostics.backend_url": {
+    "en": "Backend URL",
+    "text": "後端網址"
+  },
+  "desktop.diagnostics.instance_id": {
+    "en": "Instance ID",
+    "text": "執行個體 ID"
+  },
+  "desktop.diagnostics.platform": {
+    "en": "Platform",
+    "text": "平台"
+  },
+  "desktop.diagnostics.engines": {
+    "en": "Electron / Chromium / Node",
+    "text": "Electron / Chromium / Node"
+  },
+  "desktop.diagnostics.backend_process": {
+    "en": "Backend process",
+    "text": "後端程序"
+  },
+  "desktop.diagnostics.renderer_process": {
+    "en": "Renderer process",
+    "text": "渲染程序"
+  },
+  "desktop.diagnostics.browser_storage": {
+    "en": "Browser storage",
+    "text": "瀏覽器儲存"
+  },
+  "desktop.diagnostics.profile_directory": {
+    "en": "Profile directory",
+    "text": "設定檔目錄"
+  },
+  "desktop.diagnostics.port_settings": {
+    "en": "Port settings",
+    "text": "連接埠設定"
+  },
+  "desktop.diagnostics.log_file": {
+    "en": "Diagnostic log",
+    "text": "診斷紀錄"
+  },
+  "desktop.diagnostics.log_writable": {
+    "en": "Log write status",
+    "text": "記錄寫入狀態"
+  },
+  "desktop.diagnostics.security": {
+    "en": "Security",
+    "text": "安全性"
+  },
+  "desktop.diagnostics.running": {
+    "en": "Running",
+    "text": "執行中"
+  },
+  "desktop.diagnostics.stopped": {
+    "en": "Stopped",
+    "text": "已停止"
+  },
+  "desktop.diagnostics.crashed": {
+    "en": "Crashed",
+    "text": "已當機"
+  },
+  "desktop.diagnostics.log_write_ok": {
+    "en": "No write error reported",
+    "text": "未回報寫入錯誤"
+  },
+  "desktop.diagnostics.log_write_failed": {
+    "en": "Write failed",
+    "text": "寫入失敗"
+  },
+  "desktop.diagnostics.storage_persistent": {
+    "en": "Persistent per origin; same as Core",
+    "text": "依來源持續保留；與 Core 相同"
+  },
+  "desktop.diagnostics.storage_temporary": {
+    "en": "Temporary test profile",
+    "text": "暫存測試設定檔"
+  },
+  "desktop.diagnostics.security_detail": {
+    "en": "Core sandbox on; Node/preload off; isolated Desktop toolbar; external preview network blocked",
+    "text": "Core 沙箱已啟用；Node／preload 已停用；Desktop 工具列獨立隔離；已封鎖外部預覽的網路存取"
+  },
+  "desktop.diagnostics.open_failed": {
+    "en": "Could not open the diagnostics page.",
+    "text": "無法開啟診斷頁面。"
+  },
+  "desktop.diagnostics.folder_failed": {
+    "en": "Could not open the diagnostics folder.",
+    "text": "無法開啟診斷資料夾。"
+  },
+  "desktop.diagnostics.devtools_title": {
+    "en": "Developer Tools",
+    "text": "開發人員工具"
+  },
+  "desktop.diagnostics.devtools_message": {
+    "en": "Open Developer Tools for this authenticated terminal UI?",
+    "text": "要為此已通過身分驗證的終端介面開啟開發人員工具嗎？"
+  },
+  "desktop.diagnostics.devtools_detail": {
+    "en": "Console code can read page data and operate connected terminals. Run only code you trust. This opens a local frontend debugger, not a remote debugging port or Node.js bridge.",
+    "text": "主控台程式碼可讀取頁面資料並操作已連線的終端。請只執行可信任的程式碼。此操作會開啟本機前端偵錯工具，不會開啟遠端偵錯連接埠或 Node.js 橋接介面。"
+  },
+  "desktop.diagnostics.devtools_open": {
+    "en": "Open Developer Tools",
+    "text": "開啟開發人員工具"
+  },
+  "desktop.external_browser.title": {
+    "en": "Open in default browser",
+    "text": "在預設瀏覽器開啟"
+  },
+  "desktop.external_browser.message": {
+    "en": "Open {host} in your default browser?",
+    "text": "要在預設瀏覽器開啟 {host} 嗎？"
+  },
+  "desktop.external_browser.detail": {
+    "en": "{url}\n\nThe browser uses its own login. StandTerm does not add its token or cookies.",
+    "text": "{url}\n\n瀏覽器使用自己的登入狀態。StandTerm 不會加入自己的權杖或 Cookie。"
+  },
+  "desktop.external_browser.open": {
+    "en": "Open in browser",
+    "text": "在瀏覽器開啟"
+  },
+  "desktop.external_browser.failed": {
+    "en": "Could not open the default browser.",
+    "text": "無法開啟預設瀏覽器。"
+  },
+  "desktop.external_browser.failure_hint": {
+    "en": "Check the default HTTP/HTTPS browser in your operating system settings.",
+    "text": "請在作業系統設定中檢查 HTTP／HTTPS 的預設瀏覽器。"
+  },
+  "desktop.external_browser.blocked": {
+    "en": "Desktop cannot open this address. Copy it into your browser instead.",
+    "text": "Desktop 無法開啟這個網址。請複製網址後在瀏覽器開啟。"
+  },
+  "desktop.diagnostics.native_backend": {
+    "en": "Native",
+    "text": "原生"
+  },
+  "desktop.capture.title": {
+    "en": "StandTerm Capture",
+    "text": "StandTerm 畫面擷取"
+  },
+  "desktop.capture.menu": {
+    "en": "Capture",
+    "text": "畫面擷取"
+  },
+  "desktop.capture.status_recording": {
+    "en": "Recording {time}",
+    "text": "錄影中 {time}"
+  },
+  "desktop.capture.status_paused": {
+    "en": "Recording paused {time}",
+    "text": "錄影已暫停 {time}"
+  },
+  "desktop.capture.status_idle": {
+    "en": "Not recording",
+    "text": "未在錄影"
+  },
+  "desktop.capture.status_starting": {
+    "en": "Starting recording…",
+    "text": "正在準備錄影…"
+  },
+  "desktop.capture.status_saving": {
+    "en": "Saving recording…",
+    "text": "正在儲存錄影…"
+  },
+  "desktop.capture.title_recording": {
+    "en": "REC {time}",
+    "text": "錄影 {time}"
+  },
+  "desktop.capture.title_paused": {
+    "en": "PAUSED {time}",
+    "text": "暫停 {time}"
+  },
+  "desktop.capture.folder_unavailable": {
+    "en": "The saved capture folder is unavailable. Choose a writable folder again.",
+    "text": "已儲存的擷取資料夾無法使用。請重新選擇可寫入的資料夾。"
+  },
+  "desktop.capture.choose_screenshot_folder": {
+    "en": "Choose screenshot folder",
+    "text": "選擇截圖資料夾"
+  },
+  "desktop.capture.choose_recording_folder": {
+    "en": "Choose recording folder",
+    "text": "選擇錄影資料夾"
+  },
+  "desktop.capture.use_folder": {
+    "en": "Use this folder",
+    "text": "使用此資料夾"
+  },
+  "desktop.capture.folder_required": {
+    "en": "Choose a folder.",
+    "text": "請選擇資料夾。"
+  },
+  "desktop.capture.settings_title": {
+    "en": "Capture Settings",
+    "text": "畫面擷取設定"
+  },
+  "desktop.capture.settings_message": {
+    "en": "Desktop capture folders",
+    "text": "Desktop 畫面擷取資料夾"
+  },
+  "desktop.capture.first_screenshot": {
+    "en": "Choose on first save",
+    "text": "首次儲存時選擇"
+  },
+  "desktop.capture.first_recording": {
+    "en": "Choose on first recording",
+    "text": "首次錄影時選擇"
+  },
+  "desktop.capture.change_screenshot_folder": {
+    "en": "Screenshot folder…",
+    "text": "截圖資料夾…"
+  },
+  "desktop.capture.change_recording_folder": {
+    "en": "Recording folder…",
+    "text": "錄影資料夾…"
+  },
+  "desktop.capture.open_screenshot_folder": {
+    "en": "Open screenshot folder",
+    "text": "開啟截圖資料夾"
+  },
+  "desktop.capture.open_recording_folder": {
+    "en": "Open recording folder",
+    "text": "開啟錄影資料夾"
+  },
+  "desktop.capture.open_folder_failed": {
+    "en": "Could not open the capture folder.",
+    "text": "無法開啟擷取資料夾。"
+  },
+  "desktop.capture.show_window_capture": {
+    "en": "Show the StandTerm window before capturing it.",
+    "text": "請先顯示 StandTerm 視窗，再擷取畫面。"
+  },
+  "desktop.capture.show_window_recording": {
+    "en": "Show the StandTerm window before recording it.",
+    "text": "請先顯示 StandTerm 視窗，再開始錄影。"
+  },
+  "desktop.capture.leave_fullscreen": {
+    "en": "Leave fullscreen before recording so the recording indicator stays visible.",
+    "text": "請先離開全螢幕再開始錄影，讓錄影指示保持可見。"
+  },
+  "desktop.capture.screenshot_copied": {
+    "en": "Screenshot copied to the clipboard.",
+    "text": "已將截圖複製至剪貼簿。"
+  },
+  "desktop.capture.screenshot_saved": {
+    "en": "Screenshot saved to:\n{path}",
+    "text": "截圖已儲存至：\n{path}"
+  },
+  "desktop.capture.recording_saved": {
+    "en": "Recording saved to:\n{path}",
+    "text": "錄影已儲存至：\n{path}"
+  },
+  "desktop.capture.confirm_title": {
+    "en": "Recording in progress",
+    "text": "錄影尚未結束"
+  },
+  "desktop.capture.confirm_close": {
+    "en": "Stop and save the recording before closing this window?",
+    "text": "要先停止並儲存錄影，再關閉此視窗嗎？"
+  },
+  "desktop.capture.confirm_quit": {
+    "en": "Stop and save the recording before quitting StandTerm?",
+    "text": "要先停止並儲存錄影，再結束 StandTerm 嗎？"
+  },
+  "desktop.capture.keep_recording": {
+    "en": "Keep window open",
+    "text": "保持視窗開啟"
+  },
+  "desktop.capture.save_failed_title": {
+    "en": "Recording save not confirmed",
+    "text": "無法確認錄影儲存結果"
+  },
+  "desktop.capture.save_failed_message": {
+    "en": "Recording save was not confirmed. This close or quit request was cancelled.",
+    "text": "無法確認錄影已儲存。已取消本次關閉或結束操作。"
+  },
+  "desktop.capture.save_failed_detail": {
+    "en": "Review the error and file locations below.\n\n{error}",
+    "text": "請檢查以下錯誤與檔案位置。\n\n{error}"
+  },
+  "desktop.capture.save_unconfirmed": {
+    "en": "Could not confirm the recording save result.",
+    "text": "無法確認錄影儲存結果。"
+  },
+  "desktop.capture.requested_destination": {
+    "en": "Requested destination:\n{path}",
+    "text": "預定儲存位置：\n{path}"
+  },
+  "desktop.capture.done": {
+    "en": "Done",
+    "text": "完成"
+  },
+  "desktop.setup.help_wsl": {
+    "en": "Install WSL and Python 3.10+ with venv support in the selected distribution first.\n\nFor Ubuntu/Debian, run this yourself in WSL:\nsudo apt install python3 python3-venv\n\nStandTerm never runs sudo or installs system Python automatically.",
+    "text": "請先安裝 WSL，並在選取的發行版中安裝支援 venv 的 Python 3.10 以上版本。\n\n若使用 Ubuntu／Debian，請自行在 WSL 執行：\nsudo apt install python3 python3-venv\n\nStandTerm 不會自動執行 sudo 或安裝系統 Python。"
+  },
+  "desktop.setup.help_windows": {
+    "en": "Install 64-bit Python 3.10+ with venv support on Windows first.\n\nStandTerm checks PATH for python.exe or lets you select it. Microsoft Store aliases and py.exe are not launched automatically. No system Python installation or administrator access is requested.",
+    "text": "請先在 Windows 安裝支援 venv 的 64 位元 Python 3.10 以上版本。\n\nStandTerm 會從 PATH 尋找 python.exe，或讓你自行選取。系統不會自動啟動 Microsoft Store 別名或 py.exe，也不會安裝系統 Python 或要求系統管理員權限。"
+  },
+  "desktop.setup.help_macos": {
+    "en": "Install native macOS Python 3.10+ with venv and ensurepip support first.\n\nPython must match this app’s CPU architecture. StandTerm checks Homebrew, MacPorts and PATH, or lets you select an installed interpreter. Apple’s /usr/bin/python3 developer-tools stub is not launched. StandTerm does not install Python, Homebrew, Rosetta or system packages.",
+    "text": "請先安裝支援 venv 與 ensurepip 的 macOS 原生 Python 3.10 以上版本。\n\nPython 必須符合此應用程式的 CPU 架構。StandTerm 會從 Homebrew、MacPorts 與 PATH 尋找，或讓你選取已安裝的直譯器。系統不會啟動 Apple 的 /usr/bin/python3 開發工具啟動程式，也不會安裝 Python、Homebrew、Rosetta 或系統套件。"
+  },
+  "desktop.setup.error_dependencies_failed": {
+    "en": "Dependency installation or verification failed. Check internet access and the runtime setup.log, then retry.",
+    "text": "相依套件安裝或驗證失敗。請檢查網路連線及執行環境中的 setup.log，再重試。"
+  },
+  "desktop.setup.error_setup_busy": {
+    "en": "This runtime is in use by StandTerm or another setup. Quit that desktop mode before retrying.",
+    "text": "StandTerm 或其他安裝程序正在使用此執行環境。請先結束使用該環境的 Desktop 模式，再重試。"
+  },
+  "desktop.setup.error_modified_runtime": {
+    "en": "The managed Core contains modified files. Setup will not overwrite them.",
+    "text": "受管理的 Core 含有已修改的檔案。安裝程序不會覆寫這些檔案。"
+  },
+  "desktop.setup.error_unsafe_runtime_path": {
+    "en": "The runtime directory is not safe to use. Setup will not overwrite unrelated files or follow directory links.",
+    "text": "無法安全使用此執行環境目錄。安裝程序不會覆寫無關檔案，也不會沿用目錄連結。"
+  },
+  "desktop.setup.error_invalid_bundle": {
+    "en": "The bundled Core failed its integrity check. Reinstall StandTerm Desktop.",
+    "text": "隨附 Core 未通過完整性檢查。請重新安裝 StandTerm Desktop。"
+  },
+  "desktop.setup.error_setup_canceled": {
+    "en": "Setup was canceled. Relaunch StandTerm to retry.",
+    "text": "已取消準備。請重新啟動 StandTerm 以重試。"
+  },
+  "desktop.setup.error_setup_timeout": {
+    "en": "Setup timed out. Check internet access and the setup log before retrying.",
+    "text": "安裝逾時。請先檢查網路連線及安裝記錄，再重試。"
+  },
+  "desktop.setup.error_git_required": {
+    "en": "Git is unavailable in the selected backend environment. Install Git there, or restore the bundled Core.",
+    "text": "選取的後端環境無法使用 Git。請在該環境安裝 Git，或還原隨附 Core。"
+  },
+  "desktop.setup.error_git_dirty": {
+    "en": "The Git Core has local changes. Keep them or resolve them in its checkout before updating. Nothing was reset or stashed.",
+    "text": "Git Core 有本機變更。更新前，請決定保留或在其工作目錄中處理這些變更。系統未執行 reset 或 stash。"
+  },
+  "desktop.setup.error_git_diverged": {
+    "en": "The Git Core cannot fast-forward to the official branch. Local history is retained. Restore the bundled Core or resolve the checkout manually.",
+    "text": "Git Core 無法以快轉方式更新至官方分支。本機歷史紀錄已保留。請還原隨附 Core，或手動處理其工作目錄。"
+  },
+  "desktop.setup.error_git_source_changed": {
+    "en": "The managed Git origin or branch has changed. The official repository and main branch are required.",
+    "text": "受管理的 Git origin 或分支已變更。必須使用官方儲存庫及 main 分支。"
+  },
+  "desktop.setup.error_invalid_git_workspace": {
+    "en": "The private Git checkout is incomplete or damaged. It is retained. Restore the bundled Core or repair that checkout manually.",
+    "text": "專用 Git 工作目錄不完整或已損壞，系統已保留該目錄。請還原隨附 Core，或手動修復該目錄。"
+  },
+  "desktop.setup.error_migration_failed": {
+    "en": "Previous Core data could not be migrated safely. The old runtime is retained. Check data compatibility before retrying.",
+    "text": "無法安全移轉上一版的 Core 資料。舊執行環境已保留，請確認資料相容性後重試。"
+  },
+  "desktop.setup.error_git_needs_setup": {
+    "en": "The Git Core requirements changed or its environment is missing. Use Prepare Git environment from Core source (Advanced).",
+    "text": "Git Core 的相依需求已變更，或缺少執行環境。請在「Core 來源（進階）」選擇「準備 Git 環境」。"
+  },
+  "desktop.setup.error_git_failed": {
+    "en": "Git could not complete the operation. Check network access and the runtime setup.log. Prepared files are retained.",
+    "text": "Git 無法完成操作。請檢查網路連線及執行環境中的 setup.log。已準備的檔案會保留。"
+  },
+  "desktop.setup.error_invalid_archive": {
+    "en": "The recovery archive failed verification. Reinstall StandTerm Desktop if its installed bundle is also damaged.",
+    "text": "復原封存檔未通過驗證。若已安裝的隨附檔案也已損壞，請重新安裝 StandTerm Desktop。"
+  },
+  "desktop.setup.error_setup_failed": {
+    "en": "Setup failed. Check the selected Python environment and available disk space.",
+    "text": "安裝失敗。請檢查選取的 Python 環境及可用磁碟空間。"
+  },
+  "desktop.setup.cancel_title": {
+    "en": "Cancel StandTerm setup?",
+    "text": "取消 StandTerm 準備？"
+  },
+  "desktop.setup.cancel_message": {
+    "en": "The Python environment is still being prepared.",
+    "text": "Python 環境仍在準備中。"
+  },
+  "desktop.setup.keep_preparing": {
+    "en": "Keep preparing",
+    "text": "繼續準備"
+  },
+  "desktop.setup.cancel_setup": {
+    "en": "Cancel setup",
+    "text": "取消準備"
+  },
+  "desktop.setup.canceling_title": {
+    "en": "StandTerm Desktop - Canceling setup",
+    "text": "StandTerm Desktop－正在取消準備"
+  },
+  "desktop.setup.canceling_status": {
+    "en": "Canceling setup. Waiting for installation processes to stop...",
+    "text": "正在取消準備，等待安裝程序停止…"
+  },
+  "desktop.setup.python_required_title": {
+    "en": "StandTerm Desktop: Python required",
+    "text": "StandTerm Desktop：需要 Python"
+  },
+  "desktop.setup.select_python_windows": {
+    "en": "Select installed python.exe...",
+    "text": "選取已安裝的 python.exe…"
+  },
+  "desktop.setup.select_python_macos": {
+    "en": "Select installed Python...",
+    "text": "選取已安裝的 Python…"
+  },
+  "desktop.setup.select_python_windows_title": {
+    "en": "Select an installed 64-bit Python interpreter",
+    "text": "選取已安裝的 64 位元 Python 直譯器"
+  },
+  "desktop.setup.select_python_macos_title": {
+    "en": "Select a native macOS Python 3.10+ interpreter",
+    "text": "選取 macOS 原生 Python 3.10 以上版本的直譯器"
+  },
+  "desktop.setup.python_executable": {
+    "en": "Python executable",
+    "text": "Python 執行檔"
+  },
+  "desktop.setup.select_wsl_title": {
+    "en": "StandTerm Desktop: select WSL",
+    "text": "StandTerm Desktop：選取 WSL"
+  },
+  "desktop.setup.select_wsl_message": {
+    "en": "Select an existing WSL distribution for StandTerm Core.",
+    "text": "為 StandTerm Core 選取現有的 WSL 發行版。"
+  },
+  "desktop.setup.select_wsl_more": {
+    "en": "More…",
+    "text": "更多…"
+  },
+  "desktop.setup.prepare_title": {
+    "en": "Prepare StandTerm Core",
+    "text": "準備 StandTerm Core"
+  },
+  "desktop.setup.prepare_message": {
+    "en": "Create a private StandTerm environment in {platform}?",
+    "text": "要在 {platform} 建立 StandTerm 專用環境嗎？"
+  },
+  "desktop.setup.requirements_macos": {
+    "en": "Requires Python 3.10+ with venv support on native macOS.",
+    "text": "需要 macOS 原生 Python 3.10 以上版本，並支援 venv。"
+  },
+  "desktop.setup.requirements_windows": {
+    "en": "Requires 64-bit Python 3.10+ with venv support on Windows.",
+    "text": "需要 Windows 64 位元 Python 3.10 以上版本，並支援 venv。"
+  },
+  "desktop.setup.requirements_wsl": {
+    "en": "Requires Python 3.10+ with venv support inside WSL.",
+    "text": "需要 WSL 內的 Python 3.10 以上版本，並支援 venv。"
+  },
+  "desktop.setup.prepare_detail": {
+    "en": "{requirements}\n\nThis copies the bundled Core to {path} and creates a private venv. Python dependencies are downloaded from your configured package index and installed there. Installation can run code and requires internet access and disk space.\n\nNo system Python installation, sudo, Git checkout changes or existing-session interruption. Failed setup files are kept for retry. Uninstall keeps environments by default. Optional cleanup moves verified idle venvs to recovery and keeps Core files and user data.\n\nWindows/WSL upgrades migrate compatible data from the last successful runtime before cleanup. Clean artifacts is checked by default in the installer; uncheck it to keep older environments. Cleanup permanently removes rebuildable dependencies and unchanged program files. Remaining historical data and modified files are retained for recovery. Busy or unverified runtimes are kept. macOS is unchanged.",
+    "text": "{requirements}\n\n系統會將隨附 Core 複製到 {path}，並建立專用 venv。Python 相依套件會從你設定的套件索引下載，並安裝到該環境。安裝可能執行程式碼，且需要網路連線與磁碟空間。\n\n系統不會安裝系統 Python、執行 sudo、變更 Git 工作目錄，或中斷現有工作階段。安裝失敗時會保留檔案供重試。解除安裝預設會保留環境。選用的清理功能只會將通過驗證且未使用中的 venv 移至復原資料夾，並保留 Core 檔案與使用者資料。\n\nWindows／WSL 升級會先從最後成功使用的執行環境移轉相容資料，再進行清理。安裝程式預設勾選 Clean artifacts；取消勾選即可保留舊環境。清理會永久移除可重建的相依套件與未修改的程式檔，歷史資料與修改過的檔案會保留供復原。使用中或無法驗證的執行環境會保留。macOS 維持原行為。"
+  },
+  "desktop.setup.create_environment": {
+    "en": "Create environment and install dependencies",
+    "text": "建立環境並安裝相依套件"
+  },
+  "desktop.setup.progress_title": {
+    "en": "StandTerm Desktop - Preparing environment",
+    "text": "StandTerm Desktop－正在準備環境"
+  },
+  "desktop.setup.progress_heading": {
+    "en": "Preparing your Python environment",
+    "text": "正在準備 Python 環境"
+  },
+  "desktop.setup.progress_starting": {
+    "en": "Starting setup...",
+    "text": "正在開始準備…"
+  },
+  "desktop.setup.progress_aria": {
+    "en": "Environment preparation in progress",
+    "text": "正在準備環境"
+  },
+  "desktop.setup.progress_detail": {
+    "en": "Creating a private venv and installing dependencies may take several minutes. The progress indicator does not show a completion percentage.",
+    "text": "建立專用 venv 及安裝相依套件可能需要數分鐘。進度指示器不代表完成百分比。"
+  },
+  "desktop.setup.progress_close_hint": {
+    "en": "You can minimize this window while setup continues. Closing it asks for confirmation before canceling.",
+    "text": "準備期間可將此視窗最小化。關閉視窗時，系統會先確認是否取消。"
+  },
+  "desktop.setup.progress_scope": {
+    "en": "StandTerm uses your installed Python; it does not install system Python or run sudo. If canceled, prepared files are kept for retry.",
+    "text": "StandTerm 使用已安裝的 Python，不會安裝系統 Python 或執行 sudo。若取消，已準備的檔案會保留供重試。"
+  },
+  "desktop.setup.preparation_macos": {
+    "en": "Preparing Core for native macOS.",
+    "text": "正在為 macOS 原生環境準備 Core。"
+  },
+  "desktop.setup.preparation_windows": {
+    "en": "Preparing Core for native Windows.",
+    "text": "正在為 Windows 原生環境準備 Core。"
+  },
+  "desktop.setup.preparation_wsl": {
+    "en": "Preparing Core inside WSL: {distro}.",
+    "text": "正在 WSL 發行版 {distro} 內準備 Core。"
+  },
+  "desktop.setup.stage_git": {
+    "en": "Updating the private Git checkout...",
+    "text": "正在更新專用 Git 工作目錄…"
+  },
+  "desktop.setup.stage_copy": {
+    "en": "Copying verified Core files...",
+    "text": "正在複製已驗證的 Core 檔案…"
+  },
+  "desktop.setup.stage_venv": {
+    "en": "Creating the private Python environment...",
+    "text": "正在建立專用 Python 環境…"
+  },
+  "desktop.setup.stage_dependencies": {
+    "en": "Installing Python dependencies. This can take several minutes...",
+    "text": "正在安裝 Python 相依套件，可能需要數分鐘…"
+  },
+  "desktop.setup.stage_verify": {
+    "en": "Verifying the installed dependencies...",
+    "text": "正在驗證已安裝的相依套件…"
+  },
+  "desktop.setup.cleanup_inventory_unavailable": {
+    "en": "Environment inventory was unavailable. No venv cleanup was started.",
+    "text": "無法取得環境清單，尚未開始清理 venv。"
+  },
+  "desktop.setup.cleanup_title": {
+    "en": "Confirm environment cleanup",
+    "text": "確認清理環境"
+  },
+  "desktop.setup.cleanup_message": {
+    "en": "Move these idle venvs to recovery in {platform}?",
+    "text": "要將 {platform} 中這些未使用中的 venv 移至復原資料夾嗎？"
+  },
+  "desktop.setup.cleanup_keep": {
+    "en": "Keep environments",
+    "text": "保留環境"
+  },
+  "desktop.setup.cleanup_move": {
+    "en": "Move listed venvs to recovery",
+    "text": "將清單中的 venv 移至復原資料夾"
+  },
+  "desktop.startup.starting": {
+    "en": "Starting Core...",
+    "text": "正在啟動 Core…"
+  },
+  "desktop.startup.start_failed": {
+    "en": "StandTerm Desktop could not start",
+    "text": "StandTerm Desktop 無法啟動"
+  },
+  "desktop.startup.recovery_failed": {
+    "en": "StandTerm Desktop could not recover",
+    "text": "StandTerm Desktop 無法復原"
+  },
+  "desktop.startup.shutdown_failed": {
+    "en": "StandTerm could not complete shutdown",
+    "text": "StandTerm 無法完成結束程序"
+  },
+  "desktop.startup.management_unavailable": {
+    "en": "Core management unavailable",
+    "text": "無法使用 Core 管理功能"
+  },
+  "desktop.startup.diagnostics_detail": {
+    "en": "{error}\n\nDiagnostics: {path}",
+    "text": "{error}\n\n診斷紀錄：{path}"
+  },
+  "desktop.core_source.change_title": {
+    "en": "Change StandTerm Core",
+    "text": "變更 StandTerm Core"
+  },
+  "desktop.core_source.confirm_recover": {
+    "en": "Restore the Core bundled with this Desktop installation?",
+    "text": "要還原此 Desktop 安裝版本隨附的 Core 嗎？"
+  },
+  "desktop.core_source.confirm_git": {
+    "en": "Use the advanced Git Core environment?",
+    "text": "要使用進階 Git Core 環境嗎？"
+  },
+  "desktop.core_source.restart_continue": {
+    "en": "Restart and continue",
+    "text": "重新啟動並繼續"
+  },
+  "desktop.core_source.close": {
+    "en": "Close",
+    "text": "關閉"
+  },
+  "desktop.core_source.prepare_git": {
+    "en": "Prepare Git environment",
+    "text": "準備 Git 環境"
+  },
+  "desktop.core_source.enable_git": {
+    "en": "Enable Git Core",
+    "text": "啟用 Git Core"
+  },
+  "desktop.core_source.update_git": {
+    "en": "Update Git Core",
+    "text": "更新 Git Core"
+  },
+  "desktop.core_source.restore_bundled": {
+    "en": "Restore bundled Core",
+    "text": "還原隨附 Core"
+  },
+  "desktop.core_source.open_logs": {
+    "en": "Open Desktop logs",
+    "text": "開啟 Desktop 紀錄資料夾"
+  },
+  "desktop.core_source.manager_title": {
+    "en": "Core source (Advanced)",
+    "text": "Core 來源（進階）"
+  },
+  "desktop.core_source.source": {
+    "en": "Core source: {source}",
+    "text": "Core 來源：{source}"
+  },
+  "desktop.core_source.bundled": {
+    "en": "Bundled with Desktop",
+    "text": "Desktop 隨附"
+  },
+  "desktop.core_source.git_available": {
+    "en": "Git in this backend environment: Available",
+    "text": "此後端環境的 Git：可用"
+  },
+  "desktop.core_source.git_unavailable": {
+    "en": "Git in this backend environment: Unavailable",
+    "text": "此後端環境的 Git：無法使用"
+  },
+  "desktop.core_source.commit": {
+    "en": "Commit: {commit}",
+    "text": "Commit：{commit}"
+  },
+  "desktop.core_source.commit_dirty": {
+    "en": "Commit: {commit} (local changes)",
+    "text": "Commit：{commit}（有本機變更）"
+  },
+  "desktop.core_source.workspace": {
+    "en": "Workspace: {workspace}",
+    "text": "工作目錄：{workspace}"
+  },
+  "desktop.core_source.workspace_absent": {
+    "en": "Not created",
+    "text": "尚未建立"
+  },
+  "desktop.core_source.workspace_present": {
+    "en": "Present",
+    "text": "已建立"
+  },
+  "desktop.core_source.workspace_unavailable": {
+    "en": "Cannot inspect without Git",
+    "text": "缺少 Git，無法檢查"
+  },
+  "desktop.core_source.workspace_invalid": {
+    "en": "Invalid or inaccessible",
+    "text": "無效或無法存取"
+  },
+  "desktop.core_source.manual_updates": {
+    "en": "Git Core updates are manual. Install Git in the selected Windows, macOS or WSL environment to enable them.",
+    "text": "Git Core 需手動更新。請在所選的 Windows、macOS 或 WSL 環境中安裝 Git，才能進行更新。"
+  },
+  "desktop.core_source.unavailable_title": {
+    "en": "StandTerm Core is unavailable",
+    "text": "StandTerm Core 無法使用"
+  },
+  "desktop.core_source.quit": {
+    "en": "Quit",
+    "text": "結束"
+  },
+  "desktop.core_source.retry": {
+    "en": "Retry",
+    "text": "重試"
+  },
+  "desktop.port.confirm_permission": {
+    "en": "Windows reserves port {port} or denies access to it. Use port {candidate}?",
+    "text": "Windows 保留了連接埠 {port}，或拒絕存取。要改用連接埠 {candidate} 嗎？"
+  },
+  "desktop.port.confirm_host_in_use": {
+    "en": "Port {port} is already in use on Windows. Use port {candidate}?",
+    "text": "Windows 上的連接埠 {port} 已被使用。要改用連接埠 {candidate} 嗎？"
+  },
+  "desktop.port.confirm_in_use": {
+    "en": "Port {port} is already in use. Use port {candidate}?",
+    "text": "連接埠 {port} 已被使用。要改用連接埠 {candidate} 嗎？"
+  },
+  "desktop.port.change_detail": {
+    "en": "Existing services will keep running and will not be reused. Changing the port changes the browser origin; browser settings and SSH keys are not migrated. Windows and WSL remember their ports separately.",
+    "text": "現有服務會繼續執行，也不會被重用。變更連接埠會改變瀏覽器來源；瀏覽器設定與 SSH 金鑰不會移轉。Windows 與 WSL 分別記住各自的連接埠。"
+  },
+  "desktop.port.use_once": {
+    "en": "Use once",
+    "text": "僅本次使用"
+  },
+  "desktop.port.use_and_remember": {
+    "en": "Use and remember",
+    "text": "使用並記住"
+  },
+  "desktop.port.saved_read_failed": {
+    "en": "Could not read the saved desktop port. Selecting an automatic port.",
+    "text": "無法讀取已儲存的 Desktop 連接埠設定，將自動選擇連接埠。"
+  },
+  "desktop.port.no_host_port": {
+    "en": "No usable Windows/WSL loopback port was found. The saved port was not changed.",
+    "text": "找不到可用的 Windows／WSL 本機回送連接埠。已儲存的連接埠設定未變更。"
+  },
+  "desktop.port.no_candidate": {
+    "en": "Port {port} is in use and no automatic port is available.",
+    "text": "連接埠 {port} 已被使用，且沒有可自動選用的連接埠。"
+  },
+  "desktop.port.startup_canceled": {
+    "en": "Desktop startup canceled. The saved port was not changed.",
+    "text": "已取消啟動 Desktop。已儲存的連接埠設定未變更。"
+  },
+  "desktop.port.save_failed": {
+    "en": "Port {port} passed verification, but its setting could not be saved.",
+    "text": "連接埠 {port} 已通過驗證，但無法儲存其設定。"
+  },
+  "desktop.download.title": {
+    "en": "Files download",
+    "text": "檔案下載"
+  },
+  "desktop.download.complete": {
+    "en": "Downloaded {name}",
+    "text": "已下載 {name}"
+  },
+  "desktop.download.incomplete": {
+    "en": "Download completion could not be confirmed.",
+    "text": "無法確認下載已完成。"
+  },
+  "desktop.download.retry": {
+    "en": "Check the download destination before downloading again.",
+    "text": "再次下載前，請先檢查下載目的地。"
+  },
+  "desktop.download.close": {
+    "en": "Close",
+    "text": "關閉"
+  },
+  "desktop.download.show_in_folder": {
+    "en": "Show in folder",
+    "text": "在資料夾中顯示"
+  },
+  "desktop.installer.cleanup_title": {
+    "en": "StandTerm environment cleanup",
+    "text": "StandTerm 環境清理"
+  },
+  "desktop.installer.cleanup_summary": {
+    "en": "Confirmed moves: {detached}; retained results: {retained}; modes with unconfirmed results: {unknown}.",
+    "text": "已確認移動：{detached}；保留結果：{retained}；結果未確認的執行模式：{unknown}。"
+  },
+  "desktop.installer.cleanup_detail": {
+    "en": "Cleanup is limited to Windows and the configured WSL distribution. In-use, legacy, unverified and unavailable environments are retained. A retained result may represent one item or an entire mode.\n\nRecovery folders (disk space is not freed):\n{windows_path}\n{wsl_path}\n\nFor unconfirmed results, inspect these folders; some moves may already have completed. This cleanup leaves Core, settings, captures, system Python and WSL distributions unchanged.",
+    "text": "清理範圍僅限 Windows 與已設定的 WSL 發行版。使用中、舊版、未通過驗證或無法存取的環境會保留。一筆保留結果可能代表單一項目或整個執行模式。\n\n復原資料夾（不會釋放磁碟空間）：\n{windows_path}\n{wsl_path}\n\n若結果未確認，請檢查這些資料夾；部分移動可能已完成。此清理不會變更 Core、設定、擷取檔案、系統 Python 或 WSL 發行版。"
+  },
+  "desktop.installer.continue_uninstall": {
+    "en": "Continue uninstall",
+    "text": "繼續解除安裝"
+  },
+  "desktop.installer.setup_failed_title": {
+    "en": "StandTerm operation did not complete",
+    "text": "StandTerm 操作未完成"
+  },
+  "desktop.installer.setup_failed_detail": {
+    "en": "Some environment preparation, moves to recovery, or shortcut changes may already have completed. Completed changes are not automatically undone. Check venv-recovery before retrying with the installer. No terminal backend was started.",
+    "text": "部分環境準備、移至復原資料夾或捷徑變更可能已完成。已完成的變更不會自動還原。請先檢查 venv-recovery，再透過安裝程式重試。未啟動終端後端。"
+  },
+  "desktop.installer.return_to_installer": {
+    "en": "Return to installer",
+    "text": "返回安裝程式"
+  },
+  "desktop.paste.title": {
+    "en": "Paste into StandTerm",
+    "text": "貼上至 StandTerm"
+  },
+  "desktop.paste.message": {
+    "en": "Paste clipboard text into this terminal?",
+    "text": "要將剪貼簿文字貼上至此終端嗎？"
+  },
+  "desktop.paste.detail": {
+    "en": "This reads clipboard text once. Multi-line or large text still requires review. For direct paste, use the Paste button beside the application menu.",
+    "text": "這會讀取剪貼簿文字一次。多行或大量文字仍須確認。若要直接貼上，請使用應用程式選單旁的「貼上」按鈕。"
+  },
+  "desktop.paste.confirm": {
+    "en": "Paste",
+    "text": "貼上"
+  },
+  "desktop.paste.target_changed": {
+    "en": "Paste canceled because the target changed.",
+    "text": "貼上目標已變更，因此取消貼上。"
+  },
+  "desktop.paste.empty": {
+    "en": "The clipboard contains no text.",
+    "text": "剪貼簿沒有文字。"
+  },
+  "desktop.paste.unconfirmed": {
+    "en": "Could not confirm the paste result. Check the terminal before pasting again.",
+    "text": "無法確認貼上結果。再次貼上前，請先檢查終端。"
+  },
+  "desktop.toolbar.layout": {
+    "en": "Terminal layout",
+    "text": "終端排列"
+  },
+  "desktop.toolbar.layout_full": {
+    "en": "Full: show the active tab",
+    "text": "完整：顯示目前分頁"
+  },
+  "desktop.toolbar.layout_vertical": {
+    "en": "Vertical: show all tabs side by side",
+    "text": "垂直分割：左右排列所有分頁"
+  },
+  "desktop.toolbar.layout_horizontal": {
+    "en": "Horizontal: show all tabs stacked",
+    "text": "水平分割：上下排列所有分頁"
+  }
+}

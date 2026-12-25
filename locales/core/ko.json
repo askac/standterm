@@ -1,0 +1,3658 @@
+{
+  "browser.auth.required": {
+    "en": "Browser authorization required",
+    "text": "브라우저 허용이 필요합니다"
+  },
+  "browser.auth.instructions": {
+    "en": "Paste a browser authorization URL to continue.",
+    "text": "계속하려면 브라우저 허용 URL을 붙여넣으세요."
+  },
+  "agent.access.grant": {
+    "en": "Authorize agent",
+    "text": "Agent 허용"
+  },
+  "agent.connection.title": {
+    "en": "Agent connection",
+    "text": "Agent 연결"
+  },
+  "agent.connection.copy": {
+    "en": "Copy Prompt",
+    "text": "연결 프롬프트 복사"
+  },
+  "agent.permission.observe": {
+    "en": "Read only",
+    "text": "읽기 전용"
+  },
+  "agent.permission.approval": {
+    "en": "Approval required",
+    "text": "승인 필요"
+  },
+  "agent.permission.direct": {
+    "en": "Direct input",
+    "text": "직접 입력"
+  },
+  "agent.permission.observe_hint": {
+    "en": "Read terminal output without sending input.",
+    "text": "터미널 출력을 읽기만 하고 입력은 보내지 않습니다."
+  },
+  "agent.permission.approval_hint": {
+    "en": "Approve each input before it is sent. File copies require separate approval.",
+    "text": "입력을 보내기 전에 매번 승인해야 합니다. 파일 복사는 별도 승인이 필요합니다."
+  },
+  "agent.permission.direct_hint": {
+    "en": "Allow input without individual approval. File copies still require approval.",
+    "text": "개별 승인 없이 입력을 허용합니다. 파일 복사는 여전히 승인이 필요합니다."
+  },
+  "agent.token.create": {
+    "en": "Create token",
+    "text": "토큰 만들기"
+  },
+  "agent.token.expired": {
+    "en": "Token expired. Renew it to continue.",
+    "text": "토큰이 만료되었습니다. 계속하려면 갱신하세요."
+  },
+  "agent.token.idle_remaining": {
+    "en": "Token expires in {seconds}s without activity.",
+    "text": "활동이 없으면 토큰이 {seconds}초 후 만료됩니다."
+  },
+  "agent.copy.replace": {
+    "en": "Replace the existing file ({size}).",
+    "text": "기존 파일({size})을 바꿉니다."
+  },
+  "agent.copy.keep_both": {
+    "en": "Copy to the destination shown; keep the existing file.",
+    "text": "표시된 대상 위치에 복사하고 기존 파일은 유지합니다."
+  },
+  "agent.transfer.stop": {
+    "en": "Stop",
+    "text": "중지"
+  },
+  "agent.transfer.committing": {
+    "en": "Finishing the copy; it can no longer be stopped.",
+    "text": "복사를 마무리하는 중이므로 더 이상 중지할 수 없습니다."
+  },
+  "settings.language.hint": {
+    "en": "Changing the language reloads this page after you confirm. Some areas remain in English.",
+    "text": "언어를 바꾸면 확인 후 이 페이지를 다시 불러옵니다. 일부 영역은 영어로 표시됩니다."
+  },
+  "settings.language.confirm_reload": {
+    "en": "Reload this page now to use {language}?\n\nTerminals stay connected and show their recent output. Temporary SSH tunnels, Agent access and file transfers on this page stop. Cancel applies the language the next time this page loads.",
+    "text": "지금 이 페이지를 다시 불러와 {language}(으)로 바꿀까요?\n\n터미널 연결은 유지되고 최근 출력이 다시 표시됩니다. 이 페이지의 임시 SSH 터널, Agent 접근, 파일 전송은 중지됩니다. 취소하면 다음에 페이지를 불러올 때 적용됩니다."
+  },
+  "settings.agent.legend": {
+    "en": "Agent access",
+    "text": "Agent 접근"
+  },
+  "settings.agent.permission": {
+    "en": "Default Agent permission",
+    "text": "Agent 기본 권한"
+  },
+  "settings.agent.hint": {
+    "en": "Authorize agent applies this permission and lifetime to the current tab. Every token also ends when the tab disconnects, the page closes or Agent access is disabled.",
+    "text": "‘Agent 허용’을 누르면 이 권한과 유효 기간이 현재 탭에 적용됩니다. 탭 연결이 끊기거나 페이지를 닫거나 Agent 접근을 끄면 토큰도 만료됩니다."
+  },
+  "settings.agent.lifetime": {
+    "en": "Token lifetime",
+    "text": "토큰 유효 기간"
+  },
+  "settings.agent.lifetime_standard": {
+    "en": "Standard idle time",
+    "text": "표준 유휴 시간"
+  },
+  "settings.agent.lifetime_extended": {
+    "en": "3× idle time",
+    "text": "3배 유휴 시간"
+  },
+  "settings.agent.lifetime_session": {
+    "en": "Until the tab closes",
+    "text": "탭을 닫을 때까지"
+  },
+  "settings.agent.history": {
+    "en": "Output an agent can read back",
+    "text": "Agent가 다시 읽을 수 있는 출력량"
+  },
+  "settings.agent.history_standard": {
+    "en": "Standard (about 200 KB)",
+    "text": "표준(약 200KB)"
+  },
+  "settings.agent.history_large": {
+    "en": "Large (about 1 MB)",
+    "text": "크게(약 1MB)"
+  },
+  "settings.agent.history_maximum": {
+    "en": "Maximum (about 4 MB)",
+    "text": "최대(약 4MB)"
+  },
+  "settings.agent.command_results": {
+    "en": "Report command results from Local Shell",
+    "text": "Local Shell의 명령 결과 보고"
+  },
+  "settings.agent.connection_hint": {
+    "en": "Agents can then see when a bash, zsh or PowerShell command ends and its exit code. Output size and command results apply to new connections. For SSH hosts, see the user guide.",
+    "text": "켜면 Agent가 bash, zsh, PowerShell 명령의 종료 시점과 종료 코드를 확인할 수 있습니다. 출력량과 명령 결과 설정은 새 연결부터 적용됩니다. SSH 호스트는 사용자 가이드를 참조하세요."
+  },
+  "settings.agent.observe": {
+    "en": "Read only + token",
+    "text": "읽기 전용 + 토큰"
+  },
+  "settings.agent.approval": {
+    "en": "Approval required + token",
+    "text": "승인 필요 + 토큰"
+  },
+  "settings.agent.direct": {
+    "en": "Direct input + token",
+    "text": "직접 입력 + 토큰"
+  },
+  "common.close": {
+    "en": "Close",
+    "text": "닫기"
+  },
+  "common.refresh": {
+    "en": "Refresh Status",
+    "text": "상태 새로 고침"
+  },
+  "common.copy_url": {
+    "en": "Copy URL",
+    "text": "URL 복사"
+  },
+  "agent.name": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "agent.panel.show": {
+    "en": "Show Agent Panel",
+    "text": "Agent 패널 표시"
+  },
+  "agent.panel.hide": {
+    "en": "Hide Agent Panel",
+    "text": "Agent 패널 숨기기"
+  },
+  "agent.panel.open": {
+    "en": "Open Agent Panel",
+    "text": "Agent 패널 열기"
+  },
+  "agent.panel.pending": {
+    "en": "{count} pending",
+    "text": "승인 대기 {count}건"
+  },
+  "agent.permission.label": {
+    "en": "Agent permission",
+    "text": "Agent 권한"
+  },
+  "agent.permission.paused": {
+    "en": "Paused",
+    "text": "일시 중지됨"
+  },
+  "agent.permission.off": {
+    "en": "Off",
+    "text": "꺼짐"
+  },
+  "agent.permission.paused_hint": {
+    "en": "Agent access is paused. Choose a permission to resume, or disable access.",
+    "text": "Agent 접근이 일시 중지되었습니다. 권한을 선택해 재개하거나 접근을 끄세요."
+  },
+  "agent.permission.disabled_hint": {
+    "en": "Enable Agent access to choose its permission.",
+    "text": "Agent 접근을 켜면 권한을 선택할 수 있습니다."
+  },
+  "agent.permission.limited": {
+    "en": "This connection profile limits the agent to: {limit}.",
+    "text": "이 연결 프로필은 Agent 권한을 다음으로 제한합니다: {limit}"
+  },
+  "agent.profile.notes": {
+    "en": "Notes for AI agents (optional)",
+    "text": "AI Agent용 메모(선택 사항)"
+  },
+  "agent.profile.notes_placeholder": {
+    "en": "Example: Cisco IOS. Run terminal length 0 first. Production device, do not reload.",
+    "text": "예: Cisco IOS. 먼저 terminal length 0을 실행하세요. 운영 장비이므로 reload 금지."
+  },
+  "agent.profile.limit": {
+    "en": "Agent permission limit",
+    "text": "Agent 권한 상한"
+  },
+  "agent.profile.no_limit": {
+    "en": "No limit",
+    "text": "제한 없음"
+  },
+  "agent.profile.help": {
+    "en": "Authorized agents receive the notes when they connect to this tab. Notes are guidance only; the limit is enforced. Do not enter passwords.",
+    "text": "허용된 Agent는 이 탭에 연결할 때 메모를 받습니다. 메모는 참고용이지만 권한 상한은 강제로 적용됩니다. 비밀번호는 입력하지 마세요."
+  },
+  "agent.access.enable": {
+    "en": "Enable external agent",
+    "text": "외부 Agent 켜기"
+  },
+  "agent.access.disable": {
+    "en": "Disable external agent",
+    "text": "외부 Agent 끄기"
+  },
+  "agent.access.enable_title": {
+    "en": "Enable Agent access in Read only mode",
+    "text": "읽기 전용으로 Agent 접근 켜기"
+  },
+  "agent.access.disable_title": {
+    "en": "Disable Agent access for this terminal",
+    "text": "이 터미널의 Agent 접근 끄기"
+  },
+  "agent.access.starting": {
+    "en": "Starting…",
+    "text": "시작 중…"
+  },
+  "agent.access.grant_title": {
+    "en": "Authorize {permission} access and create a standard token for {target}",
+    "text": "{target}에 ‘{permission}’ 권한으로 Agent 접근을 허용하고 표준 토큰을 만듭니다"
+  },
+  "agent.access.current_tab": {
+    "en": "the current tab",
+    "text": "현재 탭"
+  },
+  "agent.token.creating": {
+    "en": "Creating token…",
+    "text": "토큰 만드는 중…"
+  },
+  "agent.token.create_3x": {
+    "en": "Create token 3×",
+    "text": "토큰 만들기 3×"
+  },
+  "agent.token.renew": {
+    "en": "Renew token",
+    "text": "토큰 갱신"
+  },
+  "agent.token.renew_3x": {
+    "en": "Renew token 3×",
+    "text": "토큰 갱신 3×"
+  },
+  "agent.token.connect_required": {
+    "en": "Connect a terminal before creating a token.",
+    "text": "토큰을 만들기 전에 터미널을 연결하세요."
+  },
+  "agent.token.resume_required": {
+    "en": "Resume Agent access before creating a token.",
+    "text": "토큰을 만들기 전에 Agent 접근을 재개하세요."
+  },
+  "agent.token.enable_required": {
+    "en": "Enable external agent before creating a token.",
+    "text": "토큰을 만들기 전에 외부 Agent를 켜세요."
+  },
+  "agent.token.revoked": {
+    "en": "Token revoked. Renew it to continue.",
+    "text": "토큰이 취소되었습니다. 계속하려면 갱신하세요."
+  },
+  "agent.token.ready": {
+    "en": "Token created for this terminal and permission.",
+    "text": "이 터미널과 권한에 대한 토큰을 만들었습니다."
+  },
+  "agent.token.invalidated": {
+    "en": "Token invalidated. Create a new token to continue.",
+    "text": "토큰이 무효화되었습니다. 계속하려면 새 토큰을 만드세요."
+  },
+  "agent.token.local_hint": {
+    "en": "Create a local-only token for this terminal and permission.",
+    "text": "이 터미널과 권한에 대해 로컬 전용 토큰을 만듭니다."
+  },
+  "agent.token.target_title": {
+    "en": "Create a standard token for {target}",
+    "text": "{target}용 표준 토큰 만들기"
+  },
+  "agent.token.target_3x_title": {
+    "en": "Create a token with 3× idle time for {target}",
+    "text": "{target}용으로 유휴 시간이 3배인 토큰 만들기"
+  },
+  "agent.token.command": {
+    "en": "Agent command",
+    "text": "Agent 명령"
+  },
+  "agent.token.command_output": {
+    "en": "Command output",
+    "text": "명령 출력"
+  },
+  "agent.token.tab_active": {
+    "en": "Agent token active ({permission}); {seconds}s remaining without activity",
+    "text": "Agent 토큰 유효({permission}), 활동이 없으면 {seconds}초 후 만료"
+  },
+  "agent.token.tab_session": {
+    "en": "Agent token active ({permission}) until this tab closes",
+    "text": "Agent 토큰 유효({permission}), 이 탭을 닫을 때까지"
+  },
+  "agent.token.tab_expired": {
+    "en": "Agent token expired; create a new token to continue",
+    "text": "Agent 토큰이 만료되었습니다. 계속하려면 새 토큰을 만드세요"
+  },
+  "agent.pause.action": {
+    "en": "Pause Agent",
+    "text": "Agent 일시 중지"
+  },
+  "agent.pause.target": {
+    "en": "Pause Agent access for {target}",
+    "text": "{target}의 Agent 접근 일시 중지"
+  },
+  "agent.connection.tooltip": {
+    "en": "View Agent connection info for the current tab's environment",
+    "text": "현재 탭 환경의 Agent 연결 정보 보기"
+  },
+  "agent.connection.summary": {
+    "en": "Copy the Agent Info URL and give it to the agent in the current tab’s environment.",
+    "text": "Agent 정보 URL을 복사해 현재 탭 환경의 Agent에게 전달하세요."
+  },
+  "agent.connection.read_more": {
+    "en": "Read more",
+    "text": "자세히 보기"
+  },
+  "agent.connection.environment": {
+    "en": "Run the agent where Core runs (WSL if Core runs in WSL). It can access only individually authorized tabs.",
+    "text": "Agent는 Core가 실행되는 환경에서 실행하세요(Core가 WSL에 있으면 WSL). 개별적으로 허용한 탭에만 접근할 수 있습니다."
+  },
+  "agent.connection.step_authorize": {
+    "en": "Choose the default permission in Settings, then Authorize agent on each intended tab. Adjust an authorized tab in the Agent panel.",
+    "text": "‘설정’에서 기본 권한을 선택한 다음 대상 탭마다 ‘Agent 허용’을 누르세요. 허용한 탭은 Agent 패널에서 조정할 수 있습니다."
+  },
+  "agent.connection.step_copy": {
+    "en": "Copy the prompt to the agent running on the Core host.",
+    "text": "Core 호스트에서 실행 중인 Agent에게 연결 프롬프트를 복사해 전달하세요."
+  },
+  "agent.connection.step_confirm": {
+    "en": "Run discover, then hello. Authenticated requests appear below.",
+    "text": "discover를 실행한 다음 hello를 실행하세요. 인증된 요청이 아래에 표시됩니다."
+  },
+  "agent.connection.url": {
+    "en": "Agent Info URL",
+    "text": "Agent 정보 URL"
+  },
+  "agent.connection.prompt": {
+    "en": "Agent connection prompt",
+    "text": "Agent 연결 프롬프트"
+  },
+  "agent.connection.request_at": {
+    "en": "last authenticated request {time}",
+    "text": "마지막 인증된 요청: {time}"
+  },
+  "agent.connection.waiting": {
+    "en": "waiting for agent",
+    "text": "Agent 대기 중"
+  },
+  "agent.connection.no_grants": {
+    "en": "No active grants. Authorize the intended tabs first.",
+    "text": "유효한 허용이 없습니다. 먼저 대상 탭을 허용하세요."
+  },
+  "agent.connection.copied": {
+    "en": "Copied. Paste this to the agent in the indicated environment.",
+    "text": "복사했습니다. 표시된 환경의 Agent에게 붙여넣으세요."
+  },
+  "agent.connection.copy_failed": {
+    "en": "Not copied. Text selected; press {shortcut} to copy it manually.",
+    "text": "복사하지 못했습니다. 텍스트를 선택해 두었으니 {shortcut} 키를 눌러 직접 복사하세요."
+  },
+  "agent.connection.disconnected": {
+    "en": "Core is disconnected. Reconnect before copying connection info.",
+    "text": "Core 연결이 끊어졌습니다. 다시 연결한 후 연결 정보를 복사하세요."
+  },
+  "agent.connection.loading": {
+    "en": "Loading connection info…",
+    "text": "연결 정보 불러오는 중…"
+  },
+  "agent.connection.ready": {
+    "en": "Copy Prompt to the agent running on the Core host. Its first authenticated request confirms access.",
+    "text": "연결 프롬프트를 Core 호스트에서 실행 중인 Agent에게 전달하세요. 첫 번째 인증된 요청으로 접근이 확인됩니다."
+  },
+  "agent.connection.unavailable": {
+    "en": "Connection info unavailable.",
+    "text": "연결 정보를 사용할 수 없습니다."
+  },
+  "browser.auth.submit": {
+    "en": "Authorize browser",
+    "text": "브라우저 허용"
+  },
+  "browser.auth.opening": {
+    "en": "Opening authorization URL…",
+    "text": "허용 URL 여는 중…"
+  },
+  "browser.auth.download": {
+    "en": "Download authorization file",
+    "text": "허용 파일 다운로드"
+  },
+  "browser.connection.unavailable": {
+    "en": "Cannot reach StandTerm",
+    "text": "StandTerm에 연결할 수 없습니다"
+  },
+  "browser.connection.retry": {
+    "en": "Reconnect now",
+    "text": "지금 다시 연결"
+  },
+  "browser.connection.unavailable_hint": {
+    "en": "This page will keep trying to reconnect. If StandTerm restarted, use the access token from its current launcher.",
+    "text": "이 페이지는 계속 다시 연결을 시도합니다. StandTerm이 다시 시작되었다면 현재 런처의 액세스 토큰을 사용하세요."
+  },
+  "browser.recovery.title": {
+    "en": "Restore StandTerm access",
+    "text": "StandTerm 접근 복원"
+  },
+  "browser.recovery.hint": {
+    "en": "Use a device registered for this hostname and enabled for a still-valid session, or enter the current launcher’s access token. After StandTerm restarts, use the current access token.",
+    "text": "이 호스트 이름에 등록되고 아직 유효한 세션에 대해 활성화된 기기를 사용하거나, 현재 런처의 액세스 토큰을 입력하세요. StandTerm이 다시 시작된 후에는 현재 액세스 토큰을 사용하세요."
+  },
+  "browser.recovery.token_label": {
+    "en": "Access token",
+    "text": "액세스 토큰"
+  },
+  "browser.recovery.submit": {
+    "en": "Use access token",
+    "text": "액세스 토큰 사용"
+  },
+  "browser.recovery.device": {
+    "en": "Verify with device",
+    "text": "기기로 인증"
+  },
+  "browser.recovery.saved": {
+    "en": "Use saved access token",
+    "text": "저장된 액세스 토큰 사용"
+  },
+  "browser.access.required": {
+    "en": "StandTerm access required",
+    "text": "StandTerm 접근 권한이 필요합니다"
+  },
+  "browser.access.instructions": {
+    "en": "Enter the launcher’s access token, or open its full Access URL.",
+    "text": "런처의 액세스 토큰을 입력하거나 전체 Access URL을 여세요."
+  },
+  "browser.connection.reconnecting": {
+    "en": "Reconnecting…",
+    "text": "다시 연결하는 중…"
+  },
+  "browser.recovery.checking": {
+    "en": "Checking access token…",
+    "text": "액세스 토큰 확인 중…"
+  },
+  "browser.recovery.checking_saved": {
+    "en": "Checking saved access token…",
+    "text": "저장된 액세스 토큰 확인 중…"
+  },
+  "browser.recovery.verifying_device": {
+    "en": "Waiting for device verification…",
+    "text": "기기 인증을 기다리는 중…"
+  },
+  "browser.recovery.token_rejected": {
+    "en": "Access token was not accepted.",
+    "text": "액세스 토큰이 승인되지 않았습니다."
+  },
+  "common.or": {
+    "en": "or",
+    "text": "또는"
+  },
+  "browser.auth.url_label": {
+    "en": "Browser authorization URL",
+    "text": "브라우저 허용 URL"
+  },
+  "browser.auth.url_placeholder": {
+    "en": "Paste browser authorization URL",
+    "text": "브라우저 허용 URL 붙여넣기"
+  },
+  "browser.auth.invalid_url": {
+    "en": "Enter a complete browser authorization URL.",
+    "text": "전체 브라우저 허용 URL을 입력하세요."
+  },
+  "browser.auth.invalid_scheme": {
+    "en": "Browser authorization URLs must use HTTP or HTTPS.",
+    "text": "브라우저 허용 URL은 HTTP 또는 HTTPS여야 합니다."
+  },
+  "browser.auth.missing_grant": {
+    "en": "This URL has no one-time browser authorization code.",
+    "text": "이 URL에는 일회용 브라우저 허용 코드가 없습니다."
+  },
+  "browser.auth.authorizing": {
+    "en": "Authorizing this browser…",
+    "text": "이 브라우저를 허용하는 중…"
+  },
+  "browser.auth.authorized": {
+    "en": "Browser authorized. Loading connection options…",
+    "text": "브라우저를 허용했습니다. 연결 옵션을 불러오는 중…"
+  },
+  "browser.auth.preparing": {
+    "en": "Preparing browser authorization…",
+    "text": "브라우저 허용 준비 중…"
+  },
+  "browser.auth.requesting_file": {
+    "en": "Requesting authorization file…",
+    "text": "허용 파일 요청 중…"
+  },
+  "browser.auth.downloaded": {
+    "en": "Downloaded {filename}. Move it to {directory} on the StandTerm host. This page checks for it automatically.",
+    "text": "{filename}을(를) 다운로드했습니다. StandTerm 호스트의 {directory}(으)로 옮기세요. 이 페이지가 자동으로 확인합니다."
+  },
+  "browser.auth.no_response": {
+    "en": "No authorization response. Refresh this page, then download the file again.",
+    "text": "허용 응답이 없습니다. 이 페이지를 새로 고친 다음 파일을 다시 다운로드하세요."
+  },
+  "browser.auth.file_not_accepted": {
+    "en": "Authorization is still required. Check the file location, then download a fresh file to retry.",
+    "text": "아직 허용이 필요합니다. 파일 위치를 확인한 다음 새 파일을 다운로드해 다시 시도하세요."
+  },
+  "browser.auth.disconnected": {
+    "en": "Wait for the StandTerm connection, then try again.",
+    "text": "StandTerm이 연결될 때까지 기다린 후 다시 시도하세요."
+  },
+  "browser.auth.help_title": {
+    "en": "Manual browser authorization",
+    "text": "수동 브라우저 허용"
+  },
+  "browser.auth.help_button": {
+    "en": "How to use the authorization file",
+    "text": "허용 파일 사용 방법"
+  },
+  "browser.auth.help_download": {
+    "en": "Download the authorization file for this browser.",
+    "text": "이 브라우저용 허용 파일을 다운로드합니다."
+  },
+  "browser.auth.help_move": {
+    "en": "Move the file to this directory on the StandTerm host:",
+    "text": "파일을 StandTerm 호스트의 다음 디렉터리로 옮기세요:"
+  },
+  "browser.auth.help_wait": {
+    "en": "Keep this page open. StandTerm checks for the file automatically and enables connection options when it is accepted.",
+    "text": "이 페이지를 열어 두세요. StandTerm이 파일을 자동으로 확인하며, 승인되면 연결 옵션을 사용할 수 있습니다."
+  },
+  "browser.auth.ca_title": {
+    "en": "HTTPS certificate warning?",
+    "text": "HTTPS 인증서 경고가 표시되나요?"
+  },
+  "browser.auth.ca_download": {
+    "en": "Download StandTerm CA",
+    "text": "StandTerm CA 다운로드"
+  },
+  "browser.auth.ca_import": {
+    "en": "Import it into the browser host’s trusted root certificates.",
+    "text": "브라우저가 있는 호스트의 신뢰할 수 있는 루트 인증서로 가져오세요."
+  },
+  "browser.connection.connected": {
+    "en": "Connected",
+    "text": "연결됨"
+  },
+  "browser.connection.required": {
+    "en": "Access token required",
+    "text": "액세스 토큰 필요"
+  },
+  "browser.connection.retrying": {
+    "en": "Cannot reach StandTerm (reconnecting)",
+    "text": "StandTerm에 연결할 수 없음(다시 연결하는 중)"
+  },
+  "browser.connection.connecting": {
+    "en": "Connecting…",
+    "text": "연결 중…"
+  },
+  "browser.recovery.current_token": {
+    "en": "Enter the access token from the current StandTerm launcher.",
+    "text": "현재 StandTerm 런처의 액세스 토큰을 입력하세요."
+  },
+  "browser.recovery.expired": {
+    "en": "Session expired. Use the current launcher’s access token.",
+    "text": "세션이 만료되었습니다. 현재 런처의 액세스 토큰을 사용하세요."
+  },
+  "browser.recovery.failed": {
+    "en": "Device recovery failed.",
+    "text": "기기 복원에 실패했습니다."
+  },
+  "browser.recovery.cancelled_or_failed": {
+    "en": "Device verification was cancelled or failed.",
+    "text": "기기 인증이 취소되었거나 실패했습니다."
+  },
+  "browser.recovery.device_cancelled": {
+    "en": "Device verification was cancelled or no matching passkey is available.",
+    "text": "기기 인증이 취소되었거나 일치하는 패스키가 없습니다."
+  },
+  "browser.recovery.not_configured": {
+    "en": "No device recovery is registered for this hostname. Use the current launcher’s access token.",
+    "text": "이 호스트 이름에 등록된 기기 복원이 없습니다. 현재 런처의 액세스 토큰을 사용하세요."
+  },
+  "browser.recovery.no_live_session": {
+    "en": "No valid session is enabled for this device. Use the current launcher’s access token.",
+    "text": "이 기기에 활성화된 유효한 세션이 없습니다. 현재 런처의 액세스 토큰을 사용하세요."
+  },
+  "browser.access.ca_hint": {
+    "en": "For Windows browsers connecting to a WSL IP over HTTPS, the browser may also require trusting the StandTerm local CA.",
+    "text": "Windows 브라우저에서 HTTPS로 WSL IP에 연결할 때는 StandTerm 로컬 CA도 신뢰해야 할 수 있습니다."
+  },
+  "browser.access.load_failed": {
+    "en": "Unable to load StandTerm.",
+    "text": "StandTerm을 불러올 수 없습니다."
+  },
+  "browser.access.unlock_failed": {
+    "en": "Cannot restore access. Check the connection and try again.",
+    "text": "접근을 복원할 수 없습니다. 연결을 확인하고 다시 시도하세요."
+  },
+  "agent.approval.input": {
+    "en": "Approve input",
+    "text": "입력 승인"
+  },
+  "agent.approval.copy": {
+    "en": "Approve copy",
+    "text": "복사 승인"
+  },
+  "agent.approval.reject": {
+    "en": "Reject",
+    "text": "거부"
+  },
+  "agent.approval.pause": {
+    "en": "Pause Agent",
+    "text": "Agent 일시 중지"
+  },
+  "agent.approval.needed": {
+    "en": "Approval needed",
+    "text": "승인 필요"
+  },
+  "agent.approval.review": {
+    "en": "Review approval",
+    "text": "승인 내용 검토"
+  },
+  "agent.approval.newline": {
+    "en": "Ends with newline",
+    "text": "줄바꿈으로 끝남"
+  },
+  "agent.approval.control": {
+    "en": "Contains control characters",
+    "text": "제어 문자 포함"
+  },
+  "agent.copy.source": {
+    "en": "From",
+    "text": "원본"
+  },
+  "agent.copy.destination": {
+    "en": "To",
+    "text": "대상"
+  },
+  "agent.copy.size": {
+    "en": "Size",
+    "text": "크기"
+  },
+  "agent.copy.replace_missing": {
+    "en": "Replace requested; no destination file existed when checked.",
+    "text": "바꾸기가 요청되었지만 확인 시점에 대상 파일이 없었습니다."
+  },
+  "agent.transfer.stopping": {
+    "en": "Stopping…",
+    "text": "중지 중…"
+  },
+  "agent.transfer.stopped": {
+    "en": "Stopped",
+    "text": "중지됨"
+  },
+  "agent.transfer.dismiss": {
+    "en": "Dismiss",
+    "text": "숨기기"
+  },
+  "agent.copy.result_unknown": {
+    "en": "Copy result unknown. The destination may have changed; check it before retrying.",
+    "text": "복사 결과를 알 수 없습니다. 대상이 변경되었을 수 있으니 확인한 후 다시 시도하세요."
+  },
+  "common.yes": {
+    "en": "Yes",
+    "text": "예"
+  },
+  "common.no": {
+    "en": "No",
+    "text": "아니요"
+  },
+  "agent.transfer.starting": {
+    "en": "Starting",
+    "text": "시작 중"
+  },
+  "agent.transfer.finishing": {
+    "en": "Finishing",
+    "text": "마무리 중"
+  },
+  "agent.transfer.completed": {
+    "en": "Completed",
+    "text": "완료됨"
+  },
+  "agent.transfer.failed": {
+    "en": "Failed",
+    "text": "실패"
+  },
+  "agent.transfer.amount": {
+    "en": "{copied} of {total}",
+    "text": "{copied} / {total}"
+  },
+  "agent.transfer.stop_hint": {
+    "en": "Stop transfer",
+    "text": "전송 중지"
+  },
+  "agent.transfer.dismiss_file": {
+    "en": "Dismiss {filename}",
+    "text": "{filename} 숨기기"
+  },
+  "agent.copy.destination_exists": {
+    "en": "Destination exists. Approval reports the conflict; no file is copied.",
+    "text": "대상에 파일이 있습니다. 승인해도 충돌만 보고되고 파일은 복사되지 않습니다."
+  },
+  "agent.copy.after_approval": {
+    "en": "After approval",
+    "text": "승인 후"
+  },
+  "agent.approval.target": {
+    "en": "Target",
+    "text": "대상"
+  },
+  "agent.approval.bytes": {
+    "en": "Bytes",
+    "text": "바이트"
+  },
+  "agent.approval.lines": {
+    "en": "Lines",
+    "text": "줄 수"
+  },
+  "agent.approval.status": {
+    "en": "Status",
+    "text": "상태"
+  },
+  "agent.transfer.queue": {
+    "en": "Transfer Queue",
+    "text": "전송 대기열"
+  },
+  "agent.transfer.clear_finished": {
+    "en": "Dismiss finished",
+    "text": "끝난 항목 숨기기"
+  },
+  "agent.transfer.close_queue": {
+    "en": "Close Transfer Queue",
+    "text": "전송 대기열 닫기"
+  },
+  "agent.approval.details": {
+    "en": "Agent action details",
+    "text": "Agent 작업 세부 정보"
+  },
+  "connection.local_shell": {
+    "en": "Local Shell",
+    "text": "로컬 셸"
+  },
+  "connection.local_shell_hint": {
+    "en": "Runs on the StandTerm host.",
+    "text": "StandTerm 호스트에서 실행됩니다."
+  },
+  "connection.direct": {
+    "en": "Direct connect",
+    "text": "직접 연결"
+  },
+  "connection.routes": {
+    "en": "Saved routes",
+    "text": "저장된 경로"
+  },
+  "connection.host": {
+    "en": "Host",
+    "text": "호스트"
+  },
+  "connection.port": {
+    "en": "Port",
+    "text": "포트"
+  },
+  "connection.username": {
+    "en": "Username",
+    "text": "사용자 이름"
+  },
+  "connection.password": {
+    "en": "Password (optional)",
+    "text": "비밀번호(선택 사항)"
+  },
+  "connection.history_profiles": {
+    "en": "History & Profiles",
+    "text": "기록 및 프로필"
+  },
+  "connection.host_identity": {
+    "en": "Host identity",
+    "text": "호스트 ID"
+  },
+  "connection.host_alias": {
+    "en": "Host key alias (optional)",
+    "text": "호스트 키 별칭(선택 사항)"
+  },
+  "connection.saved_route": {
+    "en": "Saved route",
+    "text": "저장된 경로"
+  },
+  "connection.edit_route": {
+    "en": "Edit route...",
+    "text": "경로 편집…"
+  },
+  "connection.save_history": {
+    "en": "Save history",
+    "text": "기록 저장"
+  },
+  "connection.save_profile": {
+    "en": "Save connection profile",
+    "text": "연결 프로필 저장"
+  },
+  "connection.shell": {
+    "en": "Shell",
+    "text": "셸"
+  },
+  "connection.uart_port": {
+    "en": "UART port",
+    "text": "UART 포트"
+  },
+  "connection.baud": {
+    "en": "Baud rate",
+    "text": "보드레이트"
+  },
+  "connection.uart_example": {
+    "en": "COM3 or /dev/ttyUSB0",
+    "text": "COM3 또는 /dev/ttyUSB0"
+  },
+  "connection.connect_route": {
+    "en": "Connect via {name}",
+    "text": "{name}(으)로 연결"
+  },
+  "connection.select_route": {
+    "en": "Select a route to connect",
+    "text": "연결할 경로 선택"
+  },
+  "connection.connect_direct": {
+    "en": "Connect directly",
+    "text": "직접 연결"
+  },
+  "connection.connect_local": {
+    "en": "Connect to Local Shell",
+    "text": "로컬 셸에 연결"
+  },
+  "connection.connect_uart": {
+    "en": "Connect to UART",
+    "text": "UART에 연결"
+  },
+  "connection.connect_terminal": {
+    "en": "Connect to Terminal",
+    "text": "터미널에 연결"
+  },
+  "connection.choose_route": {
+    "en": "Choose a saved route...",
+    "text": "저장된 경로 선택…"
+  },
+  "connection.no_routes": {
+    "en": "No saved routes",
+    "text": "저장된 경로 없음"
+  },
+  "connection.invalid_route": {
+    "en": "Invalid route",
+    "text": "잘못된 경로"
+  },
+  "connection.jump": {
+    "en": "{count} jump",
+    "text": "점프 {count}개"
+  },
+  "connection.jumps": {
+    "en": "{count} jumps",
+    "text": "점프 {count}개"
+  },
+  "connection.direct_route": {
+    "en": "Direct",
+    "text": "직접"
+  },
+  "connection.none_selected": {
+    "en": "None selected",
+    "text": "선택 안 됨"
+  },
+  "connection.repair_route": {
+    "en": "Invalid route — edit before connecting.",
+    "text": "잘못된 경로입니다. 연결하기 전에 편집하세요."
+  },
+  "connection.route_hint": {
+    "en": "Select a saved route, or use Edit route to create one.",
+    "text": "저장된 경로를 선택하거나 ‘경로 편집’으로 새로 만드세요."
+  },
+  "connection.will_save": {
+    "en": "Will save on Connect.",
+    "text": "연결할 때 저장됩니다."
+  },
+  "connection.temporary_route": {
+    "en": "Temporary route — not saved.",
+    "text": "임시 경로입니다(저장 안 됨)."
+  },
+  "connection.cancelled": {
+    "en": "Connection cancelled.",
+    "text": "연결이 취소되었습니다."
+  },
+  "connection.profile_modified": {
+    "en": "Based on: {name} (modified)",
+    "text": "기준 프로필: {name}(수정됨)"
+  },
+  "connection.profile": {
+    "en": "Profile: {name}",
+    "text": "프로필: {name}"
+  },
+  "connection.direct_profiles": {
+    "en": "Direct Profiles",
+    "text": "직접 연결 프로필"
+  },
+  "connection.direct_history": {
+    "en": "Direct History",
+    "text": "직접 연결 기록"
+  },
+  "connection.empty_history": {
+    "en": "No saved profiles or successful SSH connections yet.",
+    "text": "저장된 프로필이나 성공한 SSH 연결이 아직 없습니다."
+  },
+  "connection.history_updated": {
+    "en": "SSH history updated.",
+    "text": "SSH 기록을 업데이트했습니다."
+  },
+  "connection.history_failed": {
+    "en": "SSH history could not be saved.",
+    "text": "SSH 기록을 저장하지 못했습니다."
+  },
+  "connection.manual_port": {
+    "en": "Manual port…",
+    "text": "포트 직접 입력…"
+  },
+  "connection.connecting": {
+    "en": "Connecting...",
+    "text": "연결 중…"
+  },
+  "connection.disconnected": {
+    "en": "Disconnected",
+    "text": "연결 끊김"
+  },
+  "connection.last_connection": {
+    "en": "Last connection in this tab",
+    "text": "이 탭의 마지막 연결"
+  },
+  "connection.reconnect": {
+    "en": "Reconnect",
+    "text": "다시 연결"
+  },
+  "connection.edit_details": {
+    "en": "Edit details",
+    "text": "연결 정보 편집"
+  },
+  "connection.enter_password": {
+    "en": "Enter the password, then connect.",
+    "text": "비밀번호를 입력한 다음 연결하세요."
+  },
+  "connection.ssh_lost": {
+    "en": "The SSH connection closed without an exit status. The network or server may have dropped it.",
+    "text": "SSH 연결이 종료 상태 없이 닫혔습니다. 네트워크나 서버에서 연결을 끊었을 수 있습니다."
+  },
+  "connection.setup_key": {
+    "en": "Setting up key...",
+    "text": "키 설정 중…"
+  },
+  "connection.route_ready": {
+    "en": "Route ready. Connect to log in at each site.",
+    "text": "경로가 준비되었습니다. 연결하면 각 호스트에 차례로 로그인합니다."
+  },
+  "connection.failed": {
+    "en": "Connection failed.",
+    "text": "연결하지 못했습니다."
+  },
+  "connection.verify_authenticate": {
+    "en": "Verifying host and authenticating",
+    "text": "호스트 확인 및 인증 중"
+  },
+  "connection.progress": {
+    "en": "SSH {hop}/{total}: {host}:{port} — {phase}",
+    "text": "SSH {hop}/{total}: {host}:{port} — {phase}"
+  },
+  "connection.role_direct": {
+    "en": "Direct",
+    "text": "직접"
+  },
+  "ssh.login.progress": {
+    "en": "SSH connection progress",
+    "text": "SSH 연결 진행 상황"
+  },
+  "ssh.login.waiting": {
+    "en": "Waiting",
+    "text": "대기 중"
+  },
+  "ssh.login.connecting": {
+    "en": "Connecting",
+    "text": "연결 중"
+  },
+  "ssh.login.forwarding": {
+    "en": "Opening next hop",
+    "text": "다음 홉 여는 중"
+  },
+  "ssh.login.verifying": {
+    "en": "Verifying host",
+    "text": "호스트 확인 중"
+  },
+  "ssh.login.local_keys": {
+    "en": "Trying local keys",
+    "text": "로컬 키 시도 중"
+  },
+  "ssh.login.host_key": {
+    "en": "Confirm host key",
+    "text": "호스트 키 확인"
+  },
+  "ssh.login.password_required": {
+    "en": "Requires password",
+    "text": "비밀번호 필요"
+  },
+  "ssh.login.authenticating": {
+    "en": "Authenticating",
+    "text": "인증 중"
+  },
+  "ssh.login.authenticated": {
+    "en": "Authenticated",
+    "text": "인증됨"
+  },
+  "ssh.login.opening_terminal": {
+    "en": "Opening terminal",
+    "text": "터미널 여는 중"
+  },
+  "ssh.login.complete": {
+    "en": "Complete",
+    "text": "완료"
+  },
+  "ssh.login.failed": {
+    "en": "Failed",
+    "text": "실패"
+  },
+  "ssh.login.target": {
+    "en": "Target",
+    "text": "대상 호스트"
+  },
+  "ssh.login.node": {
+    "en": "Node {number}",
+    "text": "노드 {number}"
+  },
+  "ssh.login.cancel": {
+    "en": "Cancel connection",
+    "text": "연결 취소"
+  },
+  "ssh.login.back": {
+    "en": "Back to connection settings",
+    "text": "연결 설정으로 돌아가기"
+  },
+  "ssh.login.password": {
+    "en": "Password",
+    "text": "비밀번호"
+  },
+  "ssh.login.password_for_node": {
+    "en": "{role} password",
+    "text": "{role} 비밀번호"
+  },
+  "ssh.login.submit": {
+    "en": "Log in",
+    "text": "로그인"
+  },
+  "ssh.login.remember_host_key": {
+    "en": "Remember this host key?",
+    "text": "이 호스트 키를 기억할까요?"
+  },
+  "ssh.login.trust": {
+    "en": "Trust and continue",
+    "text": "신뢰하고 계속"
+  },
+  "ssh.key.use_for_node": {
+    "en": "{role} Use key",
+    "text": "{role} 키 사용"
+  },
+  "ssh.key.use": {
+    "en": "Use key",
+    "text": "키 사용"
+  },
+  "ssh.key.public_for_node": {
+    "en": "{role} Public key",
+    "text": "{role} 공개 키"
+  },
+  "ssh.key.no_key": {
+    "en": "No key for this endpoint",
+    "text": "이 엔드포인트의 키 없음"
+  },
+  "ssh.key.copy_public": {
+    "en": "Copy public key",
+    "text": "공개 키 복사"
+  },
+  "ssh.key.browser_for_node": {
+    "en": "{role} Browser key",
+    "text": "{role} 브라우저 키"
+  },
+  "ssh.key.choose_saved": {
+    "en": "Choose a saved key...",
+    "text": "저장된 키 선택…"
+  },
+  "ssh.key.saved_unavailable": {
+    "en": "Saved key unavailable for this endpoint",
+    "text": "저장된 키를 이 엔드포인트에 사용할 수 없음"
+  },
+  "ssh.key.creating": {
+    "en": "Creating key…",
+    "text": "키 만드는 중…"
+  },
+  "ssh.key.requires_authorization": {
+    "en": "Key authentication requires localhost or an authorized HTTPS connection.",
+    "text": "키 인증에는 localhost 또는 허용된 HTTPS 연결이 필요합니다."
+  },
+  "ssh.key.temporary": {
+    "en": "Temporary key. Save the connection profile or route to keep it.",
+    "text": "임시 키입니다. 유지하려면 연결 프로필이나 경로를 저장하세요."
+  },
+  "ssh.key.saved": {
+    "en": "Saved key. Copy it to the remote account’s authorized_keys if needed.",
+    "text": "저장된 키입니다. 필요하면 원격 계정의 authorized_keys에 복사하세요."
+  },
+  "ssh.key.selection_unavailable": {
+    "en": "The selected key is unavailable. Choose a saved key or turn Use key off and on to create one.",
+    "text": "선택한 키를 사용할 수 없습니다. 저장된 키를 선택하거나 ‘키 사용’을 껐다 켜서 새로 만드세요."
+  },
+  "ssh.key.choose_hint": {
+    "en": "Choose which saved key to use.",
+    "text": "사용할 저장된 키를 선택하세요."
+  },
+  "ssh.key.create_hint": {
+    "en": "Select Use key to create a key for this endpoint.",
+    "text": "이 엔드포인트용 키를 만들려면 ‘키 사용’을 선택하세요."
+  },
+  "ssh.key.creation_failed": {
+    "en": "Browser key creation failed.",
+    "text": "브라우저 키를 만들지 못했습니다."
+  },
+  "ssh.host_identity.check": {
+    "en": "Check saved fingerprint",
+    "text": "저장된 지문 확인"
+  },
+  "ssh.host_identity.forget": {
+    "en": "Forget saved fingerprint…",
+    "text": "저장된 지문 지우기…"
+  },
+  "ssh.host_identity.hint": {
+    "en": "Check the saved fingerprint for this host identity.",
+    "text": "이 호스트 ID의 저장된 지문을 확인합니다."
+  },
+  "ssh.host_identity.no_fingerprint": {
+    "en": "No saved fingerprint.",
+    "text": "저장된 지문이 없습니다."
+  },
+  "ssh.host_identity.verify_on_connect": {
+    "en": "The server will be verified when connecting.",
+    "text": "연결할 때 서버를 확인합니다."
+  },
+  "ssh.host_identity.checking": {
+    "en": "Checking host identity…",
+    "text": "호스트 ID 확인 중…"
+  },
+  "ssh.host_identity.stale": {
+    "en": "SSH host identity reply is stale. Check again.",
+    "text": "SSH 호스트 ID 응답이 오래되었습니다. 다시 확인하세요."
+  },
+  "ssh.host_identity.unavailable": {
+    "en": "SSH host identity is unavailable.",
+    "text": "SSH 호스트 ID를 사용할 수 없습니다."
+  },
+  "ssh.host_identity.forget_now": {
+    "en": "Forget now",
+    "text": "지금 지우기"
+  },
+  "ssh.host_identity.keep": {
+    "en": "Keep fingerprint",
+    "text": "지문 유지"
+  },
+  "connection.trust_key": {
+    "en": "Trust key",
+    "text": "키 신뢰"
+  },
+  "connection.forget_key": {
+    "en": "Forget key",
+    "text": "키 지우기"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "text": "취소"
+  },
+  "ssh.profiles.title": {
+    "en": "SSH profiles",
+    "text": "SSH 프로필"
+  },
+  "ssh.profiles.stored": {
+    "en": "Profiles are stored only in this browser.",
+    "text": "프로필은 이 브라우저에만 저장됩니다."
+  },
+  "ssh.profiles.move_up": {
+    "en": "Move Up",
+    "text": "위로 이동"
+  },
+  "ssh.profiles.move_down": {
+    "en": "Move Down",
+    "text": "아래로 이동"
+  },
+  "ssh.profiles.move_up_label": {
+    "en": "Move profile up",
+    "text": "프로필 위로 이동"
+  },
+  "ssh.profiles.move_down_label": {
+    "en": "Move profile down",
+    "text": "프로필 아래로 이동"
+  },
+  "ssh.profiles.name": {
+    "en": "Profile name",
+    "text": "프로필 이름"
+  },
+  "ssh.profiles.edit": {
+    "en": "Edit connection…",
+    "text": "연결 편집…"
+  },
+  "ssh.profiles.create": {
+    "en": "New profile",
+    "text": "새 프로필"
+  },
+  "ssh.profiles.delete": {
+    "en": "Delete",
+    "text": "삭제"
+  },
+  "ssh.profiles.history": {
+    "en": "History",
+    "text": "기록"
+  },
+  "ssh.profiles.clear_history": {
+    "en": "Clear History",
+    "text": "기록 지우기"
+  },
+  "ssh.profiles.from_tab": {
+    "en": "New direct profile from the current SSH tab. Select a saved profile to edit it.",
+    "text": "현재 SSH 탭으로 새 직접 연결 프로필을 만듭니다. 저장된 프로필을 선택하면 편집할 수 있습니다."
+  },
+  "ssh.profiles.from_form": {
+    "en": "New profile from the connection form. Select a saved profile to edit it.",
+    "text": "연결 양식으로 새 프로필을 만듭니다. 저장된 프로필을 선택하면 편집할 수 있습니다."
+  },
+  "ssh.profiles.changed_elsewhere": {
+    "en": "SSH settings changed in another window. Reload before editing.",
+    "text": "SSH 설정이 다른 창에서 변경되었습니다. 다시 불러온 후 편집하세요."
+  },
+  "ssh.profiles.removed_edit": {
+    "en": "This SSH entry was removed. Reload before editing.",
+    "text": "이 SSH 항목이 제거되었습니다. 다시 불러온 후 편집하세요."
+  },
+  "ssh.profiles.wait": {
+    "en": "Wait for the SSH settings to finish loading or saving.",
+    "text": "SSH 설정을 불러오거나 저장하는 작업이 끝날 때까지 기다리세요."
+  },
+  "ssh.profiles.empty": {
+    "en": "No saved SSH profiles.",
+    "text": "저장된 SSH 프로필이 없습니다."
+  },
+  "ssh.profiles.select_or_create": {
+    "en": "Select a saved profile, or create a new one.",
+    "text": "저장된 프로필을 선택하거나 새로 만드세요."
+  },
+  "ssh.profiles.add_jump": {
+    "en": "Add jump node…",
+    "text": "점프 노드 추가…"
+  },
+  "ssh.profiles.save": {
+    "en": "Save",
+    "text": "저장"
+  },
+  "ssh.profiles.save_help": {
+    "en": "Save stores the name, connection settings, selected key and AI agent settings. Changes apply to the next connection.",
+    "text": "‘저장’하면 이름, 연결 설정, 선택한 키, AI Agent 설정이 저장됩니다. 변경 사항은 다음 연결부터 적용됩니다."
+  },
+  "ssh.profiles.rename_help": {
+    "en": "Save stores the name and AI agent settings. Edit connection opens all route nodes and their key settings.",
+    "text": "‘저장’하면 이름과 AI Agent 설정이 저장됩니다. ‘연결 편집’에서는 경로의 모든 노드와 키 설정을 편집합니다."
+  },
+  "ssh.profiles.storage_unavailable": {
+    "en": "SSH profile storage is unavailable.",
+    "text": "SSH 프로필 저장소를 사용할 수 없습니다."
+  },
+  "ssh.profiles.choose_key": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "이 노드의 브라우저 키를 선택하거나 만드세요."
+  },
+  "ssh.profiles.removed_save": {
+    "en": "This SSH entry was removed. Reload before saving.",
+    "text": "이 SSH 항목이 제거되었습니다. 다시 불러온 후 저장하세요."
+  },
+  "ssh.profiles.confirm_clear": {
+    "en": "Clear all SSH connection history?",
+    "text": "모든 SSH 연결 기록을 지울까요?"
+  },
+  "ssh.profiles.history_cleared": {
+    "en": "SSH history cleared.",
+    "text": "SSH 기록을 지웠습니다."
+  },
+  "ssh.profiles.order_updated": {
+    "en": "Profile order updated.",
+    "text": "프로필 순서를 업데이트했습니다."
+  },
+  "ssh.profiles.connection_changed": {
+    "en": "The connection changed. Cancel and reopen the route editor.",
+    "text": "연결이 변경되었습니다. 취소하고 경로 편집기를 다시 여세요."
+  },
+  "ssh.profiles.new_hint": {
+    "en": "New direct profile. Save creates a new entry.",
+    "text": "새 직접 연결 프로필입니다. ‘저장’하면 새 항목이 만들어집니다."
+  },
+  "ssh.profiles.edit_failed": {
+    "en": "Profile could not be edited.",
+    "text": "프로필을 편집하지 못했습니다."
+  },
+  "ssh.profiles.save_failed": {
+    "en": "Profile could not be saved.",
+    "text": "프로필을 저장하지 못했습니다."
+  },
+  "ssh.profiles.delete_failed": {
+    "en": "Profile could not be deleted.",
+    "text": "프로필을 삭제하지 못했습니다."
+  },
+  "ssh.profiles.move_failed": {
+    "en": "Profile could not be moved.",
+    "text": "프로필을 이동하지 못했습니다."
+  },
+  "ssh.profiles.clear_failed": {
+    "en": "SSH history could not be cleared.",
+    "text": "SSH 기록을 지우지 못했습니다."
+  },
+  "ssh.profiles.selected": {
+    "en": "Selected {name}.",
+    "text": "{name}을(를) 선택했습니다."
+  },
+  "ssh.profiles.saved_next": {
+    "en": "Saved {name}. Changes apply to the next connection.",
+    "text": "{name}을(를) 저장했습니다. 변경 사항은 다음 연결부터 적용됩니다."
+  },
+  "ssh.profiles.new_direct": {
+    "en": "New direct profile: {username}@{host}:{port}",
+    "text": "새 직접 연결 프로필: {username}@{host}:{port}"
+  },
+  "ssh.profiles.history_count": {
+    "en": "{count} / {limit} recent successful connections",
+    "text": "최근 성공한 연결: {count} / {limit}개"
+  },
+  "ssh.profiles.name_max": {
+    "en": "Profile name must be {limit} characters or fewer.",
+    "text": "프로필 이름은 {limit}자 이하여야 합니다."
+  },
+  "ssh.profiles.name_length": {
+    "en": "Profile name must be 1–{limit} characters.",
+    "text": "프로필 이름은 1~{limit}자여야 합니다."
+  },
+  "ssh.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "{name}을(를) 저장했습니다."
+  },
+  "ssh.profiles.confirm_delete_key": {
+    "en": "Delete SSH profile {name} and its non-recoverable browser private key?",
+    "text": "SSH 프로필 {name}과(와) 복구할 수 없는 브라우저 개인 키를 삭제할까요?"
+  },
+  "ssh.profiles.confirm_delete": {
+    "en": "Delete SSH profile {name}?",
+    "text": "SSH 프로필 {name}을(를) 삭제할까요?"
+  },
+  "ssh.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "{name}을(를) 삭제했습니다."
+  },
+  "ssh.profiles.key_dependents": {
+    "en": "Browser key is used by: {entries}. Change those routes before removing or rebinding the key.",
+    "text": "이 브라우저 키를 사용하는 항목: {entries}. 키를 제거하거나 다시 연결하기 전에 해당 경로를 변경하세요."
+  },
+  "ssh.profiles.route_repair": {
+    "en": "Route needs repair",
+    "text": "경로 복구 필요"
+  },
+  "ssh.editor.field_for_node": {
+    "en": "{role} {label}",
+    "text": "{role} {label}"
+  },
+  "ssh.editor.save_route": {
+    "en": "Save route",
+    "text": "경로 저장"
+  },
+  "ssh.editor.done": {
+    "en": "Done",
+    "text": "완료"
+  },
+  "ssh.editor.title": {
+    "en": "SSH route",
+    "text": "SSH 경로"
+  },
+  "ssh.editor.entry_name": {
+    "en": "Entry name",
+    "text": "항목 이름"
+  },
+  "ssh.editor.scope": {
+    "en": "Edit scope",
+    "text": "편집 범위"
+  },
+  "ssh.editor.scope_entry": {
+    "en": "Only this Entry",
+    "text": "이 항목만"
+  },
+  "ssh.editor.scope_all": {
+    "en": "Apply node edits to all references",
+    "text": "노드 편집을 모든 참조에 적용"
+  },
+  "ssh.editor.save_failed": {
+    "en": "SSH route could not be saved.",
+    "text": "SSH 경로를 저장하지 못했습니다."
+  },
+  "ssh.editor.core_host": {
+    "en": "Core host",
+    "text": "Core 호스트"
+  },
+  "ssh.editor.review_before_reorder": {
+    "en": "Select {action} to review the invalid link before changing card order.",
+    "text": "카드 순서를 바꾸기 전에 ‘{action}’을(를) 선택해 잘못된 링크를 검토하세요."
+  },
+  "ssh.editor.cycle_rejected": {
+    "en": "{path} → {host}: cycle rejected. Choose an explicit target or cancel.",
+    "text": "{path} → {host}: 순환 경로는 사용할 수 없습니다. 대상을 직접 선택하거나 취소하세요."
+  },
+  "ssh.editor.remove_loop": {
+    "en": "Remove loop",
+    "text": "순환 제거"
+  },
+  "ssh.editor.stop_before_back_edge": {
+    "en": "Stop before back edge",
+    "text": "되돌아가기 전에 중지"
+  },
+  "ssh.editor.repair_candidate": {
+    "en": "{rule}: {path}; target {target}",
+    "text": "{rule}: {path}, 대상 {target}"
+  },
+  "ssh.editor.repair_selected": {
+    "en": "Repair selected. Review the target, then select {action}.",
+    "text": "복구 방법을 선택했습니다. 대상을 확인한 다음 ‘{action}’을(를) 선택하세요."
+  },
+  "ssh.editor.add_jump": {
+    "en": "Add jump node",
+    "text": "점프 노드 추가"
+  },
+  "ssh.editor.jump": {
+    "en": "Jump {number}",
+    "text": "점프 {number}"
+  },
+  "ssh.editor.reorder_node": {
+    "en": "Reorder {role}",
+    "text": "{role} 순서 변경"
+  },
+  "ssh.editor.reorder_hint": {
+    "en": "Drag to reorder, or use the arrow keys",
+    "text": "끌거나 화살표 키를 사용해 순서 변경"
+  },
+  "ssh.editor.edit_node": {
+    "en": "Edit {role}",
+    "text": "{role} 편집"
+  },
+  "ssh.editor.move_up": {
+    "en": "Move up",
+    "text": "위로 이동"
+  },
+  "ssh.editor.move_down": {
+    "en": "Move down",
+    "text": "아래로 이동"
+  },
+  "ssh.editor.remove": {
+    "en": "Remove",
+    "text": "제거"
+  },
+  "ssh.editor.remove_node": {
+    "en": "Remove {role}",
+    "text": "{role} 제거"
+  },
+  "ssh.editor.advanced_node": {
+    "en": "Advanced node settings",
+    "text": "고급 노드 설정"
+  },
+  "ssh.editor.references": {
+    "en": "Referenced by: {entries}",
+    "text": "참조하는 항목: {entries}"
+  },
+  "ssh.editor.this_entry": {
+    "en": "This Entry",
+    "text": "이 항목"
+  },
+  "ssh.editor.next_route_for_node": {
+    "en": "{role} Next route",
+    "text": "{role} 다음 경로"
+  },
+  "ssh.editor.choose_next_route": {
+    "en": "Choose the next route...",
+    "text": "다음 경로 선택…"
+  },
+  "ssh.editor.append_hint": {
+    "en": "Replaces this node's following route. Copied nodes keep their key references.",
+    "text": "이 노드 이후의 경로를 바꿉니다. 복사한 노드는 키 참조를 유지합니다."
+  },
+  "ssh.editor.copy_route": {
+    "en": "Copy route after this node",
+    "text": "이 노드 뒤에 경로 복사"
+  },
+  "ssh.editor.reference_route": {
+    "en": "Reference route after this node",
+    "text": "이 노드 뒤에 경로 참조"
+  },
+  "ssh.editor.choose_route_to_append": {
+    "en": "Choose a route to append.",
+    "text": "추가할 경로를 선택하세요."
+  },
+  "ssh.editor.repair_before_copy": {
+    "en": "Repair the selected route before copying it.",
+    "text": "복사하기 전에 선택한 경로를 복구하세요."
+  },
+  "ssh.editor.route_appended": {
+    "en": "Route appended. Review the final target, then select {action} to check the links.",
+    "text": "경로를 추가했습니다. 최종 대상을 확인한 다음 ‘{action}’을(를) 선택해 링크를 확인하세요."
+  },
+  "ssh.editor.enter_host": {
+    "en": "Enter host",
+    "text": "호스트 입력"
+  },
+  "ssh.editor.password": {
+    "en": "Password",
+    "text": "비밀번호"
+  },
+  "ssh.editor.key": {
+    "en": "Key",
+    "text": "키"
+  },
+  "ssh.editor.key_unavailable": {
+    "en": "Key unavailable",
+    "text": "키를 사용할 수 없음"
+  },
+  "ssh.editor.alias": {
+    "en": "Alias: {alias}",
+    "text": "별칭: {alias}"
+  },
+  "ssh.editor.save_on_connect": {
+    "en": "Save route on Connect",
+    "text": "연결할 때 경로 저장"
+  },
+  "ssh.editor.key_required": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "이 노드의 브라우저 키를 선택하거나 만드세요."
+  },
+  "ssh.editor.saving": {
+    "en": "Saving route…",
+    "text": "경로 저장 중…"
+  },
+  "ssh.editor.entry_name_optional": {
+    "en": "Entry name (optional)",
+    "text": "항목 이름(선택 사항)"
+  },
+  "ssh.editor.advanced_sharing": {
+    "en": "Advanced sharing",
+    "text": "고급 공유"
+  },
+  "ssh.editor.scope_notice": {
+    "en": "Node edits also affect: {entries}. Reordering and removing cards only change this Entry.",
+    "text": "노드 편집은 다음 항목에도 영향을 줍니다: {entries}. 카드 순서 변경과 제거는 이 항목에만 적용됩니다."
+  },
+  "ssh.editor.order_help": {
+    "en": "Connect from Core through the cards, top to bottom. The last card is the Target. Drag the handle or use ↑ / ↓. Up to {max} jumps.",
+    "text": "Core에서 카드 순서대로 위에서 아래로 연결합니다. 마지막 카드가 대상입니다. 핸들을 끌거나 ↑ / ↓를 사용하세요. 점프는 최대 {max}개입니다."
+  },
+  "ssh.editor.manage_help": {
+    "en": "Save route stores all nodes and selected keys. Changes apply to the next connection.",
+    "text": "‘경로 저장’하면 모든 노드와 선택한 키가 저장됩니다. 변경 사항은 다음 연결부터 적용됩니다."
+  },
+  "ssh.editor.prepare_help": {
+    "en": "Done updates the connection draft without saving. Connect saves only when Save route is selected.",
+    "text": "‘완료’는 저장하지 않고 연결 초안만 업데이트합니다. ‘경로 저장’을 선택한 경우에만 연결할 때 저장됩니다."
+  },
+  "settings.transfer.section": {
+    "en": "Import & Export",
+    "text": "가져오기 및 내보내기"
+  },
+  "settings.transfer.hint": {
+    "en": "Export browser preferences, Agent panel position, SSH profiles and routes, Telnet profiles, and history. SSH keys and key bindings are excluded.",
+    "text": "브라우저 환경설정, Agent 패널 위치, SSH 프로필과 경로, Telnet 프로필, 기록을 내보냅니다. SSH 키와 키 연결은 포함되지 않습니다."
+  },
+  "settings.transfer.export": {
+    "en": "Export settings",
+    "text": "설정 내보내기"
+  },
+  "settings.transfer.import": {
+    "en": "Import settings",
+    "text": "설정 가져오기"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings download started. SSH keys are not included.",
+    "text": "설정 다운로드를 시작했습니다. SSH 키는 포함되지 않습니다."
+  },
+  "settings.transfer.confirm": {
+    "en": "File contains {preferences} preferences, {profiles} SSH profiles, {history} SSH history entries, {telnet_profiles} Telnet profiles and {telnet_history} Telnet history entries.\n\nProvided preferences and layout settings replace matching browser values; others stay unchanged. SSH and Telnet profiles are added, not overwritten. Each history keeps existing entries first, up to {limit}.\n\nExisting SSH keys stay unchanged. Imported browser-key routes need their keys selected again.\n\nReloads this page and stops its temporary SSH tunnels. Import these settings?",
+    "text": "파일에 환경설정 {preferences}개, SSH 프로필 {profiles}개, SSH 기록 {history}개, Telnet 프로필 {telnet_profiles}개, Telnet 기록 {telnet_history}개가 있습니다.\n\n파일에 있는 환경설정과 레이아웃 설정은 브라우저의 해당 값을 바꾸며 나머지는 그대로 유지됩니다. SSH 및 Telnet 프로필은 덮어쓰지 않고 추가됩니다. 각 기록은 기존 항목을 우선해 최대 {limit}개까지 유지합니다.\n\n기존 SSH 키는 바뀌지 않습니다. 가져온 브라우저 키 경로는 키를 다시 선택해야 합니다.\n\n이 페이지를 다시 불러오며 임시 SSH 터널이 중지됩니다. 이 설정을 가져올까요?"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported. Reloading this page…",
+    "text": "설정을 가져왔습니다. 페이지를 다시 불러오는 중…"
+  },
+  "settings.transfer.export_failed": {
+    "en": "Could not export settings.",
+    "text": "설정을 내보내지 못했습니다."
+  },
+  "settings.transfer.import_failed": {
+    "en": "Could not import settings.",
+    "text": "설정을 가져오지 못했습니다."
+  },
+  "settings.transfer.file_size_invalid": {
+    "en": "Settings file is invalid or too large.",
+    "text": "설정 파일이 잘못되었거나 너무 큽니다."
+  },
+  "settings.transfer.envelope_unsupported": {
+    "en": "Unsupported settings envelope.",
+    "text": "지원되지 않는 설정 파일 형식입니다."
+  },
+  "settings.transfer.payload_unsupported": {
+    "en": "Unsupported settings payload.",
+    "text": "지원되지 않는 설정 데이터입니다."
+  },
+  "settings.transfer.archive_size_invalid": {
+    "en": "Settings archive size is invalid.",
+    "text": "설정 압축 파일의 크기가 잘못되었습니다."
+  },
+  "settings.transfer.archive_one_file": {
+    "en": "Settings archive must contain exactly one file.",
+    "text": "설정 압축 파일에는 파일이 하나만 있어야 합니다."
+  },
+  "settings.transfer.archive_directory_invalid": {
+    "en": "Settings archive directory is invalid.",
+    "text": "설정 압축 파일의 디렉터리가 잘못되었습니다."
+  },
+  "settings.transfer.archive_directory_truncated": {
+    "en": "Settings archive directory is truncated.",
+    "text": "설정 압축 파일의 디렉터리가 잘려 있습니다."
+  },
+  "settings.transfer.archive_format_unsupported": {
+    "en": "Unsupported settings archive format.",
+    "text": "지원되지 않는 설정 압축 파일 형식입니다."
+  },
+  "settings.transfer.archive_entry_invalid": {
+    "en": "Settings archive entry is invalid.",
+    "text": "설정 압축 파일의 항목이 잘못되었습니다."
+  },
+  "settings.transfer.archive_truncated": {
+    "en": "Settings archive is truncated.",
+    "text": "설정 압축 파일이 잘려 있습니다."
+  },
+  "settings.transfer.archive_entry_name_invalid": {
+    "en": "Settings archive entry name is invalid.",
+    "text": "설정 압축 파일의 항목 이름이 잘못되었습니다."
+  },
+  "settings.transfer.archive_checksum_failed": {
+    "en": "Settings archive checksum failed.",
+    "text": "설정 압축 파일의 체크섬이 일치하지 않습니다."
+  },
+  "settings.transfer.partial_failure": {
+    "en": "SSH settings were saved, but browser settings could not be fully applied. Check settings before importing again to avoid duplicate profiles. Details: {detail}",
+    "text": "SSH 설정은 저장했지만 브라우저 설정을 모두 적용하지 못했습니다. 프로필이 중복되지 않도록 다시 가져오기 전에 설정을 확인하세요. 세부 정보: {detail}"
+  },
+  "settings.title": {
+    "en": "Settings",
+    "text": "설정"
+  },
+  "settings.close": {
+    "en": "Close settings",
+    "text": "설정 닫기"
+  },
+  "settings.nav.general": {
+    "en": "General",
+    "text": "일반"
+  },
+  "settings.nav.appearance": {
+    "en": "Appearance",
+    "text": "모양"
+  },
+  "settings.nav.server": {
+    "en": "Server",
+    "text": "서버"
+  },
+  "settings.nav.diagnostics": {
+    "en": "Diagnostics",
+    "text": "진단"
+  },
+  "settings.save": {
+    "en": "Save preferences",
+    "text": "환경설정 저장"
+  },
+  "settings.reset": {
+    "en": "Reset preferences",
+    "text": "환경설정 초기화"
+  },
+  "settings.save_scope_hint": {
+    "en": "Saves General and Appearance preferences. Other settings have separate actions.",
+    "text": "‘일반’과 ‘모양’ 환경설정을 저장합니다. 다른 설정은 각각 따로 적용합니다."
+  },
+  "settings.reset_hint": {
+    "en": "Restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "브라우저 환경설정을 기본값으로 되돌리고 페이지를 다시 불러옵니다. 저장하지 않은 편집 내용은 사라지고 이 페이지의 임시 SSH 터널이 중지됩니다. 저장된 SSH 프로필과 키는 유지됩니다."
+  },
+  "settings.confirm_reset": {
+    "en": "Reset all browser preferences to their defaults? This page reloads and its temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "모든 브라우저 환경설정을 기본값으로 되돌릴까요? 이 페이지를 다시 불러오며 임시 SSH 터널이 중지됩니다. 저장된 SSH 프로필과 키는 유지됩니다."
+  },
+  "settings.confirm_discard": {
+    "en": "Discard unsaved preference changes?",
+    "text": "저장하지 않은 환경설정 변경 사항을 취소할까요?"
+  },
+  "settings.theme_preview_hint": {
+    "en": "Preview only. Save preferences applies this theme.",
+    "text": "미리 보기입니다. ‘환경설정 저장’을 누르면 이 테마가 적용됩니다."
+  },
+  "ssh.tunnels.action": {
+    "en": "Tunnels",
+    "text": "터널"
+  },
+  "ssh.tunnels.tooltip": {
+    "en": "Manage TCP forwarding for this SSH tab",
+    "text": "이 SSH 탭의 TCP 포워딩 관리"
+  },
+  "ssh.tunnels.title": {
+    "en": "SSH tunnels for this tab",
+    "text": "이 탭의 SSH 터널"
+  },
+  "ssh.tunnels.policy": {
+    "en": "TCP only. Core host is where Core runs, including WSL. SSH remote is the final SSH host in this tab’s route. Closing this dialog keeps tunnels running. They stop when this SSH connection closes or this page disconnects, including a reload.",
+    "text": "TCP만 지원합니다. Core 호스트는 WSL을 포함해 Core가 실행되는 환경이고, SSH 원격은 이 탭 경로의 마지막 SSH 호스트입니다. 이 창을 닫아도 터널은 계속 실행됩니다. 이 SSH 연결이 닫히거나 새로 고침을 포함해 이 페이지의 연결이 끊기면 중지됩니다."
+  },
+  "ssh.tunnels.empty": {
+    "en": "No tunnels to show.",
+    "text": "표시할 터널이 없습니다."
+  },
+  "ssh.tunnels.add": {
+    "en": "Add tunnel",
+    "text": "터널 추가"
+  },
+  "ssh.tunnels.name": {
+    "en": "Name (optional)",
+    "text": "이름(선택 사항)"
+  },
+  "ssh.tunnels.direction": {
+    "en": "Direction",
+    "text": "방향"
+  },
+  "ssh.tunnels.local_direction": {
+    "en": "Listen on Core host (-L)",
+    "text": "Core 호스트에서 수신 대기(-L)"
+  },
+  "ssh.tunnels.remote_direction": {
+    "en": "Listen on SSH remote (-R)",
+    "text": "SSH 원격에서 수신 대기(-R)"
+  },
+  "ssh.tunnels.local_listen": {
+    "en": "Core listening port (0 = automatic)",
+    "text": "Core 수신 포트(0 = 자동)"
+  },
+  "ssh.tunnels.remote_listen": {
+    "en": "Remote listening port (0 = automatic)",
+    "text": "원격 수신 포트(0 = 자동)"
+  },
+  "ssh.tunnels.local_target_host": {
+    "en": "Target host, reached from SSH remote",
+    "text": "대상 호스트(SSH 원격에서 연결)"
+  },
+  "ssh.tunnels.remote_target_host": {
+    "en": "Target host, reached from Core host",
+    "text": "대상 호스트(Core 호스트에서 연결)"
+  },
+  "ssh.tunnels.target_port": {
+    "en": "Target port",
+    "text": "대상 포트"
+  },
+  "ssh.tunnels.start": {
+    "en": "Start tunnel",
+    "text": "터널 시작"
+  },
+  "ssh.tunnels.local_bind": {
+    "en": "Listens on Core host’s 127.0.0.1.",
+    "text": "Core 호스트의 127.0.0.1에서 수신 대기합니다."
+  },
+  "ssh.tunnels.remote_bind": {
+    "en": "Requests 127.0.0.1 on the SSH remote; non-loopback clients are rejected. The SSH server controls the actual listening interfaces.",
+    "text": "SSH 원격의 127.0.0.1에서 수신 대기를 요청하고 루프백이 아닌 클라이언트는 거부합니다. 실제 수신 인터페이스는 SSH 서버가 결정합니다."
+  },
+  "ssh.tunnels.refresh": {
+    "en": "Refresh status",
+    "text": "상태 새로 고침"
+  },
+  "ssh.tunnels.view_changed": {
+    "en": "The SSH connection or viewer changed. Reopen Tunnels after reconnecting.",
+    "text": "SSH 연결이나 보기 화면이 변경되었습니다. 다시 연결한 후 ‘터널’을 다시 여세요."
+  },
+  "ssh.tunnels.viewer_unavailable": {
+    "en": "Status unavailable for this viewer.",
+    "text": "이 화면에서는 상태를 확인할 수 없습니다."
+  },
+  "ssh.tunnels.stop": {
+    "en": "Stop",
+    "text": "중지"
+  },
+  "ssh.tunnels.automatic": {
+    "en": "automatic",
+    "text": "자동"
+  },
+  "ssh.tunnels.local_name": {
+    "en": "Core-side tunnel (-L)",
+    "text": "Core 쪽 터널(-L)"
+  },
+  "ssh.tunnels.remote_name": {
+    "en": "Remote tunnel (-R)",
+    "text": "원격 터널(-R)"
+  },
+  "ssh.tunnels.local_route": {
+    "en": "Core host 127.0.0.1:{port} → SSH remote → {host}:{target_port}",
+    "text": "Core 호스트 127.0.0.1:{port} → SSH 원격 → {host}:{target_port}"
+  },
+  "ssh.tunnels.remote_route": {
+    "en": "Requested SSH remote listener 127.0.0.1:{port} → Core host → {host}:{target_port}",
+    "text": "요청한 SSH 원격 수신 주소 127.0.0.1:{port} → Core 호스트 → {host}:{target_port}"
+  },
+  "ssh.tunnels.status_starting": {
+    "en": "Starting",
+    "text": "시작 중"
+  },
+  "ssh.tunnels.status_listening": {
+    "en": "Listening",
+    "text": "수신 대기 중"
+  },
+  "ssh.tunnels.status_stopped": {
+    "en": "Stopped",
+    "text": "중지됨"
+  },
+  "ssh.tunnels.status_failed": {
+    "en": "Failed",
+    "text": "실패"
+  },
+  "ssh.tunnels.status_unknown": {
+    "en": "Unknown",
+    "text": "알 수 없음"
+  },
+  "ssh.tunnels.details": {
+    "en": "{status} · Active connections: {connections} · To target {sent} · From target {received}",
+    "text": "{status} · 활성 연결: {connections} · 대상으로 {sent} · 대상에서 {received}"
+  },
+  "ssh.tunnels.cleanup_pending": {
+    "en": "Cleanup pending",
+    "text": "정리 대기 중"
+  },
+  "ssh.tunnels.timeout": {
+    "en": "Tunnel request timed out; the result is unconfirmed. Refresh status before retrying.",
+    "text": "터널 요청 시간이 초과되어 결과를 확인하지 못했습니다. 다시 시도하기 전에 상태를 새로 고치세요."
+  },
+  "ssh.tunnels.request_failed": {
+    "en": "Tunnel request failed.",
+    "text": "터널 요청에 실패했습니다."
+  },
+  "ssh.tunnels.start_requested": {
+    "en": "Start requested. Check the tunnel status.",
+    "text": "시작을 요청했습니다. 터널 상태를 확인하세요."
+  },
+  "ssh.tunnels.stop_requested": {
+    "en": "Stop requested. Check the tunnel status.",
+    "text": "중지를 요청했습니다. 터널 상태를 확인하세요."
+  },
+  "ssh.tunnels.carrier": {
+    "en": "SSH tab: {title} ({id}). Uses this route’s final SSH connection.",
+    "text": "SSH 탭: {title}({id}). 이 경로의 마지막 SSH 연결을 사용합니다."
+  },
+  "agent.tunnel.title": {
+    "en": "Agent Tunnel",
+    "text": "Agent 터널"
+  },
+  "agent.tunnel.tooltip": {
+    "en": "Set up Agent access from this SSH host",
+    "text": "이 SSH 호스트에서의 Agent 접근 설정"
+  },
+  "agent.tunnel.step_permissions": {
+    "en": "In each intended tab’s Agent panel, enable access and choose its permission.",
+    "text": "대상 탭마다 Agent 패널에서 접근을 켜고 권한을 선택하세요."
+  },
+  "agent.tunnel.step_start": {
+    "en": "Click Start / Renew Access to start or update this tunnel’s access. Valid tokens keep their expiry; separate local tokens are not required.",
+    "text": "‘접근 시작 / 갱신’을 눌러 이 터널의 접근을 시작하거나 업데이트하세요. 유효한 토큰의 만료 시간은 그대로이며 로컬 토큰을 따로 만들 필요가 없습니다."
+  },
+  "agent.tunnel.step_copy": {
+    "en": "Once ready, click Copy Prompt and paste it to the agent on this SSH host.",
+    "text": "준비되면 ‘연결 프롬프트 복사’를 눌러 이 SSH 호스트의 Agent에게 붙여넣으세요."
+  },
+  "agent.tunnel.requirements": {
+    "en": "A new tunnel copies the current helpers and skills to a private temporary directory on this SSH host. Requires Python 3.9+, SFTP, remote forwarding and listener inspection; checks support Linux, FreeBSD and macOS.",
+    "text": "새 터널은 현재 도우미와 스킬을 이 SSH 호스트의 비공개 임시 디렉터리에 복사합니다. Python 3.9 이상, SFTP, 원격 포워딩, 수신 포트 확인 기능이 필요하며, 확인은 Linux, FreeBSD, macOS를 지원합니다."
+  },
+  "agent.tunnel.lifecycle_hint": {
+    "en": "This tunnel follows this page’s tab permissions, including tabs enabled later. Close keeps it running. Stop revokes this tunnel’s access. It stops when its SSH connection closes or this page disconnects, including a reload.",
+    "text": "이 터널은 나중에 켠 탭을 포함해 이 페이지의 탭 권한을 따릅니다. 창을 닫아도 계속 실행됩니다. 중지하면 이 터널의 접근이 취소됩니다. SSH 연결이 닫히거나 새로 고침을 포함해 이 페이지의 연결이 끊기면 중지됩니다."
+  },
+  "agent.tunnel.check_hint": {
+    "en": "Check Tunnel verifies the remote loopback listener, helpers, and connection to this Core instance. Failure stops this tunnel and revokes its access.",
+    "text": "‘터널 확인’은 원격 루프백 수신, 도우미, 이 Core 인스턴스와의 연결을 확인합니다. 실패하면 이 터널을 중지하고 접근을 취소합니다."
+  },
+  "agent.tunnel.targets_hint": {
+    "en": "Refresh Status updates this list; it does not check the tunnel.",
+    "text": "‘상태 새로 고침’은 이 목록만 업데이트하며 터널을 확인하지는 않습니다."
+  },
+  "agent.tunnel.manage": {
+    "en": "Manage Tunnel",
+    "text": "터널 관리"
+  },
+  "agent.tunnel.check": {
+    "en": "Check Tunnel",
+    "text": "터널 확인"
+  },
+  "agent.tunnel.stop": {
+    "en": "Stop Tunnel",
+    "text": "터널 중지"
+  },
+  "agent.tunnel.apply": {
+    "en": "Start / Renew Access",
+    "text": "접근 시작 / 갱신"
+  },
+  "agent.tunnel.stopped_restart": {
+    "en": "Tunnel stopped. Start it again before copying the connection prompt.",
+    "text": "터널이 중지되었습니다. 연결 프롬프트를 복사하기 전에 다시 시작하세요."
+  },
+  "agent.tunnel.targets_empty": {
+    "en": "No tabs enabled. Enable access in each intended tab’s Agent panel.",
+    "text": "켜진 탭이 없습니다. 대상 탭마다 Agent 패널에서 접근을 켜세요."
+  },
+  "agent.tunnel.target_row": {
+    "en": "{title} ({id}) · {permission}",
+    "text": "{title}({id}) · {permission}"
+  },
+  "agent.tunnel.remote_access_ready": {
+    "en": "remote access included",
+    "text": "원격 접근 포함됨"
+  },
+  "agent.tunnel.carrier_context": {
+    "en": "Agent environment — SSH host: {context}",
+    "text": "Agent 환경 — SSH 호스트: {context}"
+  },
+  "agent.tunnel.carrier_tab": {
+    "en": "Agent environment — SSH host: {title} (tab {id})",
+    "text": "Agent 환경 — SSH 호스트: {title}(탭 {id})"
+  },
+  "agent.tunnel.ready": {
+    "en": "Copy Prompt to the agent on this SSH host. The URL works on that host. Agent activity is shown separately.",
+    "text": "연결 프롬프트를 이 SSH 호스트의 Agent에게 전달하세요. URL은 해당 호스트에서 사용할 수 있습니다. Agent 활동은 따로 표시됩니다."
+  },
+  "agent.tunnel.cleanup_pending": {
+    "en": "This tunnel’s access is revoked. Remote cleanup is pending.",
+    "text": "이 터널의 접근이 취소되었습니다. 원격 정리가 아직 남아 있습니다."
+  },
+  "agent.tunnel.stopped": {
+    "en": "Tunnel stopped.",
+    "text": "터널이 중지되었습니다."
+  },
+  "agent.tunnel.setup_failed": {
+    "en": "Tunnel setup failed.",
+    "text": "터널을 설정하지 못했습니다."
+  },
+  "agent.tunnel.verified_at": {
+    "en": "Last tunnel verification: {time}",
+    "text": "마지막 터널 확인: {time}"
+  },
+  "agent.tunnel.preparing": {
+    "en": "Preparing Agent access…",
+    "text": "Agent 접근 준비 중…"
+  },
+  "agent.tunnel.checking": {
+    "en": "Checking the remote listener, helpers, and connection to Core…",
+    "text": "원격 수신, 도우미, Core 연결 확인 중…"
+  },
+  "agent.tunnel.updating": {
+    "en": "Updating tunnel status…",
+    "text": "터널 상태 업데이트 중…"
+  },
+  "agent.tunnel.loading": {
+    "en": "Loading tunnel status…",
+    "text": "터널 상태 불러오는 중…"
+  },
+  "agent.tunnel.connection_unavailable": {
+    "en": "SSH connection unavailable. Start a new tunnel after reconnecting.",
+    "text": "SSH 연결을 사용할 수 없습니다. 다시 연결한 후 새 터널을 시작하세요."
+  },
+  "settings.general.custom_menu": {
+    "en": "Use StandTerm context menu",
+    "text": "StandTerm 컨텍스트 메뉴 사용"
+  },
+  "settings.general.copy_on_select": {
+    "en": "Copy terminal selection automatically",
+    "text": "터미널 선택 영역 자동 복사"
+  },
+  "settings.general.scrollback": {
+    "en": "Scrollback lines",
+    "text": "스크롤백 줄 수"
+  },
+  "settings.general.scrollback_hint": {
+    "en": "Applies to every tab. Higher values use more memory; lowering the value removes older lines.",
+    "text": "모든 탭에 적용됩니다. 값이 클수록 메모리를 더 많이 사용하며, 줄이면 오래된 줄이 제거됩니다."
+  },
+  "settings.general.copy_on_select_hint": {
+    "en": "On mouse release, copies terminal selection without surrounding whitespace, then clears it.",
+    "text": "마우스 버튼을 놓으면 선택한 텍스트를 앞뒤 공백 없이 복사하고 선택을 해제합니다."
+  },
+  "settings.general.picture_preview": {
+    "en": "Preview image links in page overlay",
+    "text": "이미지 링크를 페이지 안에서 미리 보기"
+  },
+  "settings.general.detect_urls": {
+    "en": "Make terminal URLs clickable",
+    "text": "터미널 URL을 클릭할 수 있게 하기"
+  },
+  "settings.general.detailed_ssh_labels": {
+    "en": "Show detailed SSH labels",
+    "text": "자세한 SSH 레이블 표시"
+  },
+  "settings.general.cjk_width": {
+    "en": "Use wide ambiguous characters (BBS)",
+    "text": "너비가 모호한 문자를 넓게 표시(BBS)"
+  },
+  "settings.general.cjk_width_hint": {
+    "en": "Render ambiguous-width characters, such as box drawing and symbols, as two cells. Enable only when the BBS or terminal layout requires it.",
+    "text": "상자 그리기 문자나 기호처럼 너비가 모호한 문자를 두 칸으로 표시합니다. BBS나 터미널 레이아웃에 필요할 때만 켜세요."
+  },
+  "settings.general.url_action": {
+    "en": "Open clicked terminal links in",
+    "text": "클릭한 터미널 링크를 여는 위치"
+  },
+  "settings.general.url_overlay": {
+    "en": "Page overlay",
+    "text": "페이지 내 미리 보기"
+  },
+  "settings.general.url_popup": {
+    "en": "Popup window",
+    "text": "팝업 창"
+  },
+  "settings.general.url_newtab": {
+    "en": "New tab",
+    "text": "새 탭"
+  },
+  "settings.appearance.color_scheme": {
+    "en": "Color scheme",
+    "text": "색 구성표"
+  },
+  "settings.appearance.group_custom": {
+    "en": "StandTerm",
+    "text": "StandTerm"
+  },
+  "settings.appearance.group_windows_terminal": {
+    "en": "Windows Terminal",
+    "text": "Windows Terminal"
+  },
+  "settings.appearance.preview": {
+    "en": "Color scheme preview",
+    "text": "색 구성표 미리 보기"
+  },
+  "settings.appearance.cursor_preview": {
+    "en": "Cursor",
+    "text": "커서"
+  },
+  "settings.appearance.sample_ready": {
+    "en": "Ready",
+    "text": "준비됨"
+  },
+  "settings.appearance.sample_warning": {
+    "en": "Warning",
+    "text": "경고"
+  },
+  "settings.appearance.sample_error": {
+    "en": "Error",
+    "text": "오류"
+  },
+  "settings.appearance.font_face": {
+    "en": "Font family",
+    "text": "글꼴"
+  },
+  "settings.appearance.powerline_symbols": {
+    "en": "Use bundled Powerline symbols",
+    "text": "내장 Powerline 기호 사용"
+  },
+  "settings.appearance.powerline_hint": {
+    "en": "Use the bundled font for prompt symbols such as the branch icon.",
+    "text": "브랜치 아이콘 같은 프롬프트 기호에 내장 글꼴을 사용합니다."
+  },
+  "settings.appearance.font_size": {
+    "en": "Font size",
+    "text": "글꼴 크기"
+  },
+  "settings.appearance.font_weight": {
+    "en": "Font weight",
+    "text": "글꼴 굵기"
+  },
+  "settings.appearance.font_weight_hint": {
+    "en": "Heavier weights can make thin text appear brighter, especially with macOS grayscale antialiasing.",
+    "text": "굵게 하면 가는 글자가 더 밝게 보일 수 있으며, 특히 macOS의 회색조 앤티앨리어싱에서 그렇습니다."
+  },
+  "settings.appearance.weight_normal": {
+    "en": "Normal (400)",
+    "text": "보통(400)"
+  },
+  "settings.appearance.weight_medium": {
+    "en": "Medium (500)",
+    "text": "중간(500)"
+  },
+  "settings.appearance.weight_semibold": {
+    "en": "Semibold (600)",
+    "text": "약간 굵게(600)"
+  },
+  "settings.appearance.weight_bold": {
+    "en": "Bold (700)",
+    "text": "굵게(700)"
+  },
+  "settings.appearance.cursor_style": {
+    "en": "Cursor style",
+    "text": "커서 모양"
+  },
+  "settings.appearance.cursor_blink": {
+    "en": "Blink cursor",
+    "text": "커서 깜박임"
+  },
+  "settings.appearance.cursor_hint": {
+    "en": "Show cursor hint",
+    "text": "커서 힌트 표시"
+  },
+  "settings.appearance.cursor_hint_color": {
+    "en": "Cursor hint color",
+    "text": "커서 힌트 색"
+  },
+  "settings.appearance.cursor_hint_dot": {
+    "en": "Upper-left dot",
+    "text": "왼쪽 위 점"
+  },
+  "settings.appearance.cursor_hint_style": {
+    "en": "Cursor hint style",
+    "text": "커서 힌트 모양"
+  },
+  "settings.appearance.cursor_hint_triangle": {
+    "en": "Lower-left triangle",
+    "text": "왼쪽 아래 삼각형"
+  },
+  "settings.appearance.cursor_block": {
+    "en": "Block",
+    "text": "블록"
+  },
+  "settings.appearance.cursor_underline": {
+    "en": "Underline",
+    "text": "밑줄"
+  },
+  "settings.appearance.cursor_bar": {
+    "en": "Bar",
+    "text": "막대"
+  },
+  "settings.appearance.terminal_title": {
+    "en": "Show application title in status bar",
+    "text": "상태 표시줄에 프로그램 제목 표시"
+  },
+  "settings.appearance.palette_normal": {
+    "en": "Normal",
+    "text": "보통"
+  },
+  "settings.appearance.palette_bright": {
+    "en": "Bright",
+    "text": "밝은색"
+  },
+  "settings.appearance.color_black": {
+    "en": "black",
+    "text": "검정"
+  },
+  "settings.appearance.color_red": {
+    "en": "red",
+    "text": "빨강"
+  },
+  "settings.appearance.color_green": {
+    "en": "green",
+    "text": "초록"
+  },
+  "settings.appearance.color_yellow": {
+    "en": "yellow",
+    "text": "노랑"
+  },
+  "settings.appearance.color_blue": {
+    "en": "blue",
+    "text": "파랑"
+  },
+  "settings.appearance.color_magenta": {
+    "en": "magenta",
+    "text": "자홍"
+  },
+  "settings.appearance.color_cyan": {
+    "en": "cyan",
+    "text": "청록"
+  },
+  "settings.appearance.color_white": {
+    "en": "white",
+    "text": "흰색"
+  },
+  "settings.appearance.swatch": {
+    "en": "{color}: {hex}",
+    "text": "{color}: {hex}"
+  },
+  "settings.appearance.swatch_bright": {
+    "en": "Bright {color}: {hex}",
+    "text": "밝은 {color}: {hex}"
+  },
+  "settings.server.loading": {
+    "en": "Loading server settings…",
+    "text": "서버 설정 불러오는 중…"
+  },
+  "settings.server.runtime": {
+    "en": "Core environment",
+    "text": "Core 환경"
+  },
+  "settings.server.version": {
+    "en": "Settings revision",
+    "text": "설정 리비전"
+  },
+  "settings.server.default_connection": {
+    "en": "Default connection",
+    "text": "기본 연결"
+  },
+  "settings.server.forced_connection": {
+    "en": "Forced connection",
+    "text": "강제 연결"
+  },
+  "settings.server.https": {
+    "en": "HTTPS",
+    "text": "HTTPS"
+  },
+  "settings.server.mutable_settings": {
+    "en": "Low-risk runtime settings",
+    "text": "위험도가 낮은 런타임 설정"
+  },
+  "settings.server.apply_hint": {
+    "en": "Use each Apply button. Changes are shared across this Core instance and last until Core restarts. Connection defaults do not alter existing connections.",
+    "text": "항목마다 ‘적용’ 버튼을 누르세요. 변경 사항은 이 Core 인스턴스 전체에서 공유되며 Core를 다시 시작할 때까지 유지됩니다. 연결 기본값은 기존 연결을 바꾸지 않습니다."
+  },
+  "settings.server.schema": {
+    "en": "Settings schema",
+    "text": "설정 스키마"
+  },
+  "settings.server.capabilities": {
+    "en": "Permissions",
+    "text": "권한"
+  },
+  "settings.server.cap_view": {
+    "en": "View settings",
+    "text": "설정 보기"
+  },
+  "settings.server.cap_update_low": {
+    "en": "Update low-risk settings",
+    "text": "위험도가 낮은 설정 업데이트"
+  },
+  "settings.server.cap_update_high": {
+    "en": "Update high-risk settings",
+    "text": "위험도가 높은 설정 업데이트"
+  },
+  "settings.server.cap_manage_grants": {
+    "en": "Manage settings grants",
+    "text": "설정 허용 관리"
+  },
+  "settings.server.connections": {
+    "en": "Connections",
+    "text": "연결"
+  },
+  "settings.server.allowed": {
+    "en": "Allowed",
+    "text": "허용됨"
+  },
+  "settings.server.denied": {
+    "en": "Denied",
+    "text": "거부됨"
+  },
+  "settings.server.apply": {
+    "en": "Apply",
+    "text": "적용"
+  },
+  "settings.server.no_mutable_settings": {
+    "en": "No low-risk runtime settings are available.",
+    "text": "사용할 수 있는 위험도가 낮은 런타임 설정이 없습니다."
+  },
+  "settings.server.none": {
+    "en": "None",
+    "text": "없음"
+  },
+  "settings.server.unknown": {
+    "en": "Unknown",
+    "text": "알 수 없음"
+  },
+  "settings.server.unavailable": {
+    "en": "Server settings unavailable.",
+    "text": "서버 설정을 사용할 수 없습니다."
+  },
+  "settings.server.read_only": {
+    "en": "Runtime settings are read-only",
+    "text": "런타임 설정은 읽기 전용입니다"
+  },
+  "settings.server.writable": {
+    "en": "Low-risk updates allowed",
+    "text": "위험도가 낮은 업데이트 허용됨"
+  },
+  "settings.server.enabled": {
+    "en": "Enabled",
+    "text": "켜짐"
+  },
+  "settings.server.disabled": {
+    "en": "Disabled",
+    "text": "꺼짐"
+  },
+  "settings.server.authorization_available": {
+    "en": "Authorization available",
+    "text": "허용 요청 가능"
+  },
+  "settings.server.applied": {
+    "en": "Applied",
+    "text": "적용됨"
+  },
+  "settings.server.update_failed": {
+    "en": "Server settings update failed.",
+    "text": "서버 설정을 업데이트하지 못했습니다."
+  },
+  "settings.server.update_denied": {
+    "en": "Low-risk settings updates are not allowed.",
+    "text": "위험도가 낮은 설정 업데이트가 허용되지 않습니다."
+  },
+  "settings.server.applying": {
+    "en": "Applying…",
+    "text": "적용 중…"
+  },
+  "settings.server.disconnected": {
+    "en": "Disconnected from Core.",
+    "text": "Core와의 연결이 끊어졌습니다."
+  },
+  "settings.server.risk_low": {
+    "en": "Low risk",
+    "text": "낮은 위험"
+  },
+  "settings.server.risk_medium": {
+    "en": "Medium risk",
+    "text": "중간 위험"
+  },
+  "settings.server.risk_high": {
+    "en": "High risk",
+    "text": "높은 위험"
+  },
+  "settings.server.scope_live": {
+    "en": "Live",
+    "text": "즉시 적용"
+  },
+  "settings.server.scope_next_connection": {
+    "en": "Next connection",
+    "text": "다음 연결"
+  },
+  "settings.server.scope_restart": {
+    "en": "After restart",
+    "text": "다시 시작 후"
+  },
+  "settings.server.mutable": {
+    "en": "Runtime-mutable",
+    "text": "실행 중 변경 가능"
+  },
+  "settings.server.schema_read_only": {
+    "en": "Read-only",
+    "text": "읽기 전용"
+  },
+  "browser.server_access.title": {
+    "en": "Access recovery",
+    "text": "접근 복원"
+  },
+  "browser.server_access.url": {
+    "en": "Access URL",
+    "text": "접근 URL"
+  },
+  "browser.server_access.show": {
+    "en": "Show URL",
+    "text": "URL 표시"
+  },
+  "browser.server_access.hint": {
+    "en": "Access URL is fetched only when requested.",
+    "text": "접근 URL은 요청할 때만 가져옵니다."
+  },
+  "browser.server_access.expired": {
+    "en": "Session expired.",
+    "text": "세션이 만료되었습니다."
+  },
+  "browser.server_access.unavailable": {
+    "en": "Access URL unavailable.",
+    "text": "접근 URL을 사용할 수 없습니다."
+  },
+  "browser.server_access.fetching": {
+    "en": "Fetching access URL…",
+    "text": "접근 URL 가져오는 중…"
+  },
+  "browser.server_access.shown": {
+    "en": "Access URL is visible for 30 seconds.",
+    "text": "접근 URL이 30초 동안 표시됩니다."
+  },
+  "browser.server_access.copied": {
+    "en": "Access URL copied.",
+    "text": "접근 URL을 복사했습니다."
+  },
+  "browser.server_access.copy_failed": {
+    "en": "Access URL was not copied. Try Show URL and copy it manually.",
+    "text": "접근 URL을 복사하지 못했습니다. ‘URL 표시’를 눌러 직접 복사하세요."
+  },
+  "browser.server_access.confirm_show": {
+    "en": "Show the full Access URL for 30 seconds?",
+    "text": "전체 접근 URL을 30초 동안 표시할까요?"
+  },
+  "browser.platform.title": {
+    "en": "Device session recovery",
+    "text": "기기로 세션 복원"
+  },
+  "browser.platform.loading": {
+    "en": "Loading device recovery status…",
+    "text": "기기 복원 상태 불러오는 중…"
+  },
+  "browser.platform.register": {
+    "en": "Register device passkey",
+    "text": "기기 패스키 등록"
+  },
+  "browser.platform.arm": {
+    "en": "Enable recovery with existing passkey",
+    "text": "기존 패스키로 복원 켜기"
+  },
+  "browser.platform.revoke": {
+    "en": "Revoke recovery",
+    "text": "복원 등록 취소"
+  },
+  "browser.platform.hint": {
+    "en": "Windows Hello, Touch ID, or another device passkey can restore a session only while it remains live in this StandTerm process. Recovery does not persist access or session tokens.",
+    "text": "Windows Hello, Touch ID 등 기기 패스키는 이 StandTerm 프로세스에서 아직 유효한 세션만 복원할 수 있습니다. 액세스 토큰이나 세션 토큰은 저장되지 않습니다."
+  },
+  "browser.platform.unsupported": {
+    "en": "Device passkeys are unavailable in this browser context.",
+    "text": "현재 브라우저 환경에서는 기기 패스키를 사용할 수 없습니다."
+  },
+  "browser.platform.status": {
+    "en": "Registered: {configured}. Enabled for this live session: {armed}. RP ID: {rp_id}",
+    "text": "등록됨: {configured}. 현재 세션에서 켜짐: {armed}. RP ID: {rp_id}"
+  },
+  "browser.platform.origin_unavailable": {
+    "en": "Device recovery is unavailable for this origin.",
+    "text": "이 출처에서는 기기 복원을 사용할 수 없습니다."
+  },
+  "browser.platform.registering": {
+    "en": "Waiting for device registration…",
+    "text": "기기 등록을 기다리는 중…"
+  },
+  "browser.platform.armed": {
+    "en": "Device recovery is enabled for this live session.",
+    "text": "이 세션에서 기기 복원을 켰습니다."
+  },
+  "browser.platform.confirm_revoke": {
+    "en": "Revoke all device recovery registrations for this hostname? Passkeys may remain in the operating system.",
+    "text": "이 호스트 이름의 모든 기기 복원 등록을 취소할까요? 패스키는 운영체제에 남아 있을 수 있습니다."
+  },
+  "browser.platform.revoking": {
+    "en": "Revoking device recovery registrations…",
+    "text": "기기 복원 등록 취소 중…"
+  },
+  "browser.diagnostics.empty": {
+    "en": "No connection events.",
+    "text": "연결 이벤트가 없습니다."
+  },
+  "browser.diagnostics.clear": {
+    "en": "Clear",
+    "text": "지우기"
+  },
+  "browser.diagnostics.copy": {
+    "en": "Copy log",
+    "text": "로그 복사"
+  },
+  "browser.diagnostics.log": {
+    "en": "Connection diagnostics log",
+    "text": "연결 진단 로그"
+  },
+  "browser.diagnostics.count": {
+    "en": "Connection events: {count}",
+    "text": "연결 이벤트: {count}"
+  },
+  "browser.diagnostics.copied": {
+    "en": "Copied {count} connection events.",
+    "text": "연결 이벤트 {count}개를 복사했습니다."
+  },
+  "browser.diagnostics.copy_failed": {
+    "en": "Log was not copied. Select it and copy manually.",
+    "text": "로그를 복사하지 못했습니다. 선택해서 직접 복사하세요."
+  },
+  "browser.diagnostics.copying": {
+    "en": "Copying…",
+    "text": "복사 중…"
+  },
+  "browser.paste.title": {
+    "en": "Review paste",
+    "text": "붙여넣기 검토"
+  },
+  "browser.paste.preview": {
+    "en": "Paste preview",
+    "text": "붙여넣기 미리 보기"
+  },
+  "browser.paste.metadata": {
+    "en": "{target} · Lines: {lines}",
+    "text": "{target} · 줄 수: {lines}"
+  },
+  "browser.paste.clipboard_prompt": {
+    "en": "Paste text here:",
+    "text": "여기에 텍스트 붙여넣기:"
+  },
+  "browser.chrome.paste": {
+    "en": "Paste",
+    "text": "붙여넣기"
+  },
+  "browser.chrome.loading": {
+    "en": "Initializing StandTerm…",
+    "text": "StandTerm 초기화 중…"
+  },
+  "browser.chrome.overlay_title": {
+    "en": "Link preview",
+    "text": "링크 미리 보기"
+  },
+  "browser.chrome.new_tab": {
+    "en": "Open in new tab",
+    "text": "새 탭에서 열기"
+  },
+  "browser.chrome.close_overlay": {
+    "en": "Close preview",
+    "text": "미리 보기 닫기"
+  },
+  "browser.chrome.overlay_unavailable": {
+    "en": "Preview unavailable. Open the link in a new tab or window.",
+    "text": "미리 보기를 표시할 수 없습니다. 새 탭이나 창에서 링크를 여세요."
+  },
+  "browser.chrome.popup_link": {
+    "en": "Open in window ⧉",
+    "text": "창에서 열기 ⧉"
+  },
+  "browser.chrome.new_tab_link": {
+    "en": "Open in new tab ↗",
+    "text": "새 탭에서 열기 ↗"
+  },
+  "browser.chrome.paste_menu": {
+    "en": "📋 Paste",
+    "text": "📋 붙여넣기"
+  },
+  "browser.chrome.copy_menu": {
+    "en": "📄 Copy",
+    "text": "📄 복사"
+  },
+  "browser.chrome.copy_failed": {
+    "en": "The selection was not copied. Check the clipboard permission for this page.",
+    "text": "선택 영역을 복사하지 못했습니다. 이 페이지의 클립보드 권한을 확인하세요."
+  },
+  "browser.search.menu": {
+    "en": "🔎 Find in terminal",
+    "text": "🔎 터미널에서 찾기"
+  },
+  "browser.search.label": {
+    "en": "Find in terminal",
+    "text": "터미널에서 찾기"
+  },
+  "browser.search.older": {
+    "en": "Older match (Enter)",
+    "text": "더 오래된 일치 항목(Enter)"
+  },
+  "browser.search.newer": {
+    "en": "Newer match (Shift+Enter)",
+    "text": "더 최근 일치 항목(Shift+Enter)"
+  },
+  "browser.search.close": {
+    "en": "Close search (Esc)",
+    "text": "찾기 닫기(Esc)"
+  },
+  "browser.search.none": {
+    "en": "No matches",
+    "text": "일치 항목 없음"
+  },
+  "browser.search.position": {
+    "en": "{current} of {total}",
+    "text": "{current} / {total}"
+  },
+  "browser.search.many": {
+    "en": "{total}+ matches",
+    "text": "{total}개 이상 일치"
+  },
+  "browser.chrome.overlay_menu": {
+    "en": "🔗 Preview link",
+    "text": "🔗 링크 미리 보기"
+  },
+  "browser.chrome.open_browser_menu": {
+    "en": "🔗 Open in browser",
+    "text": "🔗 브라우저에서 열기"
+  },
+  "browser.chrome.search_google": {
+    "en": "🔍 Search Google",
+    "text": "🔍 Google 검색"
+  },
+  "browser.chrome.pip_menu": {
+    "en": "⧉ Terminal to PiP",
+    "text": "⧉ 터미널을 PiP로 표시"
+  },
+  "browser.chrome.files_menu": {
+    "en": "📁 Files…",
+    "text": "📁 파일…"
+  },
+  "browser.chrome.settings_menu": {
+    "en": "⚙️ Settings",
+    "text": "⚙️ 설정"
+  },
+  "browser.chrome.native_menu": {
+    "en": "🚪 Use browser context menu",
+    "text": "🚪 브라우저 컨텍스트 메뉴 사용"
+  },
+  "browser.chrome.close_tabs": {
+    "en": "Close all terminal tabs…",
+    "text": "모든 터미널 탭 닫기…"
+  },
+  "browser.chrome.new_terminal": {
+    "en": "New terminal tab",
+    "text": "새 터미널 탭"
+  },
+  "browser.chrome.tabs_left": {
+    "en": "Scroll tabs left",
+    "text": "탭 왼쪽으로 스크롤"
+  },
+  "browser.chrome.tabs_right": {
+    "en": "Scroll tabs right",
+    "text": "탭 오른쪽으로 스크롤"
+  },
+  "browser.chrome.more_actions": {
+    "en": "More terminal actions",
+    "text": "터미널 추가 작업"
+  },
+  "browser.chrome.socket": {
+    "en": "Core connection",
+    "text": "Core 연결"
+  },
+  "browser.chrome.session": {
+    "en": "Session",
+    "text": "세션"
+  },
+  "browser.chrome.size": {
+    "en": "Size",
+    "text": "크기"
+  },
+  "browser.chrome.uptime": {
+    "en": "Connected",
+    "text": "연결 시간"
+  },
+  "browser.chrome.session_id": {
+    "en": "Session ID: {id}",
+    "text": "세션 ID: {id}"
+  },
+  "browser.chrome.close_terminal": {
+    "en": "Close terminal tab",
+    "text": "터미널 탭 닫기"
+  },
+  "browser.chrome.confirm_close_tabs": {
+    "en": "Close all terminal tabs?",
+    "text": "모든 터미널 탭을 닫을까요?"
+  },
+  "browser.chrome.confirm_close_terminal": {
+    "en": "Close “{target}”? This disconnects the session and may stop programs running in it.",
+    "text": "‘{target}’을(를) 닫을까요? 세션 연결이 끊기며 실행 중인 프로그램이 중지될 수 있습니다."
+  },
+  "browser.chrome.files_open": {
+    "en": "Open Files",
+    "text": "파일 창 열기"
+  },
+  "browser.chrome.files_unavailable": {
+    "en": "Files not available",
+    "text": "파일 기능을 사용할 수 없음"
+  },
+  "browser.chrome.pip_hint": {
+    "en": "Open a separate browser window; it may not stay on top.",
+    "text": "별도의 브라우저 창을 엽니다. 항상 위에 표시되지 않을 수 있습니다."
+  },
+  "browser.chrome.clipboard_denied": {
+    "en": "Clipboard access was denied. Use your terminal paste shortcut (Ctrl+Shift+V or Cmd+V).",
+    "text": "클립보드 접근이 거부되었습니다. 터미널 붙여넣기 단축키(Ctrl+Shift+V 또는 Cmd+V)를 사용하세요."
+  },
+  "browser.chrome.agent_connect": {
+    "en": "Connect this terminal before using the Agent panel.",
+    "text": "Agent 패널을 사용하기 전에 이 터미널을 연결하세요."
+  },
+  "browser.chrome.pause_input": {
+    "en": "Pause Agent terminal input",
+    "text": "Agent 터미널 입력 일시 중지"
+  },
+  "browser.chrome.pause_unavailable": {
+    "en": "Agent pause is not available",
+    "text": "Agent를 일시 중지할 수 없음"
+  },
+  "browser.chrome.restore_before_files": {
+    "en": "Restore the terminal from its floating window before opening Files.",
+    "text": "파일 창을 열기 전에 터미널을 별도 창에서 되돌리세요."
+  },
+  "browser.chrome.close_files_before_popout": {
+    "en": "Close Files before moving a terminal to its own window.",
+    "text": "터미널을 별도 창으로 옮기기 전에 파일 창을 닫으세요."
+  },
+  "browser.chrome.popup_blocked": {
+    "en": "Floating window was blocked.",
+    "text": "별도 창이 차단되었습니다."
+  },
+  "browser.chrome.popup_failed": {
+    "en": "Could not open the floating window. Allow pop-up windows for this site, then click the control again.",
+    "text": "별도 창을 열지 못했습니다. 이 사이트의 팝업 창을 허용한 다음 다시 누르세요."
+  },
+  "browser.chrome.host_key_done": {
+    "en": "SSH host key action completed.",
+    "text": "SSH 호스트 키 작업을 완료했습니다."
+  },
+  "browser.chrome.local_key_reconnect": {
+    "en": "Localhost key setup completed. Reconnecting…",
+    "text": "localhost 키 설정을 완료했습니다. 다시 연결하는 중…"
+  },
+  "browser.chrome.local_key_done": {
+    "en": "Localhost key setup completed.",
+    "text": "localhost 키 설정을 완료했습니다."
+  },
+  "browser.chrome.terminal_closed": {
+    "en": "Terminal session closed.",
+    "text": "터미널 세션이 닫혔습니다."
+  },
+  "browser.chrome.ssh_changed_confirm": {
+    "en": "SSH settings changed while confirming the host. Reload before connecting.",
+    "text": "호스트를 확인하는 동안 SSH 설정이 변경되었습니다. 다시 불러온 후 연결하세요."
+  },
+  "browser.chrome.ssh_changed": {
+    "en": "SSH connection settings changed. Review them and connect again.",
+    "text": "SSH 연결 설정이 변경되었습니다. 확인한 후 다시 연결하세요."
+  },
+  "browser.chrome.choose_route": {
+    "en": "Choose a saved route before connecting.",
+    "text": "연결하기 전에 저장된 경로를 선택하세요."
+  },
+  "browser.chrome.entry_removed": {
+    "en": "The SSH entry was removed. Reload the settings.",
+    "text": "SSH 항목이 제거되었습니다. 설정을 다시 불러오세요."
+  },
+  "browser.chrome.ssh_other_window": {
+    "en": "SSH settings changed in another window. Reload before connecting.",
+    "text": "SSH 설정이 다른 창에서 변경되었습니다. 다시 불러온 후 연결하세요."
+  },
+  "browser.chrome.key_policy": {
+    "en": "Browser SSH keys require localhost or authorized HTTPS.",
+    "text": "브라우저 SSH 키에는 localhost 또는 허용된 HTTPS가 필요합니다."
+  },
+  "browser.chrome.key_policy_connection": {
+    "en": "Browser keys require localhost or an authorized HTTPS connection.",
+    "text": "브라우저 키에는 localhost 또는 허용된 HTTPS 연결이 필요합니다."
+  },
+  "browser.chrome.key_not_ready": {
+    "en": "Choose a key or wait for key creation before connecting.",
+    "text": "연결하기 전에 키를 선택하거나 키가 만들어질 때까지 기다리세요."
+  },
+  "browser.chrome.core_disconnected": {
+    "en": "StandTerm is disconnected.",
+    "text": "StandTerm과의 연결이 끊어졌습니다."
+  },
+  "browser.chrome.identity_timeout": {
+    "en": "SSH host identity request timed out.",
+    "text": "SSH 호스트 ID 요청 시간이 초과되었습니다."
+  },
+  "browser.chrome.agent_unavailable": {
+    "en": "Agent access is unavailable for this terminal.",
+    "text": "이 터미널에서는 Agent 접근을 사용할 수 없습니다."
+  },
+  "browser.chrome.agent_timeout": {
+    "en": "Timed out while applying Agent access permission.",
+    "text": "Agent 접근 권한을 적용하는 동안 시간이 초과되었습니다."
+  },
+  "browser.chrome.native_disabled": {
+    "en": "Custom menu disabled. Restore it in Settings > General.",
+    "text": "사용자 지정 메뉴를 껐습니다. ‘설정 > 일반’에서 다시 켤 수 있습니다."
+  },
+  "browser.chrome.popout_menu": {
+    "en": "⧉ Pop out terminal",
+    "text": "⧉ 터미널을 별도 창으로 열기"
+  },
+  "browser.chrome.script_failed": {
+    "en": "Failed to load {url}",
+    "text": "{url}을(를) 불러오지 못했습니다"
+  },
+  "browser.chrome.key_endpoint": {
+    "en": "SSH node {index}: choose a browser key bound to this endpoint, or turn Use key off.",
+    "text": "SSH 노드 {index}: 이 엔드포인트에 연결된 브라우저 키를 선택하거나 ‘키 사용’을 끄세요."
+  },
+  "browser.chrome.secure_required": {
+    "en": "Browser authorization requires WebCrypto and IndexedDB in a secure browser context. Current origin: {origin}.{hint}",
+    "text": "브라우저 허용에는 보안 브라우저 환경의 WebCrypto와 IndexedDB가 필요합니다. 현재 출처: {origin}.{hint}"
+  },
+  "browser.chrome.secure_url": {
+    "en": " Open {url} or the HTTPS Access URL printed by the launcher.",
+    "text": " {url} 또는 런처에 표시된 HTTPS 접근 URL을 여세요."
+  },
+  "browser.chrome.secure_https": {
+    "en": " Open the HTTPS Access URL printed by the launcher.",
+    "text": " 런처에 표시된 HTTPS 접근 URL을 여세요."
+  },
+  "browser.chrome.advanced": {
+    "en": "Advanced tools",
+    "text": "고급 도구"
+  },
+  "browser.chrome.observe": {
+    "en": "Observe user",
+    "text": "사용자 관찰"
+  },
+  "browser.chrome.stop_observing": {
+    "en": "Stop",
+    "text": "중지"
+  },
+  "browser.chrome.mark_observation": {
+    "en": "Mark",
+    "text": "표시"
+  },
+  "browser.chrome.mock_send": {
+    "en": "Send",
+    "text": "보내기"
+  },
+  "browser.chrome.provider_run": {
+    "en": "Run",
+    "text": "실행"
+  },
+  "browser.chrome.unavailable": {
+    "en": "Unavailable",
+    "text": "사용할 수 없음"
+  },
+  "browser.chrome.off": {
+    "en": "Off",
+    "text": "꺼짐"
+  },
+  "browser.chrome.observing": {
+    "en": "Observing · {count}",
+    "text": "관찰 중 · {count}"
+  },
+  "browser.chrome.privacy": {
+    "en": "Privacy: {value}",
+    "text": "개인정보 보호: {value}"
+  },
+  "browser.chrome.human_seconds": {
+    "en": "Human input: locked {seconds}s",
+    "text": "사용자 입력: {seconds}초 잠김"
+  },
+  "browser.chrome.last_action": {
+    "en": "Last: {status} · {type} · {id}",
+    "text": "최근: {status} · {type} · {id}"
+  },
+  "browser.chrome.error": {
+    "en": "Error: {code}",
+    "text": "오류: {code}"
+  },
+  "browser.chrome.written": {
+    "en": "Written: {bytes}",
+    "text": "쓴 양: {bytes}"
+  },
+  "browser.chrome.copied": {
+    "en": "Copied: {bytes}{total}",
+    "text": "복사한 양: {bytes}{total}"
+  },
+  "browser.chrome.bytes": {
+    "en": "Bytes: {bytes}",
+    "text": "바이트: {bytes}"
+  },
+  "browser.chrome.human_locked": {
+    "en": "human input: locked",
+    "text": "사용자 입력: 잠김"
+  },
+  "browser.chrome.human_idle": {
+    "en": "human input: idle",
+    "text": "사용자 입력: 유휴"
+  },
+  "browser.chrome.pause_on": {
+    "en": "pause: on",
+    "text": "일시 중지: 켜짐"
+  },
+  "browser.chrome.pause_off": {
+    "en": "pause: off",
+    "text": "일시 중지: 꺼짐"
+  },
+  "browser.chrome.last_none": {
+    "en": "last: none",
+    "text": "최근: 없음"
+  },
+  "browser.chrome.error_none": {
+    "en": "error: none",
+    "text": "오류: 없음"
+  },
+  "browser.files.title": {
+    "en": "StandTerm - Files",
+    "text": "StandTerm - 파일"
+  },
+  "browser.files.preparing": {
+    "en": "Preparing…",
+    "text": "준비 중…"
+  },
+  "browser.files.download_started": {
+    "en": "Download started",
+    "text": "다운로드 시작됨"
+  },
+  "browser.files.download": {
+    "en": "Download",
+    "text": "다운로드"
+  },
+  "browser.files.cancel_upload": {
+    "en": "Cancel upload",
+    "text": "업로드 취소"
+  },
+  "browser.files.cancelling": {
+    "en": "Cancelling…",
+    "text": "취소 중…"
+  },
+  "browser.files.publishing": {
+    "en": "Finalizing…",
+    "text": "마무리 중…"
+  },
+  "browser.files.cancel_copy": {
+    "en": "Cancel copy",
+    "text": "복사 취소"
+  },
+  "browser.files.one_file": {
+    "en": "Select one file at a time.",
+    "text": "파일은 한 번에 하나만 선택하세요."
+  },
+  "browser.files.ready_upload": {
+    "en": "Ready to upload.",
+    "text": "업로드할 준비가 되었습니다."
+  },
+  "browser.files.select_file": {
+    "en": "Select a file.",
+    "text": "파일을 선택하세요."
+  },
+  "browser.files.filename_required": {
+    "en": "Enter a file name.",
+    "text": "파일 이름을 입력하세요."
+  },
+  "browser.files.filename_no_path": {
+    "en": "Enter a file name without a path.",
+    "text": "경로 없이 파일 이름만 입력하세요."
+  },
+  "browser.files.filename_too_long": {
+    "en": "The file name is too long.",
+    "text": "파일 이름이 너무 깁니다."
+  },
+  "browser.files.filename_exists": {
+    "en": "A file or folder with this name already exists.",
+    "text": "같은 이름의 파일이나 폴더가 이미 있습니다."
+  },
+  "browser.files.name": {
+    "en": "Name",
+    "text": "이름"
+  },
+  "browser.files.size": {
+    "en": "Size",
+    "text": "크기"
+  },
+  "browser.files.date": {
+    "en": "Date modified",
+    "text": "수정한 날짜"
+  },
+  "browser.files.empty": {
+    "en": "No subfolders or files.",
+    "text": "하위 폴더나 파일이 없습니다."
+  },
+  "browser.files.truncated": {
+    "en": "Directory list is incomplete.",
+    "text": "폴더 목록이 일부만 표시됩니다."
+  },
+  "browser.files.opening_directory": {
+    "en": "Opening folder…",
+    "text": "폴더 여는 중…"
+  },
+  "browser.files.open_failed": {
+    "en": "Could not open the folder.",
+    "text": "폴더를 열지 못했습니다."
+  },
+  "browser.files.choose_folder": {
+    "en": "Choose this folder or browse to another destination.",
+    "text": "이 폴더를 선택하거나 다른 대상을 찾아보세요."
+  },
+  "browser.files.choose_action": {
+    "en": "Choose a file action or drop a file to upload.",
+    "text": "파일 작업을 선택하거나 파일을 끌어다 놓아 업로드하세요."
+  },
+  "browser.files.destination_filename_invalid": {
+    "en": "Enter a valid destination file name.",
+    "text": "올바른 대상 파일 이름을 입력하세요."
+  },
+  "browser.files.checking_upload": {
+    "en": "Checking upload destination…",
+    "text": "업로드 대상 확인 중…"
+  },
+  "browser.files.upload_lifecycle": {
+    "en": "Uploading through the browser. Use Cancel upload to stop the request.",
+    "text": "브라우저를 통해 업로드하는 중입니다. ‘업로드 취소’로 요청을 중지할 수 있습니다."
+  },
+  "browser.files.upload_finished": {
+    "en": "Upload finished. Close returns to the previous pane.",
+    "text": "업로드를 완료했습니다. ‘닫기’를 누르면 이전 창으로 돌아갑니다."
+  },
+  "browser.files.upload_stopped": {
+    "en": "Upload stopped. Check the destination before retrying.",
+    "text": "업로드가 중지되었습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.upload_failed": {
+    "en": "File upload failed.",
+    "text": "파일을 업로드하지 못했습니다."
+  },
+  "browser.files.upload_interrupted": {
+    "en": "Upload connection interrupted. Check the destination before retrying.",
+    "text": "업로드 연결이 끊어졌습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.upload_request_stopped": {
+    "en": "Upload request stopped. Check the destination before retrying.",
+    "text": "업로드 요청이 중지되었습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.upload_request_cancelled": {
+    "en": "Upload request cancelled. Check the destination before retrying.",
+    "text": "업로드 요청이 취소되었습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.choose_conflict": {
+    "en": "Choose how to handle the existing file.",
+    "text": "기존 파일을 어떻게 처리할지 선택하세요."
+  },
+  "browser.files.upload_prepare_failed": {
+    "en": "Could not prepare the upload.",
+    "text": "업로드를 준비하지 못했습니다."
+  },
+  "browser.files.download_url_invalid": {
+    "en": "Invalid download URL.",
+    "text": "다운로드 URL이 잘못되었습니다."
+  },
+  "browser.files.download_prepare_failed": {
+    "en": "Could not prepare the download.",
+    "text": "다운로드를 준비하지 못했습니다."
+  },
+  "browser.files.renaming": {
+    "en": "Renaming file…",
+    "text": "파일 이름 바꾸는 중…"
+  },
+  "browser.files.deleting": {
+    "en": "Permanently deleting file…",
+    "text": "파일을 영구 삭제하는 중…"
+  },
+  "browser.files.rename_failed": {
+    "en": "File rename failed.",
+    "text": "파일 이름을 바꾸지 못했습니다."
+  },
+  "browser.files.delete_failed": {
+    "en": "File deletion failed.",
+    "text": "파일을 삭제하지 못했습니다."
+  },
+  "browser.files.cancel_wait": {
+    "en": "Cancellation requested. Wait for confirmation before closing Files.",
+    "text": "취소를 요청했습니다. 확인될 때까지 파일 창을 닫지 마세요."
+  },
+  "browser.files.cancel_upload_first": {
+    "en": "Cancel the upload before returning to the previous pane.",
+    "text": "이전 창으로 돌아가기 전에 업로드를 취소하세요."
+  },
+  "browser.files.publishing_wait": {
+    "en": "Finalizing cannot be cancelled. Wait for the result before closing Files.",
+    "text": "마무리 단계는 취소할 수 없습니다. 결과가 나올 때까지 파일 창을 닫지 마세요."
+  },
+  "browser.files.cancel_copy_first": {
+    "en": "Cancel the copy first. Closing Files does not cancel it.",
+    "text": "먼저 복사를 취소하세요. 파일 창을 닫아도 취소되지 않습니다."
+  },
+  "browser.files.choose_session": {
+    "en": "Choose another connected Files tab.",
+    "text": "파일 기능을 사용할 수 있는 다른 연결된 탭을 선택하세요."
+  },
+  "browser.files.preparing_copy": {
+    "en": "Preparing the copy. Keep Files open.",
+    "text": "복사를 준비하는 중입니다. 파일 창을 열어 두세요."
+  },
+  "browser.files.checking_copy": {
+    "en": "Checking copy destination…",
+    "text": "복사 대상 확인 중…"
+  },
+  "browser.files.cancelling_copy": {
+    "en": "Requesting cancellation before the file is finalized…",
+    "text": "파일이 확정되기 전에 취소 요청 중…"
+  },
+  "browser.files.conflict_lifecycle": {
+    "en": "Choose how to handle the conflict, or cancel this destination pane.",
+    "text": "충돌 처리 방법을 선택하거나 이 대상 창을 취소하세요."
+  },
+  "browser.files.publishing_file": {
+    "en": "Finalizing copied file…",
+    "text": "복사한 파일 마무리 중…"
+  },
+  "browser.files.publishing_started": {
+    "en": "Finalizing has started and cannot be cancelled. Wait for the result before closing Files.",
+    "text": "마무리가 시작되어 취소할 수 없습니다. 결과가 나올 때까지 파일 창을 닫지 마세요."
+  },
+  "browser.files.copy_running": {
+    "en": "Keep Files open until finished, or use Cancel copy.",
+    "text": "끝날 때까지 파일 창을 열어 두거나 ‘복사 취소’를 누르세요."
+  },
+  "browser.files.copy_finished": {
+    "en": "Copy finished. You can close Files or start another copy.",
+    "text": "복사를 완료했습니다. 파일 창을 닫거나 다른 복사를 시작할 수 있습니다."
+  },
+  "browser.files.copy_cancelled_lifecycle": {
+    "en": "Cancelled before the file was finalized. You can close Files.",
+    "text": "파일이 확정되기 전에 취소했습니다. 파일 창을 닫아도 됩니다."
+  },
+  "browser.files.copy_cancelled": {
+    "en": "File copy cancelled before finalizing.",
+    "text": "마무리하기 전에 파일 복사를 취소했습니다."
+  },
+  "browser.files.copy_stopped": {
+    "en": "Copy stopped. Check the destination before retrying.",
+    "text": "복사가 중지되었습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.copy_unknown": {
+    "en": "Copy result unknown. Check the destination before retrying.",
+    "text": "복사 결과를 알 수 없습니다. 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.files.copy_failed": {
+    "en": "File copy failed.",
+    "text": "파일을 복사하지 못했습니다."
+  },
+  "browser.files.no_destination": {
+    "en": "No connected Files destination is available.",
+    "text": "파일 기능을 사용할 수 있는 연결된 대상이 없습니다."
+  },
+  "browser.files.another_tab": {
+    "en": "Open another SSH or Local Shell tab to copy this file.",
+    "text": "이 파일을 복사하려면 다른 SSH 또는 Local Shell 탭을 여세요."
+  },
+  "browser.files.destination_title": {
+    "en": "Choose destination",
+    "text": "대상 선택"
+  },
+  "browser.files.source_file": {
+    "en": "Source file",
+    "text": "원본 파일"
+  },
+  "browser.files.destination_session": {
+    "en": "Destination tab",
+    "text": "대상 탭"
+  },
+  "browser.files.direct_endpoint": {
+    "en": "Connected endpoint",
+    "text": "연결된 엔드포인트"
+  },
+  "browser.files.endpoint_hint": {
+    "en": "Uses this tab’s SSH or Local Shell endpoint. SSH sessions started inside the terminal are not used.",
+    "text": "이 탭의 SSH 또는 Local Shell 엔드포인트를 사용합니다. 터미널 안에서 시작한 SSH 세션은 사용하지 않습니다."
+  },
+  "browser.files.home": {
+    "en": "Home folder",
+    "text": "홈 폴더"
+  },
+  "browser.files.parent": {
+    "en": "Parent folder",
+    "text": "상위 폴더"
+  },
+  "browser.files.refresh": {
+    "en": "Refresh file list",
+    "text": "파일 목록 새로 고침"
+  },
+  "browser.files.folder": {
+    "en": "Folder path",
+    "text": "폴더 경로"
+  },
+  "browser.files.destination_folder": {
+    "en": "Destination folder",
+    "text": "대상 폴더"
+  },
+  "browser.files.go": {
+    "en": "Go",
+    "text": "이동"
+  },
+  "browser.files.listing": {
+    "en": "Folders and files",
+    "text": "폴더 및 파일"
+  },
+  "browser.files.destination_listing": {
+    "en": "Destination folders and files",
+    "text": "대상 폴더 및 파일"
+  },
+  "browser.files.filename": {
+    "en": "File name",
+    "text": "파일 이름"
+  },
+  "browser.files.destination_filename": {
+    "en": "Destination file name",
+    "text": "대상 파일 이름"
+  },
+  "browser.files.keep_both": {
+    "en": "Keep both",
+    "text": "둘 다 유지"
+  },
+  "browser.files.replace": {
+    "en": "Replace",
+    "text": "바꾸기"
+  },
+  "browser.files.choose_destination": {
+    "en": "Choose a destination.",
+    "text": "대상을 선택하세요."
+  },
+  "browser.files.cancel_before_copy": {
+    "en": "Before copying starts, Cancel returns to the previous pane.",
+    "text": "복사가 시작되기 전에는 ‘취소’를 눌러 이전 창으로 돌아갈 수 있습니다."
+  },
+  "browser.files.copy": {
+    "en": "Copy",
+    "text": "복사"
+  },
+  "browser.files.actions": {
+    "en": "File actions",
+    "text": "파일 작업"
+  },
+  "browser.files.copy_to": {
+    "en": "Copy to…",
+    "text": "다음으로 복사…"
+  },
+  "browser.files.rename_action": {
+    "en": "Rename…",
+    "text": "이름 바꾸기…"
+  },
+  "browser.files.delete_action": {
+    "en": "Delete…",
+    "text": "삭제…"
+  },
+  "browser.files.new_filename": {
+    "en": "New file name",
+    "text": "새 파일 이름"
+  },
+  "browser.files.rename": {
+    "en": "Rename",
+    "text": "이름 바꾸기"
+  },
+  "browser.files.delete_title": {
+    "en": "Permanent file deletion",
+    "text": "파일 영구 삭제"
+  },
+  "browser.files.delete_question": {
+    "en": "Delete this file?",
+    "text": "이 파일을 삭제할까요?"
+  },
+  "browser.files.delete_final": {
+    "en": "This permanently deletes the file. StandTerm cannot undo it. Continue?",
+    "text": "파일이 영구적으로 삭제되며 StandTerm에서 되돌릴 수 없습니다. 계속할까요?"
+  },
+  "browser.files.delete_confirm": {
+    "en": "Permanently delete",
+    "text": "영구 삭제"
+  },
+  "browser.files.dont_delete": {
+    "en": "Don't delete",
+    "text": "삭제 안 함"
+  },
+  "browser.files.drop": {
+    "en": "Drop one file here or click to choose",
+    "text": "파일 하나를 여기에 끌어다 놓거나 클릭해서 선택"
+  },
+  "browser.files.send": {
+    "en": "Upload",
+    "text": "업로드"
+  },
+  "browser.files.opening": {
+    "en": "Opening Files…",
+    "text": "파일 창 여는 중…"
+  },
+  "browser.files.copy_cancelled_idle": {
+    "en": "Copy cancelled.",
+    "text": "복사를 취소했습니다."
+  },
+  "browser.files.upload_cancelled_idle": {
+    "en": "Upload cancelled.",
+    "text": "업로드를 취소했습니다."
+  },
+  "browser.files.detailed_bytes": {
+    "en": "{size} ({bytes} bytes)",
+    "text": "{size}({bytes}바이트)"
+  },
+  "browser.files.upload_limit": {
+    "en": "File exceeds the upload limit of {limit}.",
+    "text": "파일이 업로드 제한({limit})을 초과합니다."
+  },
+  "browser.files.sort": {
+    "en": "Sort by {column}",
+    "text": "{column} 기준으로 정렬"
+  },
+  "browser.files.folder_label": {
+    "en": "Folder {name}.",
+    "text": "폴더 {name}."
+  },
+  "browser.files.folder_modified": {
+    "en": "Folder {name}, modified {time}.",
+    "text": "폴더 {name}, 수정한 날짜 {time}."
+  },
+  "browser.files.file_label": {
+    "en": "File {name}, {size}, modified {time}. Open file actions.",
+    "text": "파일 {name}, {size}, 수정한 날짜 {time}. 파일 작업을 엽니다."
+  },
+  "browser.files.existing_file": {
+    "en": "Existing file {name}, {size}, modified {time}.",
+    "text": "기존 파일 {name}, {size}, 수정한 날짜 {time}."
+  },
+  "browser.files.sending_to": {
+    "en": "Uploading to {path}…",
+    "text": "{path}에 업로드 중…"
+  },
+  "browser.files.sending_progress": {
+    "en": "Uploading {sent} / {total}…",
+    "text": "업로드 중 {sent} / {total}…"
+  },
+  "browser.files.uploaded": {
+    "en": "Uploaded to {path}.",
+    "text": "{path}에 업로드했습니다."
+  },
+  "browser.files.conflict": {
+    "en": "{path} already exists ({size}).",
+    "text": "{path}이(가) 이미 있습니다({size})."
+  },
+  "browser.files.preparing_download": {
+    "en": "Preparing download for {name}…",
+    "text": "{name} 다운로드 준비 중…"
+  },
+  "browser.files.download_requested": {
+    "en": "Download started: {name}.",
+    "text": "다운로드를 시작했습니다: {name}."
+  },
+  "browser.files.download_ready": {
+    "en": "Selected {name}. Click Download to save it.",
+    "text": "{name}을(를) 선택했습니다. 저장하려면 ‘다운로드’를 누르세요."
+  },
+  "browser.files.renamed": {
+    "en": "Renamed to {name}.",
+    "text": "이름을 {name}(으)로 바꿨습니다."
+  },
+  "browser.files.deleted": {
+    "en": "Permanently deleted {name}.",
+    "text": "{name}을(를) 영구 삭제했습니다."
+  },
+  "browser.files.copy_progress": {
+    "en": "Copying {percent}% · {copied} / {total}…",
+    "text": "복사 중 {percent}% · {copied} / {total}…"
+  },
+  "browser.files.copied": {
+    "en": "Copied to {path}.",
+    "text": "{path}에 복사했습니다."
+  },
+  "browser.files.copy_unknown_detail": {
+    "en": "{detail} Check the destination before retrying.",
+    "text": "{detail} 다시 시도하기 전에 대상을 확인하세요."
+  },
+  "browser.chrome.key_unavailable": {
+    "en": "The browser SSH key is unavailable.",
+    "text": "브라우저 SSH 키를 사용할 수 없습니다."
+  },
+  "browser.chrome.terminal": {
+    "en": "Terminal",
+    "text": "터미널"
+  },
+  "browser.chrome.file_transfer": {
+    "en": "File transfer",
+    "text": "파일 전송"
+  },
+  "connection.network_hint": {
+    "en": "First hop only. Saved with the SSH profile. With Windows selected, localhost means the Windows host.",
+    "text": "첫 번째 홉에만 적용되며 SSH 프로필과 함께 저장됩니다. Windows를 선택하면 localhost는 Windows 호스트를 뜻합니다."
+  },
+  "connection.advanced": {
+    "en": "Advanced",
+    "text": "고급"
+  },
+  "connection.use_windows_network": {
+    "en": "Use Windows networking (preview)",
+    "text": "Windows 네트워크 사용(미리 보기)"
+  },
+  "connection.telnet_encoding": {
+    "en": "Encoding",
+    "text": "인코딩"
+  },
+  "connection.telnet_network_hint": {
+    "en": "With Windows selected, localhost means the Windows host.",
+    "text": "Windows를 선택하면 localhost는 Windows 호스트를 뜻합니다."
+  },
+  "connection.telnet_plaintext": {
+    "en": "Telnet sends credentials in plaintext. Use a trusted network or tunnel.",
+    "text": "Telnet은 로그인 정보를 평문으로 보냅니다. 신뢰할 수 있는 네트워크나 터널을 사용하세요."
+  },
+  "telnet.profiles.title": {
+    "en": "Telnet profiles",
+    "text": "Telnet 프로필"
+  },
+  "telnet.profiles.invalid": {
+    "en": "Enter a profile name, a valid host and port, and choose an encoding.",
+    "text": "프로필 이름과 올바른 호스트, 포트를 입력하고 인코딩을 선택하세요."
+  },
+  "telnet.profiles.duplicate": {
+    "en": "A profile with that name already exists.",
+    "text": "같은 이름의 프로필이 이미 있습니다."
+  },
+  "telnet.profiles.storage_unavailable": {
+    "en": "Telnet profiles could not be read or saved.",
+    "text": "Telnet 프로필을 읽거나 저장하지 못했습니다."
+  },
+  "telnet.profiles.changed_elsewhere": {
+    "en": "The profile changed in another window. Select it again before editing.",
+    "text": "프로필이 다른 창에서 변경되었습니다. 다시 선택한 후 편집하세요."
+  },
+  "telnet.profiles.confirm_delete": {
+    "en": "Delete Telnet profile {name}?",
+    "text": "Telnet 프로필 {name}을(를) 삭제할까요?"
+  },
+  "telnet.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "{name}을(를) 저장했습니다."
+  },
+  "telnet.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "{name}을(를) 삭제했습니다."
+  },
+  "telnet.profiles.invalid_target": {
+    "en": "Enter a valid host and port to save this connection profile.",
+    "text": "이 연결 프로필을 저장하려면 올바른 호스트와 포트를 입력하세요."
+  },
+  "telnet.profiles.history": {
+    "en": "Telnet history",
+    "text": "Telnet 기록"
+  },
+  "telnet.profiles.empty": {
+    "en": "No saved Telnet profiles.",
+    "text": "저장된 Telnet 프로필이 없습니다."
+  },
+  "telnet.profiles.empty_history": {
+    "en": "No saved profiles or successful Telnet connections yet.",
+    "text": "저장된 프로필이나 성공한 Telnet 연결이 아직 없습니다."
+  },
+  "telnet.profiles.history_failed": {
+    "en": "Telnet history could not be saved.",
+    "text": "Telnet 기록을 저장하지 못했습니다."
+  },
+  "telnet.profiles.history_cleared": {
+    "en": "Telnet history cleared.",
+    "text": "Telnet 기록을 지웠습니다."
+  },
+  "telnet.profiles.confirm_clear": {
+    "en": "Clear all Telnet connection history?",
+    "text": "모든 Telnet 연결 기록을 지울까요?"
+  },
+  "telnet.profiles.new_from_form": {
+    "en": "New profile from the current Telnet settings. Select a saved profile to edit it.",
+    "text": "현재 Telnet 설정으로 새 프로필을 만듭니다. 저장된 프로필을 선택하면 편집할 수 있습니다."
+  },
+  "telnet.profiles.save_help": {
+    "en": "Changes apply to the next connection.",
+    "text": "변경 사항은 다음 연결부터 적용됩니다."
+  },
+  "telnet.options.terminal_type": {
+    "en": "Terminal type",
+    "text": "터미널 유형"
+  },
+  "telnet.options.enter_key": {
+    "en": "Enter key sends",
+    "text": "Enter 키 전송값"
+  },
+  "telnet.options.enter_auto": {
+    "en": "Automatic (CR LF)",
+    "text": "자동(CR LF)"
+  },
+  "telnet.options.backspace": {
+    "en": "Backspace key sends",
+    "text": "Backspace 키 전송값"
+  },
+  "telnet.options.local_echo": {
+    "en": "Local echo",
+    "text": "로컬 에코"
+  },
+  "telnet.options.echo_auto": {
+    "en": "When the server does not echo",
+    "text": "서버가 에코하지 않을 때"
+  },
+  "telnet.options.negotiation": {
+    "en": "Option negotiation",
+    "text": "옵션 협상"
+  },
+  "telnet.options.negotiation_active": {
+    "en": "Start on connect",
+    "text": "연결할 때 시작"
+  },
+  "telnet.options.negotiation_passive": {
+    "en": "Wait for the server",
+    "text": "서버를 기다림"
+  },
+  "telnet.options.keepalive": {
+    "en": "Keepalive",
+    "text": "연결 유지"
+  },
+  "telnet.options.seconds": {
+    "en": "Every {seconds} seconds",
+    "text": "{seconds}초마다"
+  },
+  "telnet.options.off": {
+    "en": "Off",
+    "text": "꺼짐"
+  },
+  "settings.fonts.title": {
+    "en": "Font recommendations",
+    "text": "글꼴 추천"
+  },
+  "settings.fonts.goal": {
+    "en": "Prefer",
+    "text": "우선 기준"
+  },
+  "settings.fonts.capacity": {
+    "en": "More cells",
+    "text": "더 많은 셀"
+  },
+  "settings.fonts.aspect": {
+    "en": "Cell ratio near 2.0",
+    "text": "셀 비율이 2.0에 가까움"
+  },
+  "settings.fonts.measure": {
+    "en": "Measure fonts",
+    "text": "글꼴 측정"
+  },
+  "settings.fonts.hint": {
+    "en": "Compares the current font and a few candidates at the draft size and weight in the active terminal's viewport. Missing fonts may use fallbacks; installation and glyph coverage are not verified. Use a font, then save preferences to apply it.",
+    "text": "현재 글꼴과 몇 가지 후보를 편집 중인 크기와 굵기로, 활성 터미널의 표시 영역에서 비교합니다. 없는 글꼴은 대체 글꼴로 표시될 수 있으며 설치 여부와 글자 지원 범위는 확인하지 않습니다. 글꼴을 선택한 다음 환경설정을 저장하면 적용됩니다."
+  },
+  "settings.fonts.stale": {
+    "en": "Settings or display changed. Measure fonts again.",
+    "text": "설정이나 화면이 변경되었습니다. 글꼴을 다시 측정하세요."
+  },
+  "settings.fonts.failed": {
+    "en": "Font measurement unavailable. Your current font is unchanged.",
+    "text": "글꼴을 측정할 수 없습니다. 현재 글꼴은 그대로입니다."
+  },
+  "settings.fonts.preview_caption": {
+    "en": "Preview: {font}. Circle and square assume a cell height/width ratio of 2.0.",
+    "text": "미리 보기: {font}. 원과 정사각형은 셀의 높이/너비 비율을 2.0으로 가정합니다."
+  },
+  "settings.fonts.preview_failed": {
+    "en": "Preview unavailable. Check the font before saving preferences.",
+    "text": "미리 보기를 사용할 수 없습니다. 환경설정을 저장하기 전에 글꼴을 확인하세요."
+  },
+  "settings.fonts.metrics": {
+    "en": "{cols} columns × {rows} rows = {capacity} cells; cell {width} × {height} px; height/width {aspect}",
+    "text": "{cols}열 × {rows}행 = {capacity}셀, 셀 {width} × {height}px, 높이/너비 {aspect}"
+  },
+  "settings.fonts.recommended": {
+    "en": "Recommended for this preference",
+    "text": "이 기준의 추천"
+  },
+  "settings.fonts.preview": {
+    "en": "Preview",
+    "text": "미리 보기"
+  },
+  "settings.fonts.use": {
+    "en": "Use font",
+    "text": "글꼴 사용"
+  },
+  "settings.fonts.selected": {
+    "en": "Font selected in the draft. Save preferences to apply it.",
+    "text": "편집 중인 설정에 글꼴을 선택했습니다. 환경설정을 저장하면 적용됩니다."
+  },
+  "settings.fonts.candidate_failed": {
+    "en": "Measurement failed; this candidate cannot be selected.",
+    "text": "측정에 실패해 이 후보를 선택할 수 없습니다."
+  },
+  "settings.fonts.context": {
+    "en": "Viewport {width} × {height} px; font {size} px, weight {weight}; {renderer}; DPR {dpr}. Font availability unverified.",
+    "text": "표시 영역 {width} × {height}px, 글꼴 {size}px, 굵기 {weight}, {renderer}, DPR {dpr}. 글꼴 설치 여부는 확인되지 않았습니다."
+  },
+  "settings.fonts.measuring": {
+    "en": "Measuring fonts…",
+    "text": "글꼴 측정 중…"
+  },
+  "terminal.layout.auto_width": {
+    "en": "Automatically fit terminal width",
+    "text": "터미널 너비 자동 맞춤"
+  },
+  "terminal.layout.width_hint": {
+    "en": "In split view, turn this off to keep each terminal’s current columns and scroll horizontally. Height still follows its pane.",
+    "text": "분할 보기에서 이 옵션을 끄면 각 터미널의 현재 열 수를 유지하고 가로로 스크롤합니다. 높이는 계속 창에 맞춥니다."
+  },
+  "terminal.layout.focused": {
+    "en": "Active",
+    "text": "활성"
+  },
+  "terminal.layout.resize": {
+    "en": "Resize adjacent terminal panes",
+    "text": "인접한 터미널 창 크기 조절"
+  },
+  "terminal.layout.actions": {
+    "en": "Terminal actions",
+    "text": "터미널 작업"
+  },
+  "settings.images.shell": {
+    "en": "Show images in local shells (experimental)",
+    "text": "로컬 셸에서 이미지 표시(실험적 기능)"
+  },
+  "settings.images.remote": {
+    "en": "Show images in remote connections (coming later)",
+    "text": "원격 연결에서 이미지 표시(추후 지원)"
+  },
+  "settings.images.hint": {
+    "en": "Display SIXEL and iTerm2 images from local shell programs. Save to apply to all local shell tabs. Remote connections and Kitty images are not supported yet.",
+    "text": "로컬 셸 프로그램이 출력하는 SIXEL 및 iTerm2 이미지를 표시합니다. 저장하면 모든 로컬 셸 탭에 적용됩니다. 원격 연결과 Kitty 이미지는 아직 지원하지 않습니다."
+  },
+  "settings.preview.allow": {
+    "en": "Allow agents to show images",
+    "text": "Agent의 이미지 표시 허용"
+  },
+  "settings.preview.size": {
+    "en": "Image preview size",
+    "text": "이미지 미리 보기 크기"
+  },
+  "settings.preview.large": {
+    "en": "Large",
+    "text": "크게"
+  },
+  "settings.preview.medium": {
+    "en": "Medium",
+    "text": "중간"
+  },
+  "settings.preview.small": {
+    "en": "Small",
+    "text": "작게"
+  },
+  "settings.preview.hint": {
+    "en": "Allow local scripts to send PNG/JPEG previews to this page without an Agent token. Save to apply.",
+    "text": "로컬 스크립트가 Agent 토큰 없이 PNG/JPEG 미리 보기를 이 페이지로 보낼 수 있게 합니다. 저장하면 적용됩니다."
+  },
+  "preview.title": {
+    "en": "Image preview",
+    "text": "이미지 미리 보기"
+  },
+  "preview.close": {
+    "en": "Close image preview",
+    "text": "이미지 미리 보기 닫기"
+  }
+}

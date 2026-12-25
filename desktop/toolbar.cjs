@@ -8,7 +8,7 @@ const { normalizeLocale } = require('./i18n.js');
 const TOOLBAR_HEIGHT = 36;
 const TOOLBAR_URL = pathToFileURL(path.join(__dirname, 'toolbar.html')).href;
 const TOOLBAR_ASSETS = ['toolbar.html', 'toolbar.js', 'toolbar.css', 'messages.js', 'i18n.js'].map(file => pathToFileURL(path.join(__dirname, file)).href);
-const TOOLBAR_MENUS = ['standterm', 'edit', 'agent-menu', 'view', 'diagnostics'];
+const TOOLBAR_MENUS = ['standterm', 'edit', 'agent-menu', 'view', 'help'];
 
 function installToolbar(win, coreView, capture, commands, locale = 'en') {
   const contents = win.webContents;
@@ -21,19 +21,19 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
     state = { ...state, ...value };
     if (!contents.isDestroyed() && contents.mainFrame.url === TOOLBAR_URL) contents.send('standterm-toolbar-state', state);
   };
-  const notify = async (notice, error = false, onAction = null) => {
+  const notify = async (notice, error = false, onAction = null, actionLabel = null) => {
     noticeAction = onAction;
-    send({ notice, error, noticeAction: !!onAction, noticeId: ++noticeId });
+    send({ notice, error, noticeAction: !!onAction, noticeActionLabel: actionLabel, noticeId: ++noticeId });
   };
   // Notices expire, so results of background work wait until the user is back in StandTerm.
-  const notifyWhenFocused = (notice, onAction) => {
-    if (BrowserWindow.getFocusedWindow()) return notify(notice, false, onAction);
+  const notifyWhenFocused = (notice, onAction, actionLabel = null) => {
+    if (BrowserWindow.getFocusedWindow()) return notify(notice, false, onAction, actionLabel);
     if (!waitingNotice) win.once('focus', () => {
       const waiting = waitingNotice;
       waitingNotice = null;
-      void notify(waiting.notice, false, waiting.onAction);
+      void notify(waiting.notice, false, waiting.onAction, waiting.actionLabel);
     });
-    waitingNotice = { notice, onAction };
+    waitingNotice = { notice, onAction, actionLabel };
     return Promise.resolve();
   };
   const refreshLayout = async () => {

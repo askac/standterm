@@ -78,6 +78,55 @@ def test_find_and_copy(browser, url, locale):
         fixture.close_context(context)
 
 
+def test_copy_shortcut_and_mouse_programs(browser, url):
+    context, page = fixture.new_page(browser, url)
+    context.grant_permissions(['clipboard-read', 'clipboard-write'])
+    def select(mode, shift):
+        page.evaluate('''text => window.terminalTest.writeTerminalOutput(text)''',
+                      '\x1b[?1000l\x1b[?1003l\x1b[2J\x1b[Halpha bravo charlie\r\n' + mode)
+        page.wait_for_timeout(150)
+        box = page.locator('.terminal-pane.active .xterm-screen').bounding_box()
+        if shift:
+            page.keyboard.down('Shift')
+        page.mouse.move(box['x'] + 2, box['y'] + 8)
+        page.mouse.down()
+        page.mouse.move(box['x'] + 100, box['y'] + 8, steps=5)
+        page.mouse.up()
+        if shift:
+            page.keyboard.up('Shift')
+        page.mouse.move(box['x'] + 150, box['y'] + 80, steps=5)
+    try:
+        for mode in ('', '\x1b[?1000h\x1b[?1006h', '\x1b[?1003h\x1b[?1006h'):
+            select(mode, bool(mode))
+            assert copy_from_menu(page).startswith('alpha'), f'Menu copy lost the selection with {mode!r}'
+            select(mode, bool(mode))
+            page.evaluate("navigator.clipboard.writeText('')")
+            fixture.clear_emitted(page)
+            page.keyboard.press('Control+Shift+C')
+            page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
+            assert input_events(page) == [], 'Copying typed into the terminal'
+        # Without a selection the program still gets the pointer and the right button.
+        page.keyboard.press('ArrowLeft')
+        fixture.clear_emitted(page)
+        page.locator('.terminal-pane.active .xterm-screen').click(button='right', position={'x': 40, 'y': 40})
+        page.wait_for_function("window.terminalTest.getEmitted().some(item => item.event === 'ssh_input' && item.args[0].data.startsWith('\\x1b[<2;'))")
+        page.keyboard.press('Escape')
+        # A failed automatic copy leaves the text selected.
+        page.evaluate('''() => { const prefs = JSON.parse(localStorage.getItem('terminal.pref.v1') || '{}');
+            localStorage.setItem('terminal.pref.v1', JSON.stringify({ ...prefs, copyOnSelect: true })); }''')
+        page.reload(wait_until='domcontentloaded')
+        page.wait_for_function('() => window.terminalTest?.getActiveAgentState()?.connected === true')
+        page.add_style_tag(content='#debug-hud, #payload-log { display: none !important; }')
+        page.evaluate('''() => { navigator.clipboard.writeText = () => Promise.reject(new Error('fixture'));
+            document.execCommand = () => false; }''')
+        select('', False)
+        page.wait_for_timeout(200)
+        page.locator('.terminal-pane.active .xterm-screen').click(button='right', position={'x': 40, 'y': 40})
+        page.locator('#copy-option').wait_for()
+    finally:
+        fixture.close_context(context)
+
+
 def test_find_keeps_matches_with_copy_on_select(browser, url):
     context, page = fixture.new_page(browser, url)
     context.grant_permissions(['clipboard-read', 'clipboard-write'])
@@ -291,6 +340,7 @@ def main():
                             test_compact_agent_button(browser, url, locale)
                         test_find_keeps_matches_with_copy_on_select(browser, url)
                         test_scrollback_setting(browser, url)
+                        test_copy_shortcut_and_mouse_programs(browser, url)
                     test_keyboard_control(browser, url, desktop)
                 finally:
                     fixture.stop_server(process)

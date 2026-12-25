@@ -9,9 +9,8 @@ paste review, Files, and terminal popup/PiP windows. Native Desktop menus, setup
 and native windows are a separate phase. Language changes still take effect on
 the next page open; saving preferences does not disconnect the current page.
 
-The editable translation source is [ui_copy_review.tsv](ui_copy_review.tsv).
-It contains 796 bilingual messages and one removal row. Stable keys, English
-source, context and placeholder constraints accompany each target-language cell
+The editable text is in `locales/core/`; see the [translation guide](translations.md).
+Stable keys, the English source, context and constraints accompany each message
 so translation can be delegated without changing protocol or UI behavior.
 
 ## Display and data boundary

@@ -6,9 +6,9 @@ const { createBrowserAccess, validateAccessUrl } = require('../browser-access.cj
 const { create } = require('../i18n.js');
 
 const origin = 'http://127.0.0.1:64487';
-function fixture({ consent = true, badUrl = false, locale = 'en', failure = false } = {}) {
+function fixture({ consent = true, badUrl = false, locale = 'en', failure = false, developer = true } = {}) {
   const requests = [], copied = [], opened = [], notices = [], confirmations = [], errors = [];
-  const access = createBrowserAccess({ origin, launcherToken: 'launcher-test', available: () => true,
+  const access = createBrowserAccess({ origin, launcherToken: 'launcher-test', available: () => true, developer: () => developer,
     t: create(locale).t,
     confirm: async action => { confirmations.push(action); return consent; }, copy: value => copied.push(value), open: async value => opened.push(value),
     notify: async (value, error = false) => { notices.push(value); errors.push(error); }, session: { fetch: async (url, options) => {
@@ -62,6 +62,11 @@ test('translated browser access menus preserve all four fixed actions and sensit
       assert.equal(f.requests.length, authorization ? 2 : 1);
     }
   }
+});
+
+test('raw access values are offered only with developer items on', () => {
+  assert.equal(fixture().access.menu.submenu.length, 5);
+  assert.equal(fixture({ developer: false }).access.menu.submenu.length, 2);
 });
 
 test('both languages retain zero-request cancellation and sanitized errors without retry', async () => {

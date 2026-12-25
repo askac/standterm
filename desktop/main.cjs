@@ -17,8 +17,9 @@ const { MODES, APP_ID, desktopMode } = require('./desktop-mode.cjs');
 const { startWithPort, parsePortConflict, checkHostPort } = require('./port.cjs');
 const { installerRequest, runInstaller } = require('./installer.cjs');
 const { installFloatingWindows } = require('./floating-windows.cjs');
-const { createDiagnostics, diagnosticsMenu, agentConnectionInfo, openDeveloperTools } = require('./diagnostics.cjs');
+const { createDiagnostics, diagnosticsItems, agentConnectionInfo, openDeveloperTools } = require('./diagnostics.cjs');
 const { agentMenu } = require('./agent-menu.cjs');
+const { helpMenu } = require('./help-menu.cjs');
 const { browserSessionOptions, resetBrowserAuthentication } = require('./browser-session.cjs');
 const { createStatusWindow } = require('./diagnostics-window.cjs');
 const { createExternalOpener } = require('./external-links.cjs');
@@ -29,6 +30,8 @@ const { installContextPaste } = require('./context-paste.cjs');
 const { createLanguage } = require('./language.cjs');
 const { loadWindowState, trackWindowState } = require('./window-state.cjs');
 const { createStartupWindow } = require('./startup-window.cjs');
+const { createPreferences } = require('./preferences.cjs');
+const { createUpdates, releasePage } = require('./updates.cjs');
 const { createQuitGuard, createHiddenNotice } = require('./session-lifetime.cjs');
 
 let maintenance;
@@ -85,6 +88,7 @@ else if (app.isPackaged) {
 }
 const language = createLanguage(path.join(app.getPath('userData'), 'language.json'));
 const { t } = language;
+const preferences = createPreferences(path.join(app.getPath('userData'), 'desktop-settings.json'));
 let child;
 let desktopSession;
 const expectedBackendExits = new WeakSet();
@@ -109,6 +113,13 @@ let signaled = false;
 const diagnostics = createDiagnostics(path.join(app.getPath('userData'), 'diagnostics'), {
   mode, version: app.getVersion(),
 });
+
+// Source runs have no packaged identity, so they compare only the Desktop version.
+function installedRelease() {
+  let core = null;
+  try { core = JSON.parse(fs.readFileSync(path.join(__dirname, 'release-identity.json'), 'utf8')).coreVersion; } catch { /* Not packaged. */ }
+  return { desktop: app.getVersion(), core };
+}
 
 function showWindow() {
   if (booting && startupWindow) { startupWindow.focus(); focusSetup(); return; }
@@ -379,7 +390,6 @@ async function start() {
     rebuildMenu();
     updateTrayMenu();
     toolbar.send({ locale: language.locale });
-    capture.update();
   });
   let toolbar;
   const updateTitle = () => {
@@ -406,6 +416,7 @@ async function start() {
       return result.response === 1;
     },
     copy: value => clipboard.writeText(value), open: value => shell.openExternal(value), notify: toolbar.notify,
+    developer: () => preferences.get('developerItems'),
   });
   win.once('closed', browserAccess.dispose);
   contents.on('page-title-updated', (event, title) => {
@@ -423,6 +434,57 @@ async function start() {
     core_build: coreBuild(), backend: MODES[mode], python_version: pythonVersion(),
     electron_version: process.versions.electron, chromium_version: process.versions.chrome,
     node_version: process.versions.node, platform: process.platform, arch: process.arch });
+  const showAbout = async () => {
+    const answer = await dialog.showMessageBox(win, { type: 'info', title: t('desktop.menu.about'),
+      message: t('desktop.about.desktop_version', { version: app.getVersion() }),
+      detail: preferences.get('developerItems') ? aboutDetails() : t('desktop.about.summary', { core_version: coreVersion(), backend: MODES[mode] }),
+      buttons: [t('desktop.common.ok'), t('desktop.about.copy_details')], defaultId: 0, cancelId: 0, noLink: true });
+    if (answer.response === 1) {
+      clipboard.writeText(`${t('desktop.about.desktop_version', { version: app.getVersion() })}\n${aboutDetails()}`);
+      await toolbar.notify(t('desktop.about.details_copied'));
+    }
+  };
+  const updateSession = session.fromPartition('standterm-updates', { cache: false });
+  updateSession.setUserAgent('StandTerm-Desktop');
+  const updates = createUpdates({ current: installedRelease(), platform: process.platform, arch: process.arch,
+    fetch: (url, options) => updateSession.fetch(url, options), preferences,
+    onAvailable: (release, isNew) => {
+      showUpdateState();
+      if (isNew) void toolbar.notifyWhenFocused(t('desktop.update.notice', { version: release.desktop }),
+        () => openReleasePage(release), t('desktop.update.view'));
+    },
+    onError: () => diagnostics.write('update_check_failed'),
+  });
+  const openReleasePage = async release => {
+    try { await shell.openExternal(releasePage(release)); } catch { await toolbar.notify(t('desktop.external_browser.failed'), true); }
+  };
+  const showUpdateState = () => { rebuildMenu(); toolbar.send({ updateAvailable: !!updates.available }); };
+  const checkForUpdates = async () => {
+    const title = t('desktop.update.title');
+    let release;
+    try {
+      await toolbar.notify(t('desktop.update.checking'));
+      release = await updates.check();
+    } catch {
+      diagnostics.write('update_check_failed');
+      if (!win.isDestroyed()) await dialog.showMessageBox(win, { type: 'warning', title, message: t('desktop.update.failed'),
+        detail: t('desktop.update.failed_detail'), buttons: [t('desktop.common.ok')], noLink: true });
+      return;
+    }
+    if (win.isDestroyed()) return;
+    showUpdateState();
+    if (!release) {
+      await dialog.showMessageBox(win, { type: 'info', title, message: t('desktop.update.current'),
+        detail: t('desktop.about.desktop_version', { version: app.getVersion() }), buttons: [t('desktop.common.ok')], noLink: true });
+      return;
+    }
+    const answer = await dialog.showMessageBox(win, { type: 'info', title,
+      message: t('desktop.update.available', { version: release.desktop }),
+      detail: t('desktop.update.available_detail', { current: app.getVersion() }),
+      buttons: [t('desktop.common.cancel'), t('desktop.update.open_page')], defaultId: 1, cancelId: 0, noLink: true });
+    if (answer.response === 1) await openReleasePage(release);
+  };
+  win.once('closed', () => updates.stop());
   const openStatus = createStatusWindow(win, () => ({ rows: [
     [t('desktop.diagnostics.desktop_version'), app.getVersion()], [t('desktop.diagnostics.backend_mode'), MODES[mode]],
     [t('desktop.diagnostics.core_version'), coreVersion()], [buildLabel(), coreBuild()], [t('desktop.diagnostics.python_version'), pythonVersion()],
@@ -438,28 +500,31 @@ async function start() {
   ], events: diagnostics.snapshot() }), {
     copyUrl: () => clipboard.writeText(connectionInfo.base_url), i18n: language,
   });
+  // Electron names role items in English only.
+  const roleItem = role => ({ role, label: t(`desktop.menu.role_${role.toLowerCase()}`) });
+  const openLogs = async () => {
+    const error = await shell.openPath(diagnostics.directory);
+    if (error) await dialog.showMessageBox(win, { type: 'warning', message: t('desktop.diagnostics.folder_failed'), detail: diagnostics.directory });
+  };
   function rebuildMenu() {
+    const developer = preferences.get('developerItems');
     Menu.setApplicationMenu(Menu.buildFromTemplate([
       { id: 'standterm', label: 'StandTerm', submenu: [
         commands.item('settings'),
-        ...(coreManager ? [{ label: t('desktop.menu.core_source'), click: () => {
-          void coreManager.showManager().catch(error => dialog.showErrorBox(t('desktop.startup.management_unavailable'), error.message));
-        } }] : []),
         { label: t('desktop.menu.capture_settings'), click: () => capture.configure() },
         browserAccess.menu,
         { type: 'separator' },
         commands.item('newTab'), commands.item('closeTab'), commands.item('closeAll'),
         commands.item('files'), commands.item('pip'),
         { type: 'separator' },
-        { id: 'desktop-about', label: t('desktop.menu.about'), click: () => dialog.showMessageBox(win, {
-          type: 'info', title: t('desktop.menu.about'), message: t('desktop.about.desktop_version', { version: app.getVersion() }),
-          detail: aboutDetails(), buttons: [t('desktop.common.ok')], noLink: true,
-        }) },
-        { label: t('desktop.menu.show'), click: showWindow },
-        ...(process.platform === 'darwin' ? [{ role: 'services' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }] : []),
-        { label: t('desktop.menu.quit'), accelerator: 'CommandOrControl+Q', click: () => app.quit() },
+        ...(process.platform === 'darwin' ? [{ label: t('desktop.menu.show'), click: showWindow }, { role: 'services' }, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }] : []),
+        // Ctrl+Q is terminal input on Windows and Linux.
+        { label: t('desktop.menu.quit'), accelerator: process.platform === 'darwin' ? 'Command+Q' : undefined, click: () => app.quit() },
       ] },
-      { id: 'edit', role: 'editMenu', label: t('desktop.toolbar.menu_edit') },
+      { id: 'edit', label: t('desktop.toolbar.menu_edit'), submenu: [
+        roleItem('undo'), roleItem('redo'), { type: 'separator' },
+        roleItem('cut'), roleItem('copy'), roleItem('paste'), roleItem('delete'), { type: 'separator' }, roleItem('selectAll'),
+      ] },
       agentMenu({
         t,
         uiItems: [commands.item('agentPanel'), commands.item('pauseAgent'), { type: 'separator' }],
@@ -470,21 +535,28 @@ async function start() {
           buttons: [t('desktop.common.ok')], noLink: true,
         }),
       }),
-      { id: 'view', label: t('desktop.toolbar.menu_view'), submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' },
+      { id: 'view', label: t('desktop.toolbar.menu_view'), submenu: [
+        roleItem('resetZoom'), roleItem('zoomIn'), roleItem('zoomOut'), roleItem('togglefullscreen'),
         { type: 'separator' },
         ...capture.menu().submenu,
       ] },
-      diagnosticsMenu({ origin: handoff.origin, mode, instanceId: handoff.instance_id,
+      helpMenu({ t, developer, logWritable: diagnostics.available, update: updates.available, automatic: preferences.get('checkUpdates'),
+        checkForUpdates,
+        openRelease: () => openReleasePage(updates.available),
+        setAutomatic: checkUpdates => { preferences.set({ checkUpdates }); rebuildMenu(); void updates.checkWhenDue(); },
+        setDeveloper: developerItems => { preferences.set({ developerItems }); rebuildMenu(); },
+        openLogs, showAbout,
+        // Git mode is already an advanced setup, so its manager stays reachable.
+        coreSource: coreManager && (developer || prepared?.source === 'git') ? () => {
+          void coreManager.showManager().catch(error => dialog.showErrorBox(t('desktop.startup.management_unavailable'), error.message));
+        } : null,
+        developerItems: developer ? diagnosticsItems({ origin: handoff.origin, mode, instanceId: handoff.instance_id,
         t,
         version: app.getVersion(), coreVersion: handoff.core_version, logger: diagnostics, persistent: !smoke,
         copyText: text => clipboard.writeText(text),
         openStatus: () => openStatus().catch(() => {
           if (!win.isDestroyed()) dialog.showMessageBox(win, { type: 'warning', message: t('desktop.diagnostics.open_failed') });
         }),
-        openLogs: async () => {
-          const error = await shell.openPath(diagnostics.directory);
-          if (error) await dialog.showMessageBox(win, { type: 'warning', message: t('desktop.diagnostics.folder_failed'), detail: diagnostics.directory });
-        },
         openTools: async () => {
           const opened = await openDeveloperTools(contents, async () => {
             const answer = await dialog.showMessageBox(win, { type: 'warning', title: t('desktop.diagnostics.devtools_title'),
@@ -494,10 +566,11 @@ async function start() {
           });
           if (opened) diagnostics.write('devtools_opened');
         },
-      }),
+        }) : [] }),
     ]));
+    capture.update();
   }
-  rebuildMenu();
+  showUpdateState();
   const openExternal = createExternalOpener({ origin: handoff.origin, owner: contents,
     confirm: async url => {
       const answer = await dialog.showMessageBox(win, { type: 'question', title: t('desktop.external_browser.title'),
@@ -577,6 +650,7 @@ async function start() {
   booting = false;
   showWindow();
   closeStartupWindow();
+  if (!smoke) updates.start();
   if (smoke) {
     // WebContentsView visibility follows its owner; exercise a real visible UI.
     contents.focus();

@@ -14,6 +14,7 @@ COMPILE_TARGETS = [
     'ssh_tunnels.py',
     'scripts/access_window.py',
     'scripts/build_ui_messages.py',
+    'scripts/translate_ui.py',
     'tests/ui_messages_smoke.py',
     'tests/access_window_smoke.py',
     'tests/server_startup_smoke.py',
@@ -89,8 +90,7 @@ def main(argv=None):
             [sys.executable, '-m', 'py_compile', *COMPILE_TARGETS],
         )
 
-    run_step('Check generated UI catalog', [sys.executable, 'scripts/build_ui_messages.py', '--check'])
-    run_step('Check generated Desktop catalog', [sys.executable, 'scripts/build_ui_messages.py', '--desktop', '--check'])
+    run_step('Check generated UI catalogs', [sys.executable, 'scripts/build_ui_messages.py', '--check'])
 
     for test_path in HEADLESS_SMOKE_TESTS:
         run_step(test_path, [sys.executable, test_path])

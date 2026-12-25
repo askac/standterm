@@ -1,0 +1,94 @@
+{
+  "desktop.toolbar.application_menu": {
+    "en": "Application menu",
+    "text": "Menu de l’application"
+  },
+  "desktop.toolbar.clipboard_actions": {
+    "en": "Clipboard actions",
+    "text": "Actions du presse-papiers"
+  },
+  "desktop.toolbar.copy_label": {
+    "en": "Copy selected text",
+    "text": "Copier le texte sélectionné"
+  },
+  "desktop.toolbar.screenshot_copy": {
+    "en": "Copy screenshot to clipboard",
+    "text": "Copier la capture d’écran dans le presse-papiers"
+  },
+  "desktop.menu.settings": {
+    "en": "Settings...",
+    "text": "Paramètres…"
+  },
+  "desktop.menu.new_tab": {
+    "en": "New terminal tab",
+    "text": "Nouvel onglet de terminal"
+  },
+  "desktop.menu.close_tab": {
+    "en": "Close terminal tab",
+    "text": "Fermer l’onglet de terminal"
+  },
+  "desktop.menu.close_all": {
+    "en": "Close all terminal tabs...",
+    "text": "Fermer tous les onglets de terminal…"
+  },
+  "desktop.menu.files": {
+    "en": "Files...",
+    "text": "Fichiers…"
+  },
+  "desktop.menu.pip": {
+    "en": "Open terminal in PiP",
+    "text": "Ouvrir le terminal en incrustation"
+  },
+  "desktop.menu.agent_panel": {
+    "en": "Show / hide Agent Panel",
+    "text": "Afficher/masquer le panneau Agent"
+  },
+  "desktop.menu.pause_agent": {
+    "en": "Pause Agent for current terminal",
+    "text": "Mettre l’Agent en pause pour le terminal actuel"
+  },
+  "desktop.toolbar.menu_standterm": {
+    "en": "StandTerm",
+    "text": "StandTerm"
+  },
+  "desktop.toolbar.menu_edit": {
+    "en": "Edit",
+    "text": "Modifier"
+  },
+  "desktop.toolbar.menu_agent": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "desktop.toolbar.menu_view": {
+    "en": "View",
+    "text": "Affichage"
+  },
+  "desktop.menu.open": {
+    "en": "Open StandTerm",
+    "text": "Ouvrir StandTerm"
+  },
+  "desktop.menu.show": {
+    "en": "Show window",
+    "text": "Afficher la fenêtre"
+  },
+  "desktop.menu.quit": {
+    "en": "Quit StandTerm",
+    "text": "Quitter StandTerm"
+  },
+  "desktop.menu.about": {
+    "en": "About StandTerm Desktop",
+    "text": "À propos de StandTerm Desktop"
+  },
+  "desktop.browser_access.menu": {
+    "en": "Browser access",
+    "text": "Accès au navigateur"
+  },
+  "desktop.diagnostics.devtools_menu": {
+    "en": "Developer Tools…",
+    "text": "Outils de développement…"
+  },
+  "desktop.capture.menu": {
+    "en": "Capture",
+    "text": "Capture"
+  }
+}

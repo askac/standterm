@@ -30,7 +30,7 @@ test('missing, malformed and unsupported preferences fall back to English', () =
   const f = fixture();
   assert.equal(createLanguage(f.file).locale, 'en');
   for (const value of ['invalid', 'null', '{"version":2,"locale":"zh-TW"}',
-    '{"version":1,"locale":"zh-CN"}', '{"version":1,"locale":{}}',
+    '{"version":1,"locale":"zh-HK"}', '{"version":1,"locale":{}}',
     '{"version":1,"locale":"zh-TW","padding":"' + 'x'.repeat(16384) + '"}']) {
     fs.writeFileSync(f.file, value);
     assert.equal(createLanguage(f.file).locale, 'en');
@@ -41,7 +41,7 @@ test('invalid and older-Core values leave the active language and cache untouche
   const f = fixture(), language = createLanguage(f.file);
   language.sync('zh-TW');
   const before = fs.readFileSync(f.file, 'utf8');
-  for (const value of [undefined, null, '', 'fr', 'zh-CN', {}, 1]) {
+  for (const value of [undefined, null, '', 'fr', 'zh-HK', {}, 1]) {
     assert.deepEqual(language.sync(value), { changed: false });
     assert.equal(language.locale, 'zh-TW');
     assert.equal(fs.readFileSync(f.file, 'utf8'), before);

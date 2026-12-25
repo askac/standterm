@@ -22,7 +22,16 @@ async function waitFor(contents, predicate) {
 }
 
 async function run(win, origin, contents = win.webContents, browserAccess) {
+  // Engineering details stay hidden until the operator turns them on.
+  for (const id of ['diagnostics-origin', 'diagnostics-devtools', 'core-source']) {
+    assert.equal(Menu.getApplicationMenu().getMenuItemById(id), null, id);
+  }
+  assert.equal(browserAccess.menu.submenu.length, 2);
+  assert.equal(Menu.getApplicationMenu().getMenuItemById('update-automatic').checked, false);
+  Menu.getApplicationMenu().getMenuItemById('developer-items').click();
+  assert.equal(browserAccess.menu.submenu.length, 5);
   const menu = Menu.getApplicationMenu();
+  assert.equal(menu.getMenuItemById('developer-items').checked, true);
   assert.equal(menu.getMenuItemById('diagnostics-origin').label, `URL: ${origin}`);
   const coreVersionLabel = menu.getMenuItemById('diagnostics-core-version').label;
   assert.match(coreVersionLabel, /^Core version: \d+\.\d+\.\d+/);

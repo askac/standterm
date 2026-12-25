@@ -1,0 +1,14 @@
+{
+  "agent.connection.copy": {
+    "en": "Copy Prompt",
+    "text": "Copier les instructions de connexion"
+  },
+  "agent.connection.summary": {
+    "en": "Copy the Agent Info URL and give it to the agent in the current tab’s environment.",
+    "text": "Copier l’URL des informations Agent et la transmettre à l’Agent dans l’environnement de l’onglet actuel."
+  },
+  "agent.connection.read_more": {
+    "en": "Read more",
+    "text": "En savoir plus"
+  }
+}

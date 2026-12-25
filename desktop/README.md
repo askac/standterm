@@ -11,10 +11,10 @@ provides installers for Windows x64 and Apple Silicon Macs. See its release note
 for validation and signing limits.
 
 Desktop copy and localization are planned in the
-[review plan](../docs/desktop_ui_review_plan.md), with a separate
-[translation review table](../docs/desktop_ui_copy_review.tsv).
+[review plan](../docs/desktop_ui_review_plan.md). The text is in `locales/desktop/`;
+see the [translation guide](../docs/translations.md).
 
-Choose English or Traditional Chinese (Taiwan) in Core **Settings**. After Save,
+Choose the language in Core **Settings**. After Save,
 Desktop follows that stored preference through its existing Core status polling;
 the separate Desktop language menu is removed. Menus, toolbar and capture status
 update without restarting Core or interrupting recording. Core's page text retains
@@ -73,13 +73,11 @@ language. Installer-wide summary/error dialogs use the common language of the
 selected modes, or English when they differ. Uninstall considers both Windows
 and WSL; missing or invalid preferences use the usual English fallback. This
 does not write a shared preference. Raw technical errors, early startup/legacy
-installer messages and the external installer UI remain English; native role
-labels follow the platform.
+installer messages and the external installer UI remain English.
 
-Edit reviewed messages in the table, then generate the independent shell
-catalog with `python scripts/build_ui_messages.py --desktop` from the repository
-root. Add `--check` to detect a stale catalog without writing. The regular
-headless smoke runner checks both Desktop and Core catalogs. The toolbar DOM
+Edit messages in `locales/desktop/`, then run `python scripts/build_ui_messages.py`
+from the repository root. Add `--check` to detect a stale catalog without writing.
+The regular headless smoke runner checks both Desktop and Core catalogs. The toolbar DOM
 check, `desktop/test/toolbar-i18n-browser-smoke.py`, uses the existing Playwright
 development environment and mocked native IPC; it does not qualify native
 menus, dialogs or installers.
@@ -200,8 +198,8 @@ remain enabled. Real device/OS permission behavior still needs manual acceptance
 
 ## Advanced Core source and recovery
 
-Packaged Desktop builds expose **StandTerm > Core source (Advanced)...** in the
-native app menu. Bundled Core remains the default. Git mode is optional and
+Packaged Desktop builds expose **Help > Core source (Advanced)...** after you turn on
+**Help > Show developer items**. It also stays visible while Git Core is in use. Bundled Core remains the default. Git mode is optional and
 requires an already installed, usable Git in the selected Windows, macOS or WSL
 environment. Installing Git on Windows does not satisfy WSL mode. Management and
 recovery use the selected base Python; they do not require a working Core or its
@@ -340,7 +338,7 @@ their `StandTermDesktopEvaluation` profile path. The new executable is
 This evaluation is **unsigned**; publisher trust/SmartScreen acceptance is not
 yet production-qualified. Save work and quit Desktop, including tray windows,
 before changing or removing the installation. Setup refuses to terminate running
-Desktop processes. There is no automatic update service, and silent installation
+Desktop processes. Updates are never installed automatically, and silent installation
 is unsupported because environment selection/consent is required.
 
 The setup helper holds a Windows process handle to the owning installer. Loss of
@@ -806,9 +804,27 @@ published 0.4.1 installer and the earlier macOS 0.4.2 candidate; they require a
 new build. The integrated macOS candidate retains native setup, login shells
 and arm64 DMG packaging alongside these additions.
 
-The native **Diagnostics** menu shows the actual backend URL (IP and port),
-backend mode, Desktop version and web-settings storage mode. It opens
-the current mode's diagnostic log folder without exposing an access-token URL.
+### Help menu
+
+- **Check for updates…** asks GitHub for the published releases once. A newer
+  Desktop, or the same Desktop with a newer Core, offers its release page.
+  StandTerm never downloads or installs it.
+- **Check for updates daily** is off by default. When on, Desktop checks after
+  startup and at most once every 24 hours. A new version is announced once in the
+  toolbar; a dot stays on **Help** until you update. Failed checks stay silent.
+- **Open diagnostics log folder** is always available.
+- **Show developer items** is off by default. It adds the items below, **Core
+  source**, and the raw access URL and token under **Browser access**. The choice is
+  saved per backend mode.
+- **About** shows the versions. **Copy details** copies the full build information
+  for a bug report.
+
+The update request carries no cookie, version or identifier. It uses the system
+proxy and a separate temporary session.
+
+With developer items on, **Help** shows the actual backend URL (IP and port),
+backend mode, Desktop version and web-settings storage mode. The log folder opens
+the current mode's diagnostics without exposing an access-token URL.
 Startup records use a fixed field/event allowlist: port checks, verification
 attempts, elapsed times and typed errors. Raw backend output, page console data,
 terminal content and authentication/SSH credentials are never collected. Logs
@@ -823,7 +839,7 @@ without recording the response or token values. The error dialog also shows the
 reason and field. A later `backend_exit` with `expected: true` can be cleanup
 after this failure; inspect the preceding control event first.
 
-Since 0.4.0, **Diagnostics > Status and recent events...** opens an isolated,
+**Help > Status and recent events...** opens an isolated,
 read-only page with the actual URL, backend mode/process state, Electron /
 Chromium / Node versions, profile and port-settings paths, and up to 200 typed
 events from this run. Use its **View > Refresh** (Ctrl/Cmd+R) to take another
@@ -832,11 +848,11 @@ no Node/preload bridge and no network access. Paths may identify your OS account
 review the page before sharing. Previous-run logs remain in the log folder.
 
 **Copy backend URL** copies the current Core origin for diagnostics. It is
-available in the main Diagnostics menu and the diagnostic window's View menu.
+available in the Help menu and the diagnostic window's View menu.
 For agent setup, use Core's **Agent Info for Current Tab** and **Copy Prompt**;
 Diagnostics does not provide a separate AgentInfo copy action.
 
-**Diagnostics > Developer Tools...** requires explicit confirmation each time.
+**Help > Developer Tools...** requires explicit confirmation each time.
 Use the Console or Sources snippets for trusted frontend JavaScript diagnostics
 without rebuilding or reinstalling. It does not load external main-process
 plugins, patch the packaged backend, open a remote debugging port or grant Node

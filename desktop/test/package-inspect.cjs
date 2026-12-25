@@ -35,7 +35,7 @@ for (const name of names) {
     assert.deepEqual(asar.extractFile(archive, relative), fs.readFileSync(input), relative);
   }
 }
-for (const file of ['main.cjs', 'agent-menu.cjs', 'browser-session.cjs', 'diagnostics.cjs', 'diagnostics-window.cjs',
+for (const file of ['main.cjs', 'help-menu.cjs', 'preferences.cjs', 'updates.cjs', 'agent-menu.cjs', 'browser-session.cjs', 'diagnostics.cjs', 'diagnostics-window.cjs',
   'external-links.cjs', 'floating-windows.cjs', 'test/external-links-smoke.cjs', 'browser-access.cjs', 'context-paste.cjs', 'session-lifetime.cjs',
   'capture-settings.cjs', 'ui-commands.cjs', 'toolbar.cjs', 'toolbar-preload.cjs',
   'toolbar.html', 'toolbar.js', 'toolbar.css', 'language.cjs', 'messages.js', 'i18n.js', 'test/toolbar-smoke.cjs', 'release-identity.json']) {

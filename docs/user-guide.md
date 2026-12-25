@@ -294,7 +294,10 @@ terminal; compact windows keep those actions in the Agent panel.
 - **Find in terminal** in the right-click menu, or `Ctrl+Shift+F` (`Cmd+F` on
   macOS), searches the active terminal's retained output. Enter moves to older
   matches and Shift+Enter to newer ones. Escape closes the search bar.
-- **Copy** in the right-click menu copies the current selection unchanged.
+- **Copy** in the right-click menu, `Ctrl+Shift+C` or `Ctrl+Insert` copies the
+  current selection unchanged. `Ctrl+C` always goes to the terminal.
+- Programs such as vim, tmux and many full-screen tools handle the mouse
+  themselves. Hold Shift while dragging to select text in them.
 - `Ctrl+Alt+PageUp` and `Ctrl+Alt+PageDown` switch tabs. Desktop also accepts
   `Ctrl+Shift+Tab` and `Ctrl+Tab`, which browsers reserve for their own tabs.
 - Tab, arrow, Home, End and Enter keys work on terminal tabs, connection types,
@@ -305,15 +308,17 @@ terminal; compact windows keep those actions in the Agent panel.
   already removed cannot be recovered by raising it. Agent observation keeps its
   own history and is not affected.
 
-**Settings > General > Language (preview)** selects English or Traditional
-Chinese (Taiwan) for the browser interface, including access and device recovery,
+**Settings > General > 🌐 Language/語言** selects English, Traditional
+Chinese (Taiwan), Simplified Chinese, Japanese or Korean for the browser interface, including access and device recovery,
 Agent permissions and approvals, connection/profile/route editors, settings,
 tunnels, Files, and terminal popup/PiP controls. Terminal content, copyable
 commands, plugin labels, technical validation errors and raw diagnostics retain
 their original text. Native Desktop menus and windows are outside this coverage.
-The choice
-applies the next time the page opens; saving it does not reload the current
-page or change its connections and grants. Other areas remain in English.
+After you
+save a different language, StandTerm asks whether to reload the page now.
+Reloading keeps terminals connected and shows their recent output again, but
+stops the page's temporary SSH tunnels, Agent access and file transfers. If you
+cancel, the page changes the next time it loads. Other areas remain in English.
 **Save preferences** stores the General and Appearance preference fields.
 Other settings have separate actions. Closing Settings with changed preference
 fields asks before discarding them. While Settings is open, keyboard input stays
@@ -348,7 +353,7 @@ for the helper command and limits.
 Server runtime settings use individual **Apply** buttons. Their changes are shared
 across the Core instance and last until Core restarts. Connection defaults do not
 alter existing connections.
-The [copy and translation table](ui_copy_review.tsv) and
+The [translation guide](translations.md) and
 [localization plan](agent_ui_review_plan.md) describe the review workflow;
 the [browser acceptance record](browser_ui_acceptance.md) defines the
 tested scope and retained raw data.

@@ -83,40 +83,10 @@ UART is broken.
 
 ## Copy review and AI translation exchange
 
-The adjacent `ui_copy_review.tsv` is the editable source for the pilot catalog and
-future copy review; it does not inventory the entire product. `en` contains the
-reviewed English source; `zh-TW` holds its translation when available.
-`current_en` records the English review baseline, with
-dynamic values normalized to the named placeholders declared in the row.
-HTML emphasis is omitted from the table. Source references identify the current
-implementation and can move as the code changes.
-
-| Column | Ownership and purpose |
-| --- | --- |
-| `key` | Stable semantic identity, maintained by the implementer; never translate it. |
-| `current_en` | Review baseline, not a second runtime source. |
-| `en` | English source; becomes translation input only after review. |
-| `zh-TW` | Target-language text; the only field an outsourced translation agent edits. |
-| `context` | Meaning, audience, and placement. |
-| `placeholders` | Named runtime values that must remain unchanged in translation. |
-| `constraints` | Scope, safety, terminology, and formatting requirements. |
-| `status` | `proposed`, `retain`, or `remove` during copy review; use `source-approved` before translation and `translation-reviewed` after review. |
-| `source` | Implementation location for checking behavior and surrounding text. |
-
-Use UTF-8 TSV with one physical line per row. Represent intended line breaks as
-literal `\n`; disallow literal tabs or newlines inside cells. Use a proper TSV
-reader/writer for spreadsheet exchange. A removal row has an empty `en` cell
-and must not be translated. Empty translations fall back to English; they do
-not mean that the UI text should be removed.
-
-For translation, export only source-approved rows with their context and
-constraints. Keep the key set and all non-target cells unchanged on return.
-Source approval records editorial review for translation, not deployment to
-the UI. A translation agent fills only the target-language column; the reviewer
-updates the status after checking its meaning and formatting.
-Validate duplicate/missing keys, named placeholder multiplicity, and unknown
-columns before accepting an AI-produced file. Render interpolated values as
-text; do not let translations introduce executable markup.
+The text is kept in `locales/`, one JSON file per language. The
+[translation guide](translations.md) describes the files and the exchange with an
+AI translator. Render interpolated values as text; do not let translations
+introduce executable markup.
 
 Keep terminal output, commands, paths, fingerprints, protocol enums, and error
 codes unchanged. Human-facing labels may be localized independently of the
@@ -126,7 +96,7 @@ the original diagnostic as fallback.
 
 ## Localization implementation boundary
 
-Use the approved table as the only manually maintained catalog and generate
+Use the locale files as the only manually maintained catalog and generate
 runtime dictionaries from it. A small exporter/validator and lookup helper are
 sufficient for a pilot; a new UI framework or bundler is not required. Keep the
 current direct-launch workflow and verify generated resources during packaging.
@@ -157,21 +127,12 @@ the default permission, and reviewed the translations before changing statuses.
 
 Generate the checked-in browser catalog with
 `python scripts/build_ui_messages.py`; use `--check` to reject a stale catalog.
-The standard headless checks validate the table and generated output. CI also
-runs `node tests/ui_i18n_smoke.cjs` for lookup, interpolation and safe DOM output.
-English source rows require `source-approved` or `translation-reviewed`; target
-text is exported only from `translation-reviewed` rows. Empty translations use
-English. Removed rows are excluded. Runtime needs only the generated assets;
-no new build tool or third-party localization dependency is required. Core
-packaging includes the source table and both runtime scripts.
+The standard headless checks validate the locale files and generated output. CI
+also runs `node tests/ui_i18n_smoke.cjs` for lookup, interpolation and safe DOM
+output. Missing translations use English. Runtime needs only the generated assets;
+no new build tool or third-party localization dependency is required.
 
-To outsource another translation batch, send the table and agreed terminology
-above. Ask the translator to edit only target cells in the selected source-approved
-rows and return the same UTF-8 TSV. Compare all other cells and the complete key
-set against the sent copy, review the meaning, then update statuses and regenerate.
-Never accept source or metadata changes merely because placeholder checks pass.
-
-The local `uiLanguage` preference supports `en` and `zh-TW`; unknown values
+The local `uiLanguage` preference supports every enabled language; unknown values
 fall back to English. Save applies on the next page opening. The active page
 retains its locale and its existing terminal connections, permissions and tokens.
 Machine prompts, protocol values and backend diagnostics are unchanged.

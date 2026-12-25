@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const { create, normalizeLocale } = require('./i18n.js');
+const { create, normalizeLocale, supportedLocale } = require('./i18n.js');
 
 function createLanguage(file) {
   let selected = 'en';
@@ -16,7 +16,7 @@ function createLanguage(file) {
   let active = create(selected);
   let lastSynchronized;
   function sync(locale) {
-    if (!['en', 'zh-TW'].includes(locale) || locale === lastSynchronized) return { changed: false };
+    if (!supportedLocale(locale) || locale === lastSynchronized) return { changed: false };
     lastSynchronized = locale;
     const changed = active.locale !== locale;
     active = create(locale);

@@ -1258,10 +1258,10 @@
                     <div class="settings-tab active" id="tab-general">
                         <fieldset class="settings-fieldset">
                             <legend data-i18n="settings.nav.general">General</legend>
-                            <div class="settings-row"><label for="pref-uiLanguage" data-i18n="settings.language.label">Language (preview)</label>
-                                <select id="pref-uiLanguage"><option value="en">English</option><option value="zh-TW" lang="zh-TW">繁體中文（台灣）</option></select>
+                            <div class="settings-row"><!-- Not translated, so it can be found in any language. --><label for="pref-uiLanguage">🌐 Language/語言</label>
+                                <select id="pref-uiLanguage"></select>
                             </div>
-                            <div class="settings-status" data-i18n="settings.language.hint">Applies next time you open this page. Some areas remain in English.</div>
+                            <div class="settings-status" data-i18n="settings.language.hint">Changing the language reloads this page after you confirm. Some areas remain in English.</div>
                             <div class="settings-row"><label for="pref-useCustomMenu" data-i18n="settings.general.custom_menu">Use StandTerm context menu</label><input type="checkbox" id="pref-useCustomMenu"></div>
                             <div class="settings-row"><label for="pref-copyOnSelect" title="On mouse release, copies terminal selection without surrounding whitespace, then clears it." data-i18n-title="settings.general.copy_on_select_hint" data-i18n="settings.general.copy_on_select">Copy terminal selection automatically</label><input type="checkbox" id="pref-copyOnSelect"></div>
                             <div class="settings-row"><label for="pref-scrollback" data-i18n="settings.general.scrollback">Scrollback lines</label>
@@ -2121,8 +2121,13 @@
             return AGENT_CHOICES[key].includes(value) ? value : fallback;
         }
         let prefs = loadPrefs();
-        prefs.uiLanguage = window.StandTermI18n.normalizeLocale(prefs.uiLanguage);
+        prefs.uiLanguage = window.StandTermI18n.normalizeLocale(prefs.uiLanguage, window.StandTermMessages);
         const uiText = window.StandTermI18n.create(window.StandTermMessages, prefs.uiLanguage);
+        for (const [locale, messages] of Object.entries(window.StandTermMessages)) {
+            const option = new Option(messages['language.name'], locale);
+            option.lang = locale;
+            document.getElementById('pref-uiLanguage').add(option);
+        }
         const t = uiText.t;
         uiText.apply(document);
         document.getElementById('launcher-session-id').textContent = t('browser.chrome.session_id', { id: LAUNCHER_INSTANCE_ID });
@@ -6740,7 +6745,7 @@
                 Object.entries(PREF_DEFAULTS).forEach(([key, defaultValue]) => {
                     if (typeof source[key] === typeof defaultValue) result[key] = source[key];
                 });
-                if ('uiLanguage' in result) result.uiLanguage = window.StandTermI18n.normalizeLocale(result.uiLanguage);
+                if ('uiLanguage' in result) result.uiLanguage = window.StandTermI18n.normalizeLocale(result.uiLanguage, window.StandTermMessages);
                 if (result.urlClickAction && !['overlay', 'popup', 'newtab'].includes(result.urlClickAction)) delete result.urlClickAction;
                 if (result.colorScheme && !SCHEMES[result.colorScheme]) delete result.colorScheme;
                 if (result.fontFace) result.fontFace = result.fontFace.slice(0, 240);
@@ -7893,6 +7898,14 @@
                 const focusPane = () => { if (!state.inPip) switchTerminal(state.id, false); };
                 container.addEventListener('pointerdown', focusPane, true);
                 container.addEventListener('focusin', focusPane);
+                // Programs that track the mouse get reports that xterm counts as input, which drops the
+                // selection. Hold back pointer moves and the right button while text is selected.
+                const keepSelection = event => {
+                    if (term.modes.mouseTrackingMode === 'none' || !term.hasSelection()) return;
+                    if (event.type === 'mousemove' ? event.buttons === 0 : event.button === 2) event.stopPropagation();
+                };
+                container.addEventListener('mousemove', keepSelection, true);
+                container.addEventListener('mousedown', keepSelection, true);
                 syncAgentTerminalMirrorSize(state);
                 term.onResize(() => notifyTerminalResize(state));
                 // Review the original clipboard text before xterm normalizes LF to CR.
@@ -12664,22 +12677,27 @@
             window.addEventListener('mouseup', (e) => {
                 // Search selects each match; using its controls must not copy and clear that selection.
                 if (e.button === 0 && !terminalSearch.contains(e.target)) {
-                    setTimeout(() => {
+                    setTimeout(async () => {
                         const activeTerm = getActiveTerm();
                         const sel = activeTerm ? activeTerm.getSelection().trim() : '';
-                        if (prefs.copyOnSelect && sel) { copyToClipboard(sel); activeTerm.clearSelection(); }
+                        // Keep the selection after a failure so it can still be copied another way.
+                        if (prefs.copyOnSelect && sel && await copyToClipboard(sel)
+                            && activeTerm.getSelection().trim() === sel) activeTerm.clearSelection();
                     }, 50);
                 }
             });
 
-            copyOption.onclick = async event => {
-                event.stopPropagation();
-                closeContextMenu();
+            async function copyTerminalSelection() {
                 const state = getActiveTerminalState();
                 const text = state?.term.getSelection();
                 if (!text) return;
                 if (!await copyToClipboard(text)) alert(t('browser.chrome.copy_failed'));
                 if (state === getActiveTerminalState() && state.connected) state.term.focus();
+            }
+            copyOption.onclick = event => {
+                event.stopPropagation();
+                closeContextMenu();
+                void copyTerminalSelection();
             };
 
             const terminalSearch = document.getElementById('terminal-search');
@@ -12771,6 +12789,8 @@
                 const { ctrlKey: ctrl, altKey: alt, shiftKey: shift, metaKey: meta, code } = event;
                 let action = null;
                 if (code === 'KeyF' && !alt && (ctrl && shift && !meta || meta && !ctrl && !shift) && canSearchTerminal()) action = openTerminalSearch;
+                else if (code === 'KeyC' && ctrl && shift && !alt && !meta && getActiveTerm()?.hasSelection()
+                    && [document.body, getActiveTerm().textarea].includes(document.activeElement)) action = copyTerminalSelection;
                 else if (ctrl && alt && !shift && !meta && ['PageUp', 'PageDown'].includes(code)) action = () => cycleTerminal(code === 'PageUp' ? -1 : 1);
                 // Browsers reserve Ctrl+Tab for their own tabs.
                 else if (useDesktopFloatingWindows && ctrl && !alt && !meta && code === 'Tab') action = () => cycleTerminal(shift ? -1 : 1);
@@ -14144,7 +14164,7 @@
             };
             document.getElementById('settings-save').onclick = () => {
                 resetFontRecommendations();
-                prefs.uiLanguage = window.StandTermI18n.normalizeLocale(document.getElementById('pref-uiLanguage').value);
+                prefs.uiLanguage = window.StandTermI18n.normalizeLocale(document.getElementById('pref-uiLanguage').value, window.StandTermMessages);
                 prefs.useCustomMenu = document.getElementById('pref-useCustomMenu').checked;
                 prefs.copyOnSelect = document.getElementById('pref-copyOnSelect').checked;
                 prefs.scrollback = normalizeScrollback(document.getElementById('pref-scrollback').value, prefs.scrollback);
@@ -14198,6 +14218,10 @@
                     }
                 });
                 updateActiveTerminalUi(); fitAndNotifyResize(); applyDetectUrls(); closeSettings();
+                if (prefs.uiLanguage !== uiText.locale) {
+                    const next = window.StandTermI18n.create(window.StandTermMessages, prefs.uiLanguage);
+                    if (window.confirm(next.t('settings.language.confirm_reload', { language: next.t('language.name') }))) location.reload();
+                }
             };
             document.getElementById('settings-reset').onclick = () => { if (!window.confirm(t('settings.confirm_reset'))) return; prefs = { ...PREF_DEFAULTS }; savePrefs(prefs); location.reload(); };
             setTimeout(fitAndNotifyResize, 500);

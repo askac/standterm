@@ -1,0 +1,3658 @@
+{
+  "browser.auth.required": {
+    "en": "Browser authorization required",
+    "text": "需要瀏覽器授權"
+  },
+  "browser.auth.instructions": {
+    "en": "Paste a browser authorization URL to continue.",
+    "text": "貼上瀏覽器授權網址以繼續。"
+  },
+  "agent.access.grant": {
+    "en": "Authorize agent",
+    "text": "授權 Agent"
+  },
+  "agent.connection.title": {
+    "en": "Agent connection",
+    "text": "Agent 連線"
+  },
+  "agent.connection.copy": {
+    "en": "Copy Prompt",
+    "text": "複製連線指引"
+  },
+  "agent.permission.observe": {
+    "en": "Read only",
+    "text": "唯讀"
+  },
+  "agent.permission.approval": {
+    "en": "Approval required",
+    "text": "需核准"
+  },
+  "agent.permission.direct": {
+    "en": "Direct input",
+    "text": "直接輸入"
+  },
+  "agent.permission.observe_hint": {
+    "en": "Read terminal output without sending input.",
+    "text": "讀取終端輸出，不傳送輸入。"
+  },
+  "agent.permission.approval_hint": {
+    "en": "Approve each input before it is sent. File copies require separate approval.",
+    "text": "每筆輸入都需經您核准後才會送出。檔案複製需另外核准。"
+  },
+  "agent.permission.direct_hint": {
+    "en": "Allow input without individual approval. File copies still require approval.",
+    "text": "允許直接輸入，無需逐次核准。檔案複製仍需核准。"
+  },
+  "agent.token.create": {
+    "en": "Create token",
+    "text": "建立權杖"
+  },
+  "agent.token.expired": {
+    "en": "Token expired. Renew it to continue.",
+    "text": "權杖已過期。請更新權杖以繼續。"
+  },
+  "agent.token.idle_remaining": {
+    "en": "Token expires in {seconds}s without activity.",
+    "text": "若無活動，權杖將在 {seconds} 秒後過期。"
+  },
+  "agent.copy.replace": {
+    "en": "Replace the existing file ({size}).",
+    "text": "將覆寫既有檔案（{size}）。"
+  },
+  "agent.copy.keep_both": {
+    "en": "Copy to the destination shown; keep the existing file.",
+    "text": "複製到顯示的目的地，並保留既有檔案。"
+  },
+  "agent.transfer.stop": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "agent.transfer.committing": {
+    "en": "Finishing the copy; it can no longer be stopped.",
+    "text": "正在完成複製，已無法停止。"
+  },
+  "settings.language.hint": {
+    "en": "Changing the language reloads this page after you confirm. Some areas remain in English.",
+    "text": "變更語言後，經您確認即重新載入此頁面。部分區域仍顯示英文。"
+  },
+  "settings.language.confirm_reload": {
+    "en": "Reload this page now to use {language}?\n\nTerminals stay connected and show their recent output. Temporary SSH tunnels, Agent access and file transfers on this page stop. Cancel applies the language the next time this page loads.",
+    "text": "要立即重新載入此頁面，改用{language}嗎？\n\n終端連線會保留，並重新顯示最近的輸出。此頁面的暫時 SSH 通道、Agent 存取與檔案傳輸會停止。按「取消」則於下次載入頁面時套用。"
+  },
+  "settings.agent.legend": {
+    "en": "Agent access",
+    "text": "Agent 存取"
+  },
+  "settings.agent.permission": {
+    "en": "Default Agent permission",
+    "text": "Agent 預設權限"
+  },
+  "settings.agent.hint": {
+    "en": "Authorize agent applies this permission and lifetime to the current tab. Every token also ends when the tab disconnects, the page closes or Agent access is disabled.",
+    "text": "「授權 Agent」會將此權限與期限套用至目前分頁。分頁斷線、頁面關閉或停用 Agent 存取時，權杖一律失效。"
+  },
+  "settings.agent.lifetime": {
+    "en": "Token lifetime",
+    "text": "權杖期限"
+  },
+  "settings.agent.lifetime_standard": {
+    "en": "Standard idle time",
+    "text": "標準閒置期限"
+  },
+  "settings.agent.lifetime_extended": {
+    "en": "3× idle time",
+    "text": "3 倍閒置期限"
+  },
+  "settings.agent.lifetime_session": {
+    "en": "Until the tab closes",
+    "text": "直到分頁關閉"
+  },
+  "settings.agent.history": {
+    "en": "Output an agent can read back",
+    "text": "Agent 可回讀的輸出量"
+  },
+  "settings.agent.history_standard": {
+    "en": "Standard (about 200 KB)",
+    "text": "標準（約 200 KB）"
+  },
+  "settings.agent.history_large": {
+    "en": "Large (about 1 MB)",
+    "text": "大（約 1 MB）"
+  },
+  "settings.agent.history_maximum": {
+    "en": "Maximum (about 4 MB)",
+    "text": "最大（約 4 MB）"
+  },
+  "settings.agent.command_results": {
+    "en": "Report command results from Local Shell",
+    "text": "回報 Local Shell 的指令結果"
+  },
+  "settings.agent.connection_hint": {
+    "en": "Agents can then see when a bash, zsh or PowerShell command ends and its exit code. Output size and command results apply to new connections. For SSH hosts, see the user guide.",
+    "text": "啟用後，Agent 可得知 bash、zsh 或 PowerShell 指令何時結束與結束碼。輸出量與指令結果於新連線生效。SSH 主機的設定方式請見使用說明。"
+  },
+  "settings.agent.observe": {
+    "en": "Read only + token",
+    "text": "唯讀 + 權杖"
+  },
+  "settings.agent.approval": {
+    "en": "Approval required + token",
+    "text": "需核准 + 權杖"
+  },
+  "settings.agent.direct": {
+    "en": "Direct input + token",
+    "text": "直接輸入 + 權杖"
+  },
+  "common.close": {
+    "en": "Close",
+    "text": "關閉"
+  },
+  "common.refresh": {
+    "en": "Refresh Status",
+    "text": "更新狀態"
+  },
+  "common.copy_url": {
+    "en": "Copy URL",
+    "text": "複製網址"
+  },
+  "agent.name": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "agent.panel.show": {
+    "en": "Show Agent Panel",
+    "text": "顯示 Agent 面板"
+  },
+  "agent.panel.hide": {
+    "en": "Hide Agent Panel",
+    "text": "隱藏 Agent 面板"
+  },
+  "agent.panel.open": {
+    "en": "Open Agent Panel",
+    "text": "開啟 Agent 面板"
+  },
+  "agent.panel.pending": {
+    "en": "{count} pending",
+    "text": "{count} 筆待核准"
+  },
+  "agent.permission.label": {
+    "en": "Agent permission",
+    "text": "Agent 權限"
+  },
+  "agent.permission.paused": {
+    "en": "Paused",
+    "text": "已暫停"
+  },
+  "agent.permission.off": {
+    "en": "Off",
+    "text": "已停用"
+  },
+  "agent.permission.paused_hint": {
+    "en": "Agent access is paused. Choose a permission to resume, or disable access.",
+    "text": "Agent 存取已暫停。選擇權限以恢復存取，或停用存取。"
+  },
+  "agent.permission.disabled_hint": {
+    "en": "Enable Agent access to choose its permission.",
+    "text": "啟用 Agent 存取後，即可選擇權限。"
+  },
+  "agent.permission.limited": {
+    "en": "This connection profile limits the agent to: {limit}.",
+    "text": "此連線設定將 Agent 權限限制為：{limit}。"
+  },
+  "agent.profile.notes": {
+    "en": "Notes for AI agents (optional)",
+    "text": "給 AI 的說明（選填）"
+  },
+  "agent.profile.notes_placeholder": {
+    "en": "Example: Cisco IOS. Run terminal length 0 first. Production device, do not reload.",
+    "text": "例如：Cisco IOS，請先執行 terminal length 0。正式環境，請勿 reload。"
+  },
+  "agent.profile.limit": {
+    "en": "Agent permission limit",
+    "text": "Agent 權限上限"
+  },
+  "agent.profile.no_limit": {
+    "en": "No limit",
+    "text": "不限制"
+  },
+  "agent.profile.help": {
+    "en": "Authorized agents receive the notes when they connect to this tab. Notes are guidance only; the limit is enforced. Do not enter passwords.",
+    "text": "已授權的 AI 連上此分頁時會收到說明。說明僅供參考，權限上限則會強制執行。請勿填寫密碼。"
+  },
+  "agent.access.enable": {
+    "en": "Enable external agent",
+    "text": "啟用外部 Agent"
+  },
+  "agent.access.disable": {
+    "en": "Disable external agent",
+    "text": "停用外部 Agent"
+  },
+  "agent.access.enable_title": {
+    "en": "Enable Agent access in Read only mode",
+    "text": "以唯讀模式啟用 Agent 存取"
+  },
+  "agent.access.disable_title": {
+    "en": "Disable Agent access for this terminal",
+    "text": "停用此終端的 Agent 存取"
+  },
+  "agent.access.starting": {
+    "en": "Starting…",
+    "text": "啟動中…"
+  },
+  "agent.access.grant_title": {
+    "en": "Authorize {permission} access and create a standard token for {target}",
+    "text": "授權 Agent 以「{permission}」權限存取 {target}，並建立標準權杖"
+  },
+  "agent.access.current_tab": {
+    "en": "the current tab",
+    "text": "目前分頁"
+  },
+  "agent.token.creating": {
+    "en": "Creating token…",
+    "text": "正在建立權杖…"
+  },
+  "agent.token.create_3x": {
+    "en": "Create token 3×",
+    "text": "建立權杖 3×"
+  },
+  "agent.token.renew": {
+    "en": "Renew token",
+    "text": "更新權杖"
+  },
+  "agent.token.renew_3x": {
+    "en": "Renew token 3×",
+    "text": "更新權杖 3×"
+  },
+  "agent.token.connect_required": {
+    "en": "Connect a terminal before creating a token.",
+    "text": "請先連線至終端，再建立權杖。"
+  },
+  "agent.token.resume_required": {
+    "en": "Resume Agent access before creating a token.",
+    "text": "請先恢復 Agent 存取，再建立權杖。"
+  },
+  "agent.token.enable_required": {
+    "en": "Enable external agent before creating a token.",
+    "text": "請先啟用外部 Agent，再建立權杖。"
+  },
+  "agent.token.revoked": {
+    "en": "Token revoked. Renew it to continue.",
+    "text": "權杖已撤銷。請更新權杖以繼續。"
+  },
+  "agent.token.ready": {
+    "en": "Token created for this terminal and permission.",
+    "text": "已為此終端與權限建立權杖。"
+  },
+  "agent.token.invalidated": {
+    "en": "Token invalidated. Create a new token to continue.",
+    "text": "權杖已失效。請建立新權杖以繼續。"
+  },
+  "agent.token.local_hint": {
+    "en": "Create a local-only token for this terminal and permission.",
+    "text": "為此終端與權限建立僅限本機使用的權杖。"
+  },
+  "agent.token.target_title": {
+    "en": "Create a standard token for {target}",
+    "text": "為 {target} 建立標準權杖"
+  },
+  "agent.token.target_3x_title": {
+    "en": "Create a token with 3× idle time for {target}",
+    "text": "為 {target} 建立閒置期限為標準 3 倍的權杖"
+  },
+  "agent.token.command": {
+    "en": "Agent command",
+    "text": "Agent 指令"
+  },
+  "agent.token.command_output": {
+    "en": "Command output",
+    "text": "指令輸出"
+  },
+  "agent.token.tab_active": {
+    "en": "Agent token active ({permission}); {seconds}s remaining without activity",
+    "text": "Agent 權杖有效（{permission}）；若無活動，將在 {seconds} 秒後過期"
+  },
+  "agent.token.tab_session": {
+    "en": "Agent token active ({permission}) until this tab closes",
+    "text": "Agent 權杖有效（{permission}），直到此分頁關閉"
+  },
+  "agent.token.tab_expired": {
+    "en": "Agent token expired; create a new token to continue",
+    "text": "Agent 權杖已過期；請建立新權杖以繼續"
+  },
+  "agent.pause.action": {
+    "en": "Pause Agent",
+    "text": "暫停 Agent"
+  },
+  "agent.pause.target": {
+    "en": "Pause Agent access for {target}",
+    "text": "暫停 {target} 的 Agent 存取"
+  },
+  "agent.connection.tooltip": {
+    "en": "View Agent connection info for the current tab's environment",
+    "text": "檢視目前分頁環境的 Agent 連線資訊"
+  },
+  "agent.connection.summary": {
+    "en": "Copy the Agent Info URL and give it to the agent in the current tab’s environment.",
+    "text": "複製 Agent 資訊網址，貼給目前分頁環境中的 Agent。"
+  },
+  "agent.connection.read_more": {
+    "en": "Read more",
+    "text": "閱讀更多"
+  },
+  "agent.connection.environment": {
+    "en": "Run the agent where Core runs (WSL if Core runs in WSL). It can access only individually authorized tabs.",
+    "text": "請在 Core 所在環境執行 Agent（若 Core 在 WSL 中執行，Agent 也須在 WSL 中執行）。Agent 僅能存取已個別授權的分頁。"
+  },
+  "agent.connection.step_authorize": {
+    "en": "Choose the default permission in Settings, then Authorize agent on each intended tab. Adjust an authorized tab in the Agent panel.",
+    "text": "先在 Settings 選擇預設權限，再於各個要開放存取的分頁選擇「授權 Agent」。已授權分頁的權限可在 Agent 面板調整。"
+  },
+  "agent.connection.step_copy": {
+    "en": "Copy the prompt to the agent running on the Core host.",
+    "text": "將連線指引複製給在 Core 主機上執行的 Agent。"
+  },
+  "agent.connection.step_confirm": {
+    "en": "Run discover, then hello. Authenticated requests appear below.",
+    "text": "先執行 discover，再執行 hello。已通過驗證的請求會顯示在下方。"
+  },
+  "agent.connection.url": {
+    "en": "Agent Info URL",
+    "text": "Agent 資訊網址"
+  },
+  "agent.connection.prompt": {
+    "en": "Agent connection prompt",
+    "text": "Agent 連線指引"
+  },
+  "agent.connection.request_at": {
+    "en": "last authenticated request {time}",
+    "text": "最近一次通過驗證的請求：{time}"
+  },
+  "agent.connection.waiting": {
+    "en": "waiting for agent",
+    "text": "等待 Agent"
+  },
+  "agent.connection.no_grants": {
+    "en": "No active grants. Authorize the intended tabs first.",
+    "text": "目前沒有有效授權。請先授權要開放存取的分頁。"
+  },
+  "agent.connection.copied": {
+    "en": "Copied. Paste this to the agent in the indicated environment.",
+    "text": "已複製。請貼給在指定環境執行的 Agent。"
+  },
+  "agent.connection.copy_failed": {
+    "en": "Not copied. Text selected; press {shortcut} to copy it manually.",
+    "text": "複製失敗，已選取文字。請按 {shortcut} 手動複製。"
+  },
+  "agent.connection.disconnected": {
+    "en": "Core is disconnected. Reconnect before copying connection info.",
+    "text": "Core 連線已中斷。請重新連線後再複製連線資訊。"
+  },
+  "agent.connection.loading": {
+    "en": "Loading connection info…",
+    "text": "正在載入連線資訊…"
+  },
+  "agent.connection.ready": {
+    "en": "Copy Prompt to the agent running on the Core host. Its first authenticated request confirms access.",
+    "text": "按「複製連線指引」，再貼給在 Core 主機上執行的 Agent。Agent 首次通過驗證的請求可確認其存取權。"
+  },
+  "agent.connection.unavailable": {
+    "en": "Connection info unavailable.",
+    "text": "無法取得連線資訊。"
+  },
+  "browser.auth.submit": {
+    "en": "Authorize browser",
+    "text": "授權瀏覽器"
+  },
+  "browser.auth.opening": {
+    "en": "Opening authorization URL…",
+    "text": "正在開啟授權網址…"
+  },
+  "browser.auth.download": {
+    "en": "Download authorization file",
+    "text": "下載授權檔"
+  },
+  "browser.connection.unavailable": {
+    "en": "Cannot reach StandTerm",
+    "text": "無法連線至 StandTerm"
+  },
+  "browser.connection.retry": {
+    "en": "Reconnect now",
+    "text": "立即重新連線"
+  },
+  "browser.connection.unavailable_hint": {
+    "en": "This page will keep trying to reconnect. If StandTerm restarted, use the access token from its current launcher.",
+    "text": "此頁面會持續嘗試重新連線。若 StandTerm 已重新啟動，請使用目前啟動器提供的存取權杖。"
+  },
+  "browser.recovery.title": {
+    "en": "Restore StandTerm access",
+    "text": "恢復 StandTerm 存取"
+  },
+  "browser.recovery.hint": {
+    "en": "Use a device registered for this hostname and enabled for a still-valid session, or enter the current launcher’s access token. After StandTerm restarts, use the current access token.",
+    "text": "使用已於此主機名稱註冊、且已為仍有效的工作階段啟用復原功能的裝置，或輸入目前啟動器提供的存取權杖。StandTerm 重新啟動後，請使用目前的存取權杖。"
+  },
+  "browser.recovery.token_label": {
+    "en": "Access token",
+    "text": "存取權杖"
+  },
+  "browser.recovery.submit": {
+    "en": "Use access token",
+    "text": "使用存取權杖"
+  },
+  "browser.recovery.device": {
+    "en": "Verify with device",
+    "text": "使用裝置驗證"
+  },
+  "browser.recovery.saved": {
+    "en": "Use saved access token",
+    "text": "使用已儲存的存取權杖"
+  },
+  "browser.access.required": {
+    "en": "StandTerm access required",
+    "text": "需要 StandTerm 存取權限"
+  },
+  "browser.access.instructions": {
+    "en": "Enter the launcher’s access token, or open its full Access URL.",
+    "text": "輸入啟動器提供的存取權杖，或開啟其完整 Access URL。"
+  },
+  "browser.connection.reconnecting": {
+    "en": "Reconnecting…",
+    "text": "正在重新連線…"
+  },
+  "browser.recovery.checking": {
+    "en": "Checking access token…",
+    "text": "正在驗證存取權杖…"
+  },
+  "browser.recovery.checking_saved": {
+    "en": "Checking saved access token…",
+    "text": "正在驗證已儲存的存取權杖…"
+  },
+  "browser.recovery.verifying_device": {
+    "en": "Waiting for device verification…",
+    "text": "等待裝置驗證…"
+  },
+  "browser.recovery.token_rejected": {
+    "en": "Access token was not accepted.",
+    "text": "存取權杖未通過驗證。"
+  },
+  "common.or": {
+    "en": "or",
+    "text": "或"
+  },
+  "browser.auth.url_label": {
+    "en": "Browser authorization URL",
+    "text": "瀏覽器授權網址"
+  },
+  "browser.auth.url_placeholder": {
+    "en": "Paste browser authorization URL",
+    "text": "貼上瀏覽器授權網址"
+  },
+  "browser.auth.invalid_url": {
+    "en": "Enter a complete browser authorization URL.",
+    "text": "請輸入完整的瀏覽器授權網址。"
+  },
+  "browser.auth.invalid_scheme": {
+    "en": "Browser authorization URLs must use HTTP or HTTPS.",
+    "text": "瀏覽器授權網址必須使用 HTTP 或 HTTPS。"
+  },
+  "browser.auth.missing_grant": {
+    "en": "This URL has no one-time browser authorization code.",
+    "text": "此網址缺少一次性瀏覽器授權碼。"
+  },
+  "browser.auth.authorizing": {
+    "en": "Authorizing this browser…",
+    "text": "正在授權此瀏覽器…"
+  },
+  "browser.auth.authorized": {
+    "en": "Browser authorized. Loading connection options…",
+    "text": "瀏覽器已授權。正在載入連線選項…"
+  },
+  "browser.auth.preparing": {
+    "en": "Preparing browser authorization…",
+    "text": "正在準備瀏覽器授權…"
+  },
+  "browser.auth.requesting_file": {
+    "en": "Requesting authorization file…",
+    "text": "正在要求授權檔…"
+  },
+  "browser.auth.downloaded": {
+    "en": "Downloaded {filename}. Move it to {directory} on the StandTerm host. This page checks for it automatically.",
+    "text": "已下載 {filename}。請移至 StandTerm 主機上的 {directory}。此頁面會自動檢查。"
+  },
+  "browser.auth.no_response": {
+    "en": "No authorization response. Refresh this page, then download the file again.",
+    "text": "未收到授權回應。請重新整理此頁面，再次下載授權檔。"
+  },
+  "browser.auth.file_not_accepted": {
+    "en": "Authorization is still required. Check the file location, then download a fresh file to retry.",
+    "text": "仍需授權。請檢查檔案位置，再下載新的授權檔重試。"
+  },
+  "browser.auth.disconnected": {
+    "en": "Wait for the StandTerm connection, then try again.",
+    "text": "請等候 StandTerm 連線完成後再試一次。"
+  },
+  "browser.auth.help_title": {
+    "en": "Manual browser authorization",
+    "text": "手動授權瀏覽器"
+  },
+  "browser.auth.help_button": {
+    "en": "How to use the authorization file",
+    "text": "授權檔使用方式"
+  },
+  "browser.auth.help_download": {
+    "en": "Download the authorization file for this browser.",
+    "text": "下載此瀏覽器的授權檔。"
+  },
+  "browser.auth.help_move": {
+    "en": "Move the file to this directory on the StandTerm host:",
+    "text": "將授權檔移至 StandTerm 主機上的此目錄："
+  },
+  "browser.auth.help_wait": {
+    "en": "Keep this page open. StandTerm checks for the file automatically and enables connection options when it is accepted.",
+    "text": "請保持此頁面開啟。StandTerm 會自動檢查授權檔，接受後即可使用連線選項。"
+  },
+  "browser.auth.ca_title": {
+    "en": "HTTPS certificate warning?",
+    "text": "出現 HTTPS 憑證警告？"
+  },
+  "browser.auth.ca_download": {
+    "en": "Download StandTerm CA",
+    "text": "下載 StandTerm CA"
+  },
+  "browser.auth.ca_import": {
+    "en": "Import it into the browser host’s trusted root certificates.",
+    "text": "將其匯入瀏覽器所在主機的受信任根憑證。"
+  },
+  "browser.connection.connected": {
+    "en": "Connected",
+    "text": "已連線"
+  },
+  "browser.connection.required": {
+    "en": "Access token required",
+    "text": "需要存取權杖"
+  },
+  "browser.connection.retrying": {
+    "en": "Cannot reach StandTerm (reconnecting)",
+    "text": "無法連線至 StandTerm（正在重連）"
+  },
+  "browser.connection.connecting": {
+    "en": "Connecting…",
+    "text": "正在連線…"
+  },
+  "browser.recovery.current_token": {
+    "en": "Enter the access token from the current StandTerm launcher.",
+    "text": "請輸入目前 StandTerm 啟動器提供的存取權杖。"
+  },
+  "browser.recovery.expired": {
+    "en": "Session expired. Use the current launcher’s access token.",
+    "text": "工作階段已失效。請使用目前啟動器提供的存取權杖。"
+  },
+  "browser.recovery.failed": {
+    "en": "Device recovery failed.",
+    "text": "裝置復原失敗。"
+  },
+  "browser.recovery.cancelled_or_failed": {
+    "en": "Device verification was cancelled or failed.",
+    "text": "裝置驗證已取消或失敗。"
+  },
+  "browser.recovery.device_cancelled": {
+    "en": "Device verification was cancelled or no matching passkey is available.",
+    "text": "裝置驗證已取消，或沒有符合的通行金鑰。"
+  },
+  "browser.recovery.not_configured": {
+    "en": "No device recovery is registered for this hostname. Use the current launcher’s access token.",
+    "text": "此主機名稱尚未註冊裝置復原功能。請使用目前啟動器提供的存取權杖。"
+  },
+  "browser.recovery.no_live_session": {
+    "en": "No valid session is enabled for this device. Use the current launcher’s access token.",
+    "text": "此裝置沒有已啟用復原功能的有效工作階段。請使用目前啟動器提供的存取權杖。"
+  },
+  "browser.access.ca_hint": {
+    "en": "For Windows browsers connecting to a WSL IP over HTTPS, the browser may also require trusting the StandTerm local CA.",
+    "text": "Windows 瀏覽器透過 HTTPS 連至 WSL IP 時，可能也需要信任 StandTerm 本機 CA。"
+  },
+  "browser.access.load_failed": {
+    "en": "Unable to load StandTerm.",
+    "text": "無法載入 StandTerm。"
+  },
+  "browser.access.unlock_failed": {
+    "en": "Cannot restore access. Check the connection and try again.",
+    "text": "無法恢復存取。請檢查連線後再試一次。"
+  },
+  "agent.approval.input": {
+    "en": "Approve input",
+    "text": "核准輸入"
+  },
+  "agent.approval.copy": {
+    "en": "Approve copy",
+    "text": "核准複製"
+  },
+  "agent.approval.reject": {
+    "en": "Reject",
+    "text": "拒絕"
+  },
+  "agent.approval.pause": {
+    "en": "Pause Agent",
+    "text": "暫停 Agent"
+  },
+  "agent.approval.needed": {
+    "en": "Approval needed",
+    "text": "等待核准"
+  },
+  "agent.approval.review": {
+    "en": "Review approval",
+    "text": "檢視待核准項目"
+  },
+  "agent.approval.newline": {
+    "en": "Ends with newline",
+    "text": "以換行結尾"
+  },
+  "agent.approval.control": {
+    "en": "Contains control characters",
+    "text": "含控制字元"
+  },
+  "agent.copy.source": {
+    "en": "From",
+    "text": "來源"
+  },
+  "agent.copy.destination": {
+    "en": "To",
+    "text": "目的地"
+  },
+  "agent.copy.size": {
+    "en": "Size",
+    "text": "大小"
+  },
+  "agent.copy.replace_missing": {
+    "en": "Replace requested; no destination file existed when checked.",
+    "text": "已要求覆寫；檢查時目的地沒有檔案。"
+  },
+  "agent.transfer.stopping": {
+    "en": "Stopping…",
+    "text": "正在停止…"
+  },
+  "agent.transfer.stopped": {
+    "en": "Stopped",
+    "text": "已停止"
+  },
+  "agent.transfer.dismiss": {
+    "en": "Dismiss",
+    "text": "隱藏此筆"
+  },
+  "agent.copy.result_unknown": {
+    "en": "Copy result unknown. The destination may have changed; check it before retrying.",
+    "text": "無法確認複製結果。目的地可能已變更，請先檢查再重試。"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "text": "是"
+  },
+  "common.no": {
+    "en": "No",
+    "text": "否"
+  },
+  "agent.transfer.starting": {
+    "en": "Starting",
+    "text": "準備開始"
+  },
+  "agent.transfer.finishing": {
+    "en": "Finishing",
+    "text": "正在完成"
+  },
+  "agent.transfer.completed": {
+    "en": "Completed",
+    "text": "已完成"
+  },
+  "agent.transfer.failed": {
+    "en": "Failed",
+    "text": "失敗"
+  },
+  "agent.transfer.amount": {
+    "en": "{copied} of {total}",
+    "text": "{copied}／{total}"
+  },
+  "agent.transfer.stop_hint": {
+    "en": "Stop transfer",
+    "text": "停止傳輸"
+  },
+  "agent.transfer.dismiss_file": {
+    "en": "Dismiss {filename}",
+    "text": "隱藏 {filename}"
+  },
+  "agent.copy.destination_exists": {
+    "en": "Destination exists. Approval reports the conflict; no file is copied.",
+    "text": "目的地已有檔案。核准後只會回報衝突，不會複製檔案。"
+  },
+  "agent.copy.after_approval": {
+    "en": "After approval",
+    "text": "核准後"
+  },
+  "agent.approval.target": {
+    "en": "Target",
+    "text": "目標"
+  },
+  "agent.approval.bytes": {
+    "en": "Bytes",
+    "text": "位元組"
+  },
+  "agent.approval.lines": {
+    "en": "Lines",
+    "text": "行數"
+  },
+  "agent.approval.status": {
+    "en": "Status",
+    "text": "狀態"
+  },
+  "agent.transfer.queue": {
+    "en": "Transfer Queue",
+    "text": "傳輸佇列"
+  },
+  "agent.transfer.clear_finished": {
+    "en": "Dismiss finished",
+    "text": "隱藏已結束項目"
+  },
+  "agent.transfer.close_queue": {
+    "en": "Close Transfer Queue",
+    "text": "關閉傳輸佇列"
+  },
+  "agent.approval.details": {
+    "en": "Agent action details",
+    "text": "Agent 操作詳情"
+  },
+  "connection.local_shell": {
+    "en": "Local Shell",
+    "text": "本機 Shell"
+  },
+  "connection.local_shell_hint": {
+    "en": "Runs on the StandTerm host.",
+    "text": "在 StandTerm 主機上執行。"
+  },
+  "connection.direct": {
+    "en": "Direct connect",
+    "text": "直接連線"
+  },
+  "connection.routes": {
+    "en": "Saved routes",
+    "text": "已儲存路徑"
+  },
+  "connection.host": {
+    "en": "Host",
+    "text": "主機"
+  },
+  "connection.port": {
+    "en": "Port",
+    "text": "連接埠"
+  },
+  "connection.username": {
+    "en": "Username",
+    "text": "使用者名稱"
+  },
+  "connection.password": {
+    "en": "Password (optional)",
+    "text": "密碼（選填）"
+  },
+  "connection.history_profiles": {
+    "en": "History & Profiles",
+    "text": "紀錄與連線設定"
+  },
+  "connection.host_identity": {
+    "en": "Host identity",
+    "text": "主機身分"
+  },
+  "connection.host_alias": {
+    "en": "Host key alias (optional)",
+    "text": "主機金鑰別名（選填）"
+  },
+  "connection.saved_route": {
+    "en": "Saved route",
+    "text": "已儲存路徑"
+  },
+  "connection.edit_route": {
+    "en": "Edit route...",
+    "text": "編輯路徑…"
+  },
+  "connection.save_history": {
+    "en": "Save history",
+    "text": "儲存連線紀錄"
+  },
+  "connection.save_profile": {
+    "en": "Save connection profile",
+    "text": "儲存連線設定"
+  },
+  "connection.shell": {
+    "en": "Shell",
+    "text": "Shell"
+  },
+  "connection.uart_port": {
+    "en": "UART port",
+    "text": "序列埠"
+  },
+  "connection.baud": {
+    "en": "Baud rate",
+    "text": "鮑率"
+  },
+  "connection.uart_example": {
+    "en": "COM3 or /dev/ttyUSB0",
+    "text": "COM3 或 /dev/ttyUSB0"
+  },
+  "connection.connect_route": {
+    "en": "Connect via {name}",
+    "text": "透過 {name} 連線"
+  },
+  "connection.select_route": {
+    "en": "Select a route to connect",
+    "text": "選擇要連線的路徑"
+  },
+  "connection.connect_direct": {
+    "en": "Connect directly",
+    "text": "直接連線"
+  },
+  "connection.connect_local": {
+    "en": "Connect to Local Shell",
+    "text": "連線至本機 Shell"
+  },
+  "connection.connect_uart": {
+    "en": "Connect to UART",
+    "text": "連線至 UART"
+  },
+  "connection.connect_terminal": {
+    "en": "Connect to Terminal",
+    "text": "連線至終端"
+  },
+  "connection.choose_route": {
+    "en": "Choose a saved route...",
+    "text": "選擇已儲存路徑…"
+  },
+  "connection.no_routes": {
+    "en": "No saved routes",
+    "text": "沒有已儲存路徑"
+  },
+  "connection.invalid_route": {
+    "en": "Invalid route",
+    "text": "路徑無效"
+  },
+  "connection.jump": {
+    "en": "{count} jump",
+    "text": "{count} 個中繼站"
+  },
+  "connection.jumps": {
+    "en": "{count} jumps",
+    "text": "{count} 個中繼站"
+  },
+  "connection.direct_route": {
+    "en": "Direct",
+    "text": "直接連線"
+  },
+  "connection.none_selected": {
+    "en": "None selected",
+    "text": "尚未選擇"
+  },
+  "connection.repair_route": {
+    "en": "Invalid route — edit before connecting.",
+    "text": "路徑無效，請先編輯再連線。"
+  },
+  "connection.route_hint": {
+    "en": "Select a saved route, or use Edit route to create one.",
+    "text": "選擇已儲存路徑，或使用「編輯路徑」建立路徑。"
+  },
+  "connection.will_save": {
+    "en": "Will save on Connect.",
+    "text": "將於按下連線時儲存。"
+  },
+  "connection.temporary_route": {
+    "en": "Temporary route — not saved.",
+    "text": "暫用路徑，尚未儲存。"
+  },
+  "connection.cancelled": {
+    "en": "Connection cancelled.",
+    "text": "已取消連線。"
+  },
+  "connection.profile_modified": {
+    "en": "Based on: {name} (modified)",
+    "text": "使用設定：{name}（已修改）"
+  },
+  "connection.profile": {
+    "en": "Profile: {name}",
+    "text": "連線設定：{name}"
+  },
+  "connection.direct_profiles": {
+    "en": "Direct Profiles",
+    "text": "直接連線設定"
+  },
+  "connection.direct_history": {
+    "en": "Direct History",
+    "text": "直接連線紀錄"
+  },
+  "connection.empty_history": {
+    "en": "No saved profiles or successful SSH connections yet.",
+    "text": "尚無已儲存的連線設定或成功的 SSH 連線紀錄。"
+  },
+  "connection.history_updated": {
+    "en": "SSH history updated.",
+    "text": "已更新 SSH 連線紀錄。"
+  },
+  "connection.history_failed": {
+    "en": "SSH history could not be saved.",
+    "text": "無法儲存 SSH 連線紀錄。"
+  },
+  "connection.manual_port": {
+    "en": "Manual port…",
+    "text": "手動輸入序列埠…"
+  },
+  "connection.connecting": {
+    "en": "Connecting...",
+    "text": "連線中…"
+  },
+  "connection.disconnected": {
+    "en": "Disconnected",
+    "text": "已中斷連線"
+  },
+  "connection.last_connection": {
+    "en": "Last connection in this tab",
+    "text": "此分頁上次的連線"
+  },
+  "connection.reconnect": {
+    "en": "Reconnect",
+    "text": "重新連線"
+  },
+  "connection.edit_details": {
+    "en": "Edit details",
+    "text": "編輯連線資料"
+  },
+  "connection.enter_password": {
+    "en": "Enter the password, then connect.",
+    "text": "請輸入密碼後連線。"
+  },
+  "connection.ssh_lost": {
+    "en": "The SSH connection closed without an exit status. The network or server may have dropped it.",
+    "text": "SSH 連線已關閉，但沒有收到結束狀態。可能是網路或伺服器中斷了連線。"
+  },
+  "connection.setup_key": {
+    "en": "Setting up key...",
+    "text": "正在設定金鑰…"
+  },
+  "connection.route_ready": {
+    "en": "Route ready. Connect to log in at each site.",
+    "text": "路徑已備妥。按下連線後，依序登入各站。"
+  },
+  "connection.failed": {
+    "en": "Connection failed.",
+    "text": "連線失敗。"
+  },
+  "connection.verify_authenticate": {
+    "en": "Verifying host and authenticating",
+    "text": "正在驗證主機與身分"
+  },
+  "connection.progress": {
+    "en": "SSH {hop}/{total}: {host}:{port} — {phase}",
+    "text": "SSH {hop}/{total}：{host}:{port} — {phase}"
+  },
+  "connection.role_direct": {
+    "en": "Direct",
+    "text": "直接連線"
+  },
+  "ssh.login.progress": {
+    "en": "SSH connection progress",
+    "text": "SSH 連線進度"
+  },
+  "ssh.login.waiting": {
+    "en": "Waiting",
+    "text": "等待中"
+  },
+  "ssh.login.connecting": {
+    "en": "Connecting",
+    "text": "連線中"
+  },
+  "ssh.login.forwarding": {
+    "en": "Opening next hop",
+    "text": "正在連往下一站"
+  },
+  "ssh.login.verifying": {
+    "en": "Verifying host",
+    "text": "正在驗證主機"
+  },
+  "ssh.login.local_keys": {
+    "en": "Trying local keys",
+    "text": "正在嘗試本機金鑰"
+  },
+  "ssh.login.host_key": {
+    "en": "Confirm host key",
+    "text": "確認主機金鑰"
+  },
+  "ssh.login.password_required": {
+    "en": "Requires password",
+    "text": "需要密碼"
+  },
+  "ssh.login.authenticating": {
+    "en": "Authenticating",
+    "text": "驗證身分中"
+  },
+  "ssh.login.authenticated": {
+    "en": "Authenticated",
+    "text": "已驗證"
+  },
+  "ssh.login.opening_terminal": {
+    "en": "Opening terminal",
+    "text": "正在開啟終端"
+  },
+  "ssh.login.complete": {
+    "en": "Complete",
+    "text": "已完成"
+  },
+  "ssh.login.failed": {
+    "en": "Failed",
+    "text": "失敗"
+  },
+  "ssh.login.target": {
+    "en": "Target",
+    "text": "目標主機"
+  },
+  "ssh.login.node": {
+    "en": "Node {number}",
+    "text": "節點 {number}"
+  },
+  "ssh.login.cancel": {
+    "en": "Cancel connection",
+    "text": "取消連線"
+  },
+  "ssh.login.back": {
+    "en": "Back to connection settings",
+    "text": "返回連線設定"
+  },
+  "ssh.login.password": {
+    "en": "Password",
+    "text": "密碼"
+  },
+  "ssh.login.password_for_node": {
+    "en": "{role} password",
+    "text": "{role}密碼"
+  },
+  "ssh.login.submit": {
+    "en": "Log in",
+    "text": "登入"
+  },
+  "ssh.login.remember_host_key": {
+    "en": "Remember this host key?",
+    "text": "記住此主機金鑰？"
+  },
+  "ssh.login.trust": {
+    "en": "Trust and continue",
+    "text": "信任並繼續"
+  },
+  "ssh.key.use_for_node": {
+    "en": "{role} Use key",
+    "text": "{role}使用金鑰"
+  },
+  "ssh.key.use": {
+    "en": "Use key",
+    "text": "使用金鑰"
+  },
+  "ssh.key.public_for_node": {
+    "en": "{role} Public key",
+    "text": "{role}公鑰"
+  },
+  "ssh.key.no_key": {
+    "en": "No key for this endpoint",
+    "text": "此端點沒有金鑰"
+  },
+  "ssh.key.copy_public": {
+    "en": "Copy public key",
+    "text": "複製公鑰"
+  },
+  "ssh.key.browser_for_node": {
+    "en": "{role} Browser key",
+    "text": "{role}瀏覽器金鑰"
+  },
+  "ssh.key.choose_saved": {
+    "en": "Choose a saved key...",
+    "text": "選擇已儲存的金鑰…"
+  },
+  "ssh.key.saved_unavailable": {
+    "en": "Saved key unavailable for this endpoint",
+    "text": "已儲存的金鑰無法用於此端點"
+  },
+  "ssh.key.creating": {
+    "en": "Creating key…",
+    "text": "正在建立金鑰…"
+  },
+  "ssh.key.requires_authorization": {
+    "en": "Key authentication requires localhost or an authorized HTTPS connection.",
+    "text": "金鑰驗證需要 localhost 或已授權的 HTTPS 連線。"
+  },
+  "ssh.key.temporary": {
+    "en": "Temporary key. Save the connection profile or route to keep it.",
+    "text": "暫存金鑰。儲存連線設定或路徑即可保留。"
+  },
+  "ssh.key.saved": {
+    "en": "Saved key. Copy it to the remote account’s authorized_keys if needed.",
+    "text": "已儲存的金鑰。如有需要，請將公鑰複製到遠端帳號的 authorized_keys。"
+  },
+  "ssh.key.selection_unavailable": {
+    "en": "The selected key is unavailable. Choose a saved key or turn Use key off and on to create one.",
+    "text": "所選金鑰無法使用。請選擇已儲存的金鑰，或關閉再開啟「使用金鑰」以建立新金鑰。"
+  },
+  "ssh.key.choose_hint": {
+    "en": "Choose which saved key to use.",
+    "text": "選擇要使用的已儲存金鑰。"
+  },
+  "ssh.key.create_hint": {
+    "en": "Select Use key to create a key for this endpoint.",
+    "text": "勾選「使用金鑰」以為此端點建立金鑰。"
+  },
+  "ssh.key.creation_failed": {
+    "en": "Browser key creation failed.",
+    "text": "瀏覽器金鑰建立失敗。"
+  },
+  "ssh.host_identity.check": {
+    "en": "Check saved fingerprint",
+    "text": "檢查已儲存的指紋"
+  },
+  "ssh.host_identity.forget": {
+    "en": "Forget saved fingerprint…",
+    "text": "忘記已儲存的指紋…"
+  },
+  "ssh.host_identity.hint": {
+    "en": "Check the saved fingerprint for this host identity.",
+    "text": "檢查此主機身分已儲存的指紋。"
+  },
+  "ssh.host_identity.no_fingerprint": {
+    "en": "No saved fingerprint.",
+    "text": "沒有已儲存的指紋。"
+  },
+  "ssh.host_identity.verify_on_connect": {
+    "en": "The server will be verified when connecting.",
+    "text": "將於連線時驗證伺服器。"
+  },
+  "ssh.host_identity.checking": {
+    "en": "Checking host identity…",
+    "text": "正在檢查主機身分…"
+  },
+  "ssh.host_identity.stale": {
+    "en": "SSH host identity reply is stale. Check again.",
+    "text": "SSH 主機身分回覆已失效。請重新檢查。"
+  },
+  "ssh.host_identity.unavailable": {
+    "en": "SSH host identity is unavailable.",
+    "text": "無法取得 SSH 主機身分。"
+  },
+  "ssh.host_identity.forget_now": {
+    "en": "Forget now",
+    "text": "立即忘記"
+  },
+  "ssh.host_identity.keep": {
+    "en": "Keep fingerprint",
+    "text": "保留指紋"
+  },
+  "connection.trust_key": {
+    "en": "Trust key",
+    "text": "信任金鑰"
+  },
+  "connection.forget_key": {
+    "en": "Forget key",
+    "text": "忘記金鑰"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "text": "取消"
+  },
+  "ssh.profiles.title": {
+    "en": "SSH profiles",
+    "text": "SSH 連線設定"
+  },
+  "ssh.profiles.stored": {
+    "en": "Profiles are stored only in this browser.",
+    "text": "連線設定只儲存在此瀏覽器。"
+  },
+  "ssh.profiles.move_up": {
+    "en": "Move Up",
+    "text": "上移"
+  },
+  "ssh.profiles.move_down": {
+    "en": "Move Down",
+    "text": "下移"
+  },
+  "ssh.profiles.move_up_label": {
+    "en": "Move profile up",
+    "text": "上移連線設定"
+  },
+  "ssh.profiles.move_down_label": {
+    "en": "Move profile down",
+    "text": "下移連線設定"
+  },
+  "ssh.profiles.name": {
+    "en": "Profile name",
+    "text": "連線設定名稱"
+  },
+  "ssh.profiles.edit": {
+    "en": "Edit connection…",
+    "text": "編輯連線…"
+  },
+  "ssh.profiles.create": {
+    "en": "New profile",
+    "text": "新增連線設定"
+  },
+  "ssh.profiles.delete": {
+    "en": "Delete",
+    "text": "刪除"
+  },
+  "ssh.profiles.history": {
+    "en": "History",
+    "text": "連線紀錄"
+  },
+  "ssh.profiles.clear_history": {
+    "en": "Clear History",
+    "text": "清除連線紀錄"
+  },
+  "ssh.profiles.from_tab": {
+    "en": "New direct profile from the current SSH tab. Select a saved profile to edit it.",
+    "text": "以目前 SSH 分頁建立直接連線設定；選取已儲存的設定即可編輯。"
+  },
+  "ssh.profiles.from_form": {
+    "en": "New profile from the connection form. Select a saved profile to edit it.",
+    "text": "以連線表單建立設定；選取已儲存的設定即可編輯。"
+  },
+  "ssh.profiles.changed_elsewhere": {
+    "en": "SSH settings changed in another window. Reload before editing.",
+    "text": "SSH 設定已在其他視窗變更。請重新載入後再編輯。"
+  },
+  "ssh.profiles.removed_edit": {
+    "en": "This SSH entry was removed. Reload before editing.",
+    "text": "此 SSH 連線設定已移除。請重新載入後再編輯。"
+  },
+  "ssh.profiles.wait": {
+    "en": "Wait for the SSH settings to finish loading or saving.",
+    "text": "請等候 SSH 設定載入或儲存完成。"
+  },
+  "ssh.profiles.empty": {
+    "en": "No saved SSH profiles.",
+    "text": "沒有已儲存的 SSH 連線設定。"
+  },
+  "ssh.profiles.select_or_create": {
+    "en": "Select a saved profile, or create a new one.",
+    "text": "選取已儲存的連線設定，或新增設定。"
+  },
+  "ssh.profiles.add_jump": {
+    "en": "Add jump node…",
+    "text": "新增中繼站…"
+  },
+  "ssh.profiles.save": {
+    "en": "Save",
+    "text": "儲存"
+  },
+  "ssh.profiles.save_help": {
+    "en": "Save stores the name, connection settings, selected key and AI agent settings. Changes apply to the next connection.",
+    "text": "「儲存」會保存名稱、連線設定、所選金鑰與 AI 相關設定，變更於下次連線生效。"
+  },
+  "ssh.profiles.rename_help": {
+    "en": "Save stores the name and AI agent settings. Edit connection opens all route nodes and their key settings.",
+    "text": "「儲存」會保存名稱與 AI 相關設定。「編輯連線」可編輯整條路徑的節點與金鑰設定。"
+  },
+  "ssh.profiles.storage_unavailable": {
+    "en": "SSH profile storage is unavailable.",
+    "text": "無法使用 SSH 連線設定儲存空間。"
+  },
+  "ssh.profiles.choose_key": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "請為此節點選擇或建立瀏覽器金鑰。"
+  },
+  "ssh.profiles.removed_save": {
+    "en": "This SSH entry was removed. Reload before saving.",
+    "text": "此 SSH 連線設定已移除。請重新載入後再儲存。"
+  },
+  "ssh.profiles.confirm_clear": {
+    "en": "Clear all SSH connection history?",
+    "text": "清除所有 SSH 連線紀錄？"
+  },
+  "ssh.profiles.history_cleared": {
+    "en": "SSH history cleared.",
+    "text": "已清除 SSH 連線紀錄。"
+  },
+  "ssh.profiles.order_updated": {
+    "en": "Profile order updated.",
+    "text": "已更新連線設定順序。"
+  },
+  "ssh.profiles.connection_changed": {
+    "en": "The connection changed. Cancel and reopen the route editor.",
+    "text": "連線已變更。請取消並重新開啟路徑編輯器。"
+  },
+  "ssh.profiles.new_hint": {
+    "en": "New direct profile. Save creates a new entry.",
+    "text": "新的直接連線設定。按下「儲存」即可建立。"
+  },
+  "ssh.profiles.edit_failed": {
+    "en": "Profile could not be edited.",
+    "text": "無法編輯連線設定。"
+  },
+  "ssh.profiles.save_failed": {
+    "en": "Profile could not be saved.",
+    "text": "無法儲存連線設定。"
+  },
+  "ssh.profiles.delete_failed": {
+    "en": "Profile could not be deleted.",
+    "text": "無法刪除連線設定。"
+  },
+  "ssh.profiles.move_failed": {
+    "en": "Profile could not be moved.",
+    "text": "無法移動連線設定。"
+  },
+  "ssh.profiles.clear_failed": {
+    "en": "SSH history could not be cleared.",
+    "text": "無法清除 SSH 連線紀錄。"
+  },
+  "ssh.profiles.selected": {
+    "en": "Selected {name}.",
+    "text": "已選取 {name}。"
+  },
+  "ssh.profiles.saved_next": {
+    "en": "Saved {name}. Changes apply to the next connection.",
+    "text": "已儲存 {name}，變更於下次連線生效。"
+  },
+  "ssh.profiles.new_direct": {
+    "en": "New direct profile: {username}@{host}:{port}",
+    "text": "新的直接連線設定：{username}@{host}:{port}"
+  },
+  "ssh.profiles.history_count": {
+    "en": "{count} / {limit} recent successful connections",
+    "text": "最近成功連線：{count} / {limit} 筆"
+  },
+  "ssh.profiles.name_max": {
+    "en": "Profile name must be {limit} characters or fewer.",
+    "text": "連線設定名稱不得超過 {limit} 個字元。"
+  },
+  "ssh.profiles.name_length": {
+    "en": "Profile name must be 1–{limit} characters.",
+    "text": "連線設定名稱須為 1 至 {limit} 個字元。"
+  },
+  "ssh.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "已儲存 {name}。"
+  },
+  "ssh.profiles.confirm_delete_key": {
+    "en": "Delete SSH profile {name} and its non-recoverable browser private key?",
+    "text": "刪除 SSH 連線設定 {name} 及其無法復原的瀏覽器私鑰？"
+  },
+  "ssh.profiles.confirm_delete": {
+    "en": "Delete SSH profile {name}?",
+    "text": "刪除 SSH 連線設定 {name}？"
+  },
+  "ssh.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "已刪除 {name}。"
+  },
+  "ssh.profiles.key_dependents": {
+    "en": "Browser key is used by: {entries}. Change those routes before removing or rebinding the key.",
+    "text": "以下連線設定正在使用此瀏覽器金鑰：{entries}。請先修改這些路徑，再移除或重新綁定金鑰。"
+  },
+  "ssh.profiles.route_repair": {
+    "en": "Route needs repair",
+    "text": "路徑需要修復"
+  },
+  "ssh.editor.field_for_node": {
+    "en": "{role} {label}",
+    "text": "{role} {label}"
+  },
+  "ssh.editor.save_route": {
+    "en": "Save route",
+    "text": "儲存路徑"
+  },
+  "ssh.editor.done": {
+    "en": "Done",
+    "text": "完成"
+  },
+  "ssh.editor.title": {
+    "en": "SSH route",
+    "text": "SSH 路徑"
+  },
+  "ssh.editor.entry_name": {
+    "en": "Entry name",
+    "text": "連線設定名稱"
+  },
+  "ssh.editor.scope": {
+    "en": "Edit scope",
+    "text": "編輯範圍"
+  },
+  "ssh.editor.scope_entry": {
+    "en": "Only this Entry",
+    "text": "僅此連線設定"
+  },
+  "ssh.editor.scope_all": {
+    "en": "Apply node edits to all references",
+    "text": "將節點修改套用至所有引用設定"
+  },
+  "ssh.editor.save_failed": {
+    "en": "SSH route could not be saved.",
+    "text": "無法儲存 SSH 路徑。"
+  },
+  "ssh.editor.core_host": {
+    "en": "Core host",
+    "text": "Core 主機"
+  },
+  "ssh.editor.review_before_reorder": {
+    "en": "Select {action} to review the invalid link before changing card order.",
+    "text": "變更卡片順序前，請選擇「{action}」以檢查無效連結。"
+  },
+  "ssh.editor.cycle_rejected": {
+    "en": "{path} → {host}: cycle rejected. Choose an explicit target or cancel.",
+    "text": "{path} → {host}：無法使用含迴圈的路徑。請明確選擇目標主機或取消。"
+  },
+  "ssh.editor.remove_loop": {
+    "en": "Remove loop",
+    "text": "移除迴圈"
+  },
+  "ssh.editor.stop_before_back_edge": {
+    "en": "Stop before back edge",
+    "text": "在回連前停止"
+  },
+  "ssh.editor.repair_candidate": {
+    "en": "{rule}: {path}; target {target}",
+    "text": "{rule}：{path}；目標主機 {target}"
+  },
+  "ssh.editor.repair_selected": {
+    "en": "Repair selected. Review the target, then select {action}.",
+    "text": "已選擇修復方式。請檢查目標主機，再選擇「{action}」。"
+  },
+  "ssh.editor.add_jump": {
+    "en": "Add jump node",
+    "text": "新增中繼站"
+  },
+  "ssh.editor.jump": {
+    "en": "Jump {number}",
+    "text": "中繼站 {number}"
+  },
+  "ssh.editor.reorder_node": {
+    "en": "Reorder {role}",
+    "text": "重新排序{role}"
+  },
+  "ssh.editor.reorder_hint": {
+    "en": "Drag to reorder, or use the arrow keys",
+    "text": "拖曳以重新排序，或使用方向鍵"
+  },
+  "ssh.editor.edit_node": {
+    "en": "Edit {role}",
+    "text": "編輯{role}"
+  },
+  "ssh.editor.move_up": {
+    "en": "Move up",
+    "text": "上移"
+  },
+  "ssh.editor.move_down": {
+    "en": "Move down",
+    "text": "下移"
+  },
+  "ssh.editor.remove": {
+    "en": "Remove",
+    "text": "移除"
+  },
+  "ssh.editor.remove_node": {
+    "en": "Remove {role}",
+    "text": "移除{role}"
+  },
+  "ssh.editor.advanced_node": {
+    "en": "Advanced node settings",
+    "text": "進階節點設定"
+  },
+  "ssh.editor.references": {
+    "en": "Referenced by: {entries}",
+    "text": "引用此節點：{entries}"
+  },
+  "ssh.editor.this_entry": {
+    "en": "This Entry",
+    "text": "此連線設定"
+  },
+  "ssh.editor.next_route_for_node": {
+    "en": "{role} Next route",
+    "text": "{role}後續路徑"
+  },
+  "ssh.editor.choose_next_route": {
+    "en": "Choose the next route...",
+    "text": "選擇後續路徑…"
+  },
+  "ssh.editor.append_hint": {
+    "en": "Replaces this node's following route. Copied nodes keep their key references.",
+    "text": "會取代此節點原有的後續路徑。複製的節點保留原金鑰引用。"
+  },
+  "ssh.editor.copy_route": {
+    "en": "Copy route after this node",
+    "text": "在此節點後接上路徑副本"
+  },
+  "ssh.editor.reference_route": {
+    "en": "Reference route after this node",
+    "text": "在此節點後引用路徑"
+  },
+  "ssh.editor.choose_route_to_append": {
+    "en": "Choose a route to append.",
+    "text": "選擇要接續的路徑。"
+  },
+  "ssh.editor.repair_before_copy": {
+    "en": "Repair the selected route before copying it.",
+    "text": "請先修復所選路徑，再進行複製。"
+  },
+  "ssh.editor.route_appended": {
+    "en": "Route appended. Review the final target, then select {action} to check the links.",
+    "text": "已接續路徑。請檢查最終目標主機，再選擇「{action}」以檢查連結。"
+  },
+  "ssh.editor.enter_host": {
+    "en": "Enter host",
+    "text": "輸入主機"
+  },
+  "ssh.editor.password": {
+    "en": "Password",
+    "text": "密碼"
+  },
+  "ssh.editor.key": {
+    "en": "Key",
+    "text": "金鑰"
+  },
+  "ssh.editor.key_unavailable": {
+    "en": "Key unavailable",
+    "text": "金鑰無法使用"
+  },
+  "ssh.editor.alias": {
+    "en": "Alias: {alias}",
+    "text": "別名：{alias}"
+  },
+  "ssh.editor.save_on_connect": {
+    "en": "Save route on Connect",
+    "text": "連線時儲存路徑"
+  },
+  "ssh.editor.key_required": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "請為此節點選擇或建立瀏覽器金鑰。"
+  },
+  "ssh.editor.saving": {
+    "en": "Saving route…",
+    "text": "正在儲存路徑…"
+  },
+  "ssh.editor.entry_name_optional": {
+    "en": "Entry name (optional)",
+    "text": "連線設定名稱（選填）"
+  },
+  "ssh.editor.advanced_sharing": {
+    "en": "Advanced sharing",
+    "text": "進階共用設定"
+  },
+  "ssh.editor.scope_notice": {
+    "en": "Node edits also affect: {entries}. Reordering and removing cards only change this Entry.",
+    "text": "節點編輯也會影響：{entries}。重新排序與移除卡片只會變更此連線設定。"
+  },
+  "ssh.editor.order_help": {
+    "en": "Connect from Core through the cards, top to bottom. The last card is the Target. Drag the handle or use ↑ / ↓. Up to {max} jumps.",
+    "text": "從 Core 依卡片由上到下連線。最後一張卡片是目標主機。可拖曳把手或使用 ↑／↓。最多 {max} 個中繼站。"
+  },
+  "ssh.editor.manage_help": {
+    "en": "Save route stores all nodes and selected keys. Changes apply to the next connection.",
+    "text": "「儲存路徑」會儲存所有節點及所選金鑰。變更將套用至下次連線。"
+  },
+  "ssh.editor.prepare_help": {
+    "en": "Done updates the connection draft without saving. Connect saves only when Save route is selected.",
+    "text": "「完成」只更新連線草稿，不會儲存。僅在勾選「儲存路徑」時，才會於連線時儲存。"
+  },
+  "settings.transfer.section": {
+    "en": "Import & Export",
+    "text": "匯入與匯出"
+  },
+  "settings.transfer.hint": {
+    "en": "Export browser preferences, Agent panel position, SSH profiles and routes, Telnet profiles, and history. SSH keys and key bindings are excluded.",
+    "text": "匯出瀏覽器偏好設定、Agent 面板位置、SSH 連線設定與路徑、Telnet 連線設定，以及連線紀錄。不包含 SSH 金鑰或金鑰綁定。"
+  },
+  "settings.transfer.export": {
+    "en": "Export settings",
+    "text": "匯出設定"
+  },
+  "settings.transfer.import": {
+    "en": "Import settings",
+    "text": "匯入設定"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings download started. SSH keys are not included.",
+    "text": "已開始下載設定檔，不包含 SSH 金鑰。"
+  },
+  "settings.transfer.confirm": {
+    "en": "File contains {preferences} preferences, {profiles} SSH profiles, {history} SSH history entries, {telnet_profiles} Telnet profiles and {telnet_history} Telnet history entries.\n\nProvided preferences and layout settings replace matching browser values; others stay unchanged. SSH and Telnet profiles are added, not overwritten. Each history keeps existing entries first, up to {limit}.\n\nExisting SSH keys stay unchanged. Imported browser-key routes need their keys selected again.\n\nReloads this page and stops its temporary SSH tunnels. Import these settings?",
+    "text": "檔案包含 {preferences} 項偏好設定、{profiles} 筆 SSH 連線設定、{history} 筆 SSH 連線紀錄、{telnet_profiles} 筆 Telnet 連線設定與 {telnet_history} 筆 Telnet 連線紀錄。\n\n檔案提供的偏好設定與版面設定會覆蓋瀏覽器中的對應值，其他設定不變。SSH 與 Telnet 連線設定會新增，不會覆寫。兩種連線紀錄都優先保留既有項目，各最多 {limit} 筆。\n\n既有 SSH 金鑰不變。匯入的瀏覽器金鑰驗證路徑需重新選擇金鑰。\n\n此頁面將重新載入，並停止其暫時 SSH 通道。要匯入這些設定嗎？"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported. Reloading this page…",
+    "text": "已匯入設定，正在重新載入頁面…"
+  },
+  "settings.transfer.export_failed": {
+    "en": "Could not export settings.",
+    "text": "無法匯出設定。"
+  },
+  "settings.transfer.import_failed": {
+    "en": "Could not import settings.",
+    "text": "無法匯入設定。"
+  },
+  "settings.transfer.file_size_invalid": {
+    "en": "Settings file is invalid or too large.",
+    "text": "設定檔無效或過大。"
+  },
+  "settings.transfer.envelope_unsupported": {
+    "en": "Unsupported settings envelope.",
+    "text": "不支援此設定封裝。"
+  },
+  "settings.transfer.payload_unsupported": {
+    "en": "Unsupported settings payload.",
+    "text": "不支援此設定資料。"
+  },
+  "settings.transfer.archive_size_invalid": {
+    "en": "Settings archive size is invalid.",
+    "text": "設定封存檔大小無效。"
+  },
+  "settings.transfer.archive_one_file": {
+    "en": "Settings archive must contain exactly one file.",
+    "text": "設定封存檔必須只包含一個檔案。"
+  },
+  "settings.transfer.archive_directory_invalid": {
+    "en": "Settings archive directory is invalid.",
+    "text": "設定封存檔目錄無效。"
+  },
+  "settings.transfer.archive_directory_truncated": {
+    "en": "Settings archive directory is truncated.",
+    "text": "設定封存檔目錄不完整。"
+  },
+  "settings.transfer.archive_format_unsupported": {
+    "en": "Unsupported settings archive format.",
+    "text": "不支援此設定封存檔格式。"
+  },
+  "settings.transfer.archive_entry_invalid": {
+    "en": "Settings archive entry is invalid.",
+    "text": "設定封存檔項目無效。"
+  },
+  "settings.transfer.archive_truncated": {
+    "en": "Settings archive is truncated.",
+    "text": "設定封存檔不完整。"
+  },
+  "settings.transfer.archive_entry_name_invalid": {
+    "en": "Settings archive entry name is invalid.",
+    "text": "設定封存檔項目名稱無效。"
+  },
+  "settings.transfer.archive_checksum_failed": {
+    "en": "Settings archive checksum failed.",
+    "text": "設定封存檔校驗失敗。"
+  },
+  "settings.transfer.partial_failure": {
+    "en": "SSH settings were saved, but browser settings could not be fully applied. Check settings before importing again to avoid duplicate profiles. Details: {detail}",
+    "text": "SSH 設定已儲存，但瀏覽器設定未能完整套用。若需再次匯入，請先檢查設定，以免產生重複的連線設定。詳細資訊：{detail}"
+  },
+  "settings.title": {
+    "en": "Settings",
+    "text": "設定"
+  },
+  "settings.close": {
+    "en": "Close settings",
+    "text": "關閉設定"
+  },
+  "settings.nav.general": {
+    "en": "General",
+    "text": "一般"
+  },
+  "settings.nav.appearance": {
+    "en": "Appearance",
+    "text": "外觀"
+  },
+  "settings.nav.server": {
+    "en": "Server",
+    "text": "伺服器"
+  },
+  "settings.nav.diagnostics": {
+    "en": "Diagnostics",
+    "text": "診斷"
+  },
+  "settings.save": {
+    "en": "Save preferences",
+    "text": "儲存偏好設定"
+  },
+  "settings.reset": {
+    "en": "Reset preferences",
+    "text": "重設偏好設定"
+  },
+  "settings.save_scope_hint": {
+    "en": "Saves General and Appearance preferences. Other settings have separate actions.",
+    "text": "儲存「一般」與「外觀」的偏好設定。其他設定請個別操作。"
+  },
+  "settings.reset_hint": {
+    "en": "Restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "還原瀏覽器預設偏好並重新載入頁面。未儲存的編輯將遺失，此頁面的暫時 SSH 通道會停止；已儲存的 SSH 連線設定與金鑰會保留。"
+  },
+  "settings.confirm_reset": {
+    "en": "Reset all browser preferences to their defaults? This page reloads and its temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "要將所有瀏覽器偏好設定還原為預設值嗎？此頁面會重新載入，暫時 SSH 通道會停止。已儲存的 SSH 連線設定與金鑰會保留。"
+  },
+  "settings.confirm_discard": {
+    "en": "Discard unsaved preference changes?",
+    "text": "要捨棄未儲存的偏好設定變更嗎？"
+  },
+  "settings.theme_preview_hint": {
+    "en": "Preview only. Save preferences applies this theme.",
+    "text": "僅供預覽。按下「儲存偏好設定」後套用此配色。"
+  },
+  "ssh.tunnels.action": {
+    "en": "Tunnels",
+    "text": "通道"
+  },
+  "ssh.tunnels.tooltip": {
+    "en": "Manage TCP forwarding for this SSH tab",
+    "text": "管理此 SSH 分頁的 TCP 轉送"
+  },
+  "ssh.tunnels.title": {
+    "en": "SSH tunnels for this tab",
+    "text": "此分頁的 SSH 通道"
+  },
+  "ssh.tunnels.policy": {
+    "en": "TCP only. Core host is where Core runs, including WSL. SSH remote is the final SSH host in this tab’s route. Closing this dialog keeps tunnels running. They stop when this SSH connection closes or this page disconnects, including a reload.",
+    "text": "僅支援 TCP。Core 主機是執行 Core 的環境，包含 WSL；SSH 遠端是此分頁路徑中的最後一台 SSH 主機。關閉此視窗不會停止通道。當此 SSH 連線關閉或此頁面中斷連線（包含重新載入）時，通道會停止。"
+  },
+  "ssh.tunnels.empty": {
+    "en": "No tunnels to show.",
+    "text": "沒有可顯示的通道。"
+  },
+  "ssh.tunnels.add": {
+    "en": "Add tunnel",
+    "text": "新增通道"
+  },
+  "ssh.tunnels.name": {
+    "en": "Name (optional)",
+    "text": "名稱（選填）"
+  },
+  "ssh.tunnels.direction": {
+    "en": "Direction",
+    "text": "方向"
+  },
+  "ssh.tunnels.local_direction": {
+    "en": "Listen on Core host (-L)",
+    "text": "在 Core 主機監聽（-L）"
+  },
+  "ssh.tunnels.remote_direction": {
+    "en": "Listen on SSH remote (-R)",
+    "text": "在 SSH 遠端監聽（-R）"
+  },
+  "ssh.tunnels.local_listen": {
+    "en": "Core listening port (0 = automatic)",
+    "text": "Core 監聽連接埠（0 表示自動）"
+  },
+  "ssh.tunnels.remote_listen": {
+    "en": "Remote listening port (0 = automatic)",
+    "text": "遠端監聽連接埠（0 表示自動）"
+  },
+  "ssh.tunnels.local_target_host": {
+    "en": "Target host, reached from SSH remote",
+    "text": "目標主機，由 SSH 遠端連往"
+  },
+  "ssh.tunnels.remote_target_host": {
+    "en": "Target host, reached from Core host",
+    "text": "目標主機，由 Core 主機連往"
+  },
+  "ssh.tunnels.target_port": {
+    "en": "Target port",
+    "text": "目標連接埠"
+  },
+  "ssh.tunnels.start": {
+    "en": "Start tunnel",
+    "text": "啟動通道"
+  },
+  "ssh.tunnels.local_bind": {
+    "en": "Listens on Core host’s 127.0.0.1.",
+    "text": "在 Core 主機的 127.0.0.1 監聽。"
+  },
+  "ssh.tunnels.remote_bind": {
+    "en": "Requests 127.0.0.1 on the SSH remote; non-loopback clients are rejected. The SSH server controls the actual listening interfaces.",
+    "text": "要求在 SSH 遠端的 127.0.0.1 監聽，並拒絕非回送位址的用戶端。實際監聽介面由 SSH 伺服器控制。"
+  },
+  "ssh.tunnels.refresh": {
+    "en": "Refresh status",
+    "text": "重新整理狀態"
+  },
+  "ssh.tunnels.view_changed": {
+    "en": "The SSH connection or viewer changed. Reopen Tunnels after reconnecting.",
+    "text": "SSH 連線或檢視端已變更。重新連線後，請重新開啟「通道」。"
+  },
+  "ssh.tunnels.viewer_unavailable": {
+    "en": "Status unavailable for this viewer.",
+    "text": "此檢視端無法取得狀態。"
+  },
+  "ssh.tunnels.stop": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "ssh.tunnels.automatic": {
+    "en": "automatic",
+    "text": "自動"
+  },
+  "ssh.tunnels.local_name": {
+    "en": "Core-side tunnel (-L)",
+    "text": "Core 端通道（-L）"
+  },
+  "ssh.tunnels.remote_name": {
+    "en": "Remote tunnel (-R)",
+    "text": "遠端通道（-R）"
+  },
+  "ssh.tunnels.local_route": {
+    "en": "Core host 127.0.0.1:{port} → SSH remote → {host}:{target_port}",
+    "text": "Core 主機 127.0.0.1:{port} → SSH 遠端 → {host}:{target_port}"
+  },
+  "ssh.tunnels.remote_route": {
+    "en": "Requested SSH remote listener 127.0.0.1:{port} → Core host → {host}:{target_port}",
+    "text": "要求的 SSH 遠端監聽位址 127.0.0.1:{port} → Core 主機 → {host}:{target_port}"
+  },
+  "ssh.tunnels.status_starting": {
+    "en": "Starting",
+    "text": "啟動中"
+  },
+  "ssh.tunnels.status_listening": {
+    "en": "Listening",
+    "text": "監聽中"
+  },
+  "ssh.tunnels.status_stopped": {
+    "en": "Stopped",
+    "text": "已停止"
+  },
+  "ssh.tunnels.status_failed": {
+    "en": "Failed",
+    "text": "失敗"
+  },
+  "ssh.tunnels.status_unknown": {
+    "en": "Unknown",
+    "text": "未知"
+  },
+  "ssh.tunnels.details": {
+    "en": "{status} · Active connections: {connections} · To target {sent} · From target {received}",
+    "text": "{status} · 目前連線：{connections} · 傳至目標 {sent} · 來自目標 {received}"
+  },
+  "ssh.tunnels.cleanup_pending": {
+    "en": "Cleanup pending",
+    "text": "等待清理"
+  },
+  "ssh.tunnels.timeout": {
+    "en": "Tunnel request timed out; the result is unconfirmed. Refresh status before retrying.",
+    "text": "通道請求逾時，結果尚未確認。請先重新整理狀態，再決定是否重試。"
+  },
+  "ssh.tunnels.request_failed": {
+    "en": "Tunnel request failed.",
+    "text": "通道請求失敗。"
+  },
+  "ssh.tunnels.start_requested": {
+    "en": "Start requested. Check the tunnel status.",
+    "text": "已請求啟動。請查看通道狀態。"
+  },
+  "ssh.tunnels.stop_requested": {
+    "en": "Stop requested. Check the tunnel status.",
+    "text": "已請求停止。請查看通道狀態。"
+  },
+  "ssh.tunnels.carrier": {
+    "en": "SSH tab: {title} ({id}). Uses this route’s final SSH connection.",
+    "text": "SSH 分頁：{title}（{id}）。使用此路徑的最後一段 SSH 連線。"
+  },
+  "agent.tunnel.title": {
+    "en": "Agent Tunnel",
+    "text": "Agent 通道"
+  },
+  "agent.tunnel.tooltip": {
+    "en": "Set up Agent access from this SSH host",
+    "text": "設定從此 SSH 主機使用的 Agent 存取"
+  },
+  "agent.tunnel.step_permissions": {
+    "en": "In each intended tab’s Agent panel, enable access and choose its permission.",
+    "text": "在各個要開放存取的分頁中，於 Agent 面板啟用存取並選擇權限。"
+  },
+  "agent.tunnel.step_start": {
+    "en": "Click Start / Renew Access to start or update this tunnel’s access. Valid tokens keep their expiry; separate local tokens are not required.",
+    "text": "按「啟動／更新存取」建立或更新此通道的存取權。有效權杖的期限維持原樣，不必另建本機權杖。"
+  },
+  "agent.tunnel.step_copy": {
+    "en": "Once ready, click Copy Prompt and paste it to the agent on this SSH host.",
+    "text": "備妥後，按「複製連線指引」，再貼給此 SSH 主機上的 Agent。"
+  },
+  "agent.tunnel.requirements": {
+    "en": "A new tunnel copies the current helpers and skills to a private temporary directory on this SSH host. Requires Python 3.9+, SFTP, remote forwarding and listener inspection; checks support Linux, FreeBSD and macOS.",
+    "text": "建立新通道時，會將目前的輔助工具與技能複製到此 SSH 主機的私有暫存目錄。需要 Python 3.9 以上、SFTP、遠端轉送與監聽檢查功能；目前支援 Linux、FreeBSD 與 macOS 的檢查。"
+  },
+  "agent.tunnel.lifecycle_hint": {
+    "en": "This tunnel follows this page’s tab permissions, including tabs enabled later. Close keeps it running. Stop revokes this tunnel’s access. It stops when its SSH connection closes or this page disconnects, including a reload.",
+    "text": "此通道依本頁各分頁的權限提供存取，也包含稍後啟用的分頁。關閉視窗後仍會運作；停止通道會撤銷此通道的存取權。SSH 連線關閉或本頁中斷連線時（包含重新載入），通道會停止。"
+  },
+  "agent.tunnel.check_hint": {
+    "en": "Check Tunnel verifies the remote loopback listener, helpers, and connection to this Core instance. Failure stops this tunnel and revokes its access.",
+    "text": "「檢查通道」會驗證遠端 loopback 監聽、輔助工具及與此 Core 執行個體的連線。檢查失敗會停止此通道並撤銷其存取權。"
+  },
+  "agent.tunnel.targets_hint": {
+    "en": "Refresh Status updates this list; it does not check the tunnel.",
+    "text": "「更新狀態」會更新此清單，不會檢查通道。"
+  },
+  "agent.tunnel.manage": {
+    "en": "Manage Tunnel",
+    "text": "管理通道"
+  },
+  "agent.tunnel.check": {
+    "en": "Check Tunnel",
+    "text": "檢查通道"
+  },
+  "agent.tunnel.stop": {
+    "en": "Stop Tunnel",
+    "text": "停止通道"
+  },
+  "agent.tunnel.apply": {
+    "en": "Start / Renew Access",
+    "text": "啟動／更新存取"
+  },
+  "agent.tunnel.stopped_restart": {
+    "en": "Tunnel stopped. Start it again before copying the connection prompt.",
+    "text": "通道已停止。請重新啟動後再複製連線指引。"
+  },
+  "agent.tunnel.targets_empty": {
+    "en": "No tabs enabled. Enable access in each intended tab’s Agent panel.",
+    "text": "尚未啟用任何分頁。請在要開放存取的分頁中，於 Agent 面板啟用存取。"
+  },
+  "agent.tunnel.target_row": {
+    "en": "{title} ({id}) · {permission}",
+    "text": "{title}（{id}）· {permission}"
+  },
+  "agent.tunnel.remote_access_ready": {
+    "en": "remote access included",
+    "text": "已納入遠端存取"
+  },
+  "agent.tunnel.carrier_context": {
+    "en": "Agent environment — SSH host: {context}",
+    "text": "Agent 執行環境 — SSH 主機：{context}"
+  },
+  "agent.tunnel.carrier_tab": {
+    "en": "Agent environment — SSH host: {title} (tab {id})",
+    "text": "Agent 執行環境 — SSH 主機：{title}（分頁 {id}）"
+  },
+  "agent.tunnel.ready": {
+    "en": "Copy Prompt to the agent on this SSH host. The URL works on that host. Agent activity is shown separately.",
+    "text": "按「複製連線指引」，再貼給此 SSH 主機上的 Agent。此網址供該主機使用；Agent 活動會另外顯示。"
+  },
+  "agent.tunnel.cleanup_pending": {
+    "en": "This tunnel’s access is revoked. Remote cleanup is pending.",
+    "text": "此通道的存取權已撤銷，遠端清理尚未完成。"
+  },
+  "agent.tunnel.stopped": {
+    "en": "Tunnel stopped.",
+    "text": "通道已停止。"
+  },
+  "agent.tunnel.setup_failed": {
+    "en": "Tunnel setup failed.",
+    "text": "通道設定失敗。"
+  },
+  "agent.tunnel.verified_at": {
+    "en": "Last tunnel verification: {time}",
+    "text": "最近一次通道驗證：{time}"
+  },
+  "agent.tunnel.preparing": {
+    "en": "Preparing Agent access…",
+    "text": "正在準備 Agent 存取…"
+  },
+  "agent.tunnel.checking": {
+    "en": "Checking the remote listener, helpers, and connection to Core…",
+    "text": "正在檢查遠端監聽、輔助工具及與 Core 的連線…"
+  },
+  "agent.tunnel.updating": {
+    "en": "Updating tunnel status…",
+    "text": "正在更新通道狀態…"
+  },
+  "agent.tunnel.loading": {
+    "en": "Loading tunnel status…",
+    "text": "正在載入通道狀態…"
+  },
+  "agent.tunnel.connection_unavailable": {
+    "en": "SSH connection unavailable. Start a new tunnel after reconnecting.",
+    "text": "SSH 連線無法使用。重新連線後，請啟動新通道。"
+  },
+  "settings.general.custom_menu": {
+    "en": "Use StandTerm context menu",
+    "text": "使用 StandTerm 快顯選單"
+  },
+  "settings.general.copy_on_select": {
+    "en": "Copy terminal selection automatically",
+    "text": "自動複製選取的終端文字"
+  },
+  "settings.general.scrollback": {
+    "en": "Scrollback lines",
+    "text": "捲動歷史行數"
+  },
+  "settings.general.scrollback_hint": {
+    "en": "Applies to every tab. Higher values use more memory; lowering the value removes older lines.",
+    "text": "套用至所有分頁。數值越高，使用的記憶體越多；調低會移除較舊的內容。"
+  },
+  "settings.general.copy_on_select_hint": {
+    "en": "On mouse release, copies terminal selection without surrounding whitespace, then clears it.",
+    "text": "放開滑鼠後複製選取的終端文字，移除前後空白並清除選取範圍。"
+  },
+  "settings.general.picture_preview": {
+    "en": "Preview image links in page overlay",
+    "text": "在頁內預覽圖片連結"
+  },
+  "settings.general.detect_urls": {
+    "en": "Make terminal URLs clickable",
+    "text": "將終端網址設為可點選連結"
+  },
+  "settings.general.detailed_ssh_labels": {
+    "en": "Show detailed SSH labels",
+    "text": "顯示詳細 SSH 標籤"
+  },
+  "settings.general.cjk_width": {
+    "en": "Use wide ambiguous characters (BBS)",
+    "text": "不定寬度字元使用兩格（BBS）"
+  },
+  "settings.general.cjk_width_hint": {
+    "en": "Render ambiguous-width characters, such as box drawing and symbols, as two cells. Enable only when the BBS or terminal layout requires it.",
+    "text": "將框線、符號等不定寬度字元顯示為兩格。僅在 BBS 或終端畫面配置需要時啟用。"
+  },
+  "settings.general.url_action": {
+    "en": "Open clicked terminal links in",
+    "text": "點選終端連結時開啟於"
+  },
+  "settings.general.url_overlay": {
+    "en": "Page overlay",
+    "text": "頁內預覽"
+  },
+  "settings.general.url_popup": {
+    "en": "Popup window",
+    "text": "彈出視窗"
+  },
+  "settings.general.url_newtab": {
+    "en": "New tab",
+    "text": "新分頁"
+  },
+  "settings.appearance.color_scheme": {
+    "en": "Color scheme",
+    "text": "配色方案"
+  },
+  "settings.appearance.group_custom": {
+    "en": "StandTerm",
+    "text": "StandTerm"
+  },
+  "settings.appearance.group_windows_terminal": {
+    "en": "Windows Terminal",
+    "text": "Windows Terminal"
+  },
+  "settings.appearance.preview": {
+    "en": "Color scheme preview",
+    "text": "配色方案預覽"
+  },
+  "settings.appearance.cursor_preview": {
+    "en": "Cursor",
+    "text": "游標"
+  },
+  "settings.appearance.sample_ready": {
+    "en": "Ready",
+    "text": "就緒"
+  },
+  "settings.appearance.sample_warning": {
+    "en": "Warning",
+    "text": "警告"
+  },
+  "settings.appearance.sample_error": {
+    "en": "Error",
+    "text": "錯誤"
+  },
+  "settings.appearance.font_face": {
+    "en": "Font family",
+    "text": "字型"
+  },
+  "settings.appearance.powerline_symbols": {
+    "en": "Use bundled Powerline symbols",
+    "text": "使用內附 Powerline 符號"
+  },
+  "settings.appearance.powerline_hint": {
+    "en": "Use the bundled font for prompt symbols such as the branch icon.",
+    "text": "使用內附字型顯示命令提示字元中的符號，例如分支圖示。"
+  },
+  "settings.appearance.font_size": {
+    "en": "Font size",
+    "text": "字型大小"
+  },
+  "settings.appearance.font_weight": {
+    "en": "Font weight",
+    "text": "字重"
+  },
+  "settings.appearance.font_weight_hint": {
+    "en": "Heavier weights can make thin text appear brighter, especially with macOS grayscale antialiasing.",
+    "text": "較粗的字重可讓細字看起來更明亮，尤其在 macOS 灰階反鋸齒顯示下。"
+  },
+  "settings.appearance.weight_normal": {
+    "en": "Normal (400)",
+    "text": "標準（400）"
+  },
+  "settings.appearance.weight_medium": {
+    "en": "Medium (500)",
+    "text": "中等（500）"
+  },
+  "settings.appearance.weight_semibold": {
+    "en": "Semibold (600)",
+    "text": "半粗體（600）"
+  },
+  "settings.appearance.weight_bold": {
+    "en": "Bold (700)",
+    "text": "粗體（700）"
+  },
+  "settings.appearance.cursor_style": {
+    "en": "Cursor style",
+    "text": "游標樣式"
+  },
+  "settings.appearance.cursor_blink": {
+    "en": "Blink cursor",
+    "text": "游標閃爍"
+  },
+  "settings.appearance.cursor_hint": {
+    "en": "Show cursor hint",
+    "text": "顯示游標提示點"
+  },
+  "settings.appearance.cursor_hint_color": {
+    "en": "Cursor hint color",
+    "text": "游標提示點顏色"
+  },
+  "settings.appearance.cursor_hint_dot": {
+    "en": "Upper-left dot",
+    "text": "左上角小圓點"
+  },
+  "settings.appearance.cursor_hint_style": {
+    "en": "Cursor hint style",
+    "text": "游標提示樣式"
+  },
+  "settings.appearance.cursor_hint_triangle": {
+    "en": "Lower-left triangle",
+    "text": "左下角小三角形"
+  },
+  "settings.appearance.cursor_block": {
+    "en": "Block",
+    "text": "方塊"
+  },
+  "settings.appearance.cursor_underline": {
+    "en": "Underline",
+    "text": "底線"
+  },
+  "settings.appearance.cursor_bar": {
+    "en": "Bar",
+    "text": "直線"
+  },
+  "settings.appearance.terminal_title": {
+    "en": "Show application title in status bar",
+    "text": "在狀態列顯示程式標題"
+  },
+  "settings.appearance.palette_normal": {
+    "en": "Normal",
+    "text": "標準"
+  },
+  "settings.appearance.palette_bright": {
+    "en": "Bright",
+    "text": "亮色"
+  },
+  "settings.appearance.color_black": {
+    "en": "black",
+    "text": "黑色"
+  },
+  "settings.appearance.color_red": {
+    "en": "red",
+    "text": "紅色"
+  },
+  "settings.appearance.color_green": {
+    "en": "green",
+    "text": "綠色"
+  },
+  "settings.appearance.color_yellow": {
+    "en": "yellow",
+    "text": "黃色"
+  },
+  "settings.appearance.color_blue": {
+    "en": "blue",
+    "text": "藍色"
+  },
+  "settings.appearance.color_magenta": {
+    "en": "magenta",
+    "text": "洋紅色"
+  },
+  "settings.appearance.color_cyan": {
+    "en": "cyan",
+    "text": "青色"
+  },
+  "settings.appearance.color_white": {
+    "en": "white",
+    "text": "白色"
+  },
+  "settings.appearance.swatch": {
+    "en": "{color}: {hex}",
+    "text": "{color}：{hex}"
+  },
+  "settings.appearance.swatch_bright": {
+    "en": "Bright {color}: {hex}",
+    "text": "亮{color}：{hex}"
+  },
+  "settings.server.loading": {
+    "en": "Loading server settings…",
+    "text": "正在載入伺服器設定…"
+  },
+  "settings.server.runtime": {
+    "en": "Core environment",
+    "text": "Core 執行環境"
+  },
+  "settings.server.version": {
+    "en": "Settings revision",
+    "text": "設定修訂號"
+  },
+  "settings.server.default_connection": {
+    "en": "Default connection",
+    "text": "預設連線"
+  },
+  "settings.server.forced_connection": {
+    "en": "Forced connection",
+    "text": "強制使用的連線"
+  },
+  "settings.server.https": {
+    "en": "HTTPS",
+    "text": "HTTPS"
+  },
+  "settings.server.mutable_settings": {
+    "en": "Low-risk runtime settings",
+    "text": "低風險執行階段設定"
+  },
+  "settings.server.apply_hint": {
+    "en": "Use each Apply button. Changes are shared across this Core instance and last until Core restarts. Connection defaults do not alter existing connections.",
+    "text": "請使用各項設定的「套用」按鈕。變更由此 Core 執行個體的所有使用者共用，並保留到 Core 重新啟動為止。連線預設值不會變更既有連線。"
+  },
+  "settings.server.schema": {
+    "en": "Settings schema",
+    "text": "設定結構"
+  },
+  "settings.server.capabilities": {
+    "en": "Permissions",
+    "text": "權限"
+  },
+  "settings.server.cap_view": {
+    "en": "View settings",
+    "text": "檢視設定"
+  },
+  "settings.server.cap_update_low": {
+    "en": "Update low-risk settings",
+    "text": "更新低風險設定"
+  },
+  "settings.server.cap_update_high": {
+    "en": "Update high-risk settings",
+    "text": "更新高風險設定"
+  },
+  "settings.server.cap_manage_grants": {
+    "en": "Manage settings grants",
+    "text": "管理設定授權"
+  },
+  "settings.server.connections": {
+    "en": "Connections",
+    "text": "連線類型"
+  },
+  "settings.server.allowed": {
+    "en": "Allowed",
+    "text": "允許"
+  },
+  "settings.server.denied": {
+    "en": "Denied",
+    "text": "不允許"
+  },
+  "settings.server.apply": {
+    "en": "Apply",
+    "text": "套用"
+  },
+  "settings.server.no_mutable_settings": {
+    "en": "No low-risk runtime settings are available.",
+    "text": "目前沒有可用的低風險執行階段設定。"
+  },
+  "settings.server.none": {
+    "en": "None",
+    "text": "無"
+  },
+  "settings.server.unknown": {
+    "en": "Unknown",
+    "text": "未知"
+  },
+  "settings.server.unavailable": {
+    "en": "Server settings unavailable.",
+    "text": "無法取得伺服器設定。"
+  },
+  "settings.server.read_only": {
+    "en": "Runtime settings are read-only",
+    "text": "執行階段設定為唯讀"
+  },
+  "settings.server.writable": {
+    "en": "Low-risk updates allowed",
+    "text": "允許更新低風險設定"
+  },
+  "settings.server.enabled": {
+    "en": "Enabled",
+    "text": "已啟用"
+  },
+  "settings.server.disabled": {
+    "en": "Disabled",
+    "text": "已停用"
+  },
+  "settings.server.authorization_available": {
+    "en": "Authorization available",
+    "text": "可申請授權"
+  },
+  "settings.server.applied": {
+    "en": "Applied",
+    "text": "已套用"
+  },
+  "settings.server.update_failed": {
+    "en": "Server settings update failed.",
+    "text": "伺服器設定更新失敗。"
+  },
+  "settings.server.update_denied": {
+    "en": "Low-risk settings updates are not allowed.",
+    "text": "不允許更新低風險設定。"
+  },
+  "settings.server.applying": {
+    "en": "Applying…",
+    "text": "正在套用…"
+  },
+  "settings.server.disconnected": {
+    "en": "Disconnected from Core.",
+    "text": "與 Core 的連線已中斷。"
+  },
+  "settings.server.risk_low": {
+    "en": "Low risk",
+    "text": "低風險"
+  },
+  "settings.server.risk_medium": {
+    "en": "Medium risk",
+    "text": "中風險"
+  },
+  "settings.server.risk_high": {
+    "en": "High risk",
+    "text": "高風險"
+  },
+  "settings.server.scope_live": {
+    "en": "Live",
+    "text": "即時生效"
+  },
+  "settings.server.scope_next_connection": {
+    "en": "Next connection",
+    "text": "後續連線"
+  },
+  "settings.server.scope_restart": {
+    "en": "After restart",
+    "text": "重新啟動後生效"
+  },
+  "settings.server.mutable": {
+    "en": "Runtime-mutable",
+    "text": "可於執行期間變更"
+  },
+  "settings.server.schema_read_only": {
+    "en": "Read-only",
+    "text": "唯讀"
+  },
+  "browser.server_access.title": {
+    "en": "Access recovery",
+    "text": "存取復原"
+  },
+  "browser.server_access.url": {
+    "en": "Access URL",
+    "text": "存取網址"
+  },
+  "browser.server_access.show": {
+    "en": "Show URL",
+    "text": "顯示網址"
+  },
+  "browser.server_access.hint": {
+    "en": "Access URL is fetched only when requested.",
+    "text": "僅在要求時取得存取網址。"
+  },
+  "browser.server_access.expired": {
+    "en": "Session expired.",
+    "text": "工作階段已過期。"
+  },
+  "browser.server_access.unavailable": {
+    "en": "Access URL unavailable.",
+    "text": "無法取得存取網址。"
+  },
+  "browser.server_access.fetching": {
+    "en": "Fetching access URL…",
+    "text": "正在取得存取網址…"
+  },
+  "browser.server_access.shown": {
+    "en": "Access URL is visible for 30 seconds.",
+    "text": "存取網址會顯示 30 秒。"
+  },
+  "browser.server_access.copied": {
+    "en": "Access URL copied.",
+    "text": "已複製存取網址。"
+  },
+  "browser.server_access.copy_failed": {
+    "en": "Access URL was not copied. Try Show URL and copy it manually.",
+    "text": "未能複製存取網址。請按「顯示網址」後手動複製。"
+  },
+  "browser.server_access.confirm_show": {
+    "en": "Show the full Access URL for 30 seconds?",
+    "text": "要顯示完整存取網址 30 秒嗎？"
+  },
+  "browser.platform.title": {
+    "en": "Device session recovery",
+    "text": "裝置工作階段復原"
+  },
+  "browser.platform.loading": {
+    "en": "Loading device recovery status…",
+    "text": "正在載入裝置復原狀態…"
+  },
+  "browser.platform.register": {
+    "en": "Register device passkey",
+    "text": "註冊裝置通行金鑰"
+  },
+  "browser.platform.arm": {
+    "en": "Enable recovery with existing passkey",
+    "text": "使用現有通行金鑰啟用復原"
+  },
+  "browser.platform.revoke": {
+    "en": "Revoke recovery",
+    "text": "撤銷復原授權"
+  },
+  "browser.platform.hint": {
+    "en": "Windows Hello, Touch ID, or another device passkey can restore a session only while it remains live in this StandTerm process. Recovery does not persist access or session tokens.",
+    "text": "Windows Hello、Touch ID 或其他裝置通行金鑰，僅能復原此 StandTerm 程序中仍有效的工作階段。復原功能不會持久保存存取權杖或工作階段權杖。"
+  },
+  "browser.platform.unsupported": {
+    "en": "Device passkeys are unavailable in this browser context.",
+    "text": "目前的瀏覽器環境無法使用裝置通行金鑰。"
+  },
+  "browser.platform.status": {
+    "en": "Registered: {configured}. Enabled for this live session: {armed}. RP ID: {rp_id}",
+    "text": "已註冊：{configured}。已為此有效工作階段啟用：{armed}。RP ID：{rp_id}"
+  },
+  "browser.platform.origin_unavailable": {
+    "en": "Device recovery is unavailable for this origin.",
+    "text": "此來源無法使用裝置復原。"
+  },
+  "browser.platform.registering": {
+    "en": "Waiting for device registration…",
+    "text": "正在等待裝置註冊…"
+  },
+  "browser.platform.armed": {
+    "en": "Device recovery is enabled for this live session.",
+    "text": "已為此有效工作階段啟用裝置復原。"
+  },
+  "browser.platform.confirm_revoke": {
+    "en": "Revoke all device recovery registrations for this hostname? Passkeys may remain in the operating system.",
+    "text": "要撤銷此主機名稱的所有裝置復原註冊嗎？通行金鑰可能仍保留在作業系統中。"
+  },
+  "browser.platform.revoking": {
+    "en": "Revoking device recovery registrations…",
+    "text": "正在撤銷裝置復原註冊…"
+  },
+  "browser.diagnostics.empty": {
+    "en": "No connection events.",
+    "text": "沒有連線事件。"
+  },
+  "browser.diagnostics.clear": {
+    "en": "Clear",
+    "text": "清除"
+  },
+  "browser.diagnostics.copy": {
+    "en": "Copy log",
+    "text": "複製紀錄"
+  },
+  "browser.diagnostics.log": {
+    "en": "Connection diagnostics log",
+    "text": "連線診斷紀錄"
+  },
+  "browser.diagnostics.count": {
+    "en": "Connection events: {count}",
+    "text": "連線事件：{count}"
+  },
+  "browser.diagnostics.copied": {
+    "en": "Copied {count} connection events.",
+    "text": "已複製 {count} 筆連線事件。"
+  },
+  "browser.diagnostics.copy_failed": {
+    "en": "Log was not copied. Select it and copy manually.",
+    "text": "未能複製紀錄。請選取內容後手動複製。"
+  },
+  "browser.diagnostics.copying": {
+    "en": "Copying…",
+    "text": "正在複製…"
+  },
+  "browser.paste.title": {
+    "en": "Review paste",
+    "text": "檢查貼上內容"
+  },
+  "browser.paste.preview": {
+    "en": "Paste preview",
+    "text": "貼上內容預覽"
+  },
+  "browser.paste.metadata": {
+    "en": "{target} · Lines: {lines}",
+    "text": "{target} · 行數：{lines}"
+  },
+  "browser.paste.clipboard_prompt": {
+    "en": "Paste text here:",
+    "text": "請在此貼上文字："
+  },
+  "browser.chrome.paste": {
+    "en": "Paste",
+    "text": "貼上"
+  },
+  "browser.chrome.loading": {
+    "en": "Initializing StandTerm…",
+    "text": "正在初始化 StandTerm…"
+  },
+  "browser.chrome.overlay_title": {
+    "en": "Link preview",
+    "text": "連結預覽"
+  },
+  "browser.chrome.new_tab": {
+    "en": "Open in new tab",
+    "text": "在新分頁開啟"
+  },
+  "browser.chrome.close_overlay": {
+    "en": "Close preview",
+    "text": "關閉預覽"
+  },
+  "browser.chrome.overlay_unavailable": {
+    "en": "Preview unavailable. Open the link in a new tab or window.",
+    "text": "無法顯示預覽。請在新分頁或視窗開啟連結。"
+  },
+  "browser.chrome.popup_link": {
+    "en": "Open in window ⧉",
+    "text": "在視窗開啟 ⧉"
+  },
+  "browser.chrome.new_tab_link": {
+    "en": "Open in new tab ↗",
+    "text": "在新分頁開啟 ↗"
+  },
+  "browser.chrome.paste_menu": {
+    "en": "📋 Paste",
+    "text": "📋 貼上"
+  },
+  "browser.chrome.copy_menu": {
+    "en": "📄 Copy",
+    "text": "📄 複製"
+  },
+  "browser.chrome.copy_failed": {
+    "en": "The selection was not copied. Check the clipboard permission for this page.",
+    "text": "未能複製選取的文字。請檢查此頁面的剪貼簿權限。"
+  },
+  "browser.search.menu": {
+    "en": "🔎 Find in terminal",
+    "text": "🔎 在終端中尋找"
+  },
+  "browser.search.label": {
+    "en": "Find in terminal",
+    "text": "在終端中尋找"
+  },
+  "browser.search.older": {
+    "en": "Older match (Enter)",
+    "text": "較舊的相符項目（Enter）"
+  },
+  "browser.search.newer": {
+    "en": "Newer match (Shift+Enter)",
+    "text": "較新的相符項目（Shift+Enter）"
+  },
+  "browser.search.close": {
+    "en": "Close search (Esc)",
+    "text": "關閉尋找（Esc）"
+  },
+  "browser.search.none": {
+    "en": "No matches",
+    "text": "沒有相符項目"
+  },
+  "browser.search.position": {
+    "en": "{current} of {total}",
+    "text": "第 {current} 筆，共 {total} 筆"
+  },
+  "browser.search.many": {
+    "en": "{total}+ matches",
+    "text": "超過 {total} 筆"
+  },
+  "browser.chrome.overlay_menu": {
+    "en": "🔗 Preview link",
+    "text": "🔗 預覽連結"
+  },
+  "browser.chrome.open_browser_menu": {
+    "en": "🔗 Open in browser",
+    "text": "🔗 在瀏覽器開啟"
+  },
+  "browser.chrome.search_google": {
+    "en": "🔍 Search Google",
+    "text": "🔍 使用 Google 搜尋"
+  },
+  "browser.chrome.pip_menu": {
+    "en": "⧉ Terminal to PiP",
+    "text": "⧉ 將終端移至子母畫面"
+  },
+  "browser.chrome.files_menu": {
+    "en": "📁 Files…",
+    "text": "📁 檔案…"
+  },
+  "browser.chrome.settings_menu": {
+    "en": "⚙️ Settings",
+    "text": "⚙️ 設定"
+  },
+  "browser.chrome.native_menu": {
+    "en": "🚪 Use browser context menu",
+    "text": "🚪 使用瀏覽器右鍵選單"
+  },
+  "browser.chrome.close_tabs": {
+    "en": "Close all terminal tabs…",
+    "text": "關閉所有終端分頁…"
+  },
+  "browser.chrome.new_terminal": {
+    "en": "New terminal tab",
+    "text": "新增終端分頁"
+  },
+  "browser.chrome.tabs_left": {
+    "en": "Scroll tabs left",
+    "text": "向左捲動分頁"
+  },
+  "browser.chrome.tabs_right": {
+    "en": "Scroll tabs right",
+    "text": "向右捲動分頁"
+  },
+  "browser.chrome.more_actions": {
+    "en": "More terminal actions",
+    "text": "更多終端操作"
+  },
+  "browser.chrome.socket": {
+    "en": "Core connection",
+    "text": "Core 連線"
+  },
+  "browser.chrome.session": {
+    "en": "Session",
+    "text": "終端連線"
+  },
+  "browser.chrome.size": {
+    "en": "Size",
+    "text": "尺寸"
+  },
+  "browser.chrome.uptime": {
+    "en": "Connected",
+    "text": "連線時間"
+  },
+  "browser.chrome.session_id": {
+    "en": "Session ID: {id}",
+    "text": "工作階段 ID：{id}"
+  },
+  "browser.chrome.close_terminal": {
+    "en": "Close terminal tab",
+    "text": "關閉終端分頁"
+  },
+  "browser.chrome.confirm_close_tabs": {
+    "en": "Close all terminal tabs?",
+    "text": "要關閉所有終端分頁嗎？"
+  },
+  "browser.chrome.confirm_close_terminal": {
+    "en": "Close “{target}”? This disconnects the session and may stop programs running in it.",
+    "text": "要關閉「{target}」嗎？這會中斷連線，執行中的程式可能會停止。"
+  },
+  "browser.chrome.files_open": {
+    "en": "Open Files",
+    "text": "開啟檔案視窗"
+  },
+  "browser.chrome.files_unavailable": {
+    "en": "Files not available",
+    "text": "無法使用檔案功能"
+  },
+  "browser.chrome.pip_hint": {
+    "en": "Open a separate browser window; it may not stay on top.",
+    "text": "開啟獨立的瀏覽器視窗；不一定會保持在最上層。"
+  },
+  "browser.chrome.clipboard_denied": {
+    "en": "Clipboard access was denied. Use your terminal paste shortcut (Ctrl+Shift+V or Cmd+V).",
+    "text": "無法存取剪貼簿。請使用終端的貼上快捷鍵（Ctrl+Shift+V 或 Cmd+V）。"
+  },
+  "browser.chrome.agent_connect": {
+    "en": "Connect this terminal before using the Agent panel.",
+    "text": "請先連接此終端，再使用 Agent 面板。"
+  },
+  "browser.chrome.pause_input": {
+    "en": "Pause Agent terminal input",
+    "text": "暫停 Agent 終端輸入"
+  },
+  "browser.chrome.pause_unavailable": {
+    "en": "Agent pause is not available",
+    "text": "無法暫停 Agent"
+  },
+  "browser.chrome.restore_before_files": {
+    "en": "Restore the terminal from its floating window before opening Files.",
+    "text": "請先將終端從獨立視窗移回，再開啟檔案視窗。"
+  },
+  "browser.chrome.close_files_before_popout": {
+    "en": "Close Files before moving a terminal to its own window.",
+    "text": "請先關閉檔案視窗，再將終端移至獨立視窗。"
+  },
+  "browser.chrome.popup_blocked": {
+    "en": "Floating window was blocked.",
+    "text": "獨立視窗遭封鎖。"
+  },
+  "browser.chrome.popup_failed": {
+    "en": "Could not open the floating window. Allow pop-up windows for this site, then click the control again.",
+    "text": "無法開啟獨立視窗。請允許此網站的彈出式視窗，再按一次。"
+  },
+  "browser.chrome.host_key_done": {
+    "en": "SSH host key action completed.",
+    "text": "SSH 主機金鑰操作已完成。"
+  },
+  "browser.chrome.local_key_reconnect": {
+    "en": "Localhost key setup completed. Reconnecting…",
+    "text": "本機金鑰設定已完成，正在重新連線…"
+  },
+  "browser.chrome.local_key_done": {
+    "en": "Localhost key setup completed.",
+    "text": "本機金鑰設定已完成。"
+  },
+  "browser.chrome.terminal_closed": {
+    "en": "Terminal session closed.",
+    "text": "終端工作階段已關閉。"
+  },
+  "browser.chrome.ssh_changed_confirm": {
+    "en": "SSH settings changed while confirming the host. Reload before connecting.",
+    "text": "確認主機時 SSH 設定已變更。請重新載入後再連線。"
+  },
+  "browser.chrome.ssh_changed": {
+    "en": "SSH connection settings changed. Review them and connect again.",
+    "text": "SSH 連線設定已變更。請檢查後重新連線。"
+  },
+  "browser.chrome.choose_route": {
+    "en": "Choose a saved route before connecting.",
+    "text": "請先選擇已儲存的路徑，再連線。"
+  },
+  "browser.chrome.entry_removed": {
+    "en": "The SSH entry was removed. Reload the settings.",
+    "text": "SSH 項目已移除。請重新載入設定。"
+  },
+  "browser.chrome.ssh_other_window": {
+    "en": "SSH settings changed in another window. Reload before connecting.",
+    "text": "SSH 設定已在其他視窗變更。請重新載入後再連線。"
+  },
+  "browser.chrome.key_policy": {
+    "en": "Browser SSH keys require localhost or authorized HTTPS.",
+    "text": "瀏覽器 SSH 金鑰需要 localhost 或已授權的 HTTPS 連線。"
+  },
+  "browser.chrome.key_policy_connection": {
+    "en": "Browser keys require localhost or an authorized HTTPS connection.",
+    "text": "瀏覽器金鑰需要 localhost 或已授權的 HTTPS 連線。"
+  },
+  "browser.chrome.key_not_ready": {
+    "en": "Choose a key or wait for key creation before connecting.",
+    "text": "請先選擇金鑰或等待金鑰建立完成，再連線。"
+  },
+  "browser.chrome.core_disconnected": {
+    "en": "StandTerm is disconnected.",
+    "text": "與 StandTerm 的連線已中斷。"
+  },
+  "browser.chrome.identity_timeout": {
+    "en": "SSH host identity request timed out.",
+    "text": "SSH 主機身分請求逾時。"
+  },
+  "browser.chrome.agent_unavailable": {
+    "en": "Agent access is unavailable for this terminal.",
+    "text": "此終端無法使用 Agent 存取。"
+  },
+  "browser.chrome.agent_timeout": {
+    "en": "Timed out while applying Agent access permission.",
+    "text": "套用 Agent 存取權限時逾時。"
+  },
+  "browser.chrome.native_disabled": {
+    "en": "Custom menu disabled. Restore it in Settings > General.",
+    "text": "已停用自訂選單。可在「設定 > 一般」重新啟用。"
+  },
+  "browser.chrome.popout_menu": {
+    "en": "⧉ Pop out terminal",
+    "text": "⧉ 將終端移至獨立視窗"
+  },
+  "browser.chrome.script_failed": {
+    "en": "Failed to load {url}",
+    "text": "無法載入 {url}"
+  },
+  "browser.chrome.key_endpoint": {
+    "en": "SSH node {index}: choose a browser key bound to this endpoint, or turn Use key off.",
+    "text": "SSH 節點 {index}：請選擇綁定此端點的瀏覽器金鑰，或關閉「使用金鑰」。"
+  },
+  "browser.chrome.secure_required": {
+    "en": "Browser authorization requires WebCrypto and IndexedDB in a secure browser context. Current origin: {origin}.{hint}",
+    "text": "瀏覽器授權需要在安全的瀏覽器環境中使用 WebCrypto 與 IndexedDB。目前來源：{origin}。{hint}"
+  },
+  "browser.chrome.secure_url": {
+    "en": " Open {url} or the HTTPS Access URL printed by the launcher.",
+    "text": " 請開啟 {url}，或啟動器顯示的 HTTPS 存取網址。"
+  },
+  "browser.chrome.secure_https": {
+    "en": " Open the HTTPS Access URL printed by the launcher.",
+    "text": " 請開啟啟動器顯示的 HTTPS 存取網址。"
+  },
+  "browser.chrome.advanced": {
+    "en": "Advanced tools",
+    "text": "進階工具"
+  },
+  "browser.chrome.observe": {
+    "en": "Observe user",
+    "text": "觀察使用者操作"
+  },
+  "browser.chrome.stop_observing": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "browser.chrome.mark_observation": {
+    "en": "Mark",
+    "text": "標記"
+  },
+  "browser.chrome.mock_send": {
+    "en": "Send",
+    "text": "送出"
+  },
+  "browser.chrome.provider_run": {
+    "en": "Run",
+    "text": "執行"
+  },
+  "browser.chrome.unavailable": {
+    "en": "Unavailable",
+    "text": "無法使用"
+  },
+  "browser.chrome.off": {
+    "en": "Off",
+    "text": "關閉"
+  },
+  "browser.chrome.observing": {
+    "en": "Observing · {count}",
+    "text": "觀察中 · {count}"
+  },
+  "browser.chrome.privacy": {
+    "en": "Privacy: {value}",
+    "text": "隱私狀態：{value}"
+  },
+  "browser.chrome.human_seconds": {
+    "en": "Human input: locked {seconds}s",
+    "text": "人工輸入：鎖定 {seconds} 秒"
+  },
+  "browser.chrome.last_action": {
+    "en": "Last: {status} · {type} · {id}",
+    "text": "最近操作：{status} · {type} · {id}"
+  },
+  "browser.chrome.error": {
+    "en": "Error: {code}",
+    "text": "錯誤：{code}"
+  },
+  "browser.chrome.written": {
+    "en": "Written: {bytes}",
+    "text": "已寫入：{bytes}"
+  },
+  "browser.chrome.copied": {
+    "en": "Copied: {bytes}{total}",
+    "text": "已複製：{bytes}{total}"
+  },
+  "browser.chrome.bytes": {
+    "en": "Bytes: {bytes}",
+    "text": "位元組數：{bytes}"
+  },
+  "browser.chrome.human_locked": {
+    "en": "human input: locked",
+    "text": "人工輸入：鎖定"
+  },
+  "browser.chrome.human_idle": {
+    "en": "human input: idle",
+    "text": "人工輸入：閒置"
+  },
+  "browser.chrome.pause_on": {
+    "en": "pause: on",
+    "text": "暫停：開啟"
+  },
+  "browser.chrome.pause_off": {
+    "en": "pause: off",
+    "text": "暫停：關閉"
+  },
+  "browser.chrome.last_none": {
+    "en": "last: none",
+    "text": "最近操作：無"
+  },
+  "browser.chrome.error_none": {
+    "en": "error: none",
+    "text": "錯誤：無"
+  },
+  "browser.files.title": {
+    "en": "StandTerm - Files",
+    "text": "StandTerm - 檔案"
+  },
+  "browser.files.preparing": {
+    "en": "Preparing…",
+    "text": "正在準備…"
+  },
+  "browser.files.download_started": {
+    "en": "Download started",
+    "text": "已啟動下載"
+  },
+  "browser.files.download": {
+    "en": "Download",
+    "text": "下載"
+  },
+  "browser.files.cancel_upload": {
+    "en": "Cancel upload",
+    "text": "取消上傳"
+  },
+  "browser.files.cancelling": {
+    "en": "Cancelling…",
+    "text": "正在取消…"
+  },
+  "browser.files.publishing": {
+    "en": "Finalizing…",
+    "text": "正在完成…"
+  },
+  "browser.files.cancel_copy": {
+    "en": "Cancel copy",
+    "text": "取消複製"
+  },
+  "browser.files.one_file": {
+    "en": "Select one file at a time.",
+    "text": "一次只能選取一個檔案。"
+  },
+  "browser.files.ready_upload": {
+    "en": "Ready to upload.",
+    "text": "已備妥，可開始上傳。"
+  },
+  "browser.files.select_file": {
+    "en": "Select a file.",
+    "text": "請選取檔案。"
+  },
+  "browser.files.filename_required": {
+    "en": "Enter a file name.",
+    "text": "請輸入檔名。"
+  },
+  "browser.files.filename_no_path": {
+    "en": "Enter a file name without a path.",
+    "text": "請輸入不含路徑的檔名。"
+  },
+  "browser.files.filename_too_long": {
+    "en": "The file name is too long.",
+    "text": "檔名過長。"
+  },
+  "browser.files.filename_exists": {
+    "en": "A file or folder with this name already exists.",
+    "text": "已有同名檔案或資料夾。"
+  },
+  "browser.files.name": {
+    "en": "Name",
+    "text": "名稱"
+  },
+  "browser.files.size": {
+    "en": "Size",
+    "text": "大小"
+  },
+  "browser.files.date": {
+    "en": "Date modified",
+    "text": "修改時間"
+  },
+  "browser.files.empty": {
+    "en": "No subfolders or files.",
+    "text": "沒有子資料夾或檔案。"
+  },
+  "browser.files.truncated": {
+    "en": "Directory list is incomplete.",
+    "text": "資料夾清單未完整顯示。"
+  },
+  "browser.files.opening_directory": {
+    "en": "Opening folder…",
+    "text": "正在開啟資料夾…"
+  },
+  "browser.files.open_failed": {
+    "en": "Could not open the folder.",
+    "text": "無法開啟資料夾。"
+  },
+  "browser.files.choose_folder": {
+    "en": "Choose this folder or browse to another destination.",
+    "text": "選擇此資料夾，或瀏覽其他目的地。"
+  },
+  "browser.files.choose_action": {
+    "en": "Choose a file action or drop a file to upload.",
+    "text": "選擇檔案操作，或拖放檔案以上傳。"
+  },
+  "browser.files.destination_filename_invalid": {
+    "en": "Enter a valid destination file name.",
+    "text": "請輸入有效的目的地檔名。"
+  },
+  "browser.files.checking_upload": {
+    "en": "Checking upload destination…",
+    "text": "正在檢查上傳目的地…"
+  },
+  "browser.files.upload_lifecycle": {
+    "en": "Uploading through the browser. Use Cancel upload to stop the request.",
+    "text": "正在透過瀏覽器上傳。按「取消上傳」可停止請求。"
+  },
+  "browser.files.upload_finished": {
+    "en": "Upload finished. Close returns to the previous pane.",
+    "text": "上傳已完成。按「關閉」可返回上一個窗格。"
+  },
+  "browser.files.upload_stopped": {
+    "en": "Upload stopped. Check the destination before retrying.",
+    "text": "上傳已停止。重試前請先檢查目的地。"
+  },
+  "browser.files.upload_failed": {
+    "en": "File upload failed.",
+    "text": "檔案上傳失敗。"
+  },
+  "browser.files.upload_interrupted": {
+    "en": "Upload connection interrupted. Check the destination before retrying.",
+    "text": "上傳連線已中斷。重試前請先檢查目的地。"
+  },
+  "browser.files.upload_request_stopped": {
+    "en": "Upload request stopped. Check the destination before retrying.",
+    "text": "上傳請求已停止。重試前請先檢查目的地。"
+  },
+  "browser.files.upload_request_cancelled": {
+    "en": "Upload request cancelled. Check the destination before retrying.",
+    "text": "上傳請求已取消。重試前請先檢查目的地。"
+  },
+  "browser.files.choose_conflict": {
+    "en": "Choose how to handle the existing file.",
+    "text": "請選擇如何處理既有檔案。"
+  },
+  "browser.files.upload_prepare_failed": {
+    "en": "Could not prepare the upload.",
+    "text": "無法準備上傳。"
+  },
+  "browser.files.download_url_invalid": {
+    "en": "Invalid download URL.",
+    "text": "下載網址無效。"
+  },
+  "browser.files.download_prepare_failed": {
+    "en": "Could not prepare the download.",
+    "text": "無法準備下載。"
+  },
+  "browser.files.renaming": {
+    "en": "Renaming file…",
+    "text": "正在重新命名檔案…"
+  },
+  "browser.files.deleting": {
+    "en": "Permanently deleting file…",
+    "text": "正在永久刪除檔案…"
+  },
+  "browser.files.rename_failed": {
+    "en": "File rename failed.",
+    "text": "檔案重新命名失敗。"
+  },
+  "browser.files.delete_failed": {
+    "en": "File deletion failed.",
+    "text": "檔案刪除失敗。"
+  },
+  "browser.files.cancel_wait": {
+    "en": "Cancellation requested. Wait for confirmation before closing Files.",
+    "text": "已要求取消。請等候確認後再關閉「檔案」。"
+  },
+  "browser.files.cancel_upload_first": {
+    "en": "Cancel the upload before returning to the previous pane.",
+    "text": "請先取消上傳，再返回上一個窗格。"
+  },
+  "browser.files.publishing_wait": {
+    "en": "Finalizing cannot be cancelled. Wait for the result before closing Files.",
+    "text": "完成中的作業無法取消。請等候結果後再關閉「檔案」。"
+  },
+  "browser.files.cancel_copy_first": {
+    "en": "Cancel the copy first. Closing Files does not cancel it.",
+    "text": "請先取消複製。關閉「檔案」不會取消複製。"
+  },
+  "browser.files.choose_session": {
+    "en": "Choose another connected Files tab.",
+    "text": "請選擇另一個已連線且可使用「檔案」的分頁。"
+  },
+  "browser.files.preparing_copy": {
+    "en": "Preparing the copy. Keep Files open.",
+    "text": "正在準備複製。請保持「檔案」開啟。"
+  },
+  "browser.files.checking_copy": {
+    "en": "Checking copy destination…",
+    "text": "正在檢查複製目的地…"
+  },
+  "browser.files.cancelling_copy": {
+    "en": "Requesting cancellation before the file is finalized…",
+    "text": "正在要求於檔案完成前取消…"
+  },
+  "browser.files.conflict_lifecycle": {
+    "en": "Choose how to handle the conflict, or cancel this destination pane.",
+    "text": "請選擇衝突處理方式，或取消此目的地窗格。"
+  },
+  "browser.files.publishing_file": {
+    "en": "Finalizing copied file…",
+    "text": "正在完成複製檔案…"
+  },
+  "browser.files.publishing_started": {
+    "en": "Finalizing has started and cannot be cancelled. Wait for the result before closing Files.",
+    "text": "已開始完成檔案，無法取消。請等候結果後再關閉「檔案」。"
+  },
+  "browser.files.copy_running": {
+    "en": "Keep Files open until finished, or use Cancel copy.",
+    "text": "請保持「檔案」開啟直到完成，或按「取消複製」。"
+  },
+  "browser.files.copy_finished": {
+    "en": "Copy finished. You can close Files or start another copy.",
+    "text": "複製已完成。可關閉「檔案」或開始另一筆複製。"
+  },
+  "browser.files.copy_cancelled_lifecycle": {
+    "en": "Cancelled before the file was finalized. You can close Files.",
+    "text": "已在檔案完成前取消。可關閉「檔案」。"
+  },
+  "browser.files.copy_cancelled": {
+    "en": "File copy cancelled before finalizing.",
+    "text": "檔案複製已在完成前取消。"
+  },
+  "browser.files.copy_stopped": {
+    "en": "Copy stopped. Check the destination before retrying.",
+    "text": "複製已停止。重試前請先檢查目的地。"
+  },
+  "browser.files.copy_unknown": {
+    "en": "Copy result unknown. Check the destination before retrying.",
+    "text": "複製結果不明。重試前請先檢查目的地。"
+  },
+  "browser.files.copy_failed": {
+    "en": "File copy failed.",
+    "text": "檔案複製失敗。"
+  },
+  "browser.files.no_destination": {
+    "en": "No connected Files destination is available.",
+    "text": "沒有已連線且可使用「檔案」的目的地。"
+  },
+  "browser.files.another_tab": {
+    "en": "Open another SSH or Local Shell tab to copy this file.",
+    "text": "請開啟另一個 SSH 或 Local Shell 分頁，以複製此檔案。"
+  },
+  "browser.files.destination_title": {
+    "en": "Choose destination",
+    "text": "選擇目的地"
+  },
+  "browser.files.source_file": {
+    "en": "Source file",
+    "text": "來源檔案"
+  },
+  "browser.files.destination_session": {
+    "en": "Destination tab",
+    "text": "目的地分頁"
+  },
+  "browser.files.direct_endpoint": {
+    "en": "Connected endpoint",
+    "text": "連線端點"
+  },
+  "browser.files.endpoint_hint": {
+    "en": "Uses this tab’s SSH or Local Shell endpoint. SSH sessions started inside the terminal are not used.",
+    "text": "使用此分頁的 SSH 或 Local Shell 端點，不使用在終端內另行啟動的 SSH 連線。"
+  },
+  "browser.files.home": {
+    "en": "Home folder",
+    "text": "家目錄"
+  },
+  "browser.files.parent": {
+    "en": "Parent folder",
+    "text": "上一層資料夾"
+  },
+  "browser.files.refresh": {
+    "en": "Refresh file list",
+    "text": "更新檔案清單"
+  },
+  "browser.files.folder": {
+    "en": "Folder path",
+    "text": "資料夾路徑"
+  },
+  "browser.files.destination_folder": {
+    "en": "Destination folder",
+    "text": "目的地資料夾"
+  },
+  "browser.files.go": {
+    "en": "Go",
+    "text": "前往"
+  },
+  "browser.files.listing": {
+    "en": "Folders and files",
+    "text": "資料夾與檔案"
+  },
+  "browser.files.destination_listing": {
+    "en": "Destination folders and files",
+    "text": "目的地資料夾與檔案"
+  },
+  "browser.files.filename": {
+    "en": "File name",
+    "text": "檔名"
+  },
+  "browser.files.destination_filename": {
+    "en": "Destination file name",
+    "text": "目的地檔名"
+  },
+  "browser.files.keep_both": {
+    "en": "Keep both",
+    "text": "保留兩者"
+  },
+  "browser.files.replace": {
+    "en": "Replace",
+    "text": "取代"
+  },
+  "browser.files.choose_destination": {
+    "en": "Choose a destination.",
+    "text": "請選擇目的地。"
+  },
+  "browser.files.cancel_before_copy": {
+    "en": "Before copying starts, Cancel returns to the previous pane.",
+    "text": "複製開始前，按「取消」可返回上一個窗格。"
+  },
+  "browser.files.copy": {
+    "en": "Copy",
+    "text": "複製"
+  },
+  "browser.files.actions": {
+    "en": "File actions",
+    "text": "檔案操作"
+  },
+  "browser.files.copy_to": {
+    "en": "Copy to…",
+    "text": "複製到…"
+  },
+  "browser.files.rename_action": {
+    "en": "Rename…",
+    "text": "重新命名…"
+  },
+  "browser.files.delete_action": {
+    "en": "Delete…",
+    "text": "刪除…"
+  },
+  "browser.files.new_filename": {
+    "en": "New file name",
+    "text": "新檔名"
+  },
+  "browser.files.rename": {
+    "en": "Rename",
+    "text": "重新命名"
+  },
+  "browser.files.delete_title": {
+    "en": "Permanent file deletion",
+    "text": "永久刪除檔案"
+  },
+  "browser.files.delete_question": {
+    "en": "Delete this file?",
+    "text": "要刪除此檔案嗎？"
+  },
+  "browser.files.delete_final": {
+    "en": "This permanently deletes the file. StandTerm cannot undo it. Continue?",
+    "text": "這會永久刪除檔案，StandTerm 無法復原。要繼續嗎？"
+  },
+  "browser.files.delete_confirm": {
+    "en": "Permanently delete",
+    "text": "永久刪除"
+  },
+  "browser.files.dont_delete": {
+    "en": "Don't delete",
+    "text": "不要刪除"
+  },
+  "browser.files.drop": {
+    "en": "Drop one file here or click to choose",
+    "text": "將一個檔案拖放至此，或點選以選取"
+  },
+  "browser.files.send": {
+    "en": "Upload",
+    "text": "上傳"
+  },
+  "browser.files.opening": {
+    "en": "Opening Files…",
+    "text": "正在開啟「檔案」…"
+  },
+  "browser.files.copy_cancelled_idle": {
+    "en": "Copy cancelled.",
+    "text": "已取消複製。"
+  },
+  "browser.files.upload_cancelled_idle": {
+    "en": "Upload cancelled.",
+    "text": "已取消上傳。"
+  },
+  "browser.files.detailed_bytes": {
+    "en": "{size} ({bytes} bytes)",
+    "text": "{size}（{bytes} 位元組）"
+  },
+  "browser.files.upload_limit": {
+    "en": "File exceeds the upload limit of {limit}.",
+    "text": "檔案超過 {limit} 的上傳限制。"
+  },
+  "browser.files.sort": {
+    "en": "Sort by {column}",
+    "text": "依{column}排序"
+  },
+  "browser.files.folder_label": {
+    "en": "Folder {name}.",
+    "text": "資料夾：{name}。"
+  },
+  "browser.files.folder_modified": {
+    "en": "Folder {name}, modified {time}.",
+    "text": "資料夾：{name}，修改時間：{time}。"
+  },
+  "browser.files.file_label": {
+    "en": "File {name}, {size}, modified {time}. Open file actions.",
+    "text": "檔案：{name}，{size}，修改時間：{time}。開啟檔案操作。"
+  },
+  "browser.files.existing_file": {
+    "en": "Existing file {name}, {size}, modified {time}.",
+    "text": "既有檔案：{name}，{size}，修改時間：{time}。"
+  },
+  "browser.files.sending_to": {
+    "en": "Uploading to {path}…",
+    "text": "正在上傳至 {path}…"
+  },
+  "browser.files.sending_progress": {
+    "en": "Uploading {sent} / {total}…",
+    "text": "正在上傳 {sent}／{total}…"
+  },
+  "browser.files.uploaded": {
+    "en": "Uploaded to {path}.",
+    "text": "已上傳至 {path}。"
+  },
+  "browser.files.conflict": {
+    "en": "{path} already exists ({size}).",
+    "text": "{path} 已存在（{size}）。"
+  },
+  "browser.files.preparing_download": {
+    "en": "Preparing download for {name}…",
+    "text": "正在準備下載 {name}…"
+  },
+  "browser.files.download_requested": {
+    "en": "Download started: {name}.",
+    "text": "已啟動下載：{name}。"
+  },
+  "browser.files.download_ready": {
+    "en": "Selected {name}. Click Download to save it.",
+    "text": "已選取 {name}。按「下載」即可儲存。"
+  },
+  "browser.files.renamed": {
+    "en": "Renamed to {name}.",
+    "text": "已重新命名為 {name}。"
+  },
+  "browser.files.deleted": {
+    "en": "Permanently deleted {name}.",
+    "text": "已永久刪除 {name}。"
+  },
+  "browser.files.copy_progress": {
+    "en": "Copying {percent}% · {copied} / {total}…",
+    "text": "正在複製 {percent}% · {copied}／{total}…"
+  },
+  "browser.files.copied": {
+    "en": "Copied to {path}.",
+    "text": "已複製至 {path}。"
+  },
+  "browser.files.copy_unknown_detail": {
+    "en": "{detail} Check the destination before retrying.",
+    "text": "{detail} 重試前請先檢查目的地。"
+  },
+  "browser.chrome.key_unavailable": {
+    "en": "The browser SSH key is unavailable.",
+    "text": "無法使用瀏覽器 SSH 金鑰。"
+  },
+  "browser.chrome.terminal": {
+    "en": "Terminal",
+    "text": "終端"
+  },
+  "browser.chrome.file_transfer": {
+    "en": "File transfer",
+    "text": "檔案傳輸"
+  },
+  "connection.network_hint": {
+    "en": "First hop only. Saved with the SSH profile. With Windows selected, localhost means the Windows host.",
+    "text": "僅影響第一站，會隨 SSH 設定檔儲存。選 Windows 時，localhost 指 Windows 本機。"
+  },
+  "connection.advanced": {
+    "en": "Advanced",
+    "text": "進階"
+  },
+  "connection.use_windows_network": {
+    "en": "Use Windows networking (preview)",
+    "text": "使用 Windows 網路（試用）"
+  },
+  "connection.telnet_encoding": {
+    "en": "Encoding",
+    "text": "文字編碼"
+  },
+  "connection.telnet_network_hint": {
+    "en": "With Windows selected, localhost means the Windows host.",
+    "text": "選 Windows 時，localhost 指 Windows 本機。"
+  },
+  "connection.telnet_plaintext": {
+    "en": "Telnet sends credentials in plaintext. Use a trusted network or tunnel.",
+    "text": "Telnet 會以明文傳送登入資訊。請使用可信任網路或通道。"
+  },
+  "telnet.profiles.title": {
+    "en": "Telnet profiles",
+    "text": "Telnet 連線設定"
+  },
+  "telnet.profiles.invalid": {
+    "en": "Enter a profile name, a valid host and port, and choose an encoding.",
+    "text": "請填寫設定名稱、有效的主機與連接埠，並選擇編碼。"
+  },
+  "telnet.profiles.duplicate": {
+    "en": "A profile with that name already exists.",
+    "text": "已有相同名稱的連線設定。"
+  },
+  "telnet.profiles.storage_unavailable": {
+    "en": "Telnet profiles could not be read or saved.",
+    "text": "無法讀取或儲存 Telnet 連線設定。"
+  },
+  "telnet.profiles.changed_elsewhere": {
+    "en": "The profile changed in another window. Select it again before editing.",
+    "text": "此設定已在其他視窗變更，請重新選取後再編輯。"
+  },
+  "telnet.profiles.confirm_delete": {
+    "en": "Delete Telnet profile {name}?",
+    "text": "刪除 Telnet 連線設定 {name}？"
+  },
+  "telnet.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "已儲存 {name}。"
+  },
+  "telnet.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "已刪除 {name}。"
+  },
+  "telnet.profiles.invalid_target": {
+    "en": "Enter a valid host and port to save this connection profile.",
+    "text": "請輸入有效的主機與連接埠，才能儲存連線設定。"
+  },
+  "telnet.profiles.history": {
+    "en": "Telnet history",
+    "text": "Telnet 連線紀錄"
+  },
+  "telnet.profiles.empty": {
+    "en": "No saved Telnet profiles.",
+    "text": "沒有已儲存的 Telnet 連線設定。"
+  },
+  "telnet.profiles.empty_history": {
+    "en": "No saved profiles or successful Telnet connections yet.",
+    "text": "尚無已儲存的連線設定或成功的 Telnet 連線紀錄。"
+  },
+  "telnet.profiles.history_failed": {
+    "en": "Telnet history could not be saved.",
+    "text": "無法儲存 Telnet 連線紀錄。"
+  },
+  "telnet.profiles.history_cleared": {
+    "en": "Telnet history cleared.",
+    "text": "已清除 Telnet 連線紀錄。"
+  },
+  "telnet.profiles.confirm_clear": {
+    "en": "Clear all Telnet connection history?",
+    "text": "清除所有 Telnet 連線紀錄？"
+  },
+  "telnet.profiles.new_from_form": {
+    "en": "New profile from the current Telnet settings. Select a saved profile to edit it.",
+    "text": "以目前的 Telnet 設定建立連線設定；選取已儲存的設定即可編輯。"
+  },
+  "telnet.profiles.save_help": {
+    "en": "Changes apply to the next connection.",
+    "text": "變更於下次連線生效。"
+  },
+  "telnet.options.terminal_type": {
+    "en": "Terminal type",
+    "text": "終端類型"
+  },
+  "telnet.options.enter_key": {
+    "en": "Enter key sends",
+    "text": "Enter 鍵送出"
+  },
+  "telnet.options.enter_auto": {
+    "en": "Automatic (CR LF)",
+    "text": "自動（CR LF）"
+  },
+  "telnet.options.backspace": {
+    "en": "Backspace key sends",
+    "text": "Backspace 鍵送出"
+  },
+  "telnet.options.local_echo": {
+    "en": "Local echo",
+    "text": "本機回顯"
+  },
+  "telnet.options.echo_auto": {
+    "en": "When the server does not echo",
+    "text": "伺服器未回顯時"
+  },
+  "telnet.options.negotiation": {
+    "en": "Option negotiation",
+    "text": "選項協商"
+  },
+  "telnet.options.negotiation_active": {
+    "en": "Start on connect",
+    "text": "連線後主動開始"
+  },
+  "telnet.options.negotiation_passive": {
+    "en": "Wait for the server",
+    "text": "等待伺服器開始"
+  },
+  "telnet.options.keepalive": {
+    "en": "Keepalive",
+    "text": "保持連線"
+  },
+  "telnet.options.seconds": {
+    "en": "Every {seconds} seconds",
+    "text": "每 {seconds} 秒"
+  },
+  "telnet.options.off": {
+    "en": "Off",
+    "text": "關閉"
+  },
+  "settings.fonts.title": {
+    "en": "Font recommendations",
+    "text": "字型推薦"
+  },
+  "settings.fonts.goal": {
+    "en": "Prefer",
+    "text": "優先考量"
+  },
+  "settings.fonts.capacity": {
+    "en": "More cells",
+    "text": "更多字元格"
+  },
+  "settings.fonts.aspect": {
+    "en": "Cell ratio near 2.0",
+    "text": "字元格比例接近 2.0"
+  },
+  "settings.fonts.measure": {
+    "en": "Measure fonts",
+    "text": "量測字型"
+  },
+  "settings.fonts.hint": {
+    "en": "Compares the current font and a few candidates at the draft size and weight in the active terminal's viewport. Missing fonts may use fallbacks; installation and glyph coverage are not verified. Use a font, then save preferences to apply it.",
+    "text": "以設定中的字級與字重，在目前終端大小下比較現用字型與少量候選。缺少的字型可能使用備援；量測不驗證安裝狀態或字元完整性。選擇字型後，儲存偏好才會套用。"
+  },
+  "settings.fonts.stale": {
+    "en": "Settings or display changed. Measure fonts again.",
+    "text": "設定或顯示環境已變更，請重新量測字型。"
+  },
+  "settings.fonts.failed": {
+    "en": "Font measurement unavailable. Your current font is unchanged.",
+    "text": "無法量測字型。目前字型維持不變。"
+  },
+  "settings.fonts.preview_caption": {
+    "en": "Preview: {font}. Circle and square assume a cell height/width ratio of 2.0.",
+    "text": "預覽：{font}。圓形與正方形以字元格高／寬比 2.0 繪製。"
+  },
+  "settings.fonts.preview_failed": {
+    "en": "Preview unavailable. Check the font before saving preferences.",
+    "text": "無法預覽。儲存偏好前請確認字型。"
+  },
+  "settings.fonts.metrics": {
+    "en": "{cols} columns × {rows} rows = {capacity} cells; cell {width} × {height} px; height/width {aspect}",
+    "text": "{cols} 欄 × {rows} 列 = {capacity} 格；每格 {width} × {height} px；高／寬 {aspect}"
+  },
+  "settings.fonts.recommended": {
+    "en": "Recommended for this preference",
+    "text": "符合此偏好的推薦"
+  },
+  "settings.fonts.preview": {
+    "en": "Preview",
+    "text": "預覽"
+  },
+  "settings.fonts.use": {
+    "en": "Use font",
+    "text": "選擇字型"
+  },
+  "settings.fonts.selected": {
+    "en": "Font selected in the draft. Save preferences to apply it.",
+    "text": "已選入設定草稿。儲存偏好才會套用。"
+  },
+  "settings.fonts.candidate_failed": {
+    "en": "Measurement failed; this candidate cannot be selected.",
+    "text": "量測失敗，無法選擇此候選。"
+  },
+  "settings.fonts.context": {
+    "en": "Viewport {width} × {height} px; font {size} px, weight {weight}; {renderer}; DPR {dpr}. Font availability unverified.",
+    "text": "終端區域 {width} × {height} px；字級 {size} px，字重 {weight}；{renderer}；DPR {dpr}。字型安裝狀態未驗證。"
+  },
+  "settings.fonts.measuring": {
+    "en": "Measuring fonts…",
+    "text": "正在量測字型…"
+  },
+  "terminal.layout.auto_width": {
+    "en": "Automatically fit terminal width",
+    "text": "自動調整終端欄寬"
+  },
+  "terminal.layout.width_hint": {
+    "en": "In split view, turn this off to keep each terminal’s current columns and scroll horizontally. Height still follows its pane.",
+    "text": "分割顯示時，關閉此選項可保留各終端目前欄數，並以水平捲動檢視。高度仍隨窗格調整。"
+  },
+  "terminal.layout.focused": {
+    "en": "Active",
+    "text": "操作中"
+  },
+  "terminal.layout.resize": {
+    "en": "Resize adjacent terminal panes",
+    "text": "調整相鄰終端窗格大小"
+  },
+  "terminal.layout.actions": {
+    "en": "Terminal actions",
+    "text": "終端操作"
+  },
+  "settings.images.shell": {
+    "en": "Show images in local shells (experimental)",
+    "text": "在本機 Shell 顯示圖片（實驗功能）"
+  },
+  "settings.images.remote": {
+    "en": "Show images in remote connections (coming later)",
+    "text": "在遠端連線顯示圖片（尚未提供）"
+  },
+  "settings.images.hint": {
+    "en": "Display SIXEL and iTerm2 images from local shell programs. Save to apply to all local shell tabs. Remote connections and Kitty images are not supported yet.",
+    "text": "顯示本機 Shell 程式輸出的 SIXEL 與 iTerm2 圖片。儲存後套用至所有本機 Shell 分頁。目前尚不支援遠端連線與 Kitty 圖片。"
+  },
+  "settings.preview.allow": {
+    "en": "Allow agents to show images",
+    "text": "允許 Agent 顯示圖片"
+  },
+  "settings.preview.size": {
+    "en": "Image preview size",
+    "text": "圖片預覽大小"
+  },
+  "settings.preview.large": {
+    "en": "Large",
+    "text": "大"
+  },
+  "settings.preview.medium": {
+    "en": "Medium",
+    "text": "中"
+  },
+  "settings.preview.small": {
+    "en": "Small",
+    "text": "小"
+  },
+  "settings.preview.hint": {
+    "en": "Allow local scripts to send PNG/JPEG previews to this page without an Agent token. Save to apply.",
+    "text": "允許本機腳本傳送 PNG／JPEG 預覽到此頁，不需 Agent token。儲存後套用。"
+  },
+  "preview.title": {
+    "en": "Image preview",
+    "text": "圖片預覽"
+  },
+  "preview.close": {
+    "en": "Close image preview",
+    "text": "關閉圖片預覽"
+  }
+}

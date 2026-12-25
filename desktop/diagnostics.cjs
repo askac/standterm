@@ -6,7 +6,8 @@ const { create } = require('./i18n.js');
 const { CONTROL_FAILURE_REASONS, CONTROL_FIELDS } = require('./policy.cjs');
 const EVENTS = new Set(['startup', 'setup_start', 'setup_ready', 'backend_launch', 'backend_ready',
   'backend_exit', 'backend_spawn_failed', 'backend_control_failed', 'backend_verify_retry', 'backend_verified',
-  'host_port_rejected', 'port_change', 'window_ready', 'window_state_save_failed', 'startup_failed', 'core_failed', 'shutdown', 'devtools_opened', 'capture_failed']);
+  'host_port_rejected', 'port_change', 'window_ready', 'window_state_save_failed', 'startup_failed', 'core_failed', 'shutdown', 'devtools_opened', 'capture_failed',
+  'update_check_failed']);
 const CODES = new Set(['EACCES', 'EADDRINUSE', 'ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT',
   'ENOENT', 'EPIPE', 'HOST_PORT_UNAVAILABLE', 'PORT_IN_USE', 'SETUP_CANCELED', 'BACKEND_CONTROL_INVALID',
   'git_required', 'git_dirty', 'git_diverged', 'git_source_changed', 'invalid_git_workspace',
@@ -66,10 +67,11 @@ function agentConnectionInfo({ origin, mode, instanceId }) {
     base_url: origin, agentinfo_url: `${origin}/agentinfo`, instance_id: instanceId, backend_mode: mode };
 }
 
-function diagnosticsMenu({ origin, mode, instanceId, version, coreVersion, logger, openLogs, openTools, openStatus,
+// Engineering details for the Help menu, shown only with developer items on.
+function diagnosticsItems({ origin, mode, instanceId, version, coreVersion, openTools, openStatus,
   copyText, persistent = false, t = create('en').t }) {
   const info = agentConnectionInfo({ origin, mode, instanceId });
-  return { id: 'diagnostics', label: t('desktop.toolbar.menu_diagnostics'), submenu: [
+  return [
     { id: 'diagnostics-status', label: t('desktop.diagnostics.show_status'), click: openStatus },
     { id: 'diagnostics-version', label: t('desktop.about.desktop_version', { version }), enabled: false },
     { id: 'diagnostics-core-version', label: t('desktop.about.core_version', { version: coreVersion || t('desktop.about.unknown_version') }), enabled: false },
@@ -77,11 +79,8 @@ function diagnosticsMenu({ origin, mode, instanceId, version, coreVersion, logge
     { id: 'diagnostics-origin', label: t('desktop.diagnostics.origin', { origin }), enabled: false },
     { id: 'diagnostics-copy-origin', label: t('desktop.diagnostics.copy_backend_url'), click: () => copyText(info.base_url) },
     { label: t(persistent ? 'desktop.diagnostics.web_settings_persistent' : 'desktop.diagnostics.web_settings_temporary'), enabled: false },
-    { type: 'separator' },
-    { id: 'diagnostics-logs', label: t('desktop.diagnostics.open_logs'), click: openLogs },
-    { label: t(logger.available ? 'desktop.diagnostics.logs_filtered' : 'desktop.diagnostics.log_unwritable'), enabled: false },
     { id: 'diagnostics-devtools', label: t('desktop.diagnostics.devtools_menu'), click: openTools },
-  ] };
+  ];
 }
 
 async function openDeveloperTools(contents, confirm) {
@@ -91,4 +90,4 @@ async function openDeveloperTools(contents, confirm) {
   return true;
 }
 
-module.exports = { createDiagnostics, diagnosticsMenu, agentConnectionInfo, openDeveloperTools, MAX_LOG_BYTES };
+module.exports = { createDiagnostics, diagnosticsItems, agentConnectionInfo, openDeveloperTools, MAX_LOG_BYTES };

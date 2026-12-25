@@ -139,7 +139,7 @@ test('installer summary falls back to English for mixed, missing or invalid prof
     { windows: preference('zh-TW'), wsl: preference('en') },
     { windows: preference('zh-TW') },
     { windows: preference('zh-TW'), wsl: '{malformed' },
-    { windows: preference('zh-TW'), wsl: preference('zh-CN') },
+    { windows: preference('zh-TW'), wsl: preference('zh-HK') },
     { windows: preference('zh-TW'), wsl: { version: 99, locale: 'zh-TW' } },
     {},
   ]) {
