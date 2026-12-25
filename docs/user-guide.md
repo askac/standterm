@@ -296,9 +296,11 @@ terminal; compact windows keep those actions in the Agent panel.
   matches and Shift+Enter to newer ones. Escape closes the search bar.
 - **Copy** in the right-click menu, `Ctrl+Shift+C` or `Ctrl+Insert` copies the
   current selection unchanged. On Windows and Linux, `Ctrl+C` also copies a
-  selection and clears it; press it again, or without a selection, to interrupt.
+  selection and clears it. Press it again, or without a selection, to interrupt.
+  On macOS, use `Cmd+C` to copy. `Ctrl+C` always sends an interrupt.
 - Programs such as vim, tmux and many full-screen tools handle the mouse
-  themselves. Hold Shift while dragging to select text in them.
+  themselves. Hold Option on macOS or Shift on Windows and Linux while dragging
+  to select text in them.
 - `Ctrl+Alt+PageUp` and `Ctrl+Alt+PageDown` switch tabs. Desktop also accepts
   `Ctrl+Shift+Tab` and `Ctrl+Tab`, which browsers reserve for their own tabs.
 - Tab, arrow, Home, End and Enter keys work on terminal tabs, connection types,

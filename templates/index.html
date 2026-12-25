@@ -7816,6 +7816,17 @@
                     // DEC mode 12 from programs such as tmux must not replace the saved preference.
                     if (term.options.cursorBlink !== prefs.cursorBlink) term.options.cursorBlink = prefs.cursorBlink;
                 });
+                if (isApplePlatform()) {
+                    // Keep Option-drag for rectangular selections outside mouse-aware programs.
+                    term.onWriteParsed(() => {
+                        const force = term.modes.mouseTrackingMode !== 'none';
+                        if (term.options.macOptionClickForcesSelection !== force) term.options.macOptionClickForcesSelection = force;
+                    });
+                    // Preserve a selection when the context menu opens over a different word.
+                    term.onSelectionChange(() => {
+                        term.options.rightClickSelectsWord = !term.hasSelection();
+                    });
+                }
                 enableUnicode11WidthProvider(term);
                 applyCjkWidthPreference(term);
                 const fitAddon = (typeof FitAddon !== 'undefined') ? new FitAddon.FitAddon() : null;

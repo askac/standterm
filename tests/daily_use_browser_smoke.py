@@ -85,19 +85,22 @@ def test_find_and_copy(browser, url, locale):
 def test_copy_shortcut_and_mouse_programs(browser, url):
     context, page = fixture.new_page(browser, url)
     context.grant_permissions(['clipboard-read', 'clipboard-write'])
-    def select(mode, shift):
+    mac = page.evaluate("navigator.platform.startsWith('Mac')")
+    modifier = 'Alt' if mac else 'Shift'
+
+    def select(mode, force):
         page.evaluate('''text => window.terminalTest.writeTerminalOutput(text)''',
                       '\x1b[?1000l\x1b[?1003l\x1b[2J\x1b[Halpha bravo charlie\r\n' + mode)
         page.wait_for_timeout(150)
         box = page.locator('.terminal-pane.active .xterm-screen').bounding_box()
-        if shift:
-            page.keyboard.down('Shift')
+        if force:
+            page.keyboard.down(modifier)
         page.mouse.move(box['x'] + 2, box['y'] + 8)
         page.mouse.down()
         page.mouse.move(box['x'] + 100, box['y'] + 8, steps=5)
         page.mouse.up()
-        if shift:
-            page.keyboard.up('Shift')
+        if force:
+            page.keyboard.up(modifier)
         page.mouse.move(box['x'] + 150, box['y'] + 80, steps=5)
     try:
         for mode in ('', '\x1b[?1000h\x1b[?1006h', '\x1b[?1003h\x1b[?1006h'):
@@ -109,19 +112,32 @@ def test_copy_shortcut_and_mouse_programs(browser, url):
             page.keyboard.press('Control+Shift+C')
             page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
             assert input_events(page) == [], 'Copying typed into the terminal'
-        # Ctrl+C copies once; holding it does nothing more and the next press interrupts.
         select('\x1b[?1003h\x1b[?1006h', True)
         page.evaluate("navigator.clipboard.writeText('')")
         fixture.clear_emitted(page)
-        page.keyboard.down('Control')
-        page.keyboard.down('c')
-        page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
-        page.wait_for_timeout(100)
-        page.keyboard.down('c')
-        page.keyboard.up('c')
-        assert input_events(page) == [], 'Copying with Ctrl+C interrupted the program'
-        page.keyboard.press('c')
-        page.keyboard.up('Control')
+        if mac:
+            # Inspect xterm's native copy event without writing to the system clipboard.
+            page.evaluate("""document.addEventListener('copy', event => {
+                window.copied = event.clipboardData.getData('text/plain');
+                event.preventDefault();
+            }, { once: true })""")
+            page.keyboard.press('Meta+c')
+            assert page.evaluate("window.copied?.startsWith('alpha')")
+            assert input_events(page) == [], 'Cmd+C interrupted the program'
+            select('\x1b[?1003h\x1b[?1006h', True)
+            fixture.clear_emitted(page)
+            page.keyboard.press('Control+c')
+        else:
+            # Ctrl+C copies once; holding it does nothing more and the next press interrupts.
+            page.keyboard.down('Control')
+            page.keyboard.down('c')
+            page.wait_for_function("async () => (await navigator.clipboard.readText()).startsWith('alpha')")
+            page.wait_for_timeout(100)
+            page.keyboard.down('c')
+            page.keyboard.up('c')
+            assert input_events(page) == [], 'Copying with Ctrl+C interrupted the program'
+            page.keyboard.press('c')
+            page.keyboard.up('Control')
         page.wait_for_function("window.terminalTest.getEmitted().some(item => item.event === 'ssh_input' && item.args[0].data === '\\x03')")
         assert sum(item['args'][0]['data'] == '\x03' for item in input_events(page)) == 1
         # Without a selection the program still gets the pointer and the right button.
@@ -129,6 +145,25 @@ def test_copy_shortcut_and_mouse_programs(browser, url):
         page.locator('.terminal-pane.active .xterm-screen').click(button='right', position={'x': 40, 'y': 40})
         page.wait_for_function("window.terminalTest.getEmitted().some(item => item.event === 'ssh_input' && item.args[0].data.startsWith('\\x1b[<2;'))")
         page.keyboard.press('Escape')
+        if mac:
+            # Leaving mouse tracking must restore rectangular Option-drag.
+            page.evaluate('window.terminalTest.captureTerminalIoForTest()')
+            page.evaluate('text => window.terminalTest.writeTerminalOutput(text)',
+                          '\x1b[?1003l\x1b[?1006l\x1b[2J\x1b[Habcdef\r\n123456\r\n')
+            page.wait_for_timeout(150)
+            box = page.locator('.terminal-pane.active .xterm-screen').bounding_box()
+            cols, rows = page.evaluate("""() => {
+                const tab = window.terminalTest.getTerminalTabsState().tabs.find(tab => tab.active);
+                return [tab.cols, tab.rows];
+            }""")
+            width, height = box['width'] / cols, box['height'] / rows
+            page.keyboard.down('Alt')
+            page.mouse.move(box['x'] + 0.1 * width, box['y'] + 0.5 * height)
+            page.mouse.down()
+            page.mouse.move(box['x'] + 3.1 * width, box['y'] + 1.5 * height, steps=5)
+            page.mouse.up()
+            page.keyboard.up('Alt')
+            assert copy_from_menu(page).splitlines() == ['abc', '123']
         # A failed automatic copy leaves the text selected.
         page.evaluate('''() => { const prefs = JSON.parse(localStorage.getItem('terminal.pref.v1') || '{}');
             localStorage.setItem('terminal.pref.v1', JSON.stringify({ ...prefs, copyOnSelect: true })); }''')
