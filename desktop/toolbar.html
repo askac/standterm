@@ -8,7 +8,7 @@
 </head>
 <body>
   <nav id="menus" data-i18n-aria-label="desktop.toolbar.application_menu" aria-label="Application menu">
-    <button data-menu="standterm" data-i18n="desktop.toolbar.menu_standterm">StandTerm</button><button data-menu="edit" data-i18n="desktop.toolbar.menu_edit">Edit</button><button data-menu="agent-menu" data-i18n="desktop.toolbar.menu_agent">Agent</button><button data-menu="view" data-i18n="desktop.toolbar.menu_view">View</button><button data-menu="diagnostics" data-i18n="desktop.toolbar.menu_diagnostics">Diagnostics</button>
+    <button data-menu="standterm" data-i18n="desktop.toolbar.menu_standterm">StandTerm</button><button data-menu="edit" data-i18n="desktop.toolbar.menu_edit">Edit</button><button data-menu="agent-menu" data-i18n="desktop.toolbar.menu_agent">Agent</button><button data-menu="view" data-i18n="desktop.toolbar.menu_view">View</button><button id="menu-help" data-menu="help" data-i18n="desktop.toolbar.menu_help">Help</button>
   </nav>
   <div id="edit-tools" data-i18n-aria-label="desktop.toolbar.clipboard_actions" role="toolbar" aria-label="Clipboard actions">
     <!-- Original StandTerm geometric SVG artwork; no third-party icon paths. -->
@@ -23,6 +23,7 @@
   <span id="notice-area" role="status" aria-live="polite" aria-atomic="true">
     <span id="notice-indicator" aria-hidden="true"></span>
     <span id="notice"></span>
+    <button id="notice-action" data-action="notice-action" data-i18n="desktop.download.show_in_folder" hidden>Show in folder</button>
   </span>
   <span id="recording-status" role="status"></span>
   <div id="capture-tools" data-i18n-aria-label="desktop.toolbar.capture_scope" role="toolbar" aria-label="Capture the terminal view">

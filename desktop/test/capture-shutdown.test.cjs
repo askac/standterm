@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { EventEmitter } = require('node:events');
 
-function fixture(confirmStop, restartRequest = { action: 'recover' }) {
+function fixture(confirmStop, restartRequest = { action: 'recover' }, confirmSessions) {
   const calls = { confirm: [], cancelSetup: 0, stopBackend: 0, resetBrowser: 0,
     flushBrowser: 0, queue: [], relaunch: 0, exit: [], errors: [], destroyTray: 0 };
   const forbidden = name => () => { throw new Error(`Unexpected fixture operation: ${name}`); };
@@ -19,7 +19,7 @@ function fixture(confirmStop, restartRequest = { action: 'recover' }) {
     getPath: () => path.join(__dirname, 'unused-profile'), getVersion: () => 'fixture',
     requestSingleInstanceLock: () => true,
     whenReady: () => new Promise(() => {}),
-    quit: forbidden('app.quit'),
+    quit: () => app.emit('before-quit', { preventDefault: () => {} }),
     relaunch: () => { calls.relaunch++; },
     exit: code => { calls.exit.push(code); },
   });
@@ -33,6 +33,7 @@ function fixture(confirmStop, restartRequest = { action: 'recover' }) {
     './installer.cjs': { installerRequest: () => null },
     './desktop-mode.cjs': { APP_ID: 'fixture', desktopMode: () => 'windows' },
     './language.cjs': { createLanguage: () => ({ t: key => key, locale: 'en' }) },
+    './preferences.cjs': { createPreferences: () => ({ get: () => false, set: () => true }) },
     './diagnostics.cjs': { createDiagnostics: () => ({ write: () => {} }) },
     './setup.cjs': { confirmSetupQuit: async () => true,
       cancelSetup: () => { calls.cancelSetup++; } },
@@ -61,6 +62,7 @@ function fixture(confirmStop, restartRequest = { action: 'recover' }) {
       coreStore = state.coreStore;
       tray = state.tray;
       restartRequest = state.restartRequest;
+      if (state.confirmSessions) confirmSessionQuit = state.confirmSessions;
     };
     globalThis.readShutdownState = () => ({ quitting, stopped, restartRequest });
   })()`, context);
@@ -73,10 +75,11 @@ function fixture(confirmStop, restartRequest = { action: 'recover' }) {
     desktopSession: { flushStorageData: () => { calls.flushBrowser++; } },
     coreStore: { queue: async action => { calls.queue.push(action); } },
     tray: { destroy: () => { calls.destroyTray++; } },
-    restartRequest,
+    restartRequest, confirmSessions,
   });
   let prevented = 0;
   return { calls, state: () => context.readShutdownState(),
+    signal: name => processStub.emit(name),
     quit: () => app.emit('before-quit', { preventDefault: () => { prevented++; } }),
     prevented: () => prevented,
     settle: () => new Promise(setImmediate),
@@ -154,3 +157,28 @@ for (const restartRequest of [null, { action: 'recover' }]) {
     assert.deepEqual(f.calls.exit, [0]);
   });
 }
+
+test('declining the open-terminal prompt keeps Desktop running and can be retried', async () => {
+  let asked = 0;
+  const f = fixture(async () => { throw new Error('must not reach recording'); }, null, async () => { asked++; return false; });
+  f.quit();
+  await f.settle();
+  assertKeptRunning(f);
+  f.quit();
+  await f.settle();
+  assert.equal(asked, 2);
+  assert.equal(f.calls.confirm.length, 0);
+  assertKeptRunning(f);
+});
+
+test('restarts and termination signals skip the open-terminal prompt', async () => {
+  const forbidden = async () => { throw new Error('must not ask'); };
+  const restart = fixture(async () => true, { action: 'recover' }, forbidden);
+  restart.quit();
+  await restart.settle();
+  assert.deepEqual(restart.calls.exit, [0]);
+  const signaled = fixture(async () => true, null, forbidden);
+  signaled.signal('SIGTERM');
+  await signaled.settle();
+  assert.deepEqual(signaled.calls.exit, [0]);
+});

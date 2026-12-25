@@ -68,6 +68,7 @@ def main():
             assert status['instance_id'] == frame['instance_id']
             assert status['core_version'] == frame['core_version']
             assert status['sessions'] == 1
+            assert status['terminals'] == 0, 'Desktop asks before quitting from this count'
             request = urllib.request.Request(origin, headers={
                 'Cookie': frame['cookie_name'] + '=' + frame['session_token'],
             })

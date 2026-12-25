@@ -37,51 +37,59 @@ test('localized port prompts preserve numeric choices and structured reasons', a
   }
 });
 
-function downloadFixture(locale, response, reject = false) {
+function downloadFixture(locale, reject = false) {
   const { t } = create(locale);
-  const dialogs = [], reveals = [], events = [];
+  const dialogs = [], notices = [], reveals = [], events = [];
   const owner = {};
   let callback;
   vm.runInNewContext(downloadRegistration, {
-    t, win: {}, handoff: { origin: 'http://127.0.0.1:51000' }, openExternal() {}, contents: {},
+    t, win: {}, handoff: { origin: 'http://127.0.0.1:51000' }, openExternal() {}, contents: {}, path: path.win32,
     installFloatingWindows: (_win, _origin, _open, _contents, done) => { callback = done; },
+    toolbar: { notifyWhenFocused: async (message, action) => { notices.push({ message, action }); } },
     dialog: { showMessageBox: async (target, options) => {
       assert.equal(target, owner);
       dialogs.push(options);
       if (reject) throw new Error('Private dialog failure');
-      return { response };
+      return { response: 0 };
     } },
     shell: { showItemInFolder: value => reveals.push(value) },
     diagnostics: { write: value => events.push(value) },
   });
-  return { t, dialogs, reveals, events,
+  return { t, dialogs, notices, reveals, events,
     send: async result => { callback(result, owner); await new Promise(setImmediate); } };
 }
 
-test('download notices reveal only a confirmed completed native path in both languages', async () => {
+test('completed downloads use a toolbar notice whose button reveals the native path', async () => {
   const rawPath = 'C:\\Downloads\\<file> {path}.txt';
-  for (const locale of ['en', 'zh-TW']) for (const response of [0, 1]) {
-    for (const result of [{ state: 'completed', path: rawPath }, { state: 'completed', path: '' },
-      { state: 'interrupted', path: rawPath }]) {
-      const f = downloadFixture(locale, response);
-      await f.send(result);
-      const completed = result.state === 'completed' && !!result.path;
-      const notice = f.dialogs[0];
-      assert.equal(notice.type, completed ? 'info' : 'warning');
-      assert.equal(notice.message, f.t(completed ? 'desktop.download.complete' : 'desktop.download.incomplete'));
-      assert.equal(notice.detail, f.t(completed ? 'desktop.download.saved_to' : 'desktop.download.retry', { path: rawPath }));
-      assert.equal(notice.buttons.length, completed ? 2 : 1);
-      assert.equal(notice.cancelId, 0);
-      assert.equal(notice.defaultId, 0);
-      assert.deepEqual(f.reveals, completed && response === 1 ? [rawPath] : []);
-      assert.deepEqual(f.events, []);
-    }
+  for (const locale of ['en', 'zh-TW']) {
+    const f = downloadFixture(locale);
+    await f.send({ state: 'completed', path: rawPath });
+    assert.deepEqual(f.dialogs, []);
+    assert.equal(f.notices.length, 1);
+    assert.equal(f.notices[0].message, f.t('desktop.download.complete', { name: '<file> {path}.txt' }));
+    assert.deepEqual(f.reveals, []);
+    f.notices[0].action();
+    assert.deepEqual(f.reveals, [rawPath]);
   }
 });
 
-test('download notification failure neither reveals a path nor retries the operation', async () => {
-  const f = downloadFixture('zh-TW', 1, true);
-  await f.send({ state: 'completed', path: 'C:\\Downloads\\secret.txt' });
+test('unconfirmed downloads keep a dialog and never offer a path', async () => {
+  for (const locale of ['en', 'zh-TW']) for (const result of [{ state: 'completed', path: '' },
+    { state: 'interrupted', path: 'C:\\Downloads\\partial.txt' }]) {
+    const f = downloadFixture(locale);
+    await f.send(result);
+    assert.equal(f.dialogs.length, 1);
+    assert.equal(f.dialogs[0].type, 'warning');
+    assert.equal(f.dialogs[0].message, f.t('desktop.download.incomplete'));
+    assert.equal(f.dialogs[0].detail, f.t('desktop.download.retry'));
+    assert.equal(f.dialogs[0].buttons.length, 1);
+    assert.deepEqual([f.notices, f.reveals, f.events], [[], [], []]);
+  }
+});
+
+test('a failed download dialog is recorded without retrying the operation', async () => {
+  const f = downloadFixture('zh-TW', true);
+  await f.send({ state: 'interrupted', path: 'C:\\Downloads\\secret.txt' });
   assert.equal(f.dialogs.length, 1);
   assert.deepEqual(f.reveals, []);
   assert.deepEqual(f.events, ['download_notice_failed']);

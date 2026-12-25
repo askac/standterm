@@ -213,6 +213,17 @@ StandTerm has four terminal backends:
 - `telnet`: Connect directly to a device Telnet console without an OS Telnet
   client. Choose UTF-8, Big5, or Latin-1; on WSL, Advanced can use the Windows
   network when the Windows TCP helper is available. Telnet sends data in plaintext.
+  History and saved profiles work as they do for SSH, and **Settings > Telnet
+  profiles** edits, reorders, and deletes them. Advanced options, saved with each
+  profile, help with older or unusual devices:
+  - **Terminal type**: The name reported to the device. Display stays xterm-compatible.
+  - **Enter key sends**: `CR LF` by default. Try `CR` if each Enter counts twice.
+  - **Backspace key sends**: Choose `BS (^H)` if Backspace prints `^?` or does nothing.
+  - **Local echo**: Shows typed text until the device echoes it. Leave it off if
+    characters appear twice.
+  - **Option negotiation**: Choose **Wait for the server** for raw TCP or serial
+    consoles that show stray characters on connect.
+  - **Keepalive**: Sends a Telnet no-operation command when idle.
 - `local_shell`: Start a shell on the StandTerm host when the browser is local or
   explicitly authorized. On WSL, the UI lets you choose `bash`, `cmd.exe`, or
   `powershell.exe`; `bash` is the default.
@@ -221,7 +232,9 @@ StandTerm has four terminal backends:
 
 Local Shell is selected by default when the browser is allowed to access
 host-local resources, but no shell starts automatically. Use the UI's connect
-button for the selected backend.
+button for the selected backend. A connection type you choose stays selected when
+Core refreshes its policy or serial-port list. Closing a connected tab asks for
+confirmation because it ends that session.
 
 Local Shell processes keep the broadly compatible `TERM=xterm-256color` and
 also receive `COLORTERM=truecolor` plus `TERM_PROGRAM=StandTerm`. This advertises
@@ -271,21 +284,48 @@ warnings take priority. Background tabs update without opening the Agent panel.
 The **🤖 Authorize agent** action is the leftmost action in the right-side tab tools.
 It applies the permission selected in **Settings > General > Agent access** to
 the active terminal, waits for Core to confirm it, and mints a standard token.
-The default is **Direct input + token**. The tab-row Create token and Create
+The default is **Direct input + token**. The smaller 🤖 button on a tab or pane asks
+for confirmation before it newly grants direct input. The tab-row Create token and Create
 token 3× buttons remain beside Pause Agent when the Agent panel is hidden, and always target the active
 terminal; compact windows keep those actions in the Agent panel.
 
-**Settings > General > Language (preview)** selects English or Traditional
-Chinese (Taiwan) for the browser interface, including access and device recovery,
+**Find, copy and keyboard control**
+
+- **Find in terminal** in the right-click menu, or `Ctrl+Shift+F` (`Cmd+F` on
+  macOS), searches the active terminal's retained output. Enter moves to older
+  matches and Shift+Enter to newer ones. Escape closes the search bar.
+- **Copy** in the right-click menu, `Ctrl+Shift+C` or `Ctrl+Insert` copies the
+  current selection unchanged. On Windows and Linux, `Ctrl+C` also copies a
+  selection and clears it. Press it again, or without a selection, to interrupt.
+  On macOS, use `Cmd+C` to copy. `Ctrl+C` always sends an interrupt.
+- Programs such as vim, tmux and many full-screen tools handle the mouse
+  themselves. Hold Option on macOS or Shift on Windows and Linux while dragging
+  to select text in them.
+- `Ctrl+Alt+PageUp` and `Ctrl+Alt+PageDown` switch tabs. Desktop also accepts
+  `Ctrl+Shift+Tab` and `Ctrl+Tab`, which browsers reserve for their own tabs.
+- Tab, arrow, Home, End and Enter keys work on terminal tabs, connection types,
+  Settings sections and the right-click menu. On a focused terminal tab, Delete
+  closes it. Escape closes Settings and the right-click menu.
+- **Settings > General > Scrollback lines** keeps 1,000 lines by default and up
+  to 50,000. Higher values use more memory in every tab. Older lines that were
+  already removed cannot be recovered by raising it. Agent observation keeps its
+  own history and is not affected.
+
+**Settings > General > 🌐 Language/語言** selects English, Traditional
+Chinese (Taiwan), Simplified Chinese, Japanese or Korean for the browser interface, including access and device recovery,
 Agent permissions and approvals, connection/profile/route editors, settings,
 tunnels, Files, and terminal popup/PiP controls. Terminal content, copyable
 commands, plugin labels, technical validation errors and raw diagnostics retain
 their original text. Native Desktop menus and windows are outside this coverage.
-The choice
-applies the next time the page opens; saving it does not reload the current
-page or change its connections and grants. Other areas remain in English.
+After you
+save a different language, StandTerm asks whether to reload the page now.
+Reloading keeps terminals connected and shows their recent output again, but
+stops the page's temporary SSH tunnels, Agent access and file transfers. If you
+cancel, the page changes the next time it loads. Other areas remain in English.
 **Save preferences** stores the General and Appearance preference fields.
-Other settings have separate actions. **Reset preferences** immediately restores
+Other settings have separate actions. Closing Settings with changed preference
+fields asks before discarding them. While Settings is open, keyboard input stays
+out of the terminal behind it. After confirmation, **Reset preferences** restores
 all browser preference defaults and reloads the page, losing unsaved edits and
 stopping this page's temporary SSH tunnels. Saved SSH profiles, history and keys,
 and the Agent panel position remain stored.
@@ -316,7 +356,7 @@ for the helper command and limits.
 Server runtime settings use individual **Apply** buttons. Their changes are shared
 across the Core instance and last until Core restarts. Connection defaults do not
 alter existing connections.
-The [copy and translation table](ui_copy_review.tsv) and
+The [translation guide](translations.md) and
 [localization plan](agent_ui_review_plan.md) describe the review workflow;
 the [browser acceptance record](browser_ui_acceptance.md) defines the
 tested scope and retained raw data.
@@ -353,7 +393,7 @@ cancelling returns to the unchanged Direct draft. Shared nodes in other entries
 remain unchanged by default.
 
 Multi-node entries show names, ordering and full route summaries in the first
-level. **Save name** only renames the selected entry. **Edit connection…** opens
+level. **Save** stores the name and AI agent settings. **Edit connection…** opens
 all nodes in a separate editor; **Save route** stores all node and referenced
 key changes for the next connection. **New profile** starts an inline draft from
 the current SSH tab's target, or Quick Connect when no SSH tab is connected.
@@ -381,6 +421,18 @@ Use **Host identity** to assign an optional **Host key alias** when
 different locations use the same IP and port. Each alias has its own saved trust
 identity; it does not change the network address. A blank alias keeps the normal
 host/port identity. Saved profile names do not create separate trust identities.
+
+SSH and Telnet profiles have two settings for AI agents:
+
+- **Notes for AI agents**: Authorized agents receive this text when they connect
+  to the tab, for example “Cisco IOS, run `terminal length 0` first.” Notes are
+  guidance only. Do not enter passwords.
+- **Agent permission limit**: **No limit** (default), **Approval required** or
+  **Read only**. Core rejects a higher permission, and **Authorize agent** uses
+  the limit instead of a higher default. The limit applies to connections that
+  use the profile, not to other connections to the same host.
+
+Changes apply to the next connection, including **Reconnect**.
 
 ### SSH Jump Routes
 
@@ -459,6 +511,13 @@ Localhost reached through a jump uses ordinary fingerprint confirmation, not the
 Core host's localhost key setup. Terminal, Files, and Agent Tunnel all use the
 final SSH transport. **Cancel connection**, closing the tab, closing all tabs,
 or disconnecting the initiating browser cancels pending hops.
+
+After a connected terminal ends, its tab shows why and offers **Reconnect** for
+the same connection, or **Edit details** to load it into the form. Reconnect
+starts a new session through the usual host-key and login checks; it does not
+restore programs from the old one. Passwords are not kept, so StandTerm asks for
+them again. The last connection is kept only until the page reloads. Core sends
+an SSH keepalive to every hop after 30 idle seconds.
 
 Routes and keys are read from one IndexedDB snapshot for each connection attempt.
 Concurrent settings saves reject stale revisions. Migration preserves the old
@@ -846,7 +905,9 @@ are removed on graceful shutdown; tokens are invalid after server restart even
 if a crash leaves a stale file behind.
 
 These files contain bearer tokens with sliding idle timeouts. A standard mint
-uses five idle minutes by default; the optional 3x mint uses fifteen. Each valid
+uses five idle minutes by default; the optional 3x mint uses fifteen. **Settings >
+General > Token lifetime** selects the lifetime used by **Authorize agent**;
+**Until the tab closes** has no idle limit, and the tab shows **(∞)**. Each valid
 external-agent command extends its token by the selected idle duration. Tokens
 are still invalidated by terminal close, browser Agent detach/disconnect,
 server restart, or explicit revoke. Do not commit these files, paste them into
@@ -905,8 +966,30 @@ For one-line shell checks in an already-attached shell terminal,
 browser terminal for a human operator, while the helper returns captured
 terminal output as stdout. Use `--json` when an agent needs a structured
 `status`, `stdout`, and capture state. This is a terminal helper, not a
-subprocess exec API; it does not provide a reliable shell exit code or separate
-stderr.
+subprocess exec API, and it does not provide separate stderr.
+
+### Command Results
+
+Agents can wait for a command to end and read its exit code when the shell
+reports them. Without this, they can only wait for output to pause.
+
+- **Local Shell**: Turn on **Settings > General > Report command results from
+  Local Shell**. It is off by default and applies to new bash (4.4 or newer), zsh
+  and PowerShell connections. Your own startup files still load.
+- **SSH hosts**: Copy `standterm.bash`, `standterm.zsh` or `standterm.ps1` from
+  `scripts/shell-integration/` to the host and load it at the end of `~/.bashrc`,
+  `~/.zshrc` or `$PROFILE`, for example `. ~/standterm.bash`. Shells that already
+  send OSC 133 marks need no change.
+- **Other devices**: Switches, VAX/VMS and cmd.exe do not report results.
+
+`agent_shcmd.py --json` returns the result in `capture.command`. A remote program
+can forge these marks, so treat the exit code as a hint.
+
+**Output an agent can read back** in the same settings keeps about 200 KB, 1 MB or
+4 MB per terminal. It does not change your own scrollback. The size applies to
+new connections and uses Core memory.
+
+### File Copies and Agent Tools
 
 `agent_scp.py` copies one regular file through the StandTerm backend between
 any two attached SSH or Local Shell terminals. Both terminals need separately
@@ -915,7 +998,9 @@ dedicated browser approval card showing the backend-canonical source,
 destination, size, and conflict behavior; Direct input mode does not bypass this
 per-operation approval. File-copy approval appears even when a different
 terminal tab is active, while ordinary command approvals remain terminal
-scoped. Approved copies expose typed byte progress through the browser card and
+scoped. When a command proposal waits outside the visible Agent panel, its tab
+shows **!**, the panel button of that tab reads **Review approval**, and the page
+title starts with **Approval needed**. Approved copies expose typed byte progress through the browser card and
 `agent_scp.py`. Execution runs as a backend background action; use
 `agent_scp.py --no-wait` and `agent_cli.py action-status` for an explicitly
 non-blocking query workflow. Background workers are bounded; `file_copy_busy`
@@ -1172,6 +1257,7 @@ without a CDN:
 - `@xterm/addon-webgl` 0.19.0: `static/js/xterm-addon-webgl.js`
 - `@xterm/addon-fit` 0.11.0: `static/js/xterm-addon-fit.js`
 - `@xterm/addon-web-links` 0.12.0: `static/js/xterm-addon-web-links.js`
+- `@xterm/addon-search` 0.16.0: `static/js/xterm-addon-search.js`
 - Powerline Symbols: `static/fonts/PowerlineSymbols.otf` (optional prompt-symbol fallback)
 
 The browser bundles are copied from official npm release packages. StandTerm

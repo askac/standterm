@@ -9,8 +9,12 @@ const { create, normalizeLocale } = require('../i18n.js');
 const messages = require('../messages.js');
 
 test('the Desktop catalog contains reviewed bilingual messages and normalizes locales', () => {
-  assert.deepEqual(Object.keys(messages.en).sort(), Object.keys(messages['zh-TW']).sort());
-  for (const value of [undefined, null, {}, 'zh-CN', 'constructor', '../zh-TW']) assert.equal(normalizeLocale(value), 'en');
+  assert.deepEqual(Object.keys(messages), ['en', 'ja', 'ko', 'zh-CN', 'zh-TW']);
+  for (const locale of Object.keys(messages)) {
+    assert.deepEqual(Object.keys(messages[locale]).sort(), Object.keys(messages.en).sort(), locale);
+    assert.equal(normalizeLocale(locale), locale);
+  }
+  for (const value of [undefined, null, {}, 'zh-HK', 'constructor', '../zh-TW']) assert.equal(normalizeLocale(value), 'en');
   assert.equal(normalizeLocale('zh-TW'), 'zh-TW');
   assert.equal(create('en').t('desktop.menu.new_tab'), 'New terminal tab');
   assert.notEqual(create('zh-TW').t('desktop.menu.new_tab'), create('en').t('desktop.menu.new_tab'));

@@ -64,6 +64,8 @@ def command_payload(args, stdin_text=None):
         'capture': True,
         'wait_ms': args.wait_ms,
         'settle_ms': args.settle_ms,
+        # Older servers ignore this field and use settle_ms.
+        'until': 'command',
     }
     if args.token:
         payload['token'] = args.token
@@ -118,6 +120,7 @@ def compact_result(result):
                 'settle_ms',
                 'returned_event_count',
                 'truncated',
+                'command',
             )
             if key in capture
         }

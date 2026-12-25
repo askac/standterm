@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { EventEmitter } = require('node:events');
 const { create } = require('../i18n.js');
-const { createDiagnostics, diagnosticsMenu, agentConnectionInfo, openDeveloperTools, MAX_LOG_BYTES } = require('../diagnostics.cjs');
+const { createDiagnostics, diagnosticsItems, agentConnectionInfo, openDeveloperTools, MAX_LOG_BYTES } = require('../diagnostics.cjs');
 const { statusHtml } = require('../diagnostics-window.cjs');
 const { parseHandoff, controlResponseError, CONTROL_RESPONSE_LIMIT } = require('../policy.cjs');
 const { parsePortConflict } = require('../port.cjs');
@@ -129,24 +129,21 @@ test('split valid handshakes and typed port conflicts preserve startup behavior'
   assert.ok(!conflict.logger.snapshot().some(record => record.event === 'backend_control_failed'));
 });
 
-test('both diagnostic languages preserve menu IDs, callbacks and literal backend URLs', t => {
-  const { logger } = fixture(t);
+test('both diagnostic languages preserve menu IDs, callbacks and literal backend URLs', () => {
   for (const locale of ['en', 'zh-TW']) {
     const { t: translate } = create(locale), calls = [], copied = [];
-    const menu = diagnosticsMenu({ t: translate, origin: 'http://127.0.0.1:64487', mode: 'wsl',
-      instanceId: 'test-instance', version: '0.5.2', logger, persistent: true,
-      openLogs: () => calls.push('logs'), openTools: () => calls.push('tools'), openStatus: () => calls.push('status'),
+    const menu = diagnosticsItems({ t: translate, origin: 'http://127.0.0.1:64487', mode: 'wsl',
+      instanceId: 'test-instance', version: '0.5.2', persistent: true,
+      openTools: () => calls.push('tools'), openStatus: () => calls.push('status'),
       copyText: value => copied.push(value) });
-    assert.equal(menu.id, 'diagnostics');
-    assert.equal(menu.label, translate('desktop.toolbar.menu_diagnostics'));
-    const item = id => menu.submenu.find(item => item.id === id);
-    item('diagnostics-status').click(); item('diagnostics-logs').click(); item('diagnostics-devtools').click();
+    const item = id => menu.find(item => item.id === id);
+    item('diagnostics-status').click(); item('diagnostics-devtools').click();
     item('diagnostics-copy-origin').click();
-    assert.deepEqual(calls, ['status', 'logs', 'tools']);
+    assert.deepEqual(calls, ['status', 'tools']);
     assert.deepEqual(copied, ['http://127.0.0.1:64487']);
     assert.equal(item('diagnostics-origin').label, translate('desktop.diagnostics.origin', { origin: copied[0] }));
     assert.equal(item('diagnostics-core-version').label, translate('desktop.about.core_version', { version: translate('desktop.about.unknown_version') }));
-    assert.ok(menu.submenu.some(item => item.label === translate('desktop.diagnostics.web_settings_persistent')));
+    assert.ok(menu.some(item => item.label === translate('desktop.diagnostics.web_settings_persistent')));
   }
 });
 
@@ -261,24 +258,22 @@ test('capture diagnostics record window state without error payloads', t => {
   assert.ok(!JSON.stringify(entry).includes('private'));
 });
 
-test('diagnostics menu shows the actual owned endpoint without an access URL', t => {
-  const { logger } = fixture(t);
-  const options = { origin: 'http://127.0.0.1:64487', mode: 'wsl', version: '0.3.3', logger,
-    instanceId: 'test-instance', openLogs: () => {}, openTools: () => {} };
-  const menu = diagnosticsMenu(options);
-  const endpoint = menu.submenu.find(item => item.id === 'diagnostics-origin');
+test('diagnostics menu shows the actual owned endpoint without an access URL', () => {
+  const options = { origin: 'http://127.0.0.1:64487', mode: 'wsl', version: '0.3.3',
+    instanceId: 'test-instance', openTools: () => {} };
+  const menu = diagnosticsItems(options);
+  const endpoint = menu.find(item => item.id === 'diagnostics-origin');
   assert.equal(endpoint.label, 'URL: http://127.0.0.1:64487');
   assert.equal(endpoint.enabled, false);
-  assert.equal(menu.submenu.find(item => item.id === 'diagnostics-core-version').label, 'Core version: Unknown (older Core)');
-  assert.equal(diagnosticsMenu({ ...options, coreVersion: '2.11.0-dev' }).submenu
+  assert.equal(menu.find(item => item.id === 'diagnostics-core-version').label, 'Core version: Unknown (older Core)');
+  assert.equal(diagnosticsItems({ ...options, coreVersion: '2.11.0-dev' })
     .find(item => item.id === 'diagnostics-core-version').label, 'Core version: 2.11.0-dev');
   for (const origin of ['http://127.0.0.1:64487/?token=secret', 'https://example.com', 'http://secret@127.0.0.1:64487']) {
-    assert.throws(() => diagnosticsMenu({ ...options, origin }));
+    assert.throws(() => diagnosticsItems({ ...options, origin }));
   }
 });
 
-test('backend URL copy preserves origin validation without another AgentInfo entry', t => {
-  const { logger } = fixture(t);
+test('backend URL copy preserves origin validation without another AgentInfo entry', () => {
   const options = { origin: 'http://127.0.0.1:64487', mode: 'wsl', instanceId: 'desktop-test-1',
     token: 'secret', session_token: 'secret', launcher_token: 'secret', terminal: 'private content' };
   const info = agentConnectionInfo(options);
@@ -286,11 +281,11 @@ test('backend URL copy preserves origin validation without another AgentInfo ent
     base_url: options.origin, agentinfo_url: options.origin + '/agentinfo',
     instance_id: 'desktop-test-1', backend_mode: 'wsl' });
   const copied = [];
-  const menu = diagnosticsMenu({ ...options, version: '0.4.0', logger, copyText: value => copied.push(value) });
+  const menu = diagnosticsItems({ ...options, version: '0.4.0', copyText: value => copied.push(value) });
   assert.deepEqual(copied, []);
-  menu.submenu.find(item => item.id === 'diagnostics-copy-origin').click();
+  menu.find(item => item.id === 'diagnostics-copy-origin').click();
   assert.deepEqual(copied, [options.origin]);
-  assert.equal(menu.submenu.find(item => item.id === 'diagnostics-copy-agent'), undefined);
+  assert.equal(menu.find(item => item.id === 'diagnostics-copy-agent'), undefined);
   for (const invalid of [{ origin: options.origin + '/?token=secret' }, { instanceId: '' },
     { instanceId: 'id\nsecret' }, { mode: 'unknown' }]) {
     assert.throws(() => agentConnectionInfo({ ...options, ...invalid }));

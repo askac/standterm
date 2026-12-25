@@ -88,11 +88,10 @@ active language and are logged once per changed value without repeatedly writing
 Automatic OS-language selection and full Core live translation remain deferred.
 
 Ship the Desktop catalog with the shell. Do not depend on the selected bundled
-or Git Core supplying compatible renderer scripts. Reuse the existing TSV
-schema and validation rules. `build_ui_messages.py --desktop` produces
-`desktop/messages.js`; the default command still produces only Core's catalog.
-The headless smoke runner checks both targets. Do not add the Desktop rows to
-the Core runtime catalog.
+or Git Core supplying compatible renderer scripts. Reuse the locale
+file format and validation rules. `build_ui_messages.py` generates both catalogs
+from `locales/`; the headless smoke runner checks them. Do not add the Desktop
+messages to the Core runtime catalog.
 
 Keep these implementation boundaries:
 
@@ -114,7 +113,8 @@ Keep these implementation boundaries:
 
 ## Copy and translation exchange
 
-[desktop_ui_copy_review.tsv](desktop_ui_copy_review.tsv) is a prioritized seed
+The text is now in `locales/desktop/`; see the [translation guide](translations.md).
+The rest of this section records the original table, which was a prioritized seed
 inventory, not a claim that every Desktop string has been extracted. It uses
 the same nine columns as the browser table. After the remaining shell notices,
 293 rows are `translation-reviewed` with English and Traditional Chinese text.
@@ -400,7 +400,7 @@ minimum. These are mocked/unit checks, not five native GUI scenarios. Source
 inspection of Capture/setup/recovery does not imply their smoke suites ran in
 this review.
 
-The review table is checked using `build_ui_messages.build_catalog` for schema,
+The locale files are checked using `build_ui_messages.build_catalog` for schema,
 keys, placeholders and review gates. Only the 301 reviewed rows enter the
 Desktop runtime catalog; retired rows stay out of it.
 Windows automated native rendering and packaged acceptance are recorded in the

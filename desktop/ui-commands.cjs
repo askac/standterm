@@ -2,7 +2,7 @@
 
 const { BrowserWindow, Menu } = require('electron');
 const { allowedNavigation } = require('./policy.cjs');
-const { create } = require('./i18n.js');
+const { create, supportedLocale } = require('./i18n.js');
 
 const UI_ACTIONS = Object.freeze({
   settings: 'desktop.menu.settings', newTab: 'desktop.menu.new_tab', closeTab: 'desktop.menu.close_tab',
@@ -52,7 +52,7 @@ function createUiCommands(win, contents, origin, t = create('en').t, onLocale = 
     refreshing = true;
     try {
       const state = await snapshot();
-      if (['en', 'zh-TW'].includes(state?.uiLanguage)) onLocale(state.uiLanguage);
+      if (supportedLocale(state?.uiLanguage)) onLocale(state.uiLanguage);
       for (const action of Object.keys(UI_ACTIONS)) {
         const item = Menu.getApplicationMenu()?.getMenuItemById(`ui-${action}`);
         if (item) item.enabled = !!state?.actions?.[action] && (action === 'settings' || focused());

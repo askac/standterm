@@ -8,16 +8,33 @@ const { normalizeLocale } = require('./i18n.js');
 const TOOLBAR_HEIGHT = 36;
 const TOOLBAR_URL = pathToFileURL(path.join(__dirname, 'toolbar.html')).href;
 const TOOLBAR_ASSETS = ['toolbar.html', 'toolbar.js', 'toolbar.css', 'messages.js', 'i18n.js'].map(file => pathToFileURL(path.join(__dirname, file)).href);
-const TOOLBAR_MENUS = ['standterm', 'edit', 'agent-menu', 'view', 'diagnostics'];
+const TOOLBAR_MENUS = ['standterm', 'edit', 'agent-menu', 'view', 'help'];
 
 function installToolbar(win, coreView, capture, commands, locale = 'en') {
   const contents = win.webContents;
   let state = { mac: process.platform === 'darwin', state: 'idle', label: '', locale: normalizeLocale(locale) };
   let noticeId = 0;
+  let noticeAction = null;
+  let waitingNotice = null;
   let layoutRefreshing = false;
   const send = value => {
     state = { ...state, ...value };
     if (!contents.isDestroyed() && contents.mainFrame.url === TOOLBAR_URL) contents.send('standterm-toolbar-state', state);
+  };
+  const notify = async (notice, error = false, onAction = null, actionLabel = null) => {
+    noticeAction = onAction;
+    send({ notice, error, noticeAction: !!onAction, noticeActionLabel: actionLabel, noticeId: ++noticeId });
+  };
+  // Notices expire, so results of background work wait until the user is back in StandTerm.
+  const notifyWhenFocused = (notice, onAction, actionLabel = null) => {
+    if (BrowserWindow.getFocusedWindow()) return notify(notice, false, onAction, actionLabel);
+    if (!waitingNotice) win.once('focus', () => {
+      const waiting = waitingNotice;
+      waitingNotice = null;
+      void notify(waiting.notice, false, waiting.onAction, waiting.actionLabel);
+    });
+    waitingNotice = { notice, onAction, actionLabel };
+    return Promise.resolve();
   };
   const refreshLayout = async () => {
     if (layoutRefreshing || !commands.snapshot) return;
@@ -36,10 +53,20 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
     coreView.setBounds({ x: 0, y: TOOLBAR_HEIGHT, width, height: Math.max(0, height - TOOLBAR_HEIGHT) });
   };
   win.contentView.addChildView(coreView);
-  win.on('focus', () => {
-    // Restore Core's editing target when the native window becomes active.
-    if (!coreView.webContents.isDestroyed()) coreView.webContents.focus();
-  });
+  const focusCore = () => {
+    const core = coreView.webContents;
+    if (core.isDestroyed()) return;
+    core.focus();
+    // After a page dialog Electron can count Core as focused while its document is not, and
+    // then ignores focus(). The answer arrives once the page runs again; moving away first works.
+    core.executeJavaScript('document.hasFocus()').then(focused => {
+      if (focused || win.isDestroyed() || core.isDestroyed() || !win.isFocused() || !core.isFocused()) return;
+      contents.focus();
+      core.focus();
+    }).catch(() => { /* The page was replaced or closed. */ });
+  };
+  // Restore Core's editing target when the native window becomes active.
+  win.on('focus', focusCore);
   win.on('resize', layout);
   win.contentView.on('bounds-changed', layout);
   layout();
@@ -56,6 +83,9 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
         || event.senderFrame.url !== TOOLBAR_URL || typeof action !== 'string' || win.isDestroyed()) return false;
     if (action === 'ready') { send(state); await refreshLayout(); return true; }
     if (BrowserWindow.getFocusedWindow() !== win || !win.isVisible() || win.isMinimized()) return false;
+    // A click moved keyboard focus to the toolbar, which has nothing to type into.
+    focusCore();
+    if (action === 'focus') return true;
     if (action.startsWith('menu:')) {
       const id = action.slice(5);
       if (!TOOLBAR_MENUS.includes(id)) return false;
@@ -66,6 +96,7 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
       return true;
     }
     switch (action) {
+      case 'notice-action': if (!noticeAction) return false; noticeAction(); return true;
       case 'copy-text': return commands.edit('copy');
       case 'paste-text': return commands.edit('paste');
       case 'layout-full':
@@ -92,7 +123,7 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
     ipcMain.removeHandler('standterm-toolbar-action');
     if (!coreView.webContents.isDestroyed()) coreView.webContents.close();
   });
-  return { send, layout, url: TOOLBAR_URL, notify: async (notice, error = false) => send({ notice, error, noticeId: ++noticeId }) };
+  return { send, layout, url: TOOLBAR_URL, notify, notifyWhenFocused };
 }
 
 module.exports = { installToolbar, TOOLBAR_URL, TOOLBAR_HEIGHT };

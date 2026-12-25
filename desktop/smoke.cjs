@@ -22,7 +22,16 @@ async function waitFor(contents, predicate) {
 }
 
 async function run(win, origin, contents = win.webContents, browserAccess) {
+  // Engineering details stay hidden until the operator turns them on.
+  for (const id of ['diagnostics-origin', 'diagnostics-devtools', 'core-source']) {
+    assert.equal(Menu.getApplicationMenu().getMenuItemById(id), null, id);
+  }
+  assert.equal(browserAccess.menu.submenu.length, 2);
+  assert.equal(Menu.getApplicationMenu().getMenuItemById('update-automatic').checked, false);
+  Menu.getApplicationMenu().getMenuItemById('developer-items').click();
+  assert.equal(browserAccess.menu.submenu.length, 5);
   const menu = Menu.getApplicationMenu();
+  assert.equal(menu.getMenuItemById('developer-items').checked, true);
   assert.equal(menu.getMenuItemById('diagnostics-origin').label, `URL: ${origin}`);
   const coreVersionLabel = menu.getMenuItemById('diagnostics-core-version').label;
   assert.match(coreVersionLabel, /^Core version: \d+\.\d+\.\d+/);
@@ -132,6 +141,12 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
     webPreferences: { sandbox: true, nodeIntegration: false, contextIsolation: true } });
   const evaluate = script => contents.executeJavaScript(script);
   const restored = async () => {
+    // Another application can come forward while this window returns. Only a focused
+    // window whose page has no focus is a failure.
+    for (let attempt = 0; attempt < 50 && !await evaluate('document.hasFocus()'); attempt++) {
+      if (!win.isFocused()) win.focus();
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
     await waitFor(contents, 'document.hasFocus()');
     assert.equal(BrowserWindow.getFocusedWindow(), win);
     assert.equal(contents.isFocused(), true);
@@ -160,6 +175,11 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
       await waitFor(contents, `window.terminalTest.getEmitted().some(item =>
         item.event === 'ssh_input' && item.args[0]?.data === 'z')`);
     }
+    // A click on the toolbar leaves the keyboard there until its action returns it.
+    win.webContents.focus();
+    await waitFor(contents, '!document.hasFocus()');
+    assert.equal(await win.webContents.executeJavaScript("window.desktopToolbar.invoke('focus')"), true);
+    await restored();
     win.minimize();
     await waitFor(contents, 'document.visibilityState === "hidden"');
     win.restore(); win.focus();
@@ -201,6 +221,7 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
     .then(() => false, () => true)`);
   assert.equal(denied, true);
   await require('./test/floating-smoke.cjs').run(win, origin, contents);
+  await require('./test/web-browser-smoke.cjs').run(win, origin, contents);
   await require('./test/toolbar-smoke.cjs').run(win, contents, browserAccess);
 }
 

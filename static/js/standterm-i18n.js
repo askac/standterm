@@ -4,15 +4,17 @@
 })(globalThis, function () {
     'use strict';
 
-    function normalizeLocale(value) {
-        return value === 'zh-TW' ? 'zh-TW' : 'en';
+    const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+
+    // The generated catalog defines which languages exist.
+    function normalizeLocale(value, messages) {
+        return typeof value === 'string' && own(messages, value) ? value : 'en';
     }
 
     function create(messages, requestedLocale) {
-        const locale = normalizeLocale(requestedLocale);
+        const locale = normalizeLocale(requestedLocale, messages);
         const english = messages.en || {};
         const translated = messages[locale] || {};
-        const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
         function t(key, params = {}) {
             const template = (own(translated, key) && translated[key])
                 || (own(english, key) && english[key]) || key;

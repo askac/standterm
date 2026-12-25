@@ -1,13 +1,37 @@
 """Verify Telnet form policy, bilingual copy and the Windows-origin payload."""
 
+import json
 import sys
 import socket
 import threading
+import time
 from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import agent_browser_smoke as fixture
+from terminal_backends.telnet import TELNET_OPTIONS
+
+
+OPTION_DEFAULTS = {name: values[0] for name, values in TELNET_OPTIONS.items()}
+
+
+def text(page, key, params=None):
+    value = page.evaluate("""({key, params}) =>
+        StandTermI18n.create(StandTermMessages, document.documentElement.lang).t(key, params)
+    """, {'key': key, 'params': params or {}})
+    assert value != key, f'Missing reviewed translation: {key}'
+    return value
+
+
+def stored(page, name):
+    return page.evaluate("name => JSON.parse(localStorage.getItem(`standterm.telnet${name}.v1`) || '[]')", name)
+
+
+def pick(page, name):
+    page.click('#telnet-session-picker-toggle')
+    page.locator('#telnet-session-picker-panel .ssh-session-picker-entry').filter(has_text=name).first.click()
 
 
 def test_form(browser, url, locale):
@@ -35,6 +59,7 @@ def test_form(browser, url, locale):
         assert {key: form[key] for key in ('connection_type', 'host', 'port', 'encoding')} == {
             'connection_type': 'telnet', 'host': 'device.test', 'port': '2323', 'encoding': 'big5'}
         assert 'network_origin' not in form
+        assert {name: form[name] for name in OPTION_DEFAULTS} == OPTION_DEFAULTS
         page.evaluate("""() => {
             const policy = window.terminalTest.getTerminalPolicy();
             const telnet = policy.connection_options.find(option => option.connection_type === 'telnet');
@@ -44,9 +69,9 @@ def test_form(browser, url, locale):
             window.terminalTest.setConnectionTypeForTest('telnet');
         }""")
         details = page.locator('#telnet-network-origin-field')
+        assert not page.locator('#telnet-advanced').evaluate('(element) => element.open')
+        page.click('#telnet-advanced summary')
         assert details.is_visible()
-        assert not details.evaluate('(element) => element.open')
-        details.locator('summary').click()
         page.check('#telnet-network-origin')
         form = page.evaluate('() => window.terminalTest.getConnectionFormDataForTest()')
         assert form['network_origin'] == 'windows'
@@ -86,6 +111,8 @@ def test_live_connection(browser, url):
                         # Device telnetd disables OPOST when the client requests binary output.
                         binary_output = b'\xff\xfd\x00' in b''.join(received)
                         newline = b'\n' if binary_output else b'\r\n'
+                        # Let the local echo, which ends its line, arrive before the reply.
+                        time.sleep(0.3)
                         conn.sendall(b'ID OK' + newline + b'# ')
                         break
                 done.wait(3)
@@ -100,12 +127,12 @@ def test_live_connection(browser, url):
         page.evaluate("() => window.terminalTest.setConnectionTypeForTest('telnet')")
         page.fill('#telnet-host', '127.0.0.1')
         page.fill('#telnet-port', str(listener.getsockname()[1]))
-        page.click('#telnet-profiles summary')
-        page.fill('#telnet-profile-name', 'Local device')
-        page.click('#telnet-profile-save')
-        page.fill('#telnet-host', 'unused.test')
-        page.select_option('#telnet-profile-picker', '')
-        page.select_option('#telnet-profile-picker', 'Local device')
+        port = str(listener.getsockname()[1])
+        page.click('#telnet-advanced summary')
+        page.select_option('#telnet-options [data-telnet-option=enterKey]', 'cr')
+        page.select_option('#telnet-options [data-telnet-option=localEcho]', 'auto')
+        page.check('#telnet-save-profile')
+        assert stored(page, 'Profiles') == [] and stored(page, 'History') == []
         page.click('#connectBtn')
         try:
             page.wait_for_function("() => window.terminalTest.getActiveAgentState()?.connected === true", timeout=8000)
@@ -120,13 +147,20 @@ def test_live_connection(browser, url):
         page.keyboard.press('Enter')
         assert input_received.wait(3), received
         assert b'id' in b''.join(received)
+        page.wait_for_function("() => window.terminalTest.getActiveTerminalBufferCellsForTest(1)?.[0]?.chars === 'i'")
+        name = f'127.0.0.1:{port}'
+        saved, = stored(page, 'Profiles')
+        recent, = stored(page, 'History')
+        assert saved == {'name': name, **recent, 'agentNotes': '', 'agentModeLimit': 'direct_active'}, (saved, recent)
+        assert (saved['host'], saved['port'], saved['enterKey'], saved['localEcho']) == ('127.0.0.1', port, 'cr', 'auto')
+        assert f'Telnet - {name}' in page.locator('.terminal-tab.active').inner_text()
         page.wait_for_function("""() => {
-            const cells = window.terminalTest.getActiveTerminalBufferCellsForTest(2);
+            const cells = window.terminalTest.getActiveTerminalBufferCellsForTest(3);
             return cells && cells.some(cell => cell.chars === '#');
         }""")
-        cells = page.evaluate('() => window.terminalTest.getActiveTerminalBufferCellsForTest(2)')
+        cells = page.evaluate('() => window.terminalTest.getActiveTerminalBufferCellsForTest(3)')
         assert cells[0]['chars'] == '#', cells[:10]
-        mirror = page.evaluate('() => window.terminalTest.getActiveTerminalBufferCellsForTest(2, true)')
+        mirror = page.evaluate('() => window.terminalTest.getActiveTerminalBufferCellsForTest(3, true)')
         assert mirror[0]['chars'] == '#', mirror[:10]
     finally:
         done.set()
@@ -135,61 +169,191 @@ def test_live_connection(browser, url):
     assert not thread.is_alive()
 
 
-def test_saved_profiles(browser, url):
-    context, page = fixture.new_page(browser, url, ui_language='zh-TW')
+def test_profile_agent_settings(browser, url):
+    listener = socket.socket()
+    listener.bind(('127.0.0.1', 0))
+    listener.listen(4)
+    port = listener.getsockname()[1]
+    connections = []
 
-    def show_telnet(windows):
-        page.evaluate("""windows => {
-            window.terminalTest.holdTerminalPolicyForTest();
-            const policy = window.terminalTest.getTerminalPolicy();
-            const telnet = policy.connection_options.find(option => option.connection_type === 'telnet');
-            telnet.allowed = true;
-            telnet.start_fields = telnet.start_fields.filter(field => field.name !== 'network_origin');
-            if (windows) telnet.start_fields.push({name: 'network_origin',
-                options: [{value: 'core'}, {value: 'windows'}]});
-            window.terminalTest.applyTerminalPolicy(policy);
-            window.terminalTest.setConnectionTypeForTest('telnet');
-        }""", windows)
+    def accept():
+        while True:
+            try:
+                connections.append(listener.accept()[0])
+            except OSError:
+                return
+
+    threading.Thread(target=accept, daemon=True).start()
+    profile = {'name': 'Production', 'host': '127.0.0.1', 'port': str(port), 'encoding': 'utf-8',
+               'networkOrigin': 'core', 'agentNotes': 'Do not reload.', 'agentModeLimit': 'approval_pending'}
+    store = lambda page, value: page.evaluate(
+        "value => localStorage.setItem('standterm.telnetProfiles.v1', JSON.stringify([value]))", value)
+    active = "() => window.terminalTest.getActiveAgentState()?.connected === true"
+    starts = lambda page: [item['args'][0] for item in fixture.get_emitted(page, 'start_ssh')
+                           if item['args'][0]['connection_type'] == 'telnet']
+    context, page = fixture.new_page(browser, url)
+    try:
+        store(page, profile)
+        page.click('#new-tab-btn')
+        show_telnet(page)
+        pick(page, 'Production')
+        page.click('#connectBtn')
+        page.wait_for_function(active, timeout=8000)
+        assert (starts(page)[-1]['agent_notes'], starts(page)[-1]['agent_mode_limit']) == ('Do not reload.', 'approval_pending')
+
+        # The default permission is Direct input; the profile lowers it without asking.
+        page.locator('.terminal-tab.active .tab-agent-authorize').click()
+        fixture.wait_for_agent(page, "state.mode === 'approval_pending' && state.external_token?.status === 'active'")
+        page.click('#agent-toggle-btn')
+        assert page.locator('[data-agent-mode=direct_active]').is_disabled()
+        assert page.locator('[data-agent-mode=observe]').is_enabled()
+        limit = text(page, 'agent.permission.limited', {'limit': text(page, 'agent.permission.approval')})
+        assert limit in page.locator('#agent-permission-hint').inner_text()
+
+        # A reconnect uses the settings saved since the last connection.
+        store(page, {**profile, 'agentNotes': 'New notes', 'agentModeLimit': 'observe'})
+        connections[-1].close()
+        page.locator('#reconnect-btn').click(timeout=8000)
+        page.wait_for_function(active, timeout=8000)
+        assert (starts(page)[-1]['agent_notes'], starts(page)[-1]['agent_mode_limit']) == ('New notes', 'observe')
+
+        # A deleted profile cannot raise the limit of the connection that used it.
+        page.evaluate("() => localStorage.setItem('standterm.telnetProfiles.v1', '[]')")
+        connections[-1].close()
+        page.locator('#reconnect-btn').click(timeout=8000)
+        page.wait_for_function(active, timeout=8000)
+        assert starts(page)[-1]['agent_mode_limit'] == 'observe'
+    finally:
+        fixture.close_context(context)
+        listener.close()
+        for connection in connections:
+            connection.close()
+
+
+def show_telnet(page, windows=False):
+    page.evaluate("""windows => {
+        window.terminalTest.holdTerminalPolicyForTest();
+        const policy = window.terminalTest.getTerminalPolicy();
+        const telnet = policy.connection_options.find(option => option.connection_type === 'telnet');
+        telnet.allowed = true;
+        telnet.start_fields = telnet.start_fields.filter(field => field.name !== 'network_origin');
+        if (windows) telnet.start_fields.push({name: 'network_origin',
+            options: [{value: 'core'}, {value: 'windows'}]});
+        window.terminalTest.applyTerminalPolicy(policy);
+        window.terminalTest.setConnectionTypeForTest('telnet');
+    }""", windows)
+    # The debug log can cover controls when shell output arrives late.
+    page.add_style_tag(content='#debug-hud, #payload-log, #policy-debug-panel { display: none !important; }')
+
+
+def test_saved_profiles(browser, url, locale):
+    context, page = fixture.new_page(browser, url, ui_language=locale)
+    old = [{'name': '<Device>', 'host': 'device.test', 'port': '2323', 'encoding': 'big5', 'networkOrigin': 'windows'},
+           {'name': 'Second', 'host': 'second.test', 'port': '23', 'encoding': 'utf-8', 'networkOrigin': 'core'}]
+    status = page.locator('#telnet-profile-status')
+    names = page.locator('#telnet-profile-list .ssh-profile-list-name')
+    form = lambda: page.evaluate('() => window.terminalTest.getConnectionFormDataForTest()')
+
+    def open_manager():
+        page.click('#quick-settings')
+        page.click('.settings-nav-item[data-tab="telnet-profiles"]')
 
     try:
         page.click('#new-tab-btn')
-        show_telnet(True)
-        page.click('#telnet-profiles summary')
-        assert page.locator('#telnet-profiles summary').inner_text() == 'Telnet 連線設定'
-        page.fill('#telnet-profile-name', '<Device>')
-        page.fill('#telnet-host', 'device.test')
-        page.fill('#telnet-port', '65536')
+        show_telnet(page)
+        page.click('#telnet-session-picker-toggle')
+        assert page.locator('#telnet-session-picker-panel').inner_text() == text(page, 'telnet.profiles.empty_history')
+        page.click('#telnet-session-picker-toggle')
+
+        # Profiles saved by an earlier version still work and keep an unavailable Windows choice.
+        page.evaluate("value => localStorage.setItem('standterm.telnetProfiles.v1', JSON.stringify(value))", old)
+        pick(page, '<Device>')
+        assert (form()['host'], form()['port'], form()['encoding']) == ('device.test', '2323', 'big5')
+        assert form()['profile_name'] == '<Device>' and 'network_origin' not in form()
+        indicator = page.locator('#telnet-profile-indicator')
+        assert indicator.inner_text() == text(page, 'connection.profile', {'name': '<Device>'})
+        page.select_option('#telnet-encoding', 'utf-8')
+        assert indicator.inner_text() == text(page, 'connection.profile_modified', {'name': '<Device>'})
+        page.fill('#telnet-host', 'other.test')
+        assert 'profile_name' not in form(), 'A different host must not use the profile name'
+        pick(page, '<Device>')
+
+        # Settings edits, reorders and deletes stored profiles.
+        show_telnet(page, windows=True)
+        assert form()['network_origin'] == 'windows'
+        open_manager()
+        assert names.all_inner_texts() == ['<Device>', 'Second']
+        names.first.click()
+        assert page.locator('#telnet-profile-network').is_checked()
+        page.fill('#telnet-profile-port', '65536')
         page.click('#telnet-profile-save')
-        assert page.locator('#telnet-profile-picker option').count() == 1
-        page.fill('#telnet-port', '2323')
-        page.select_option('#telnet-encoding', 'big5')
-        page.click('#telnet-network-origin-field summary')
-        page.check('#telnet-network-origin')
+        assert status.inner_text() == text(page, 'telnet.profiles.invalid')
+        page.fill('#telnet-profile-port', '2424')
+        page.fill('#telnet-profile-name', 'Second')
         page.click('#telnet-profile-save')
-        assert page.locator('#telnet-profile-picker').input_value() == '<Device>'
-        page.reload()
-        page.wait_for_function('() => window.terminalTest?.getSocketState().connected')
-        page.click('#new-tab-btn')
-        show_telnet(False)
-        page.click('#telnet-profiles summary')
-        page.select_option('#telnet-profile-picker', '<Device>')
-        form = page.evaluate('() => window.terminalTest.getConnectionFormDataForTest()')
-        assert (form['host'], form['port'], form['encoding']) == ('device.test', '2323', 'big5')
-        assert 'network_origin' not in form
+        assert status.inner_text() == text(page, 'telnet.profiles.duplicate')
         page.fill('#telnet-profile-name', 'Renamed')
-        page.fill('#telnet-port', '2424')
+        page.select_option('#telnet-profile-options [data-telnet-option=backspace]', 'bs')
+        page.select_option('#telnet-profile-options [data-telnet-option=keepalive]', '60')
+        page.fill('#telnet-profile-agent-notes', 'Line 1\nLine 2')
+        page.select_option('#telnet-profile-agent-limit', 'observe')
         page.click('#telnet-profile-save')
-        assert page.locator('#telnet-profile-picker option').count() == 2
-        show_telnet(True)
-        assert page.locator('#telnet-network-origin').is_checked()
-        form = page.evaluate('() => window.terminalTest.getConnectionFormDataForTest()')
-        assert form['network_origin'] == 'windows' and form['port'] == '2424'
+        assert status.inner_text() == text(page, 'telnet.profiles.saved', {'name': 'Renamed'})
+        page.click('#telnet-profile-down')
+        assert names.all_inner_texts() == ['Second', 'Renamed']
+        assert page.locator('#telnet-profile-down').is_disabled()
+        renamed = stored(page, 'Profiles')[1]
+        assert (renamed['port'], renamed['backspace'], renamed['keepalive'], renamed['networkOrigin']) == ('2424', 'bs', '60', 'windows')
+        assert (renamed['agentNotes'], renamed['agentModeLimit']) == ('Line 1\nLine 2', 'observe')
+        names.first.click()
+        assert page.input_value('#telnet-profile-agent-notes') == ''
+        names.nth(1).click()
+        assert page.input_value('#telnet-profile-agent-notes') == 'Line 1\nLine 2'
+        assert page.input_value('#telnet-profile-agent-limit') == 'observe'
+
+        # An edit made in another window is reported and kept.
+        page.evaluate("""() => {
+            const key = 'standterm.telnetProfiles.v1';
+            const profiles = JSON.parse(localStorage.getItem(key));
+            profiles[1].host = 'elsewhere.test';
+            localStorage.setItem(key, JSON.stringify(profiles));
+        }""")
+        page.click('#telnet-profile-save')
+        assert status.inner_text() == text(page, 'telnet.profiles.changed_elsewhere')
+        assert stored(page, 'Profiles')[1]['host'] == 'elsewhere.test'
+        names.nth(1).click()
         page.once('dialog', lambda dialog: dialog.dismiss())
         page.click('#telnet-profile-delete')
-        assert page.locator('#telnet-profile-picker').input_value() == 'Renamed'
+        assert names.count() == 2
         page.once('dialog', lambda dialog: dialog.accept())
         page.click('#telnet-profile-delete')
-        assert page.locator('#telnet-profile-picker option').count() == 1
+        assert names.all_inner_texts() == ['Second']
+
+        page.click('#telnet-profile-create')
+        page.fill('#telnet-profile-name', 'Third')
+        page.fill('#telnet-profile-host', 'third.test')
+        page.click('#telnet-profile-save')
+        assert names.all_inner_texts() == ['Second', 'Third']
+
+        page.evaluate("""() => localStorage.setItem('standterm.telnetHistory.v1',
+            JSON.stringify([{host: 'recent.test', port: '23', enterKey: 'lf'}]))""")
+        page.click('#settings-close')
+        pick(page, 'recent.test')
+        assert form()['host'] == 'recent.test' and form()['enter_key'] == 'lf'
+        open_manager()
+        page.once('dialog', lambda dialog: dialog.accept())
+        page.click('#telnet-history-clear')
+        assert stored(page, 'History') == [] and page.locator('#telnet-history-clear').is_disabled()
+        page.click('#settings-close')
+
+        # Damaged storage is reported and never replaced.
+        page.evaluate("() => localStorage.setItem('standterm.telnetProfiles.v1', '{broken')")
+        page.check('#telnet-save-profile')
+        page.click('#connectBtn')
+        page.wait_for_function("() => document.getElementById('telnet-session-message').textContent")
+        assert page.locator('#telnet-session-message').inner_text() == text(page, 'telnet.profiles.storage_unavailable')
+        assert page.evaluate("() => localStorage.getItem('standterm.telnetProfiles.v1')") == '{broken'
+        assert '"telnet"' not in json.dumps(fixture.get_emitted(page, 'start_ssh')), 'The connection started without saving'
     finally:
         fixture.close_context(context)
 
@@ -209,8 +373,9 @@ def main():
             try:
                 for locale in ('en', 'zh-TW'):
                     test_form(browser, url, locale)
-                test_saved_profiles(browser, url)
+                    test_saved_profiles(browser, url, locale)
                 test_live_connection(browser, url)
+                test_profile_agent_settings(browser, url)
             finally:
                 browser.close()
     finally:

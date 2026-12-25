@@ -9,6 +9,7 @@ const { macPythonCandidates, validMacPython } = require('./macos-python.cjs');
 const { create } = require('./i18n.js');
 const { createLanguage } = require('./language.cjs');
 
+const MAX_DISTRO_BUTTONS = 12;
 const SETUP_URL = pathToFileURL(path.join(__dirname, 'setup.html')).href;
 const PYTHON_PROBE = 'import sys, struct, importlib.util, json; print(json.dumps({"type":"python_info",'
   + '"executable":sys.executable,"platform":sys.platform,"version":list(sys.version_info[:2]),'
@@ -214,15 +215,23 @@ async function setupEnvironment(mode, installer, language) {
     if (!distributions.length) throw new Error(help);
     distro = settings?.distro;
     if (installer || !distributions.includes(distro)) {
-      const choices = distributions.slice(0, 12);
-      const result = await dialog.showMessageBox({
-        type: 'question', title: t('desktop.setup.select_wsl_title'),
-        message: t('desktop.setup.select_wsl_message'), detail: help,
-        buttons: [...choices, t('desktop.common.cancel')], cancelId: choices.length, defaultId: choices.length,
-        noLink: true,
-      });
-      if (result.response >= choices.length) throw canceledError(t);
-      distro = choices[result.response];
+      // A native message box stays usable only with a limited number of buttons.
+      const paged = distributions.length > MAX_DISTRO_BUTTONS;
+      const pageSize = paged ? MAX_DISTRO_BUTTONS - 1 : MAX_DISTRO_BUTTONS;
+      for (let start = 0; ; start = start + pageSize < distributions.length ? start + pageSize : 0) {
+        const choices = distributions.slice(start, start + pageSize);
+        const more = paged ? [t('desktop.setup.select_wsl_more')] : [];
+        const cancelId = choices.length + more.length;
+        const result = await dialog.showMessageBox({
+          type: 'question', title: t('desktop.setup.select_wsl_title'),
+          message: t('desktop.setup.select_wsl_message'), detail: help,
+          buttons: [...choices, ...more, t('desktop.common.cancel')], cancelId, defaultId: cancelId,
+          noLink: true,
+        });
+        if (result.response >= cancelId) throw canceledError(t);
+        distro = choices[result.response];
+        if (distro) break;
+      }
     }
     const prefix = ['--distribution', distro, '--exec'];
     const linuxBundle = await execute('wsl.exe', [...prefix, 'wslpath', '-u', bundle], { t });

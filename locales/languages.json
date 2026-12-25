@@ -1,0 +1,34 @@
+{
+  "en": {
+    "name": "English",
+    "enabled": true
+  },
+  "zh-TW": {
+    "name": "繁體中文（台灣）",
+    "enabled": true
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "enabled": true
+  },
+  "ja": {
+    "name": "日本語",
+    "enabled": true
+  },
+  "ko": {
+    "name": "한국어",
+    "enabled": true
+  },
+  "de": {
+    "name": "Deutsch",
+    "enabled": false
+  },
+  "fr": {
+    "name": "Français",
+    "enabled": false
+  },
+  "es": {
+    "name": "Español",
+    "enabled": false
+  }
+}

@@ -123,6 +123,7 @@ def test_shell_images_and_preferences(browser, url):
         assert page.locator('#pref-remoteImages').is_disabled()
         assert not page.locator('#pref-remoteImages').is_checked()
         page.uncheck('#pref-enableShellImages')
+        page.once('dialog', lambda dialog: dialog.accept())
         page.click('#settings-close')
         assert images(page)[0]['enabled'], 'Closing settings applied an unsaved preference'
         page.click('#quick-settings')
@@ -267,6 +268,7 @@ def test_image_preferences_reload_import_reset(browser, url):
             assert not page.locator('#pref-enableShellImages').is_checked()
             assert page.locator('#pref-remoteImages').is_disabled()
             assert not page.locator('#pref-remoteImages').is_checked()
+            page.once('dialog', lambda dialog: dialog.accept())
             with page.expect_navigation(wait_until='domcontentloaded'):
                 page.click('#settings-reset')
             wait_connected(page)
@@ -356,6 +358,7 @@ def test_toggle_and_close_during_image_decode(browser, url):
         drain(page)
         page.evaluate('text => window.terminalTest.writeTerminalOutput(text)', '\x1bc' + iip())
         page.wait_for_function('pendingImages.length === 2')
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator(f'.terminal-tab[data-terminal-id="{second}"] .tab-close').click()
         assert len(images(page)) == 1
         page.evaluate('Promise.all(pendingImages.splice(0).map(release => release()))')
@@ -412,6 +415,7 @@ def test_images_across_tabs_layouts_and_reconnect(browser, url):
         drain(page)
         write(page, '\x1bc' + SIXEL)
         assert_red(page)
+        page.once('dialog', lambda dialog: dialog.accept())
         page.locator(f'.terminal-tab[data-terminal-id="{third}"] .tab-close').click()
         assert len(images(page)) == 2
         assert not errors, errors

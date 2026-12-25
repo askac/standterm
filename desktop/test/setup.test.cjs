@@ -11,7 +11,7 @@ const { create } = require('../i18n.js');
 
 async function fixture({ consent = true, pythonMissing = false, ready = false, native = false,
   macos = false, machine = 'arm64', wrongVenv = false, locale = 'en',
-  coreError = null,
+  coreError = null, distributions = ['Ubuntu Test'], selectDistribution = () => 0,
   holdPrepare = false, cleanupConfirm = false, closeDecision = async () => ({ response: 0 }) } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'standterm-setup-test-'));
   await fs.mkdir(path.join(root, 'bundle'));
@@ -60,7 +60,7 @@ async function fixture({ consent = true, pythonMissing = false, ready = false, n
         return closeDecision();
       }
       assert.equal(options.cancelId, options.defaultId);
-      if (options.title === t('desktop.setup.select_wsl_title')) return { response: 0 };
+      if (options.title === t('desktop.setup.select_wsl_title')) return { response: selectDistribution(options.buttons) };
       if (options.title === t('desktop.setup.python_required_title')) return { response: 0 };
       assert.ok(options.detail.includes(t(`desktop.setup.requirements_${macos ? 'macos' : native ? 'windows' : 'wsl'}`)));
       return { response: consent ? 1 : 0 };
@@ -94,7 +94,7 @@ async function fixture({ consent = true, pythonMissing = false, ready = false, n
         results: [{ id, status: 'candidate', source: 'C:\\Runtime\\tools\\.venv_win' }] }) + '\n');
       else if (args.includes('--detach-idle-venvs')) bytes = Buffer.from(JSON.stringify({ type: 'cleanup_summary',
         results: [{ id, status: 'detached' }] }) + '\n');
-      else if (args.includes('--list')) bytes = Buffer.from('Ubuntu Test\r\n', 'utf16le');
+      else if (args.includes('--list')) bytes = Buffer.from(distributions.join('\r\n') + '\r\n', 'utf16le');
       else if (args.includes('wslpath')) bytes = Buffer.from('/mnt/c/Program Files/bundle\n');
       else if (pythonMissing) { bytes = Buffer.alloc(0); code = 127; }
       else if (args.includes('-c')) bytes = Buffer.from(JSON.stringify({ type: 'python_info',
@@ -127,6 +127,31 @@ async function fixture({ consent = true, pythonMissing = false, ready = false, n
     preparing, window: () => progressWindow, child: () => preparedChild, complete: () => completePrepare(),
     closeDialogs: () => closeDialogs, quit: () => context.module.exports.confirmSetupQuit() };
 }
+
+test('every WSL distribution can be reached and paging never selects one', async () => {
+  const names = count => Array.from({ length: count }, (_, index) => `Distro ${index + 1}`);
+  const picker = f => f.dialogs.filter(item => item.title === f.language.t('desktop.setup.select_wsl_title'));
+  for (const locale of ['en', 'zh-TW']) {
+    const { t } = create(locale);
+    const more = t('desktop.setup.select_wsl_more');
+    const full = await fixture({ locale, distributions: names(12), selectDistribution: () => 11 });
+    assert.ok((await full.run()).args.includes('Distro 12'));
+    assert.equal(picker(full).length, 1);
+    assert.equal(picker(full)[0].buttons.includes(more), false);
+
+    const paged = await fixture({ locale, distributions: names(25),
+      selectDistribution: buttons => buttons.includes('Distro 25') ? buttons.indexOf('Distro 25') : buttons.indexOf(more) });
+    assert.ok((await paged.run()).args.includes('Distro 25'));
+    assert.deepEqual(picker(paged).map(item => item.buttons.length), [13, 13, 5]);
+
+    let turns = 0;
+    const cycled = await fixture({ locale, distributions: names(13),
+      selectDistribution: buttons => turns++ < 2 ? buttons.indexOf(more) : buttons.length - 1 });
+    await assert.rejects(cycled.run(), error => error.code === 'SETUP_CANCELED');
+    assert.equal(picker(cycled)[2].buttons[0], 'Distro 1');
+    assert.equal(cycled.calls.some(args => args.includes('--distribution')), false);
+  }
+});
 
 test('Core management probes the selected base environment without preparing bundled Core', async () => {
   for (const options of [{ native: true }, { macos: true }, {}]) {

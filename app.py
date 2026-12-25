@@ -235,6 +235,9 @@ RESERVED_BACKEND_PAYLOAD_KEYS = {
     'terminal_id',
     'owner_session',
     'session_token',
+    'agent_notes',
+    'agent_mode_limit',
+    'agent_history',
 }
 ALLOWED_CONNECTION_ACTION_TYPES = {
     'offer_localhost_key_setup',
@@ -246,6 +249,8 @@ MAX_TERMINAL_ID_LENGTH = 64
 MAX_TERMINALS_PER_CLIENT = 12
 MAX_TERMINAL_REPLAY_EVENTS = 1000
 MAX_TERMINAL_REPLAY_BYTES = 200000
+# Multiples of the replay limits that a browser may keep for Agent reads.
+AGENT_HISTORY_SCALES = {'standard': 1, 'large': 5, 'maximum': 20}
 AGENT_MODE_DISABLED = 'disabled'
 AGENT_MODE_OBSERVE = 'observe'
 AGENT_MODE_APPROVAL_PENDING = 'approval_pending'
@@ -259,6 +264,8 @@ AGENT_CLIENT_MODE_MAP = {
     'direct': AGENT_MODE_DIRECT_ACTIVE,
     'direct_active': AGENT_MODE_DIRECT_ACTIVE,
 }
+# Permissions a connection profile may set as its limit, from least to most access.
+AGENT_MODE_LIMITS = (AGENT_MODE_OBSERVE, AGENT_MODE_APPROVAL_PENDING, AGENT_MODE_DIRECT_ACTIVE)
 AGENT_ACTION_TERMINAL_INPUT = 'terminal_input'
 AGENT_ACTION_FILE_COPY = 'file_copy'
 AGENT_STATUS_PENDING_APPROVAL = 'pending_approval'
@@ -392,6 +399,7 @@ AGENT_ERROR_TERMINAL_NOT_FOUND = 'terminal_not_found'
 AGENT_ERROR_ACTION_INVALID_DATA = 'agent_action_invalid_data'
 AGENT_ERROR_ACTION_TOO_LARGE = 'agent_action_too_large'
 AGENT_ERROR_INVALID_MODE = 'agent_invalid_mode'
+AGENT_ERROR_MODE_LIMITED = 'agent_mode_limited'
 AGENT_ERROR_ACTION_NOT_ALLOWED = 'agent_action_not_allowed'
 AGENT_ERROR_MODE_NOT_WRITABLE = 'agent_mode_not_writable'
 AGENT_ERROR_ACTION_NOT_PENDING = 'agent_action_not_pending'
@@ -433,6 +441,7 @@ AGENT_RUN_STATUS_FAILED = 'failed'
 AGENT_RUN_STATUS_TIMEOUT = 'timeout'
 AGENT_RUN_STATUS_CANCELLED = 'cancelled'
 AGENT_MAX_INPUT_BYTES = 4096
+AGENT_NOTES_MAX_CHARS = 2000
 AGENT_INPUT_CHUNK_BYTES = 256
 AGENT_AUDIT_EVENTS = 200
 AGENT_AUDIT_TTL_SECONDS = 12 * 60 * 60
@@ -2537,6 +2546,59 @@ pending_terminal_start_context = {}
 # whose lifetime is the owned backend process, not a browser idle timeout.
 active_sessions = {}
 socket_session_tokens = {}
+
+
+class TerminalInputOrder:
+    """Write the terminal input of one browser connection in the order it was sent.
+
+    Every Socket.IO event runs in its own thread, so adjacent keystrokes can
+    otherwise reach the terminal swapped. Whichever thread arrives first writes
+    everything that is due; the others only leave their input here.
+    """
+
+    # The transport is ordered, so after this long a missing input will never come.
+    MAX_GAP_SECONDS = 2.0
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._queues = {}
+
+    def submit(self, sid, terminal_id, sequence, data, write):
+        key = (sid, terminal_id)
+        with self._lock:
+            queue = self._queues.setdefault(
+                key, {'next': 1, 'pending': {}, 'writing': False, 'progress_at': time.monotonic()})
+            pending = queue['pending']
+            if sequence < queue['next']:
+                return
+            if not pending:
+                queue['progress_at'] = time.monotonic()
+            pending[sequence] = data
+            if queue['next'] not in pending and time.monotonic() - queue['progress_at'] > self.MAX_GAP_SECONDS:
+                queue['next'] = min(pending)
+            if queue['writing']:
+                return
+            queue['writing'] = True
+        while True:
+            with self._lock:
+                if queue['next'] not in pending:
+                    queue['writing'] = False
+                    return
+                data = pending.pop(queue['next'])
+                queue['next'] += 1
+                queue['progress_at'] = time.monotonic()
+            try:
+                write(data)
+            except Exception as exc:
+                log_message(f'[!] Terminal input failed: {exc}')
+
+    def discard(self, sid):
+        with self._lock:
+            for key in [key for key in self._queues if key[0] == sid]:
+                del self._queues[key]
+
+
+terminal_input_order = TerminalInputOrder()
 socket_client_ips = {}
 socket_browser_identities = {}
 socket_browser_authorized = {}
@@ -4094,7 +4156,8 @@ def mint_external_agent_attach_token(session_token, terminal_id, sid,
 def mint_external_agent_attach_token_for_viewer(session_token, terminal_id, viewer_id,
                                                 agent_binding_id, mode_version=None,
                                                 privacy_version=None,
-                                                idle_timeout_multiplier=1):
+                                                idle_timeout_multiplier=1,
+                                                session_lifetime=False):
     if not session_token or not terminal_id:
         return None, None, AGENT_ERROR_ACTION_INVALID_DATA
     if type(idle_timeout_multiplier) is not int \
@@ -4117,7 +4180,7 @@ def mint_external_agent_attach_token_for_viewer(session_token, terminal_id, view
             return None, None, AGENT_ERROR_STALE_PROPOSAL
         idle_timeout_seconds = AGENT_EXTERNAL_ATTACH_TOKEN_IDLE_TIMEOUT_SECONDS
         if idle_timeout_seconds is not None:
-            idle_timeout_seconds *= idle_timeout_multiplier
+            idle_timeout_seconds = None if session_lifetime else idle_timeout_seconds * idle_timeout_multiplier
         result = mint_external_agent_attach_token(
             session_token,
             terminal_id,
@@ -4256,6 +4319,9 @@ def build_external_agent_state_payload(record, state):
     terminal_session = build_external_agent_terminal_session_payload(record)
     if terminal_session:
         payload['terminal_session'] = terminal_session
+    bridge = get_bridge(record.get('session_token'), record.get('terminal_id'))
+    if bridge and bridge.agent_notes:
+        payload['operator_notes'] = bridge.agent_notes
     payload['status'] = 'ok'
     return payload
 
@@ -4398,13 +4464,57 @@ def get_agent_viewport_snapshot_policy_error(state):
         return AGENT_ERROR_PRIVACY_BLOCKED
     return None
 
+def wait_for_shell_command(bridge, state, since_output_seq, deadline):
+    """Wait for a command that finishes after since_output_seq, as reported by the shell."""
+    while True:
+        context_error = get_external_agent_capture_context_error(state)
+        if context_error:
+            return None, context_error
+        with bridge.output_condition:
+            result = bridge.shell_commands.public_state()
+            if not result:
+                return {'status': 'unsupported', 'exit_code': None}, None
+            if result['finished_output_seq'] > since_output_seq:
+                return {'status': 'completed', **result}, None
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return {'status': 'running', **result, 'exit_code': None}, None
+            bridge.output_condition.wait(timeout=min(remaining, 0.25))
+
+def build_external_agent_wait_command_payload(bridge, state, command):
+    wait_ms = parse_external_agent_tail_wait_ms(command.get('wait_ms'))
+    since_output_seq = command.get('since_output_seq')
+    if type(since_output_seq) is not int or since_output_seq < 0:
+        return None, AGENT_ERROR_ACTION_INVALID_DATA
+    result, error_code = wait_for_shell_command(
+        bridge, state, since_output_seq, time.monotonic() + wait_ms / 1000.0)
+    if error_code:
+        return None, error_code
+    return {
+        'condition': 'command',
+        'status': 'timeout' if result['status'] == 'running' else result['status'],
+        'timed_out': result['status'] == 'running',
+        'wait_ms': wait_ms,
+        'since_output_seq': since_output_seq,
+        'output_seq': bridge.output_seq,
+        'command': result,
+    }, None
+
 def build_external_agent_send_capture_payload(bridge, state, before_output_seq,
                                               limit=AGENT_EXTERNAL_TAIL_MAX_EVENTS,
                                               wait_ms=None, settle_ms=None,
-                                              strip_ansi=False):
+                                              strip_ansi=False, until_command=False):
     wait_ms = parse_external_agent_send_capture_wait_ms(wait_ms)
     settle_ms = parse_external_agent_send_capture_settle_ms(settle_ms)
     deadline = time.monotonic() + wait_ms / 1000.0
+    command_result = None
+    if until_command:
+        command_result, command_error = wait_for_shell_command(bridge, state, before_output_seq, deadline)
+        if command_error:
+            return None, command_error
+        if command_result['status'] != 'unsupported':
+            # The command mark, not a quiet interval, decided when to return.
+            settle_ms = 0
     context_error = get_external_agent_capture_context_error(state)
     if context_error:
         return None, context_error
@@ -4431,6 +4541,8 @@ def build_external_agent_send_capture_payload(bridge, state, before_output_seq,
             limit=limit,
         )
 
+    if command_result and command_result['status'] == 'running':
+        timed_out = True
     settled = not timed_out
     if tail['events'] and settle_ms > 0:
         settle_deadline = time.monotonic() + settle_ms / 1000.0
@@ -4471,6 +4583,7 @@ def build_external_agent_send_capture_payload(bridge, state, before_output_seq,
         'settle_ms': settle_ms,
         'settled': settled,
         'timed_out': timed_out,
+        **({'command': command_result} if command_result else {}),
         'available_event_count': tail.get('available_event_count'),
         'returned_event_count': tail.get('returned_event_count', len(tail['events'])),
         'last_returned_output_seq': tail.get('last_returned_output_seq'),
@@ -4556,6 +4669,8 @@ def build_external_agent_wait_payload(bridge, state, command):
         return build_external_agent_wait_output_payload(bridge, state, command)
     if condition == 'quiet':
         return build_external_agent_wait_quiet_payload(bridge, state, command)
+    if condition == 'command':
+        return build_external_agent_wait_command_payload(bridge, state, command)
     return None, AGENT_ERROR_ACTION_INVALID_DATA
 
 def parse_external_agent_sequence_steps(command):
@@ -6111,6 +6226,8 @@ def build_terminal_list(session_token, sid=None):
         }
         if isinstance(bridge, SSHBridge):
             terminal_info['ssh_target'] = bridge.metadata().get('ssh_target')
+        if bridge.agent_mode_limit:
+            terminal_info['agent_mode_limit'] = bridge.agent_mode_limit
         terminals.append(terminal_info)
     return terminals
 
@@ -6217,6 +6334,46 @@ def emit_connection_error(sid, message, error_code=None, action_type=None, actio
         room=sid,
     )
 
+def parse_agent_notes(value):
+    if value is None:
+        return '', None
+    if isinstance(value, str):
+        notes = value.replace('\r\n', '\n').strip()
+        if len(notes) <= AGENT_NOTES_MAX_CHARS and not any(
+            (ord(char) < 32 and char not in '\n\t') or ord(char) == 127 for char in notes
+        ):
+            return notes, None
+    return None, {
+        'message': f'Notes for AI agents must be text of at most {AGENT_NOTES_MAX_CHARS} characters.',
+        'error_code': 'invalid_agent_notes',
+    }
+
+def parse_agent_mode_limit(value):
+    if value is None or value == AGENT_MODE_DIRECT_ACTIVE:
+        return None, None
+    if value in (AGENT_MODE_OBSERVE, AGENT_MODE_APPROVAL_PENDING):
+        return value, None
+    return None, {
+        'message': 'Agent permission limit is invalid.',
+        'error_code': 'invalid_agent_mode_limit',
+    }
+
+def parse_agent_history(value):
+    if value is None:
+        return 'standard', None
+    if isinstance(value, str) and value in AGENT_HISTORY_SCALES:
+        return value, None
+    return None, {
+        'message': 'Agent history size is invalid.',
+        'error_code': 'invalid_agent_history',
+    }
+
+def is_agent_mode_within_limit(session_token, terminal_id, mode):
+    bridge = get_bridge(session_token, terminal_id)
+    limit = bridge.agent_mode_limit if bridge else None
+    return not limit or mode not in AGENT_MODE_LIMITS \
+        or AGENT_MODE_LIMITS.index(mode) <= AGENT_MODE_LIMITS.index(limit)
+
 def validate_start_ssh_payload(data, client_ip, browser_authorized=False):
     if not isinstance(data, dict):
         return None, 'Invalid connection payload.'
@@ -6233,6 +6390,17 @@ def validate_start_ssh_payload(data, client_ip, browser_authorized=False):
     terminal_id = validate_terminal_id_payload(data, default=TERMINAL_ID_MAIN)
     if not terminal_id:
         return None, 'Invalid terminal id.'
+
+    agent_notes, validation_error = parse_agent_notes(data.get('agent_notes'))
+    if validation_error:
+        return None, validation_error
+    agent_mode_limit, validation_error = parse_agent_mode_limit(data.get('agent_mode_limit'))
+    if validation_error:
+        return None, validation_error
+
+    agent_history, validation_error = parse_agent_history(data.get('agent_history'))
+    if validation_error:
+        return None, validation_error
 
     plugin_payload, validation_error = plugin.validate_start_payload(
         data,
@@ -6265,6 +6433,12 @@ def validate_start_ssh_payload(data, client_ip, browser_authorized=False):
         'terminal_id': terminal_id,
     }
     payload.update(plugin_payload)
+    if agent_notes:
+        payload['agent_notes'] = agent_notes
+    if agent_mode_limit:
+        payload['agent_mode_limit'] = agent_mode_limit
+    if agent_history != 'standard':
+        payload['agent_history'] = agent_history
     return payload, None
 
 def parse_terminal_size(data):
@@ -7651,6 +7825,7 @@ def build_agent_connect_info(info, terminal_ids, runtime_label='Core host enviro
         'StandTerm Agent Connection Prompt',
         'Run the agent in: ' + runtime_label + '. The loopback URL and paths below belong to that environment.',
         'Fetch AgentInfoURL below and read the reported skill. Run discover, then hello for each intended tab and report the result.',
+        'If hello returns operator_notes, follow them for that tab. The operator wrote them; they grant no extra permission.',
         'Verify instance_id before proceeding. Do not run terminal input until the user specifies a task.',
         'AgentInfoURL: ' + info['agentinfo_url'],
         'Instance ID: ' + info['instance_id'],
@@ -7889,6 +8064,10 @@ def external_agent_token():
     mode_version = data.get('mode_version')
     privacy_version = data.get('privacy_version')
     idle_timeout_multiplier = data.get('idle_timeout_multiplier', 1)
+    # A session token has no idle limit; it still ends with the terminal, page or permission.
+    token_lifetime = data.get('token_lifetime', 'idle_timeout')
+    if token_lifetime not in ('idle_timeout', 'session'):
+        return external_agent_json_response(external_agent_error(AGENT_ERROR_ACTION_INVALID_DATA), 400)
     if mode_version is not None:
         try:
             mode_version = int(mode_version)
@@ -7910,6 +8089,7 @@ def external_agent_token():
         mode_version=mode_version,
         privacy_version=privacy_version,
         idle_timeout_multiplier=idle_timeout_multiplier,
+        session_lifetime=token_lifetime == 'session',
     )
     if error_code:
         return external_agent_json_response(external_agent_error(error_code, terminal_id=terminal_id), 409)
@@ -8883,6 +9063,10 @@ def on_agent_mode_set(data):
             emit_agent_error(request.sid, terminal_id, AGENT_ERROR_PAUSED)
             emit_agent_state(request.sid, state)
             return
+        if not is_agent_mode_within_limit(session_token, terminal_id, mode):
+            emit_agent_error(request.sid, terminal_id, AGENT_ERROR_MODE_LIMITED)
+            emit_agent_state(request.sid, state)
+            return
         previous_mode = state.mode
         if mode != state.mode:
             bump_agent_mode_version(state)
@@ -8963,6 +9147,10 @@ def on_agent_resume(data):
             return
     with agent_lock:
         state = get_or_create_agent_state(session_token, terminal_id, request.sid)
+        if not is_agent_mode_within_limit(session_token, terminal_id, target_mode):
+            emit_agent_error(request.sid, terminal_id, AGENT_ERROR_MODE_LIMITED)
+            emit_agent_state(request.sid, state)
+            return
         state.paused = False
         state.mode = target_mode
         set_agent_privacy_state(state, AGENT_PRIVACY_NORMAL)
@@ -9292,6 +9480,11 @@ def process_external_agent_send_command(op, command, record, state, terminal_id)
         return external_agent_error(AGENT_ERROR_TERMINAL_NOT_FOUND, terminal_id=terminal_id)
     capture_requested = op == 'send-wait' or should_external_agent_capture_send(command)
     strip_ansi = should_external_agent_strip_ansi(command)
+    until = command.get('until')
+    if until not in (None, 'command') or (until and not capture_requested):
+        return external_agent_error(AGENT_ERROR_ACTION_INVALID_DATA, terminal_id=terminal_id)
+    # Inside a running program, such as ssh, the outer shell cannot report this input.
+    until_command = bool(until) and not bridge.shell_commands.running
     send_result, send_error = external_agent_send_action_executor.execute_send_action(
         command,
         record,
@@ -9327,7 +9520,10 @@ def process_external_agent_send_command(op, command, record, state, terminal_id)
             wait_ms=command.get('wait_ms'),
             settle_ms=command.get('settle_ms'),
             strip_ansi=strip_ansi,
+            until_command=until_command,
         )
+        if until and capture and not until_command:
+            capture['command'] = {'status': 'unsupported', 'exit_code': None}
         if capture_error:
             payload['capture'] = external_agent_send_response_builder.build_failed_capture_payload(
                 capture_error,
@@ -10487,6 +10683,9 @@ def start_terminal_backend(sid, session_token, payload, start_token):
             raise TypeError('Backend did not return a terminal bridge.')
         if bridge.connection_type != connection_type:
             raise ValueError('Backend returned a bridge with a mismatched connection type.')
+        bridge.agent_notes = payload.get('agent_notes', '')
+        bridge.agent_mode_limit = payload.get('agent_mode_limit')
+        bridge.history_scale = AGENT_HISTORY_SCALES[payload.get('agent_history', 'standard')]
         if isinstance(bridge, SSHBridge):
             bridge.set_browser_signer_sid(sid)
         bridge.attach(sid)
@@ -10520,6 +10719,9 @@ def start_terminal_backend(sid, session_token, payload, start_token):
                 close_terminal_bridge(session_token, terminal_id)
                 bridge.update_terminal_size(cols, rows)
                 set_bridge(session_token, terminal_id, bridge)
+                if bridge.agent_mode_limit:
+                    # A permission change racing this replacement was checked against the old terminal.
+                    invalidate_agent_states(session_token, terminal_id=terminal_id, reason=AGENT_REASON_TERMINAL_CLOSED)
             else:
                 previous = None
         close_bridge(previous)
@@ -11546,6 +11748,15 @@ def on_ssh_input(data):
     terminal_id = validate_terminal_id_payload(data)
     if not session_token or not terminal_id:
         return
+    sequence = data.get('sequence')
+    if type(sequence) is not int or sequence < 1:
+        write_terminal_input(session_token, terminal_id, data)
+        return
+    terminal_input_order.submit(request.sid, terminal_id, sequence, data,
+                                lambda item: write_terminal_input(session_token, terminal_id, item))
+
+
+def write_terminal_input(session_token, terminal_id, data):
     bridge = get_allowed_bridge(session_token, terminal_id, request.sid, emit_error=True)
     if not bridge:
         return
@@ -11628,6 +11839,7 @@ def on_disconnect(reason=None):
     with image_preview_lock:
         image_preview_viewers.pop(request.sid, None)
     session_token = socket_session_tokens.pop(request.sid, None)
+    terminal_input_order.discard(request.sid)
     client_ip = socket_client_ips.pop(request.sid, 'unknown')
     socket_browser_identities.pop(request.sid, None)
     socket_browser_authorized.pop(request.sid, None)

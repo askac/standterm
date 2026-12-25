@@ -49,6 +49,9 @@
         .terminal-tab.agent-token-expired .tab-state { background: #47736e; }
         .terminal-tab.operator-observing { border-color: #ff453a; box-shadow: inset 0 -2px 0 #ff453a; }
         .terminal-tab.in-pip { display: none; }
+        .terminal-tab.agent-approval-pending { border-color: #ff9f0a; }
+        .tab-agent-approval { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; background: #ff9f0a; color: #1c1c1e; font-weight: 800; font-size: 11px; line-height: 15px; text-align: center; }
+        .tab-agent-approval[hidden] { display: none; }
         .tab-state { width: 7px; height: 7px; border-radius: 50%; background: #777; flex: 0 0 auto; }
         .tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
         .tab-agent-countdown { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
@@ -58,7 +61,9 @@
         .status-action:hover { color: #fff; border-color: #0a84ff; background: #252b33; }
         .status-action:disabled { opacity: 0.28; cursor: default; border-color: #262626; background: transparent; color: #777; }
         .status-action:disabled:hover { border-color: #262626; background: transparent; color: #777; }
-        .status-action.tab-agent-authorize { width: 22px; height: 19px; padding: 0; }
+        .status-action.tab-agent-authorize { width: 22px; height: 19px; margin-right: 6px; padding: 0; }
+        .tab-title:focus { outline: none; }
+        .terminal-tab:has(.tab-title:focus-visible) { outline: 2px solid #0a84ff; outline-offset: 1px; }
         .status-sftp { min-width: 28px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; }
         .status-sftp[hidden] { display: none; }
         .status-sftp.unavailable:disabled { opacity: 1; }
@@ -68,6 +73,7 @@
         #agent-pause-btn:hover { border-color: #ff453a; background: #4a1616; color: #fff; }
         #agent-pause-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
         #agent-toggle-btn.shifted { margin-left: 0; }
+        .status-action.approval-pending:not(:disabled) { border-color: #ff9f0a; background: #3a2a0c; color: #ffc46b; font-weight: bold; }
         .agent-status-mint { display: none; }
         .agent-status-mint.visible { display: inline-flex; align-items: center; justify-content: center; }
         #agent-access-mint-btn { border-color: #2d756e; color: #8ce9df; }
@@ -166,12 +172,18 @@
             display: none; position: fixed; z-index: 3000; background: #2c2c2e; color: white;
             border: 1px solid #555; border-radius: 6px; padding: 4px 0; min-width: 210px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 13px; user-select: none;
+            max-height: 100vh; overflow-y: auto; box-sizing: border-box;
         }
         #context-menu .menu-item { padding: 8px 16px; cursor: pointer; }
-        #context-menu .menu-item:hover { background: #0a84ff; }
+        #context-menu .menu-item:hover, #context-menu .menu-item:focus { background: #0a84ff; outline: none; }
         #context-menu .menu-item.hidden { display: none; }
         #context-menu .menu-item.disabled { color: #777; cursor: default; }
         #context-menu .menu-item.disabled:hover { background: transparent; }
+        #context-menu .menu-item.disabled:focus { background: #444; }
+        #terminal-search { position: fixed; z-index: 90; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 6px; background: #2c2c2e; border: 1px solid #555; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.6); font-size: 12px; color: #ddd; }
+        #terminal-search[hidden] { display: none; }
+        #terminal-search input { width: 180px; min-width: 60px; flex: 1; padding: 5px 7px; background: #1c1c1e; border: 1px solid #555; border-radius: 4px; color: #fff; }
+        #terminal-search-status { min-width: 62px; text-align: center; white-space: nowrap; }
         #context-menu .menu-separator { height: 1px; background: #444; margin: 4px 0; }
 
         .sftp-pip-shell {
@@ -399,6 +411,7 @@
             width: min(680px, calc(100vw - 24px)); max-height: 80vh; display: flex; flex-direction: column;
             box-shadow: 0 20px 60px rgba(0,0,0,0.9); color: #ddd; font-size: 13px; overflow: hidden;
         }
+        .settings-box:focus { outline: none; }
         .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #3a3a3c; }
         .settings-header h3 { margin: 0; color: #0a84ff; font-size: 1rem; }
         .settings-body { display: flex; flex: 1; overflow: hidden; }
@@ -406,6 +419,7 @@
         .settings-nav-item { padding: 9px 16px; cursor: pointer; color: #888; }
         .settings-nav-item:hover { color: #fff; background: #2c2c2e; }
         .settings-nav-item.active { color: #0a84ff; background: #2c2c2e; }
+        .settings-nav-item:focus-visible { outline: 2px solid #0a84ff; outline-offset: -2px; }
         .settings-content { flex: 1; padding: 16px 20px; overflow-y: auto; }
         .settings-tab { display: none; }
         .settings-tab.active { display: block; }
@@ -461,7 +475,9 @@
         .ssh-profile-route-summary { color: #aaa; font-size: 12px; overflow-wrap: anywhere; line-height: 1.6; }
         .ssh-profile-editor { display: grid; align-content: start; gap: 9px; }
         .ssh-profile-editor label { display: grid; gap: 4px; color: #aaa; font-size: 11px; }
-        .ssh-profile-editor input { width: 100%; box-sizing: border-box; padding: 7px 8px; background: #2c2c2e; border: 1px solid #555; border-radius: 4px; color: #fff; outline: none; }
+        .ssh-profile-editor textarea { resize: vertical; min-height: 60px; font: inherit; line-height: 1.4; }
+        .ssh-profile-editor .settings-status { margin-bottom: 0; }
+        .ssh-profile-editor input, .ssh-profile-editor textarea, .ssh-profile-editor > label > select { width: 100%; box-sizing: border-box; padding: 7px 8px; background: #2c2c2e; border: 1px solid #555; border-radius: 4px; color: #fff; outline: none; }
         #ssh-profile-node .ssh-route-fields { grid-template-columns: minmax(0, 1fr) 70px; }
         #ssh-profile-node .ssh-route-fields > label:nth-child(3) { grid-column: 1 / -1; }
         #ssh-profile-node .ssh-key-toggle { display: flex; }
@@ -546,7 +562,7 @@
         .settings-btn { padding: 7px 18px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; }
 
         /* Controls */
-        #controls { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; background: #222; padding: 30px; border-radius: 8px; color: white; border: 1px solid #444; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: min(380px, calc(100vw - 24px)); box-sizing: border-box; }
+        #controls { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; background: #222; padding: 30px; border-radius: 8px; color: white; border: 1px solid #444; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 76px); overflow: auto; scrollbar-width: thin; scrollbar-color: #555 transparent; box-sizing: border-box; }
         .controls-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
         #controls .controls-title h2 { margin: 0; color: #0a84ff; font-size: 1.2rem; }
         #launcher-session-id { color: #777; font: 10px/1.2 Consolas, "Courier New", monospace; text-align: right; overflow-wrap: anywhere; }
@@ -598,35 +614,43 @@
         #server-availability-message strong { display: block; margin-bottom: 4px; color: #ff9f0a; }
         #server-retry-now { margin-top: 9px; padding: 6px 10px; border: none; border-radius: 4px; background: #b56a00; color: #fff; cursor: pointer; }
         .mode-selector { display: flex; border: 1px solid #555; border-radius: 6px; overflow: hidden; margin-bottom: 15px; background: #161616; }
-        .mode-selector label { flex: 1; padding: 9px 8px; text-align: center; cursor: pointer; font-size: 13px; color: #aaa; border-right: 1px solid #444; user-select: none; }
+        .mode-selector label { flex: 1; padding: 9px 4px; text-align: center; cursor: pointer; font-size: 13px; color: #aaa; border-right: 1px solid #444; user-select: none; }
         .mode-selector label:last-child { border-right: none; }
-        .mode-selector input { display: none !important; }
+        .mode-selector label { position: relative; }
+        #controls .mode-selector input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+        .mode-selector label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: -3px; }
         .mode-selector label.active { background: #0a84ff; color: #fff; }
         .mode-selector.locked label { cursor: default; opacity: 0.55; }
         .mode-selector.locked label.active { opacity: 1; }
         #ssh-fields { display: block; }
+        #telnet-profile-indicator { margin: 0 0 10px; color: #64a9ff; font-size: 12px; overflow-wrap: anywhere; }
         #ssh-profile-indicator { display: none; margin: -5px 0 10px; color: #64a9ff; font-size: 12px; overflow-wrap: anywhere; }
         .ssh-save-options { display: flex; align-items: center; gap: 18px; margin: -3px 0 12px; color: #bbb; font-size: 12px; }
         .ssh-save-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
         .ssh-save-options label[hidden] { display: none; }
         #controls .ssh-save-options input { display: inline-block; width: auto; margin: 0; padding: 0; }
-        #ssh-network-origin-field, #telnet-network-origin-field { margin: 10px 0; color: #bbb; font-size: 12px; }
-        #ssh-network-origin-field summary, #telnet-network-origin-field summary { cursor: pointer; }
+        #ssh-network-origin-field { margin: 10px 0; color: #bbb; font-size: 12px; }
+        #ssh-network-origin-field summary { cursor: pointer; }
         #ssh-network-origin-field label, #telnet-network-origin-field label { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; }
         #controls #ssh-network-origin, #controls #telnet-network-origin { width: auto; margin: 0; padding: 0; }
         #ssh-network-origin-hint, #telnet-network-origin-field p { margin: 8px 0 0; line-height: 1.5; }
         #telnet-fields > p { color: #aaa; font-size: 12px; line-height: 1.5; }
-        #telnet-profiles { margin: 10px 0; color: #bbb; font-size: 12px; }
-        #telnet-profiles summary { cursor: pointer; margin-bottom: 8px; }
-        #controls .telnet-profile-actions { display: flex; gap: 8px; }
-        #controls .telnet-profile-actions button { padding: 7px 9px; }
-        #controls .telnet-profile-actions button:disabled { opacity: 0.5; cursor: default; }
-        #telnet-profile-status { margin: 8px 0 0; }
+        #telnet-fields > label { display: block; margin-bottom: 4px; color: #bbb; font-size: 12px; }
+        #telnet-advanced { margin: 10px 0; color: #bbb; font-size: 12px; }
+        #telnet-advanced summary { cursor: pointer; }
+        .telnet-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .telnet-options label { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; }
+        #controls .telnet-options { margin: 10px 0; }
+        #controls .telnet-options select { margin: 0; padding: 7px; }
+        #tab-telnet-profiles .telnet-endpoint { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; }
+        #tab-telnet-profiles select { width: 100%; box-sizing: border-box; padding: 7px 8px; background: #2c2c2e; border: 1px solid #555; border-radius: 4px; color: #fff; }
+        #tab-telnet-profiles .telnet-network-toggle { display: flex; align-items: center; }
+        #tab-telnet-profiles .telnet-network-toggle[hidden] { display: none; }
+        #tab-telnet-profiles .telnet-network-toggle input { width: auto; }
         .ssh-session-picker { position: relative; margin-bottom: 15px; }
-        #controls #ssh-session-picker-toggle { width: 100%; padding: 9px 10px; background: #333; border: 1px solid #555; color: #ddd; border-radius: 4px; font-weight: normal; text-align: left; }
-        #controls #ssh-session-picker-toggle::after { content: "\25BE"; float: right; color: #888; }
-        #ssh-session-picker-panel { display: none; position: absolute; left: 0; right: 0; z-index: 130; max-height: 530px; overflow-y: auto; margin-top: 4px; padding: 4px 0; background: #242426; border: 1px solid #555; border-radius: 5px; box-shadow: 0 10px 24px rgba(0,0,0,0.75); }
-        #ssh-session-picker-panel.open { display: block; }
+        #controls button.ssh-session-picker-toggle { width: 100%; padding: 9px 10px; background: #333; border: 1px solid #555; color: #ddd; border-radius: 4px; font-weight: normal; text-align: left; }
+        #controls button.ssh-session-picker-toggle::after { content: "\25BE"; float: right; color: #888; }
+        .ssh-session-picker-panel { position: fixed; inset: auto; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #555 transparent; margin: 0; padding: 4px 0; background: #242426; color: inherit; border: 1px solid #555; border-radius: 5px; box-shadow: 0 10px 24px rgba(0,0,0,0.75); }
         .ssh-session-picker-heading { padding: 6px 10px 4px; color: #777; font-size: 10px; text-transform: uppercase; }
         #controls .ssh-session-picker-entry { width: 100%; min-height: 30px; padding: 6px 10px; background: transparent; border: none; border-radius: 0; color: #ddd; font-weight: normal; text-align: left; }
         #controls .ssh-session-picker-entry:hover { background: #0a84ff; }
@@ -634,7 +658,7 @@
         .ssh-session-picker-entry small { display: block; margin-top: 2px; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         #controls .ssh-session-picker-entry:hover small { color: #d7e9ff; }
         .ssh-session-picker-empty { padding: 9px 10px; color: #777; font-size: 11px; }
-        #ssh-session-message { min-height: 15px; margin: -8px 0 10px; color: #888; font-size: 11px; overflow-wrap: anywhere; }
+        #ssh-session-message, #telnet-session-message { min-height: 15px; margin: -8px 0 10px; color: #888; font-size: 11px; overflow-wrap: anywhere; }
         #local-shell-fields { display: none; }
         #uart-fields { display: none; }
         #browser-auth-box { display: none; }
@@ -683,6 +707,10 @@
             font-size: 13px;
             line-height: 1.45;
         }
+        #reconnect-box { margin-bottom: 16px; padding: 12px; background: #1f2a36; border: 1px solid #35506b; border-radius: 6px; font-size: 13px; color: #ddd; }
+        #reconnect-box[hidden] { display: none; }
+        #reconnect-target { color: #fff; overflow-wrap: anywhere; }
+        #reconnect-box .action-buttons button[hidden] { display: none; }
         .action-question {
             margin-top: 10px;
             color: #fff;
@@ -1163,6 +1191,7 @@
     </div>
 
     <div id="context-menu">
+        <div class="menu-item hidden" id="copy-option" data-i18n="browser.chrome.copy_menu">&#x1F4C4; Copy</div>
         <div class="menu-item" id="paste-option" data-i18n="browser.chrome.paste_menu">&#x1F4CB; Paste</div>
         <div class="menu-separator"></div>
         <div class="menu-item hidden" id="open-overlay-option" data-i18n="browser.chrome.overlay_menu">&#x1F517; Open in Overlay</div>
@@ -1170,9 +1199,18 @@
         <div class="menu-separator" id="menu-sep-sel" style="display:none"></div>
         <div class="menu-item" id="pip-option" data-i18n="browser.chrome.pip_menu">&#x29C9; Terminal to PiP</div>
         <div class="menu-item hidden" id="sftp-send-option" data-i18n="browser.chrome.files_menu">&#x1F4C1; Files&hellip;</div>
+        <div class="menu-item" id="search-terminal-option" data-i18n="browser.search.menu">&#x1F50E; Find in terminal</div>
         <div class="menu-item" id="settings-option" data-i18n="browser.chrome.settings_menu">&#x2699;&#xFE0F; Settings</div>
         <div class="menu-separator"></div>
         <div class="menu-item" id="native-menu-option" data-i18n="browser.chrome.native_menu">&#x1F6AA; Use browser context menu</div>
+    </div>
+
+    <div id="terminal-search" role="search" aria-label="Find in terminal" data-i18n-aria-label="browser.search.label" hidden>
+        <input type="text" id="terminal-search-input" autocomplete="off" spellcheck="false" placeholder="Find in terminal" aria-label="Find in terminal" data-i18n-placeholder="browser.search.label" data-i18n-aria-label="browser.search.label">
+        <span id="terminal-search-status" role="status"></span>
+        <button type="button" class="status-action" id="terminal-search-older" title="Older match (Enter)" aria-label="Older match (Enter)" data-i18n-title="browser.search.older" data-i18n-aria-label="browser.search.older">&#x25B2;</button>
+        <button type="button" class="status-action" id="terminal-search-newer" title="Newer match (Shift+Enter)" aria-label="Newer match (Shift+Enter)" data-i18n-title="browser.search.newer" data-i18n-aria-label="browser.search.newer">&#x25BC;</button>
+        <button type="button" class="status-action" id="terminal-search-close" title="Close search (Esc)" aria-label="Close search (Esc)" data-i18n-title="browser.search.close" data-i18n-aria-label="browser.search.close">&times;</button>
     </div>
 
     <div id="url-overlay">
@@ -1202,9 +1240,9 @@
     </div>
 
     <div id="settings-modal">
-        <div class="settings-box">
+        <div class="settings-box" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
             <div class="settings-header">
-                <h3 data-i18n="settings.title">Settings</h3>
+                <h3 id="settings-title" data-i18n="settings.title">Settings</h3>
                 <button class="header-btn" id="settings-close" style="background:#ff453a;" aria-label="Close settings" title="Close settings" data-i18n-aria-label="settings.close" data-i18n-title="settings.close">&times;</button>
             </div>
             <div class="settings-body">
@@ -1212,6 +1250,7 @@
                     <div class="settings-nav-item active" data-tab="general" data-i18n="settings.nav.general">General</div>
                     <div class="settings-nav-item" data-tab="appearance" data-i18n="settings.nav.appearance">Appearance</div>
                     <div class="settings-nav-item" data-tab="ssh-sessions" data-i18n="ssh.profiles.title">SSH profiles</div>
+                    <div class="settings-nav-item" data-tab="telnet-profiles" data-i18n="telnet.profiles.title">Telnet profiles</div>
                     <div class="settings-nav-item" data-tab="server" data-i18n="settings.nav.server">Server</div>
                     <div class="settings-nav-item" data-tab="diagnostics" data-i18n="settings.nav.diagnostics">Diagnostics</div>
                 </div>
@@ -1219,12 +1258,16 @@
                     <div class="settings-tab active" id="tab-general">
                         <fieldset class="settings-fieldset">
                             <legend data-i18n="settings.nav.general">General</legend>
-                            <div class="settings-row"><label for="pref-uiLanguage" data-i18n="settings.language.label">Language (preview)</label>
-                                <select id="pref-uiLanguage"><option value="en">English</option><option value="zh-TW" lang="zh-TW">繁體中文（台灣）</option></select>
+                            <div class="settings-row"><!-- Not translated, so it can be found in any language. --><label for="pref-uiLanguage">🌐 Language/語言</label>
+                                <select id="pref-uiLanguage"></select>
                             </div>
-                            <div class="settings-status" data-i18n="settings.language.hint">Applies next time you open this page. Some areas remain in English.</div>
+                            <div class="settings-status" data-i18n="settings.language.hint">Changing the language reloads this page after you confirm. Some areas remain in English.</div>
                             <div class="settings-row"><label for="pref-useCustomMenu" data-i18n="settings.general.custom_menu">Use StandTerm context menu</label><input type="checkbox" id="pref-useCustomMenu"></div>
                             <div class="settings-row"><label for="pref-copyOnSelect" title="On mouse release, copies terminal selection without surrounding whitespace, then clears it." data-i18n-title="settings.general.copy_on_select_hint" data-i18n="settings.general.copy_on_select">Copy terminal selection automatically</label><input type="checkbox" id="pref-copyOnSelect"></div>
+                            <div class="settings-row"><label for="pref-scrollback" data-i18n="settings.general.scrollback">Scrollback lines</label>
+                                <select id="pref-scrollback" aria-describedby="scrollback-hint"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option><option value="50000">50,000</option></select>
+                            </div>
+                            <div class="settings-status" id="scrollback-hint" data-i18n="settings.general.scrollback_hint">Applies to every tab. Higher values use more memory; lowering the value removes older lines.</div>
                             <div class="settings-row"><label for="pref-enablePicPreview" data-i18n="settings.general.picture_preview">Preview image links in page overlay</label><input type="checkbox" id="pref-enablePicPreview"></div>
                             <div class="settings-row"><label for="pref-enableShellImages" data-i18n="settings.images.shell">Show images in local shells (experimental)</label><input type="checkbox" id="pref-enableShellImages" aria-describedby="terminal-images-hint"></div>
                             <div class="settings-row"><label for="pref-allowAgentImagePreview" data-i18n="settings.preview.allow">Allow agents to show images</label><input type="checkbox" id="pref-allowAgentImagePreview" aria-describedby="image-preview-hint"><select id="pref-agentImagePreviewSize" aria-label="Image preview size" data-i18n-aria-label="settings.preview.size"><option value="large" data-i18n="settings.preview.large">Large</option><option value="medium" data-i18n="settings.preview.medium">Medium</option><option value="small" data-i18n="settings.preview.small">Small</option></select></div>
@@ -1247,7 +1290,15 @@
                                     <option value="direct_active" data-i18n="settings.agent.direct">Direct input + token</option>
                                 </select>
                             </div>
-                            <div class="settings-status" data-i18n="settings.agent.hint">Authorize agent applies this permission to the current tab and creates a standard token.</div>
+                            <div class="settings-row"><label for="pref-agentTokenLifetime" data-i18n="settings.agent.lifetime">Token lifetime</label>
+                                <select id="pref-agentTokenLifetime"><option value="standard" data-i18n="settings.agent.lifetime_standard">Standard idle time</option><option value="extended" data-i18n="settings.agent.lifetime_extended">3× idle time</option><option value="session" data-i18n="settings.agent.lifetime_session">Until the tab closes</option></select>
+                            </div>
+                            <div class="settings-status" data-i18n="settings.agent.hint">Authorize agent applies this permission and lifetime to the current tab. Every token also ends when the tab disconnects, the page closes or Agent access is disabled.</div>
+                            <div class="settings-row"><label for="pref-agentHistory" data-i18n="settings.agent.history">Output an agent can read back</label>
+                                <select id="pref-agentHistory"><option value="standard" data-i18n="settings.agent.history_standard">Standard (about 200 KB)</option><option value="large" data-i18n="settings.agent.history_large">Large (about 1 MB)</option><option value="maximum" data-i18n="settings.agent.history_maximum">Maximum (about 4 MB)</option></select>
+                            </div>
+                            <div class="settings-row"><label for="pref-agentCommandResults" data-i18n="settings.agent.command_results">Report command results from Local Shell</label><input type="checkbox" id="pref-agentCommandResults"></div>
+                            <div class="settings-status" data-i18n="settings.agent.connection_hint">Agents can then see when a bash, zsh or PowerShell command ends and its exit code. Output size and command results apply to new connections. For SSH hosts, see the user guide.</div>
                         </fieldset>
                         <fieldset class="settings-fieldset">
                             <legend data-i18n="settings.transfer.section">Import &amp; Export</legend>
@@ -1336,10 +1387,13 @@
                                     <div class="ssh-profile-actions">
                                         <button type="button" id="ssh-profile-edit-route" data-i18n="ssh.profiles.edit">Edit connection…</button>
                                     </div>
+                                    <label><span data-i18n="agent.profile.notes">Notes for AI agents (optional)</span><textarea id="ssh-profile-agent-notes" rows="4" maxlength="2000" data-i18n-placeholder="agent.profile.notes_placeholder" placeholder="Example: Cisco IOS. Run terminal length 0 first. Production device, do not reload."></textarea></label>
+                                    <label><span data-i18n="agent.profile.limit">Agent permission limit</span><select id="ssh-profile-agent-limit"><option value="direct_active" data-i18n="agent.profile.no_limit">No limit</option><option value="approval_pending" data-i18n="agent.permission.approval">Approval required</option><option value="observe" data-i18n="agent.permission.observe">Read only</option></select></label>
+                                    <div class="settings-status" data-i18n="agent.profile.help">Authorized agents receive the notes when they connect to this tab. Notes are guidance only; the limit is enforced. Do not enter passwords.</div>
                                     <div class="settings-status" id="ssh-profile-help"></div>
                                     <div class="ssh-profile-actions">
                                         <button type="button" id="ssh-profile-create" data-i18n="ssh.profiles.create">New profile</button>
-                                        <button type="button" class="primary" id="ssh-profile-save" data-i18n="ssh.profiles.save_name">Save name</button>
+                                        <button type="button" class="primary" id="ssh-profile-save" data-i18n="ssh.profiles.save">Save</button>
                                         <button type="button" class="danger" id="ssh-profile-delete" data-i18n="ssh.profiles.delete">Delete</button>
                                     </div>
                                 </div>
@@ -1350,6 +1404,47 @@
                             <div class="settings-row">
                                 <label id="ssh-history-count">0 / 6 recent successful connections</label>
                                 <button type="button" class="settings-inline-action" id="ssh-history-clear" data-i18n="ssh.profiles.clear_history">Clear History</button>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="settings-tab" id="tab-telnet-profiles">
+                        <div class="settings-status" id="telnet-profile-status" role="status" data-i18n="ssh.profiles.stored">Profiles are stored only in this browser.</div>
+                        <fieldset class="settings-fieldset">
+                            <legend data-i18n="telnet.profiles.title">Telnet profiles</legend>
+                            <div class="ssh-profile-manager">
+                                <div>
+                                    <div class="ssh-profile-list" id="telnet-profile-list"></div>
+                                    <div class="ssh-profile-actions" style="margin-top:9px;">
+                                        <button type="button" id="telnet-profile-up" aria-label="Move profile up" data-i18n-aria-label="ssh.profiles.move_up_label" data-i18n="ssh.profiles.move_up">Move Up</button>
+                                        <button type="button" id="telnet-profile-down" aria-label="Move profile down" data-i18n-aria-label="ssh.profiles.move_down_label" data-i18n="ssh.profiles.move_down">Move Down</button>
+                                    </div>
+                                </div>
+                                <div class="ssh-profile-editor">
+                                    <label><span data-i18n="ssh.profiles.name">Profile name</span><input type="text" id="telnet-profile-name" maxlength="64" autocomplete="off"></label>
+                                    <div class="telnet-endpoint">
+                                        <label><span data-i18n="connection.host">Host</span><input type="text" id="telnet-profile-host" maxlength="255" autocomplete="off"></label>
+                                        <label><span data-i18n="connection.port">Port</span><input type="text" id="telnet-profile-port" maxlength="5" autocomplete="off"></label>
+                                    </div>
+                                    <label><span data-i18n="connection.telnet_encoding">Encoding</span><select id="telnet-profile-encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option><option value="latin-1">Latin-1</option></select></label>
+                                    <div class="telnet-options" id="telnet-profile-options"></div>
+                                    <label class="telnet-network-toggle" id="telnet-profile-network-field" hidden><input type="checkbox" id="telnet-profile-network"><span data-i18n="connection.use_windows_network">Use Windows networking (preview)</span></label>
+                                    <label><span data-i18n="agent.profile.notes">Notes for AI agents (optional)</span><textarea id="telnet-profile-agent-notes" rows="4" maxlength="2000" data-i18n-placeholder="agent.profile.notes_placeholder" placeholder="Example: Cisco IOS. Run terminal length 0 first. Production device, do not reload."></textarea></label>
+                                    <label><span data-i18n="agent.profile.limit">Agent permission limit</span><select id="telnet-profile-agent-limit"><option value="direct_active" data-i18n="agent.profile.no_limit">No limit</option><option value="approval_pending" data-i18n="agent.permission.approval">Approval required</option><option value="observe" data-i18n="agent.permission.observe">Read only</option></select></label>
+                                    <div class="settings-status" data-i18n="agent.profile.help">Authorized agents receive the notes when they connect to this tab. Notes are guidance only; the limit is enforced. Do not enter passwords.</div>
+                                    <div class="settings-status" data-i18n="telnet.profiles.save_help">Changes apply to the next connection.</div>
+                                    <div class="ssh-profile-actions">
+                                        <button type="button" id="telnet-profile-create" data-i18n="ssh.profiles.create">New profile</button>
+                                        <button type="button" class="primary" id="telnet-profile-save" data-i18n="ssh.profiles.save">Save</button>
+                                        <button type="button" class="danger" id="telnet-profile-delete" data-i18n="ssh.profiles.delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="settings-fieldset">
+                            <legend data-i18n="ssh.profiles.history">History</legend>
+                            <div class="settings-row">
+                                <label id="telnet-history-count">0 / 6 recent successful connections</label>
+                                <button type="button" class="settings-inline-action" id="telnet-history-clear" data-i18n="ssh.profiles.clear_history">Clear History</button>
                             </div>
                         </fieldset>
                     </div>
@@ -1418,7 +1513,7 @@
             </div>
             <div class="settings-footer">
                 <div class="settings-status" id="settings-save-hint" data-i18n="settings.save_scope_hint">Saves General and Appearance preferences. Other settings have separate actions.</div>
-                <div class="settings-status" id="settings-reset-hint" data-i18n="settings.reset_hint">Immediately restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.</div>
+                <div class="settings-status" id="settings-reset-hint" data-i18n="settings.reset_hint">Restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.</div>
                 <div class="settings-footer-actions">
                     <button class="settings-btn" id="settings-reset" style="background:#3a3a3c; color:#aaa;" aria-describedby="settings-reset-hint" data-i18n="settings.reset">Reset preferences</button>
                     <button class="settings-btn" id="settings-save" style="background:#0a84ff; color:white;" aria-describedby="settings-save-hint" data-i18n="settings.save">Save preferences</button>
@@ -1477,6 +1572,14 @@
             </div>
         </div>
         <div id="connection-form">
+            <div id="reconnect-box" role="group" aria-labelledby="reconnect-title" hidden>
+                <div id="reconnect-title" data-i18n="connection.last_connection">Last connection in this tab</div>
+                <div id="reconnect-target"></div>
+                <div class="action-buttons">
+                    <button type="button" id="reconnect-btn" data-i18n="connection.reconnect" class="action-primary">Reconnect</button>
+                    <button type="button" id="reconnect-edit-btn" data-i18n="connection.edit_details" class="action-secondary">Edit details</button>
+                </div>
+            </div>
             <div class="mode-selector" id="modeSelector">
                 <label data-mode="ssh"><input type="radio" name="connection_type" value="ssh">SSH</label>
                 <label data-mode="local_shell" title="Runs on the StandTerm host." data-i18n-title="connection.local_shell_hint"><input type="radio" name="connection_type" value="local_shell"><span data-i18n="connection.local_shell">Local Shell</span></label>
@@ -1498,8 +1601,8 @@
                             <label id="ssh-use-browser-key-label"><input type="checkbox" id="ssh-use-browser-key">Use key</label>
                         </div>
                         <div class="ssh-session-picker">
-                            <button type="button" id="ssh-session-picker-toggle" aria-expanded="false" aria-controls="ssh-session-picker-panel" data-i18n="connection.history_profiles">History &amp; Profiles</button>
-                            <div id="ssh-session-picker-panel" role="listbox"></div>
+                            <button type="button" id="ssh-session-picker-toggle" class="ssh-session-picker-toggle" aria-expanded="false" aria-controls="ssh-session-picker-panel" data-i18n="connection.history_profiles">History &amp; Profiles</button>
+                            <div id="ssh-session-picker-panel" class="ssh-session-picker-panel" role="listbox" popover="manual"></div>
                         </div>
                         <details class="ssh-host-identity" id="ssh-direct-identity">
                             <summary data-i18n="connection.host_identity">Host identity</summary>
@@ -1538,30 +1641,31 @@
                 <select id="uart-baud" aria-label="Baud rate" data-i18n-aria-label="connection.baud"></select>
             </div>
             <div id="telnet-fields" style="display: none;">
-                <details id="telnet-profiles">
-                    <summary data-i18n="telnet.profiles.title">Telnet profiles</summary>
-                    <select id="telnet-profile-picker" aria-label="Telnet profiles" data-i18n-aria-label="telnet.profiles.title">
-                        <option value="" data-i18n="ssh.profiles.create">New profile</option>
-                    </select>
-                    <input type="text" id="telnet-profile-name" maxlength="64" autocomplete="off" aria-label="Profile name" data-i18n-aria-label="ssh.profiles.name" placeholder="Profile name" data-i18n-placeholder="ssh.profiles.name">
-                    <div class="telnet-profile-actions">
-                        <button type="button" id="telnet-profile-save" data-i18n="connection.save_profile">Save connection profile</button>
-                        <button type="button" id="telnet-profile-delete" data-i18n="ssh.profiles.delete" disabled>Delete</button>
-                    </div>
-                    <div class="settings-status" id="telnet-profile-status" role="status"></div>
-                </details>
+                <div id="telnet-profile-indicator" hidden></div>
                 <div style="display: flex; gap: 10px;">
                     <input type="text" id="telnet-host" aria-label="Host" data-i18n-aria-label="connection.host" placeholder="Host" data-i18n-placeholder="connection.host" style="flex: 3;">
                     <input type="text" id="telnet-port" aria-label="Port" data-i18n-aria-label="connection.port" placeholder="Port" data-i18n-placeholder="connection.port" value="23" style="flex: 1;">
                 </div>
                 <label for="telnet-encoding" data-i18n="connection.telnet_encoding">Encoding</label>
                 <select id="telnet-encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option><option value="latin-1">Latin-1</option></select>
-                <details id="telnet-network-origin-field" hidden>
+                <div class="ssh-session-picker">
+                    <button type="button" id="telnet-session-picker-toggle" class="ssh-session-picker-toggle" aria-expanded="false" aria-controls="telnet-session-picker-panel" data-i18n="connection.history_profiles">History &amp; Profiles</button>
+                    <div id="telnet-session-picker-panel" class="ssh-session-picker-panel" role="listbox" popover="manual"></div>
+                </div>
+                <details id="telnet-advanced">
                     <summary data-i18n="connection.advanced">Advanced</summary>
-                    <label for="telnet-network-origin"><input type="checkbox" id="telnet-network-origin"><span data-i18n="connection.use_windows_network">Use Windows networking (preview)</span></label>
-                    <p data-i18n="connection.telnet_network_hint">With Windows selected, localhost means the Windows host.</p>
+                    <div class="telnet-options" id="telnet-options"></div>
+                    <div id="telnet-network-origin-field" hidden>
+                        <label for="telnet-network-origin"><input type="checkbox" id="telnet-network-origin"><span data-i18n="connection.use_windows_network">Use Windows networking (preview)</span></label>
+                        <p data-i18n="connection.telnet_network_hint">With Windows selected, localhost means the Windows host.</p>
+                    </div>
                 </details>
+                <div class="ssh-save-options">
+                    <label><input type="checkbox" id="telnet-save-history" checked><span data-i18n="connection.save_history">Save history</span></label>
+                    <label><input type="checkbox" id="telnet-save-profile"><span data-i18n="connection.save_profile">Save connection profile</span></label>
+                </div>
                 <p data-i18n="connection.telnet_plaintext">Telnet sends credentials in plaintext. Use a trusted network or tunnel.</p>
+                <div id="telnet-session-message" aria-live="polite"></div>
             </div>
             <button id="connectBtn">Connect to SSH</button>
         </div>
@@ -1840,6 +1944,7 @@
     <script src="{{ url_for('static', filename='js/standterm-terminal-images.js') }}"></script>
     <script src="{{ url_for('static', filename='js/standterm-ssh-routes.js') }}"></script>
     <script src="{{ url_for('static', filename='js/standterm-ssh-node-auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/standterm-telnet-profiles.js') }}"></script>
     <script src="{{ url_for('static', filename='js/standterm-ssh-route-editor.js') }}"></script>
     <script src="{{ url_for('static', filename='js/standterm-ssh-host-identity.js') }}"></script>
     <script src="{{ url_for('static', filename='js/standterm-ssh-login.js') }}"></script>
@@ -1927,6 +2032,7 @@
             uiLanguage: 'en',
             useCustomMenu: true,
             copyOnSelect: false,
+            scrollback: 1000,
             enablePicPreview: true,
             enableShellImages: true,
             allowAgentImagePreview: false,
@@ -1934,6 +2040,7 @@
             detectUrls: true,
             showDetailedSshLabels: true,
             saveSshHistory: true,
+            saveTelnetHistory: true,
             urlClickAction: 'overlay',
             fontFace: getDefaultTerminalFontFace(),
             powerlineSymbols: true,
@@ -1951,6 +2058,9 @@
             showTerminalTitleInStatusBar: true,
             splitAutoFitWidth: true,
             agentAccessMintMode: AGENT_MODE_DIRECT_ACTIVE,
+            agentTokenLifetime: 'standard',
+            agentHistory: 'standard',
+            agentCommandResults: false,
             // Render East Asian Ambiguous characters (box drawing, symbols)
             // as wide cells. Keep this off by default; enable it only for
             // legacy BBS/screen setups that require wide ambiguous width.
@@ -1984,6 +2094,10 @@
             if (!Number.isFinite(parsed)) return fallback;
             return Math.min(32, Math.max(8, parsed));
         }
+        const SCROLLBACK_OPTIONS = [1000, 5000, 10000, 50000];
+        function normalizeScrollback(value, fallback = PREF_DEFAULTS.scrollback) {
+            return SCROLLBACK_OPTIONS.includes(Number(value)) ? Number(value) : fallback;
+        }
         const FONT_WEIGHT_OPTIONS = ['normal', '500', '600', 'bold'];
         function normalizeFontWeight(value, fallback = PREF_DEFAULTS.fontWeight) {
             const text = String(value).trim();
@@ -2001,9 +2115,19 @@
             const text = String(value).trim();
             return AGENT_ACCESS_MINT_MODE_OPTIONS.includes(text) ? text : fallback;
         }
+        // Core defines the history sizes in AGENT_HISTORY_SCALES.
+        const AGENT_CHOICES = { agentTokenLifetime: ['standard', 'extended', 'session'], agentHistory: ['standard', 'large', 'maximum'] };
+        function normalizeAgentChoice(key, value, fallback = PREF_DEFAULTS[key]) {
+            return AGENT_CHOICES[key].includes(value) ? value : fallback;
+        }
         let prefs = loadPrefs();
-        prefs.uiLanguage = window.StandTermI18n.normalizeLocale(prefs.uiLanguage);
+        prefs.uiLanguage = window.StandTermI18n.normalizeLocale(prefs.uiLanguage, window.StandTermMessages);
         const uiText = window.StandTermI18n.create(window.StandTermMessages, prefs.uiLanguage);
+        for (const [locale, messages] of Object.entries(window.StandTermMessages)) {
+            const option = new Option(messages['language.name'], locale);
+            option.lang = locale;
+            document.getElementById('pref-uiLanguage').add(option);
+        }
         const t = uiText.t;
         uiText.apply(document);
         document.getElementById('launcher-session-id').textContent = t('browser.chrome.session_id', { id: LAUNCHER_INSTANCE_ID });
@@ -2011,12 +2135,15 @@
         document.getElementById('settings-theme-group-windows-terminal').label = t('settings.appearance.group_windows_terminal');
         document.documentElement.lang = uiText.locale;
         prefs.fontSize = normalizeFontSize(prefs.fontSize);
+        prefs.scrollback = normalizeScrollback(prefs.scrollback);
         prefs.fontWeight = normalizeFontWeight(prefs.fontWeight);
         prefs.cursorStyle = normalizeCursorStyle(prefs.cursorStyle);
         prefs.cursorHint = prefs.cursorHint === true;
         if (!['dot', 'triangle'].includes(prefs.cursorHintStyle)) prefs.cursorHintStyle = PREF_DEFAULTS.cursorHintStyle;
         prefs.cursorHintColor = normalizeCursorHintColor(prefs.cursorHintColor);
         prefs.agentAccessMintMode = normalizeAgentAccessMintMode(prefs.agentAccessMintMode);
+        Object.keys(AGENT_CHOICES).forEach(key => { prefs[key] = normalizeAgentChoice(key, prefs[key]); });
+        prefs.agentCommandResults = prefs.agentCommandResults === true;
 
         const UNICODE11_WIDTH_PROVIDER_VERSION = '11';
         const CJK_WIDTH_PROVIDER_VERSION = 'ptt-cjk';
@@ -2505,6 +2632,8 @@
                 await loadScript('/static/js/xterm-addon-fit.js');
                 document.getElementById('progress-bar').style.width = '80%';
                 await loadScript('/static/js/xterm-addon-web-links.js');
+                try { await loadScript('/static/js/xterm-addon-search.js'); }
+                catch { console.warn('Terminal search unavailable.'); }
                 try { await loadScript('/static/js/xterm-addon-image.js'); }
                 catch { console.warn('Terminal image rendering unavailable; continuing without images.'); }
                 document.getElementById('progress-bar').style.width = '100%';
@@ -2558,6 +2687,20 @@
             const sshProfileStatus = document.getElementById('ssh-profile-status');
             const sshProfileList = document.getElementById('ssh-profile-list');
             const sshProfileNameInput = document.getElementById('ssh-profile-name');
+            const agentProfileFields = prefix => {
+                const notes = document.getElementById(`${prefix}-profile-agent-notes`);
+                const limit = document.getElementById(`${prefix}-profile-agent-limit`);
+                return {
+                    read: () => ({ agentNotes: notes.value.trim(), agentModeLimit: limit.value }),
+                    write: profile => {
+                        const settings = SshRoutes.agentSettings(profile);
+                        notes.value = settings.agentNotes;
+                        limit.value = settings.agentModeLimit;
+                    },
+                    disable: value => { notes.disabled = limit.disabled = value; }
+                };
+            };
+            const sshProfileAgent = agentProfileFields('ssh');
             const sshProfileNode = document.getElementById('ssh-profile-node');
             const sshProfileHelp = document.getElementById('ssh-profile-help');
             const sshProfileRouteSummary = document.getElementById('ssh-profile-route-summary');
@@ -2578,12 +2721,17 @@
             const telnetPort = document.getElementById('telnet-port');
             const telnetEncoding = document.getElementById('telnet-encoding');
             const telnetNetworkOrigin = document.getElementById('telnet-network-origin');
-            const telnetProfilePicker = document.getElementById('telnet-profile-picker');
-            const telnetProfileName = document.getElementById('telnet-profile-name');
-            const telnetProfileDelete = document.getElementById('telnet-profile-delete');
-            const telnetProfileStatus = document.getElementById('telnet-profile-status');
-            const TELNET_PROFILES_KEY = 'standterm.telnetProfiles.v1';
-            let selectedTelnetProfile = null;
+            const telnetSaveHistory = document.getElementById('telnet-save-history');
+            const telnetSaveProfile = document.getElementById('telnet-save-profile');
+            const telnetPickerPanel = document.getElementById('telnet-session-picker-panel');
+            const TelnetProfiles = window.StandTermTelnetProfiles;
+            const telnetOptionFields = TelnetProfiles.createOptionFields(document.getElementById('telnet-options'), t);
+            const connectionPickers = [
+                { toggle: sshSessionPickerToggle, panel: sshSessionPickerPanel },
+                { toggle: document.getElementById('telnet-session-picker-toggle'), panel: telnetPickerPanel }
+            ];
+            let selectedTelnetProfileName = '';
+            telnetSaveHistory.checked = prefs.saveTelnetHistory;
             const uartPortSelect = document.getElementById('uart-port-select');
             const uartPortInput = document.getElementById('uart-port');
             const uartPortList = document.getElementById('uart-port-list');
@@ -2732,6 +2880,7 @@
             let defaultConnectionType = 'ssh';
             let forcedConnectionType = null;
             let selectedConnectionType = null;
+            const PAGE_TITLE = document.title;
             let userSelectedConnectionType = null;
             const userEditedConnectionFields = new Set();
             const pendingSshConnectionDrafts = new Map();
@@ -2779,6 +2928,7 @@
             let pipTerminalState = null;
             let sftpPipState = null;
             let contextMenuTerminalId = null;
+            let terminalSearchState = null;
             let pendingPasteReview = null;
             let pendingContextPaste = null;
             let reviewedClipboardPasteState = null;
@@ -3819,6 +3969,13 @@
                 return t('agent.permission.off');
             }
 
+            // Core rejects permissions above the limit; the page offers only what will be accepted.
+            function limitAgentMode(state, mode) {
+                const order = [AGENT_MODE_OBSERVE, AGENT_MODE_APPROVAL_PENDING, AGENT_MODE_DIRECT_ACTIVE];
+                const limit = order.indexOf(state?.agentModeLimit);
+                return limit >= 0 && order.indexOf(mode) > limit ? order[limit] : mode;
+            }
+
             function formatExternalAgentPermissionHint(mode) {
                 if (mode === AGENT_MODE_OBSERVE) return t('agent.permission.observe_hint');
                 if (mode === AGENT_MODE_APPROVAL_PENDING) return t('agent.permission.approval_hint');
@@ -3834,7 +3991,7 @@
             }
 
             function getAgentExternalTokenSecondsRemaining(agent) {
-                const expiresAt = Number(agent && agent.externalToken && agent.externalToken.expiresAt);
+                const expiresAt = agent?.externalToken?.expiresAt;
                 if (!Number.isFinite(expiresAt)) return null;
                 return Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
             }
@@ -3846,8 +4003,7 @@
                     const remaining = Math.max(0, Number(remainingMs));
                     if (Number.isFinite(remaining)) return Date.now() + remaining;
                 }
-                const expiresAt = Number(tokenState.expires_at);
-                return Number.isFinite(expiresAt) ? expiresAt * 1000 : null;
+                return Number.isFinite(tokenState.expires_at) ? tokenState.expires_at * 1000 : null;
             }
 
             function scheduleAgentExternalTokenCountdown(secondsRemaining) {
@@ -4066,7 +4222,7 @@
                 const available = canUseAgentPanel(state) && !starting && !minting;
                 agentAccessMintBtn.disabled = !available;
                 agentAccessMintBtn.innerText = starting ? t('agent.access.starting') : (minting ? t('agent.token.creating') : `🤖 ${t('agent.access.grant')}`);
-                const modeLabel = formatAgentModeLabel(prefs.agentAccessMintMode);
+                const modeLabel = formatAgentModeLabel(limitAgentMode(state, prefs.agentAccessMintMode));
                 agentAccessMintBtn.title = t('agent.access.grant_title', {
                     permission: modeLabel,
                     target: state ? `${getTerminalDisplayLabel(state)} (${state.id})` : t('agent.access.current_tab')
@@ -4178,6 +4334,7 @@
 
             function updateAgentPanel() {
                 terminals.forEach(updateTabAgentIndicator);
+                updateAgentApprovalTitle();
                 const state = getAgentPanelTerminalState();
                 const usable = canUseAgentPanel(state);
                 if (!usable) {
@@ -4187,8 +4344,11 @@
                 agentPanel.classList.toggle('visible', usable && agentPanelVisible);
                 const mainPanelVisible = agentPanelVisible && !agentPanelTerminalIdOverride;
                 agentToggleBtn.disabled = !canUseAgentPanel(getActiveTerminalState());
-                agentToggleBtn.innerText = t(mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
-                agentToggleBtn.title = t(mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
+                const reviewApproval = !mainPanelVisible && hasPendingAgentApproval(getActiveTerminalState());
+                agentToggleBtn.classList.toggle('approval-pending', reviewApproval);
+                agentToggleBtn.innerText = t(reviewApproval ? 'agent.approval.review'
+                    : mainPanelVisible ? 'agent.panel.hide' : 'agent.panel.show');
+                agentToggleBtn.title = agentToggleBtn.innerText;
                 const agent = state ? state.agent : null;
                 const mode = agent ? agent.mode : AGENT_MODE_DISABLED;
                 const pending = agent ? agent.pendingActions : 0;
@@ -4202,10 +4362,11 @@
                     ? t('agent.access.disable_title')
                     : t('agent.access.enable_title');
                 agentAccessSummary.innerText = accessEnabled ? modeLabel : t('agent.permission.off');
-                agentPermissionHint.innerText = formatExternalAgentPermissionHint(mode);
+                agentPermissionHint.innerText = formatExternalAgentPermissionHint(mode)
+                    + (state?.agentModeLimit ? ` ${t('agent.permission.limited', { limit: formatAgentModeLabel(state.agentModeLimit) })}` : '');
                 agentModeButtons.forEach(button => {
                     const buttonMode = button.dataset.agentMode;
-                    button.disabled = !usable || !accessEnabled;
+                    button.disabled = !usable || !accessEnabled || limitAgentMode(state, buttonMode) !== buttonMode;
                     button.classList.toggle('active', buttonMode === mode);
                     button.setAttribute('aria-pressed', buttonMode === mode ? 'true' : 'false');
                 });
@@ -4870,10 +5031,22 @@
                 updateAgentDebugState('agent.privacy_set_requested', state);
             }
 
+            // Core handles events in parallel; the number keeps keystrokes in order for each connection.
+            const terminalInputSequence = { socketId: null, sent: new Map() };
+            function nextTerminalInputSequence(terminalId) {
+                if (terminalInputSequence.socketId !== socket.id) {
+                    terminalInputSequence.socketId = socket.id;
+                    terminalInputSequence.sent.clear();
+                }
+                const sequence = (terminalInputSequence.sent.get(terminalId) || 0) + 1;
+                terminalInputSequence.sent.set(terminalId, sequence);
+                return sequence;
+            }
+
             function sendTerminalInput(state, data) {
                 if (!isCurrentTerminalState(state)) return;
                 if (!socket || !socket.connected || !state || !state.connected || typeof data !== 'string' || !data) return;
-                socket.emit('ssh_input', { terminal_id: state.id, data });
+                socket.emit('ssh_input', { terminal_id: state.id, data, sequence: nextTerminalInputSequence(state.id) });
             }
 
             function focusTerminalAfterPaste(state) {
@@ -5170,7 +5343,7 @@
                     if (entry) applySshNetworkOrigin(entry);
                 }
                 sshPreparationMode = mode;
-                closeSshSessionPicker();
+                closeConnectionPickers();
                 renderSshPreparation();
             }
 
@@ -5423,9 +5596,32 @@
                 return !!(option && option.allowed && option.browser_key_allowed);
             }
 
-            function closeSshSessionPicker() {
-                sshSessionPickerPanel.classList.remove('open');
-                sshSessionPickerToggle.setAttribute('aria-expanded', 'false');
+            function closeConnectionPickers() {
+                connectionPickers.forEach(({ toggle, panel }) => {
+                    if (panel.matches(':popover-open')) panel.hidePopover();
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            // The top layer keeps the list out of the scrolling connection panel.
+            function openConnectionPicker({ toggle, panel }) {
+                const gap = 4;
+                const edge = 8;
+                const anchor = toggle.getBoundingClientRect();
+                const below = window.innerHeight - anchor.bottom - gap - edge;
+                const above = anchor.top - gap - edge;
+                const style = panel.style;
+                style.left = `${anchor.left}px`;
+                style.width = `${anchor.width}px`;
+                style.top = style.bottom = 'auto';
+                style.maxHeight = 'none';
+                panel.showPopover();
+                const wanted = Math.min(panel.offsetHeight, 530);
+                const openBelow = below >= wanted || below >= above;
+                style.maxHeight = `${Math.max(0, Math.min(530, openBelow ? below : above))}px`;
+                if (openBelow) style.top = `${anchor.bottom + gap}px`;
+                else style.bottom = `${window.innerHeight - anchor.top + gap}px`;
+                toggle.setAttribute('aria-expanded', 'true');
             }
 
             function updateSshProfileIndicator() {
@@ -5511,30 +5707,49 @@
                 updateSshProfileIndicator();
                 refreshQuickConnectSshKey(true);
                 setSshSessionMessage('');
-                closeSshSessionPicker();
+                closeConnectionPickers();
                 renderCurrentSshRoute();
+            }
+
+            function appendPickerHeading(panel, label) {
+                const heading = document.createElement('div');
+                heading.className = 'ssh-session-picker-heading';
+                heading.innerText = label;
+                panel.appendChild(heading);
+            }
+
+            function appendPickerEntry(panel, title, target, onSelect) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'ssh-session-picker-entry';
+                button.setAttribute('role', 'option');
+                const name = document.createElement('span');
+                name.innerText = title;
+                const detail = document.createElement('small');
+                detail.innerText = target;
+                button.append(name, detail);
+                button.onclick = onSelect;
+                panel.appendChild(button);
+                return button;
+            }
+
+            function appendPickerEmpty(panel, message) {
+                const empty = document.createElement('div');
+                empty.className = 'ssh-session-picker-empty';
+                empty.innerText = message;
+                panel.appendChild(empty);
             }
 
             function appendSshPickerGroup(label, entries, entryType) {
                 if (!entries.length) return;
-                const heading = document.createElement('div');
-                heading.className = 'ssh-session-picker-heading';
-                heading.innerText = label;
-                sshSessionPickerPanel.appendChild(heading);
+                appendPickerHeading(sshSessionPickerPanel, label);
                 entries.forEach(entry => {
-                    const button = document.createElement('button');
-                    button.type = 'button';
-                    button.className = 'ssh-session-picker-entry';
+                    const button = appendPickerEntry(sshSessionPickerPanel,
+                        entryType === 'profile' ? entry.name : `${entry.username}@${entry.host}`,
+                        `${entry.username}@${entry.host}:${entry.port}`,
+                        () => applySshPickerEntry(entryType, entry.id));
                     button.dataset.entryType = entryType;
                     button.dataset.entryId = entry.id;
-                    button.setAttribute('role', 'option');
-                    const title = document.createElement('span');
-                    title.innerText = entryType === 'profile' ? entry.name : `${entry.username}@${entry.host}`;
-                    const target = document.createElement('small');
-                    target.innerText = `${entry.username}@${entry.host}:${entry.port}`;
-                    button.append(title, target);
-                    button.onclick = () => applySshPickerEntry(entryType, entry.id);
-                    sshSessionPickerPanel.appendChild(button);
                 });
             }
 
@@ -5546,12 +5761,7 @@
                 });
                 appendSshPickerGroup(t('connection.direct_profiles'), direct(sshSessionState.profiles), 'profile');
                 appendSshPickerGroup(t('connection.direct_history'), direct(sshSessionState.history), 'history');
-                if (!sshSessionPickerPanel.children.length) {
-                    const empty = document.createElement('div');
-                    empty.className = 'ssh-session-picker-empty';
-                    empty.innerText = t('connection.empty_history');
-                    sshSessionPickerPanel.appendChild(empty);
-                }
+                if (!sshSessionPickerPanel.children.length) appendPickerEmpty(sshSessionPickerPanel, t('connection.empty_history'));
                 updateSshProfileIndicator();
             }
 
@@ -5585,6 +5795,7 @@
                 ++sshProfileEditorVersion;
                 editingSshProfileId = null;
                 const target = useCurrentValues ? getSshProfileEditorContext().target : null;
+                sshProfileAgent.write(null);
                 sshProfileNameInput.value = target?.host
                     ? normalizeSshProfileName(`${target.username}@${target.host}`) : '';
                 loadSshProfileNode(target).catch(err => setSshProfileStatus(err.message, true));
@@ -5596,6 +5807,7 @@
                 const version = ++sshProfileEditorVersion;
                 editingSshProfileId = profile.id;
                 sshProfileNameInput.value = profile.name;
+                sshProfileAgent.write(profile);
                 await loadSshProfileNode();
                 if (isCurrentSshProfileEditor(version)) setSshProfileStatus(t('ssh.profiles.selected', { name: profile.name }));
             }
@@ -5663,6 +5875,7 @@
                 if (current.isNew) Object.assign(state.nodes.find(item => item.id === current.node.id), node);
                 else if (JSON.stringify(node) !== JSON.stringify(current.node)) entry.startNodeId = SshRoutes.copyPath(state, [node]);
                 entry.name = sshProfileNameInput.value.trim();
+                Object.assign(entry, sshProfileAgent.read());
                 entry.networkOrigin = current.network.read();
                 return { state, entryId: entry.id, temporaryKeys: [...current.newKeys.values()] };
             }
@@ -5713,6 +5926,7 @@
                     const profile = snapshot.state.profiles.find(item => item.id === profileId);
                     if (!profile) throw new Error(t('ssh.profiles.removed_edit'));
                     profile.name = sshProfileNameInput.value.trim();
+                    Object.assign(profile, sshProfileAgent.read());
                 }
                 const editor = SshRoutes.edit({ translate: t, state: snapshot.state, entryId: prepared?.entryId || profileId, target,
                     baseState: inline?.baseState || snapshot.state,
@@ -5762,9 +5976,9 @@
                 sshProfileNode.hidden = !direct;
                 sshProfileNode.inert = !!sshProfileNodeDraft?.saving;
                 sshProfileNameInput.disabled = !!sshProfileNodeDraft?.saving;
+                sshProfileAgent.disable(sshProfileNameInput.disabled);
                 sshProfileEditRouteBtn.textContent = direct ? t('ssh.profiles.add_jump') : t('ssh.profiles.edit');
                 sshProfileEditRouteBtn.disabled = busy || (direct && !sshProfileNodeDraft);
-                sshProfileSaveBtn.textContent = direct ? t('ssh.profiles.save') : t('ssh.profiles.save_name');
                 sshProfileSaveBtn.disabled = busy || (direct ? !sshProfileNodeDraft : selectedIndex < 0);
                 sshProfileHelp.textContent = direct
                     ? t('ssh.profiles.save_help')
@@ -5909,6 +6123,7 @@
                     const profile = nextState.profiles.find(item => item.id === profileId);
                     if (!profile) throw new Error(t('ssh.profiles.removed_save'));
                     profile.name = name;
+                    Object.assign(profile, sshProfileAgent.read());
                 });
                 if (isCurrentSshProfileEditor(version)) setSshProfileStatus(t('ssh.profiles.saved', { name }));
             }
@@ -6064,6 +6279,7 @@
             function setConnectionType(mode) {
                 refreshPolicyState();
                 const normalized = getPolicyConnection(mode, defaultConnectionType);
+                const changed = normalized !== selectedConnectionType;
                 selectedConnectionType = normalized;
                 modeInputs.forEach(input => {
                     const allowed = isConnectionAllowed(input.value);
@@ -6085,9 +6301,12 @@
                     .some(option => option.value === 'windows');
                 document.getElementById('telnet-network-origin-field').hidden = !telnetWindowsAvailable;
                 telnetNetworkOrigin.disabled = !telnetWindowsAvailable;
+                document.getElementById('telnet-profile-network-field').hidden = !telnetWindowsAvailable;
                 if (normalized === 'uart') requestFreshUartPorts('select_uart');
                 updateBrowserAuthUi();
                 connectBtn.innerText = getConnectButtonText();
+                // A policy refresh reapplies the same type and must keep the current prompt or error.
+                if (!changed) return;
                 hideActionPrompt();
                 hideError();
             }
@@ -6151,10 +6370,12 @@
                     && isConnectionAllowed('local_shell')
                     && !(activeState && (activeState.connected || activeState.connecting))
                 );
-                const nextConnection = canFollowLocalShellDefault
-                    ? 'local_shell'
-                    : userSelectedConnectionType && isConnectionAllowed(userSelectedConnectionType)
+                // Policy refreshes also happen while the form is in use (for example,
+                // a UART port scan), so an explicit choice outranks the default.
+                const nextConnection = userSelectedConnectionType && isConnectionAllowed(userSelectedConnectionType)
                     ? userSelectedConnectionType
+                    : canFollowLocalShellDefault
+                    ? 'local_shell'
                     : (forcedConnectionType || defaultConnectionType);
                 setConnectionType(nextConnection);
                 refreshQuickConnectSshKey(false);
@@ -6503,7 +6724,8 @@
                     ui: {
                         agentPanelPosition: loadAgentPanelPosition()
                     },
-                    ssh: SshRoutes.exportState(sshSessionState)
+                    ssh: SshRoutes.exportState(sshSessionState),
+                    telnet: { profiles: loadTelnetProfiles(), history: TelnetProfiles.loadHistory(localStorage) }
                 };
             }
 
@@ -6535,15 +6757,19 @@
                 Object.entries(PREF_DEFAULTS).forEach(([key, defaultValue]) => {
                     if (typeof source[key] === typeof defaultValue) result[key] = source[key];
                 });
-                if ('uiLanguage' in result) result.uiLanguage = window.StandTermI18n.normalizeLocale(result.uiLanguage);
+                if ('uiLanguage' in result) result.uiLanguage = window.StandTermI18n.normalizeLocale(result.uiLanguage, window.StandTermMessages);
                 if (result.urlClickAction && !['overlay', 'popup', 'newtab'].includes(result.urlClickAction)) delete result.urlClickAction;
                 if (result.colorScheme && !SCHEMES[result.colorScheme]) delete result.colorScheme;
                 if (result.fontFace) result.fontFace = result.fontFace.slice(0, 240);
                 if ('fontSize' in result) result.fontSize = normalizeFontSize(result.fontSize);
+                if ('scrollback' in result) result.scrollback = normalizeScrollback(result.scrollback);
                 if ('fontWeight' in result) result.fontWeight = normalizeFontWeight(result.fontWeight);
                 if ('cursorStyle' in result) result.cursorStyle = normalizeCursorStyle(result.cursorStyle);
                 if ('cursorHintColor' in result) result.cursorHintColor = normalizeCursorHintColor(result.cursorHintColor);
                 if ('cursorHintStyle' in result && !['dot', 'triangle'].includes(result.cursorHintStyle)) delete result.cursorHintStyle;
+                Object.keys(AGENT_CHOICES).forEach(key => {
+                    if (key in result) result[key] = normalizeAgentChoice(key, result[key]);
+                });
                 if ('agentAccessMintMode' in result) {
                     result.agentAccessMintMode = normalizeAgentAccessMintMode(result.agentAccessMintMode);
                 }
@@ -6602,7 +6828,8 @@
                 return {
                     preferences: normalizeImportedPreferences(inner.preferences),
                     ui: normalizeImportedUiSettings(inner.ui),
-                    ssh: normalizeImportedSshState(inner.ssh)
+                    ssh: normalizeImportedSshState(inner.ssh),
+                    telnet: TelnetProfiles.normalizeImport(inner.telnet)
                 };
             }
 
@@ -6611,8 +6838,11 @@
                 const preferenceCount = Object.keys(imported.preferences).length;
                 if (!window.confirm(
                     t('settings.transfer.confirm', { preferences: preferenceCount, profiles: imported.ssh.profiles.length,
-                        history: imported.ssh.history.length, limit: SSH_HISTORY_LIMIT })
+                        history: imported.ssh.history.length, telnet_profiles: imported.telnet.profiles.length,
+                        telnet_history: imported.telnet.history.length, limit: SSH_HISTORY_LIMIT })
                 )) return false;
+                // Check readability before the SSH write, which cannot be undone.
+                const telnetProfiles = loadTelnetProfiles();
                 await sshSessionReady;
                 await updateSshSessionState(nextState => {
                     const source = imported.ssh.version === 2 ? imported.ssh : normalizeSshSessionState(imported.ssh);
@@ -6628,6 +6858,12 @@
                         } else {
                             localStorage.removeItem('agentPanelPosition.v1');
                         }
+                    }
+                    if (imported.telnet.profiles.length) {
+                        storeTelnetProfiles(TelnetProfiles.mergeProfiles(telnetProfiles, imported.telnet.profiles));
+                    }
+                    if (imported.telnet.history.length) {
+                        TelnetProfiles.saveHistory(localStorage, [...TelnetProfiles.loadHistory(localStorage), ...imported.telnet.history]);
                     }
                 } catch (err) {
                     throw new Error(t('settings.transfer.partial_failure', {
@@ -6799,7 +7035,6 @@
                     state.paneFocus.textContent = t('terminal.layout.focused');
                     state.paneAuthorize.textContent = t('agent.access.grant');
                     state.paneAuthorize.disabled = !canUseAgentPanel(state);
-                    state.paneAgent.textContent = t('agent.panel.show');
                     state.paneAgent.disabled = !canUseAgentPanel(state);
                     state.paneFiles.hidden = !shouldShowSftpAction(state);
                     state.paneFiles.disabled = !canUseSftpFileManager(state);
@@ -6902,6 +7137,28 @@
                 event.preventDefault();
             });
 
+            // Buttons take the keyboard focus, which also closes the input method, so return it.
+            function focusActiveTerminal() {
+                const state = getActiveTerminalState();
+                if (state?.connected && !state.inPip) state.term.focus();
+            }
+
+            // Mouse only: keyboard users keep their place among the controls.
+            document.addEventListener('click', event => {
+                const button = event.detail > 0 && event.target.closest?.('#terminal-tabs button, .terminal-pane-heading button, #agent-panel button');
+                if (!button) return;
+                setTimeout(() => {
+                    if ([button, document.body].includes(document.activeElement)
+                        && !document.querySelector(OPEN_DIALOG_SELECTOR)) focusActiveTerminal();
+                }, 0);
+            }, true);
+            // A closing dialog returns focus to the button that opened it, where Enter would open it again.
+            for (const dialog of [agentConnectDialog, agentTunnelDialog, sshTunnelsDialog]) {
+                dialog.addEventListener('close', () => {
+                    if (!document.querySelector(OPEN_DIALOG_SELECTOR)) focusActiveTerminal();
+                });
+            }
+
             function runTerminalPaneAction(state, sourceId) {
                 if (!isCurrentTerminalState(state) || state.inPip) return;
                 switchTerminal(state.id, false);
@@ -6958,7 +7215,7 @@
                 close.disabled = terminals.size <= 1;
                 close.onclick = () => {
                     tabMore.open = false;
-                    if (isCurrentTerminalState(state) && getActiveTerminalState() === state) closeTerminalState(state);
+                    if (isCurrentTerminalState(state) && getActiveTerminalState() === state) requestCloseTerminal(state);
                 };
                 terminalMoreActions.appendChild(close);
             }
@@ -7090,32 +7347,55 @@
                 terminalTitleItem.title = title;
             }
 
+            function hasPendingAgentApproval(state) {
+                const action = getPendingAgentAction(state);
+                return !!(state && state.connected && action && action.action_id
+                    && action.status === 'pending_approval'
+                    && !agentDecisionActionIds.has(action.action_id));
+            }
+
+            function updateAgentApprovalTitle() {
+                // Desktop mirrors this title, so it also reaches the OS window list.
+                const pending = [...terminals.values()].some(hasPendingAgentApproval);
+                const title = pending ? `${t('agent.approval.needed')} - ${PAGE_TITLE}` : PAGE_TITLE;
+                if (document.title !== title) document.title = title;
+            }
+
             function updateTabAgentIndicator(state) {
                 const token = getCurrentAgentExternalToken(state);
+                const approvalPending = hasPendingAgentApproval(state);
+                state.tabEl.classList.toggle('agent-approval-pending', approvalPending);
+                state.tabApproval.hidden = !approvalPending;
+                state.paneAgent.classList.toggle('approval-pending', approvalPending);
+                state.paneAgent.textContent = t(approvalPending ? 'agent.approval.review' : 'agent.panel.show');
                 state.tabAuthorize.hidden = !state.connected;
                 state.tabAuthorize.disabled = !canUseAgentPanel(state) || agentAccessMintPending.has(state.id)
                     || token?.status === 'minting';
                 const eligible = canUseAgentPanel(state) && !state.connecting && !state.error
                     && state.agent.mode !== AGENT_MODE_DISABLED && !state.agent.paused
                     && state.agent.mode !== AGENT_MODE_PAUSED
-                    && token && (token.status === 'active' || token.status === 'attached')
-                    && Number.isFinite(token.expiresAt);
+                    && token && (token.status === 'active' || token.status === 'attached');
+                // A token without an expiry lasts until the tab closes.
+                const untilClosed = !!eligible && !Number.isFinite(token.expiresAt);
                 const secondsRemaining = eligible ? getAgentExternalTokenSecondsRemaining(state.agent) : null;
-                const active = !!eligible && secondsRemaining > 0;
+                const active = untilClosed || (!!eligible && secondsRemaining > 0);
                 const expired = !!eligible && !active;
                 state.tabEl.classList.toggle('agent-token-active', active);
                 state.tabEl.classList.toggle('agent-token-expired', expired);
                 const label = getTerminalDisplayLabel(state);
                 if (state.titleEl.innerText !== label) state.titleEl.innerText = label;
-                const countdown = active ? `(${secondsRemaining})` : '';
+                const countdown = untilClosed ? '(∞)' : active ? `(${secondsRemaining})` : '';
                 if (state.agentCountdownEl.textContent !== countdown) state.agentCountdownEl.textContent = countdown;
                 state.agentCountdownEl.hidden = !active;
-                const title = active
-                    ? `${label}\n${t('agent.token.tab_active', { permission: formatAgentModeLabel(state.agent.mode), seconds: secondsRemaining })}`
+                const tokenTitle = untilClosed
+                    ? `${label}\n${t('agent.token.tab_session', { permission: formatAgentModeLabel(state.agent.mode) })}`
+                    : active ? `${label}\n${t('agent.token.tab_active', { permission: formatAgentModeLabel(state.agent.mode), seconds: secondsRemaining })}`
                     : expired ? `${label}\n${t('agent.token.tab_expired')}` : label;
+                const title = approvalPending ? `${tokenTitle}\n${t('agent.approval.needed')}` : tokenTitle;
                 if (state.tabEl.title !== title) {
                     state.tabEl.title = title;
                     state.tabEl.setAttribute('aria-label', title);
+                    state.titleEl.setAttribute('aria-label', title);
                 }
             }
 
@@ -7231,6 +7511,8 @@
                     requestAnimationFrame(revealActiveTab);
                 }
                 state.tabEl.classList.toggle('active', active);
+                state.titleEl.tabIndex = active ? 0 : -1;
+                state.titleEl.setAttribute('aria-current', String(active));
                 state.tabEl.classList.toggle('connected', state.connected);
                 state.tabEl.classList.toggle('connecting', state.connecting);
                 state.tabEl.classList.toggle('error', state.error);
@@ -7339,6 +7621,7 @@
                 flushSshHistory();
                 const state = getActiveTerminalState();
                 if (pendingContextPaste && pendingContextPaste.state !== state) pendingContextPaste = null;
+                if (terminalSearchState && (terminalSearchState !== state || !state.connected || state.inPip)) closeTerminalSearch(false);
                 updateTabBarVisibility();
                 terminals.forEach(updateTabState);
                 updateTerminalActions();
@@ -7363,6 +7646,7 @@
                 if (state.connecting) {
                     connectBtn.innerText = t('connection.connecting');
                     connectBtn.disabled = true;
+                    renderReconnect();
                 } else {
                     resetConnectButton();
                 }
@@ -7380,14 +7664,24 @@
                 hideActionPrompt();
                 hideError();
                 updateActiveTerminalUi();
+                showCloseNotice(nextState);
+                const focusTarget = document.activeElement;
                 requestAnimationFrame(() => {
                     fitAndNotifyResize();
-                    if (focus) {
+                    // A newer tab switch or keyboard navigation takes priority over this frame.
+                    if (focus && nextState === getActiveTerminalState()
+                            && [focusTarget, document.body].includes(document.activeElement)) {
                         if (sshLoginFlows.has(nextState.id) && nextState.connecting) sshLoginFlows.get(nextState.id).focus();
                         else nextState.term.focus();
                     }
                     scheduleAgentViewportSnapshot(nextState);
                 });
+            }
+
+            function cycleTerminal(offset) {
+                const states = getVisibleTerminalStates();
+                const index = states.indexOf(getActiveTerminalState());
+                if (index >= 0 && states.length > 1) switchTerminal(states[(index + offset + states.length) % states.length].id);
             }
 
             function getNextVisibleTerminalState(excludeTerminalId = null) {
@@ -7477,10 +7771,16 @@
                 stateEl.className = 'tab-state';
                 const titleEl = document.createElement('span');
                 titleEl.className = 'tab-title';
+                titleEl.setAttribute('role', 'button');
                 titleEl.innerText = title;
                 const agentCountdownEl = document.createElement('span');
                 agentCountdownEl.className = 'tab-agent-countdown';
                 agentCountdownEl.hidden = true;
+                const tabApproval = document.createElement('span');
+                tabApproval.className = 'tab-agent-approval';
+                tabApproval.textContent = '!';
+                tabApproval.setAttribute('aria-hidden', 'true');
+                tabApproval.hidden = true;
                 const tabAuthorize = document.createElement('button');
                 tabAuthorize.type = 'button';
                 tabAuthorize.className = 'status-action tab-agent-authorize';
@@ -7493,7 +7793,7 @@
                 closeBtn.className = 'tab-close';
                 closeBtn.title = t('browser.chrome.close_terminal');
                 closeBtn.innerText = '×';
-                tabEl.append(stateEl, titleEl, agentCountdownEl, tabAuthorize, closeBtn);
+                tabEl.append(stateEl, titleEl, tabApproval, agentCountdownEl, tabAuthorize, closeBtn);
                 tabEl.addEventListener('pointerdown', event => {
                     if (tabDrag || event.button !== 0 || event.pointerType === 'touch' || event.target.closest('button')) return;
                     if (getVisibleTerminalStates().length <= 1) return;
@@ -7509,12 +7809,24 @@
                     fontFamily: getTerminalFontFace(),
                     fontSize: prefs.fontSize,
                     fontWeight: prefs.fontWeight,
+                    scrollback: prefs.scrollback,
                     theme: SCHEMES[prefs.colorScheme] || SCHEMES.vintage
                 });
                 term.onWriteParsed(() => {
                     // DEC mode 12 from programs such as tmux must not replace the saved preference.
                     if (term.options.cursorBlink !== prefs.cursorBlink) term.options.cursorBlink = prefs.cursorBlink;
                 });
+                if (isApplePlatform()) {
+                    // Keep Option-drag for rectangular selections outside mouse-aware programs.
+                    term.onWriteParsed(() => {
+                        const force = term.modes.mouseTrackingMode !== 'none';
+                        if (term.options.macOptionClickForcesSelection !== force) term.options.macOptionClickForcesSelection = force;
+                    });
+                    // Preserve a selection when the context menu opens over a different word.
+                    term.onSelectionChange(() => {
+                        term.options.rightClickSelectsWord = !term.hasSelection();
+                    });
+                }
                 enableUnicode11WidthProvider(term);
                 applyCjkWidthPreference(term);
                 const fitAddon = (typeof FitAddon !== 'undefined') ? new FitAddon.FitAddon() : null;
@@ -7532,6 +7844,10 @@
                     applicationTitle: '',
                     connectionType: null,
                     sshTarget: null,
+                    startedConnection: null,
+                    lastConnection: null,
+                    agentModeLimit: null,
+                    closeNotice: '',
                     connected: false,
                     connecting: false,
                     error: false,
@@ -7560,6 +7876,7 @@
                     tabEl,
                     titleEl,
                     agentCountdownEl,
+                    tabApproval,
                     tabAuthorize,
                     term,
                     cursorHint: createCursorHint(term),
@@ -7604,17 +7921,33 @@
                 });
                 configureWebLinks(state);
                 paneSelect.onclick = () => { switchTerminal(state.id); state.term.focus(); };
-                paneAuthorize.onclick = () => runTerminalPaneAction(state, 'agent-access-mint-btn');
+                const authorizeFromIcon = () => runTerminalPaneAction(state, 'agent-access-mint-btn');
+                paneAuthorize.onclick = authorizeFromIcon;
                 tabAuthorize.onclick = event => {
                     event.stopPropagation();
-                    runTerminalPaneAction(state, 'agent-access-mint-btn');
+                    authorizeFromIcon();
                 };
-                paneAgent.onclick = () => runTerminalPaneAction(state, 'agent-toggle-btn');
+                paneAgent.onclick = () => {
+                    // A panel already open for another pane follows the switch; do not toggle it closed.
+                    if (hasPendingAgentApproval(state)) {
+                        switchTerminal(state.id, false);
+                        if (agentPanelVisible && !agentPanelTerminalIdOverride) return;
+                    }
+                    runTerminalPaneAction(state, 'agent-toggle-btn');
+                };
                 paneFiles.onclick = () => runTerminalPaneAction(state, 'sftp-status-btn');
-                panePause.onclick = () => pauseAgentForState(state);
+                panePause.onclick = () => { pauseAgentForState(state); focusActiveTerminal(); };
                 const focusPane = () => { if (!state.inPip) switchTerminal(state.id, false); };
                 container.addEventListener('pointerdown', focusPane, true);
                 container.addEventListener('focusin', focusPane);
+                // Programs that track the mouse get reports that xterm counts as input, which drops the
+                // selection. Hold back pointer moves and the right button while text is selected.
+                const keepSelection = event => {
+                    if (term.modes.mouseTrackingMode === 'none' || !term.hasSelection()) return;
+                    if (event.type === 'mousemove' ? event.buttons === 0 : event.button === 2) event.stopPropagation();
+                };
+                container.addEventListener('mousemove', keepSelection, true);
+                container.addEventListener('mousedown', keepSelection, true);
                 syncAgentTerminalMirrorSize(state);
                 term.onResize(() => notifyTerminalResize(state));
                 // Review the original clipboard text before xterm normalizes LF to CR.
@@ -7633,11 +7966,26 @@
                 });
                 tabEl.addEventListener('click', () => {
                     if (!isCurrentTerminalState(state)) return;
-                    switchTerminal(state.id);
+                    if (state.id === activeTerminalId) { if (state.connected) state.term.focus(); }
+                    else switchTerminal(state.id);
+                });
+                titleEl.addEventListener('keydown', event => {
+                    if (['Enter', ' '].includes(event.key)) titleEl.click();
+                    else if (event.key === 'Delete') requestCloseTerminal(state);
+                    else {
+                        const states = getVisibleTerminalStates();
+                        const index = { ArrowLeft: states.indexOf(state) - 1, ArrowRight: states.indexOf(state) + 1,
+                            Home: 0, End: states.length - 1 }[event.key];
+                        if (index === undefined) return;
+                        const next = states[(index + states.length) % states.length];
+                        switchTerminal(next.id, false);
+                        next.titleEl.focus();
+                    }
+                    event.preventDefault();
                 });
                 closeBtn.addEventListener('click', (event) => {
                     event.stopPropagation();
-                    closeTerminalState(state);
+                    requestCloseTerminal(state);
                 });
                 updateTabBarVisibility();
                 updateTabState(state);
@@ -7665,6 +8013,7 @@
                 state.container.remove();
                 state.tabEl.remove();
                 if (terminals.get(state.id) === state) terminals.delete(state.id);
+                updateAgentApprovalTitle();
             }
 
             function resetTerminalWorkspace() {
@@ -7701,11 +8050,22 @@
                         nextState.container.classList.add('active');
                     }
                     updateActiveTerminalUi();
+                    if (nextState) showCloseNotice(nextState);
                     requestAnimationFrame(() => {
                         fitAndNotifyResize();
                         if (nextState) nextState.term.focus();
                     });
                 }
+            }
+
+            // User-facing close actions. Internal cleanup calls closeTerminalState directly.
+            function requestCloseTerminal(state) {
+                if (isCurrentTerminalState(state) && terminals.size > 1 && state.connected
+                        && !window.confirm(t('browser.chrome.confirm_close_terminal', { target: getTerminalDisplayLabel(state) }))) {
+                    focusActiveTerminal();
+                    return;
+                }
+                closeTerminalState(state);
             }
 
             function closeTerminalTab(terminalId) {
@@ -7747,6 +8107,7 @@
                     state.connecting = false;
                     state.error = false;
                     state.connectionType = normalizeConnectionType(item.connection_type);
+                    state.agentModeLimit = item.agent_mode_limit || null;
                     configureTerminalImages(state);
                     if (item.ssh_target) state.sshTarget = { ...normalizeSshTarget(item.ssh_target),
                         network_origin: item.ssh_target.network_origin || 'core' };
@@ -8278,6 +8639,8 @@
                         return cloneForTest(await prepareSshConnection(getConnectionFormData(), false, commit));
                     },
                     setConnectionTypeForTest(connectionType) {
+                        // Record the choice as a click does, so a late policy refresh keeps it.
+                        userSelectedConnectionType = normalizeConnectionType(connectionType);
                         setConnectionType(connectionType);
                         forcedConnectionType = null;
                         selectedConnectionType = normalizeConnectionType(connectionType);
@@ -8602,6 +8965,7 @@
                     configureImagePreview();
                     stopBrowserPairingAutoCheck();
                     userSelectedConnectionType = null;
+                    hideError();
                     updateBrowserAuthUi(t('browser.auth.authorized'));
                     updatePolicyDebugPanel('browser_authorized', data);
                     if (socket && socket.connected) socket.emit('refresh_terminal_policy');
@@ -8651,6 +9015,7 @@
                 clearBrowserPairingResponseTimer();
                 setBrowserAuthBusy(false);
                 pendingSshConnectionDrafts.clear();
+                hideActionPrompt();
                 for (const terminalId of [...sshLoginFlows.keys()]) discardSshLogin(terminalId);
                 handledSshSignRequestIds.clear();
                 agentDecisionActionIds.clear();
@@ -8716,6 +9081,7 @@
                     socketStatusEl.style.color = '#ffcc00';
                 }
                 connectBtn.disabled = state !== 'available';
+                renderReconnect();
             }
 
             function retryServerConnectionNow() {
@@ -9124,8 +9490,119 @@
                 const unavailableRoute = getSelectedConnectionType() === 'ssh' && sshPreparationMode === 'route'
                     && (!entry || !!SshRoutes.resolve(sshRouteDraft?.state || sshSessionState, entry.startNodeId).error);
                 connectBtn.disabled = serverConnectionState !== 'available' || unavailableRoute || sshPreparing || directKeyPending > 0;
+                renderReconnect();
                 updatePolicyDebugPanel('reset_connect_button');
             }
+
+            function showCloseNotice(state) {
+                if (state.closeNotice && !state.connected && !state.connecting) showError(state.closeNotice);
+            }
+
+            function describeConnection(form) {
+                if (form.connection_type === 'ssh') {
+                    const target = `${form.username}@${form.host}:${form.port}`;
+                    return form.profile_name ? `${form.profile_name} · ${target}` : target;
+                }
+                if (form.connection_type === 'telnet') return `${form.profile_name || 'Telnet'} · ${form.host}:${form.port}`;
+                if (form.connection_type === 'uart') return `UART · ${form.serial_port} · ${form.baud_rate}`;
+                return CONNECTION_LABELS[form.connection_type] || t('browser.chrome.terminal');
+            }
+
+            function findLastSshEntry(form) {
+                if (!form._routePath) return null;
+                const key = SshRoutes.routeKey(form._routePath);
+                for (const [type, entries] of [['profile', sshSessionState.profiles], ['history', sshSessionState.history]]) {
+                    const entry = entries.find(item => {
+                        const route = SshRoutes.resolve(sshSessionState, item.startNodeId);
+                        return !route.error && SshRoutes.routeKey(route.path) === key
+                            && (item.networkOrigin || 'core') === (form.network_origin || 'core');
+                    });
+                    if (entry) return { type, id: entry.id };
+                }
+                return null;
+            }
+
+            function renderReconnect() {
+                const state = getActiveTerminalState();
+                const form = state?.lastConnection?.form;
+                const box = document.getElementById('reconnect-box');
+                box.hidden = !form || state.connected || state.connecting || !isConnectionAllowed(form.connection_type);
+                if (box.hidden) return;
+                document.getElementById('reconnect-target').textContent = describeConnection(form);
+                document.getElementById('reconnect-btn').disabled = serverConnectionState !== 'available' || sshPreparing || directKeyPending > 0;
+                // A jump route can be edited only through its saved entry.
+                document.getElementById('reconnect-edit-btn').hidden = form.connection_type === 'ssh'
+                    && (form._routePath?.length || 1) > 1 && !findLastSshEntry(form);
+            }
+
+            async function reconnectTerminal(state) {
+                const connection = state?.lastConnection;
+                if (!connection || state.connected || state.connecting || serverConnectionState !== 'available'
+                        || !socket?.connected || sshPreparing || directKeyPending) return;
+                if (connection.form.connection_type !== 'ssh') { submitConnection({ ...connection.form }); return; }
+                if (connection.typedPassword) {
+                    // An empty password selects local keys for a localhost target, so ask in the form first.
+                    editLastConnection(state);
+                    setSshSessionMessage(t('connection.enter_password'));
+                    sshPasswordInput.focus();
+                    return;
+                }
+                sshPreparing = true;
+                resetConnectButton();
+                pendingReconnect = null;
+                try {
+                    const revision = ++sshConnectionFormRevision;
+                    // Signing checks saved keys against this revision, so removed keys still fail.
+                    await sshSessionWriteQueue.catch(() => {});
+                    const current = await loadSshSessionState();
+                    if (revision !== sshConnectionFormRevision || state !== getActiveTerminalState()
+                            || state.connected || state.connecting) return;
+                    submitConnection({ ...connection.form, _revision: current.revision,
+                        ...(connection.form.interactive_login ? { attempt_id: createSshSessionId('attempt') } : {}) },
+                        connection.temporaryKeys);
+                    const draft = pendingSshConnectionDrafts.get(state.id);
+                    draft.saveHistory = state.startedConnection.saveHistory = connection.saveHistory;
+                } catch (err) { setSshSessionMessage(err.message, true); }
+                finally { sshPreparing = false; if (!getActiveTerminalState()?.connecting) resetConnectButton(); flushSshHistory(); }
+            }
+
+            function editLastConnection(state) {
+                const form = state?.lastConnection?.form;
+                if (!form) return;
+                userSelectedConnectionType = normalizeConnectionType(form.connection_type);
+                setConnectionType(form.connection_type);
+                if (form.connection_type === 'ssh') {
+                    const entry = findLastSshEntry(form);
+                    if (entry) applySshPickerEntry(entry.type, entry.id);
+                    else {
+                        invalidateSshRetry();
+                        resetSshFormFields();
+                        sshHostInput.value = form.host;
+                        sshPortInput.value = form.port;
+                        sshUsernameInput.value = form.username;
+                        document.getElementById('ssh-direct-alias').value = form.host_key_alias || '';
+                        applySshNetworkOrigin({ networkOrigin: form.network_origin });
+                        ['host', 'port', 'username'].forEach(name => userEditedConnectionFields.add(getConnectionFieldKey('ssh', name)));
+                        renderCurrentSshRoute();
+                    }
+                } else if (form.connection_type === 'telnet') {
+                    applyTelnetTarget(TelnetProfiles.fromFormFields(form), form.profile_name);
+                } else if (form.connection_type === 'uart') {
+                    const listed = [...uartPortSelect.options].some(option => option.value === form.serial_port);
+                    uartPortSelect.value = listed ? form.serial_port : UART_MANUAL_PORT_VALUE;
+                    if (!listed) uartPortInput.value = form.serial_port;
+                    setUartManualPortVisible(!listed);
+                    uartBaudSelect.value = form.baud_rate;
+                    ['uart-port-select', 'uart-port', 'uart-baud'].forEach(markConnectionFieldEditedById);
+                } else if (form.local_shell_kind) {
+                    localShellKindSelect.value = form.local_shell_kind;
+                    markConnectionFieldEditedById('local-shell-kind');
+                }
+                resetConnectButton();
+                connectBtn.focus();
+            }
+            document.getElementById('reconnect-btn').onclick = () => reconnectTerminal(getActiveTerminalState());
+            document.getElementById('reconnect-edit-btn').onclick = () => editLastConnection(getActiveTerminalState());
 
             function getConnectionFormData() {
                 const connectionType = forcedConnectionType || getSelectedConnectionType();
@@ -9171,99 +9648,239 @@
                     formData.port = telnetPort.value;
                     formData.encoding = telnetEncoding.value;
                     if (!telnetNetworkOrigin.disabled && telnetNetworkOrigin.checked) formData.network_origin = 'windows';
+                    Object.assign(formData, TelnetProfiles.toFormFields(telnetOptionFields.read()));
+                    const profile = findTelnetProfileForForm();
+                    if (profile) formData.profile_name = profile.name;
                 }
                 return formData;
             }
 
-            function validTelnetProfile(profile) {
-                const port = getConnectionFieldSchema('telnet', 'port');
-                return profile && typeof profile.name === 'string' && profile.name.trim() === profile.name
-                    && profile.name.length > 0 && profile.name.length <= telnetProfileName.maxLength
-                    && typeof profile.host === 'string' && profile.host.length > 0
-                    && profile.host.length <= (getConnectionFieldSchema('telnet', 'host')?.max_length ?? 255)
-                    && !/[\u0000-\u0020\u007f]/.test(profile.host)
-                    && typeof profile.port === 'string' && /^[0-9]+$/.test(profile.port)
-                    && Number(profile.port) >= (port?.min_value ?? 1) && Number(profile.port) <= (port?.max_value ?? 65535)
-                    && [...telnetEncoding.options].some(option => option.value === profile.encoding)
-                    && ['core', 'windows'].includes(profile.networkOrigin);
+            function readTelnetForm() {
+                return { host: telnetHost.value.trim(), port: telnetPort.value.trim(), encoding: telnetEncoding.value,
+                    networkOrigin: telnetNetworkOrigin.checked ? 'windows' : 'core', ...telnetOptionFields.read() };
             }
 
-            function readTelnetProfiles() {
-                const profiles = JSON.parse(localStorage.getItem(TELNET_PROFILES_KEY) ?? '[]');
-                if (!Array.isArray(profiles) || !profiles.every(validTelnetProfile)
-                        || new Set(profiles.map(profile => profile.name)).size !== profiles.length) {
-                    throw new Error(t('telnet.profiles.storage_unavailable'));
-                }
-                return profiles;
+            function setTelnetMessage(message, isError = false) {
+                const element = document.getElementById('telnet-session-message');
+                element.textContent = message || '';
+                element.style.color = isError ? '#ff9f0a' : '#888';
             }
 
-            function renderTelnetProfiles(profiles) {
-                telnetProfilePicker.replaceChildren(new Option(t('ssh.profiles.create'), ''), ...profiles.map(
-                    profile => new Option(profile.name, profile.name)));
-                telnetProfilePicker.value = selectedTelnetProfile?.name || '';
-                if (telnetProfilePicker.selectedIndex < 0) telnetProfilePicker.selectedIndex = 0;
-                telnetProfileDelete.disabled = !selectedTelnetProfile;
+            function loadTelnetProfiles() {
+                try { return TelnetProfiles.loadProfiles(localStorage); }
+                catch { throw new Error(t('telnet.profiles.storage_unavailable')); }
             }
 
-            function editTelnetProfiles(edit) {
-                try {
-                    edit(readTelnetProfiles());
-                } catch {
-                    telnetProfileStatus.textContent = t('telnet.profiles.storage_unavailable');
-                }
+            function storeTelnetProfiles(profiles) {
+                try { TelnetProfiles.saveProfiles(localStorage, profiles); }
+                catch { throw new Error(t('telnet.profiles.storage_unavailable')); }
             }
 
-            document.getElementById('telnet-profiles').addEventListener('toggle', event => {
-                if (event.target.open) editTelnetProfiles(renderTelnetProfiles);
-            });
-            telnetProfilePicker.onchange = () => editTelnetProfiles(profiles => {
-                const profile = profiles.find(item => item.name === telnetProfilePicker.value);
-                selectedTelnetProfile = profile || null;
-                telnetProfileName.value = profile?.name || '';
-                telnetProfileStatus.textContent = '';
-                telnetProfileDelete.disabled = !profile;
+            // The selected profile wins; otherwise use a profile only when it is the single match.
+            function findTelnetProfileForForm() {
+                const target = TelnetProfiles.normalizeTarget(readTelnetForm());
+                if (!target) return null;
+                let profiles;
+                try { profiles = loadTelnetProfiles(); } catch { return null; }
+                const matches = profiles.filter(profile => TelnetProfiles.endpointKey(profile) === TelnetProfiles.endpointKey(target));
+                return matches.find(profile => profile.name === selectedTelnetProfileName) || (matches.length === 1 ? matches[0] : null);
+            }
+
+            function renderTelnetIndicator() {
+                const indicator = document.getElementById('telnet-profile-indicator');
+                let profile = null;
+                try { profile = loadTelnetProfiles().find(item => item.name === selectedTelnetProfileName) || null; } catch { /* Shown when the list opens. */ }
+                if (!profile) selectedTelnetProfileName = '';
+                indicator.hidden = !profile;
                 if (!profile) return;
-                telnetHost.value = profile.host;
-                telnetPort.value = profile.port;
-                telnetEncoding.value = profile.encoding;
-                telnetNetworkOrigin.checked = profile.networkOrigin === 'windows';
-            });
-
-            function saveTelnetProfile(remove = false) {
-                if (remove && (!selectedTelnetProfile
-                    || !window.confirm(t('telnet.profiles.confirm_delete', { name: selectedTelnetProfile.name })))) return;
-                editTelnetProfiles(profiles => {
-                    const index = profiles.findIndex(profile => profile.name === selectedTelnetProfile?.name);
-                    if (selectedTelnetProfile && JSON.stringify(profiles[index]) !== JSON.stringify(selectedTelnetProfile)) {
-                        selectedTelnetProfile = null;
-                        telnetProfileStatus.textContent = t('telnet.profiles.changed_elsewhere');
-                        renderTelnetProfiles(profiles);
-                        return;
-                    }
-                    const profile = { name: telnetProfileName.value.trim(), host: telnetHost.value.trim(),
-                        port: telnetPort.value.trim(), encoding: telnetEncoding.value,
-                        networkOrigin: telnetNetworkOrigin.checked ? 'windows' : 'core' };
-                    if (!remove && !validTelnetProfile(profile)) {
-                        telnetProfileStatus.textContent = t('telnet.profiles.invalid');
-                        return;
-                    }
-                    if (!remove && profiles.some((item, i) => i !== index && item.name === profile.name)) {
-                        telnetProfileStatus.textContent = t('telnet.profiles.duplicate');
-                        return;
-                    }
-                    if (remove) profiles.splice(index, 1);
-                    else if (index < 0) profiles.push(profile);
-                    else profiles[index] = profile;
-                    localStorage.setItem(TELNET_PROFILES_KEY, JSON.stringify(profiles));
-                    const name = remove ? selectedTelnetProfile.name : profile.name;
-                    selectedTelnetProfile = remove ? null : profile;
-                    telnetProfileName.value = selectedTelnetProfile?.name || '';
-                    renderTelnetProfiles(profiles);
-                    telnetProfileStatus.textContent = t(remove ? 'telnet.profiles.deleted' : 'telnet.profiles.saved', { name });
-                });
+                const { name, agentNotes, agentModeLimit, ...target } = profile;
+                indicator.textContent = t(TelnetProfiles.same(target, TelnetProfiles.normalizeTarget(readTelnetForm()))
+                    ? 'connection.profile' : 'connection.profile_modified', { name });
             }
-            document.getElementById('telnet-profile-save').onclick = () => saveTelnetProfile();
-            telnetProfileDelete.onclick = () => saveTelnetProfile(true);
+
+            function applyTelnetTarget(target, profileName = '') {
+                if (!target) return;
+                telnetHost.value = target.host;
+                telnetPort.value = target.port;
+                telnetEncoding.value = target.encoding;
+                telnetNetworkOrigin.checked = target.networkOrigin === 'windows';
+                telnetOptionFields.write(target);
+                selectedTelnetProfileName = profileName || '';
+                setTelnetMessage('');
+                closeConnectionPickers();
+                renderTelnetIndicator();
+            }
+
+            function renderTelnetPicker() {
+                telnetPickerPanel.replaceChildren();
+                const endpoint = target => `${target.host}:${target.port}`;
+                const append = (label, entries) => {
+                    if (!entries.length) return;
+                    appendPickerHeading(telnetPickerPanel, label);
+                    entries.forEach(entry => appendPickerEntry(telnetPickerPanel, entry.name || endpoint(entry),
+                        endpoint(entry), () => applyTelnetTarget(entry, entry.name)));
+                };
+                try { append(t('telnet.profiles.title'), loadTelnetProfiles()); }
+                catch (err) { appendPickerEmpty(telnetPickerPanel, err.message); }
+                append(t('telnet.profiles.history'), TelnetProfiles.loadHistory(localStorage));
+                if (!telnetPickerPanel.children.length) appendPickerEmpty(telnetPickerPanel, t('telnet.profiles.empty_history'));
+            }
+
+            function saveTelnetConnection() {
+                const target = TelnetProfiles.normalizeTarget(readTelnetForm());
+                if (!target) throw new Error(t('telnet.profiles.invalid_target'));
+                const profiles = loadTelnetProfiles();
+                const profile = TelnetProfiles.saveConnection(profiles, target, selectedTelnetProfileName);
+                storeTelnetProfiles(profiles);
+                selectedTelnetProfileName = profile.name;
+                telnetSaveProfile.checked = false;
+                renderTelnetIndicator();
+                return profile;
+            }
+
+            function recordTelnetHistory(connection) {
+                if (connection?.form.connection_type !== 'telnet' || !connection.saveHistory) return;
+                try {
+                    TelnetProfiles.saveHistory(localStorage, [TelnetProfiles.fromFormFields(connection.form),
+                        ...TelnetProfiles.loadHistory(localStorage)]);
+                } catch { setTelnetMessage(t('telnet.profiles.history_failed'), true); }
+            }
+
+            telnetSaveHistory.onchange = () => {
+                prefs.saveTelnetHistory = telnetSaveHistory.checked;
+                savePrefs(prefs);
+            };
+            telnetFields.addEventListener('input', renderTelnetIndicator);
+
+            // Settings edits stored profiles; it does not change the open connection form.
+            const telnetEditor = Object.fromEntries(['status', 'list', 'up', 'down', 'name', 'host', 'port', 'encoding', 'network',
+                'create', 'save', 'delete'].map(name => [name, document.getElementById(`telnet-profile-${name}`)]));
+            const telnetEditorOptions = TelnetProfiles.createOptionFields(document.getElementById('telnet-profile-options'), t);
+            const telnetProfileAgent = agentProfileFields('telnet');
+            let editingTelnetProfile = null;
+
+            function setTelnetProfileStatus(message, isError = false) {
+                telnetEditor.status.textContent = message;
+                telnetEditor.status.style.color = isError ? '#ff9f0a' : '';
+            }
+
+            function fillTelnetEditor(profile) {
+                telnetEditor.name.value = profile?.name || '';
+                telnetEditor.host.value = profile?.host || '';
+                telnetEditor.port.value = profile?.port || '23';
+                telnetEditor.encoding.value = profile?.encoding || 'utf-8';
+                telnetEditor.network.checked = profile?.networkOrigin === 'windows';
+                telnetEditorOptions.write(profile);
+                telnetProfileAgent.write(profile);
+            }
+
+            function renderTelnetManager() {
+                let profiles = [];
+                try { profiles = loadTelnetProfiles(); } catch (err) { setTelnetProfileStatus(err.message, true); }
+                const index = profiles.findIndex(profile => profile.name === editingTelnetProfile?.name);
+                telnetEditor.list.replaceChildren(...profiles.map(profile => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.classList.toggle('active', profile.name === editingTelnetProfile?.name);
+                    const name = document.createElement('span');
+                    name.className = 'ssh-profile-list-name';
+                    name.textContent = profile.name;
+                    const target = document.createElement('span');
+                    target.className = 'ssh-profile-list-target';
+                    target.textContent = `${profile.host}:${profile.port}`;
+                    button.append(name, target);
+                    button.onclick = () => {
+                        editingTelnetProfile = profile;
+                        fillTelnetEditor(profile);
+                        setTelnetProfileStatus(t('ssh.profiles.selected', { name: profile.name }));
+                        renderTelnetManager();
+                    };
+                    return button;
+                }));
+                if (!profiles.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'ssh-profile-list-empty';
+                    empty.textContent = t('telnet.profiles.empty');
+                    telnetEditor.list.append(empty);
+                }
+                telnetEditor.delete.disabled = index < 0;
+                telnetEditor.up.disabled = index <= 0;
+                telnetEditor.down.disabled = index < 0 || index >= profiles.length - 1;
+                const history = TelnetProfiles.loadHistory(localStorage);
+                document.getElementById('telnet-history-count').textContent = t('ssh.profiles.history_count',
+                    { count: history.length, limit: TelnetProfiles.HISTORY_LIMIT });
+                document.getElementById('telnet-history-clear').disabled = !history.length;
+            }
+
+            function createTelnetProfileDraft() {
+                editingTelnetProfile = null;
+                const state = getActiveTerminalState();
+                const source = state?.connected && state.lastConnection?.form.connection_type === 'telnet'
+                    ? TelnetProfiles.fromFormFields(state.lastConnection.form) : TelnetProfiles.normalizeTarget(readTelnetForm());
+                fillTelnetEditor(source && { ...source, name: `${source.host}:${source.port}`.slice(0, TelnetProfiles.NAME_MAX_LENGTH) });
+                setTelnetProfileStatus(t(source ? 'telnet.profiles.new_from_form' : 'ssh.profiles.stored'));
+                renderTelnetManager();
+            }
+
+            // Reload before each change so an edit made in another window is never overwritten.
+            function changeTelnetProfiles(change) {
+                try {
+                    const profiles = loadTelnetProfiles();
+                    const index = profiles.findIndex(profile => profile.name === editingTelnetProfile?.name);
+                    if (editingTelnetProfile && !TelnetProfiles.same(profiles[index], editingTelnetProfile)) {
+                        editingTelnetProfile = null;
+                        setTelnetProfileStatus(t('telnet.profiles.changed_elsewhere'), true);
+                    } else {
+                        change(profiles, index);
+                    }
+                } catch (err) { setTelnetProfileStatus(err.message, true); }
+                renderTelnetManager();
+                renderTelnetIndicator();
+            }
+
+            telnetEditor.save.onclick = () => changeTelnetProfiles((profiles, index) => {
+                const profile = TelnetProfiles.normalizeProfile({ name: telnetEditor.name.value, host: telnetEditor.host.value.trim(),
+                    port: telnetEditor.port.value, encoding: telnetEditor.encoding.value,
+                    networkOrigin: telnetEditor.network.checked ? 'windows' : 'core', ...telnetEditorOptions.read(), ...telnetProfileAgent.read() });
+                if (!profile) throw new Error(t('telnet.profiles.invalid'));
+                if (profiles.some((item, i) => i !== index && item.name === profile.name)) throw new Error(t('telnet.profiles.duplicate'));
+                const previousName = editingTelnetProfile?.name;
+                if (index < 0) profiles.push(profile);
+                else profiles[index] = profile;
+                storeTelnetProfiles(profiles);
+                if (previousName && selectedTelnetProfileName === previousName) selectedTelnetProfileName = profile.name;
+                editingTelnetProfile = profile;
+                fillTelnetEditor(profile);
+                setTelnetProfileStatus(t('telnet.profiles.saved', { name: profile.name }));
+            });
+            telnetEditor.delete.onclick = () => {
+                const name = editingTelnetProfile?.name;
+                if (!name || !window.confirm(t('telnet.profiles.confirm_delete', { name }))) return;
+                changeTelnetProfiles((profiles, index) => {
+                    profiles.splice(index, 1);
+                    storeTelnetProfiles(profiles);
+                    createTelnetProfileDraft();
+                    setTelnetProfileStatus(t('telnet.profiles.deleted', { name }));
+                });
+            };
+            const moveTelnetProfile = offset => changeTelnetProfiles((profiles, index) => {
+                const next = index + offset;
+                if (index < 0 || next < 0 || next >= profiles.length) return;
+                [profiles[index], profiles[next]] = [profiles[next], profiles[index]];
+                storeTelnetProfiles(profiles);
+                setTelnetProfileStatus(t('ssh.profiles.order_updated'));
+            });
+            telnetEditor.up.onclick = () => moveTelnetProfile(-1);
+            telnetEditor.down.onclick = () => moveTelnetProfile(1);
+            telnetEditor.create.onclick = createTelnetProfileDraft;
+            document.getElementById('telnet-history-clear').onclick = () => {
+                if (!window.confirm(t('telnet.profiles.confirm_clear'))) return;
+                try {
+                    TelnetProfiles.saveHistory(localStorage, []);
+                    setTelnetProfileStatus(t('telnet.profiles.history_cleared'));
+                } catch { setTelnetProfileStatus(t('telnet.profiles.history_failed'), true); }
+                renderTelnetManager();
+            };
 
             function resetSshFormFields() {
                 sshNetworkOrigin.checked = false;
@@ -9291,11 +9908,38 @@
                 setSshSessionMessage('');
             }
 
+            // Agent settings come from the profile this connection uses, read again for each reconnect.
+            function findAgentProfile(form) {
+                const byName = profile => !!form.profile_name && profile.name === form.profile_name;
+                if (form.connection_type === 'telnet') {
+                    try { return loadTelnetProfiles().find(byName) || null; } catch { return null; }
+                }
+                if (form.connection_type !== 'ssh') return null;
+                const profiles = sshSessionState.profiles.filter(profile => getSshTargetKey(profile) === getSshTargetKey(form));
+                const routeKey = form._routePath && SshRoutes.routeKey(form._routePath);
+                const sameRoute = profile => {
+                    const route = SshRoutes.resolve(sshSessionState, profile.startNodeId);
+                    return !route.error && SshRoutes.routeKey(route.path) === routeKey;
+                };
+                const named = profiles.filter(byName);
+                return named.find(sameRoute) || profiles.find(sameRoute) || named[0] || null;
+            }
+
+            // A reconnect whose profile was deleted keeps the settings of the last connection.
+            function applyAgentProfile(form) {
+                const profile = findAgentProfile(form);
+                if (!profile) return;
+                form.agent_notes = profile.agentNotes.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '');
+                form.agent_mode_limit = profile.agentModeLimit;
+            }
+
             function submitConnection(formData, temporaryKeys = sshPreparedKeys.get(formData) || []) {
                 const state = terminals.get(formData.terminal_id);
                 if (!state) return;
+                applyAgentProfile(formData);
                 hideError();
                 hideActionPrompt();
+                state.closeNotice = '';
                 state.connected = false;
                 state.connecting = true;
                 state.error = false;
@@ -9305,6 +9949,7 @@
                     ? { ...normalizeSshTarget(formData), network_origin: formData.network_origin || 'core' } : null;
                 state.label = formData.connection_type === 'ssh' && formData.profile_name
                     ? getSshProfileTabLabel(formData.profile_name)
+                    : formData.connection_type === 'telnet' && formData.profile_name ? `Telnet - ${formData.profile_name}`
                     : (CONNECTION_LABELS[state.connectionType] || t('browser.chrome.terminal'));
                 state.title = state.label;
                 state.applicationTitle = '';
@@ -9333,6 +9978,8 @@
                 else discardSshLogin(formData.terminal_id);
                 updateActiveTerminalUi();
                 const { _routePath, _revision, _signers, ...payload } = formData;
+                if (prefs.agentHistory !== PREF_DEFAULTS.agentHistory) payload.agent_history = prefs.agentHistory;
+                if (payload.connection_type === 'local_shell' && prefs.agentCommandResults) payload.shell_integration = true;
                 socket.emit('start_ssh', payload);
                 if (formData.interactive_login) {
                     sshPasswordInput.value = '';
@@ -9341,6 +9988,14 @@
                     draft.payload = { ...draft.payload, password: '', route: draft.payload.route.map(node => ({ ...node, password: '' })) };
                     sshPreparedKeys.set(draft.payload, temporaryKeys);
                 }
+                // Page-local and password-free: reconnecting asks for passwords again.
+                const reusable = { ...(pendingSshConnectionDrafts.get(formData.terminal_id)?.payload || formData) };
+                if (reusable.connection_type === 'ssh') {
+                    reusable.password = '';
+                    if (reusable.route) reusable.route = reusable.route.map(node => ({ ...node, password: '' }));
+                }
+                state.startedConnection = { form: reusable, temporaryKeys, saveHistory: formData.connection_type === 'telnet' ? telnetSaveHistory.checked : !!sshSaveHistoryInput.checked,
+                    typedPassword: formData.connection_type === 'ssh' && !!formData.password };
                 document.getElementById('ssh-cancel-start').hidden = formData.connection_type !== 'ssh';
                 connectBtn.innerText = t('connection.connecting');
                 connectBtn.disabled = true;
@@ -9364,10 +10019,12 @@
                 try {
                     const revision = ++sshConnectionFormRevision;
                     const form = getConnectionFormData();
+                    if (form.connection_type === 'telnet' && telnetSaveProfile.checked) form.profile_name = saveTelnetConnection().name;
                     const prepared = form.connection_type === 'ssh' ? await prepareSshConnection(form, true, true) : form;
                     if (revision !== sshConnectionFormRevision || form.terminal_id !== activeTerminalId) return;
+                    setTelnetMessage('');
                     submitConnection(prepared);
-                } catch (err) { setSshSessionMessage(err.message, true); }
+                } catch (err) { (getSelectedConnectionType() === 'telnet' ? setTelnetMessage : setSshSessionMessage)(err.message, true); }
                 finally { sshPreparing = false; if (!getActiveTerminalState()?.connecting) resetConnectButton(); flushSshHistory(); }
             };
             connectBtn.onclick = doConnect;
@@ -9448,16 +10105,20 @@
                 invalidateSshRetry();
                 renderSshNetworkOrigin();
             });
-            sshSessionPickerToggle.onclick = () => {
-                const opening = !sshSessionPickerPanel.classList.contains('open');
-                sshSessionPickerPanel.classList.toggle('open', opening);
-                sshSessionPickerToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
-            };
+            connectionPickers.forEach(picker => {
+                picker.toggle.onclick = () => {
+                    if (picker.panel.matches(':popover-open')) { closeConnectionPickers(); return; }
+                    if (picker.panel === telnetPickerPanel) renderTelnetPicker();
+                    openConnectionPicker(picker);
+                };
+            });
+            document.getElementById('controls').addEventListener('scroll', closeConnectionPickers);
+            window.addEventListener('resize', closeConnectionPickers);
             [sshHostInput, sshPortInput, sshUsernameInput].forEach(input => {
                 input.addEventListener('input', updateSshProfileIndicator);
             });
             document.addEventListener('click', event => {
-                if (!event.target.closest('.ssh-session-picker')) closeSshSessionPicker();
+                if (!event.target.closest('.ssh-session-picker')) closeConnectionPickers();
             });
             sshSaveSessionInput.addEventListener('change', invalidateSshRetry);
             sshSaveHistoryInput.onchange = () => {
@@ -9605,6 +10266,7 @@
 
             agentPauseBtn.onclick = () => {
                 pauseAgentForState(getActiveTerminalState());
+                focusActiveTerminal();
             };
             agentAccessToggleBtn.onclick = () => {
                 const state = getAgentPanelTerminalState();
@@ -9669,7 +10331,8 @@
                     agent_binding_id: agent.agentBindingId,
                     mode_version: agent.modeVersion,
                     privacy_version: agent.privacyVersion,
-                    idle_timeout_multiplier: idleTimeoutMultiplier
+                    idle_timeout_multiplier: idleTimeoutMultiplier,
+                    ...(options.session ? { token_lifetime: 'session' } : {})
                 };
                 setAgentExternalTokenState(state, {
                     status: 'minting',
@@ -9735,15 +10398,18 @@
             agentStatusMintBtn.onclick = () => {
                 if (agentStatusMintBtn.disabled) return;
                 mintAgentExternalToken(getActiveTerminalState(), 1);
+                focusActiveTerminal();
             };
             agentStatusMint3xBtn.onclick = () => {
                 if (agentStatusMint3xBtn.disabled) return;
                 mintAgentExternalToken(getActiveTerminalState(), 3);
+                focusActiveTerminal();
             };
             agentAccessMintBtn.onclick = async () => {
                 const state = getActiveTerminalState();
                 if (!canUseAgentPanel(state) || agentAccessMintPending.has(state.id)) return;
-                const targetMode = normalizeAgentAccessMintMode(prefs.agentAccessMintMode);
+                const targetMode = limitAgentMode(state, normalizeAgentAccessMintMode(prefs.agentAccessMintMode));
+                focusActiveTerminal();
                 agentAccessMintPending.add(state.id);
                 updateTabAgentIndicator(state);
                 updateAgentAccessMintButton();
@@ -9753,7 +10419,8 @@
                         setAgentMode(state, targetMode);
                         await waitForAgentMode(state, targetMode, previousModeVersion);
                     }
-                    await mintAgentExternalToken(state, 1);
+                    await mintAgentExternalToken(state, prefs.agentTokenLifetime === 'extended' ? 3 : 1,
+                        { session: prefs.agentTokenLifetime === 'session' });
                 } catch (error) {
                     if (isCurrentTerminalState(state)) {
                         setAgentExternalTokenState(state, {
@@ -10011,8 +10678,9 @@
                         state.connecting = false;
                         state.error = true;
                         state.connectedAt = null;
+                        state.closeNotice = data.message || t('connection.failed');
                         if (state.id === activeTerminalId) {
-                            showError(data.message || t('connection.failed'));
+                            showError(state.closeNotice);
                             resetConnectButton();
                             if (['offer_localhost_key_setup', 'confirm_ssh_host_key'].includes(data.action_type) && data.action_id) {
                                 showActionPrompt(data.action_message, data.action_question, data.action_type, data.action_id, state.id);
@@ -10070,10 +10738,14 @@
                         sshLoginFlows.get(state.id)?.finish(true);
                         discardSshLogin(state.id);
                         pendingSshConnectionDrafts.delete(state.id);
+                        state.lastConnection = state.startedConnection;
+                        state.startedConnection = null;
+                        state.closeNotice = '';
                         state.connected = true;
                         state.connecting = false;
                         state.error = false;
                         state.connectionType = normalizeConnectionType(data.connection_type);
+                        state.agentModeLimit = data.agent_mode_limit || null;
                         configureTerminalImages(state);
                         if (data.ssh_target) state.sshTarget = { ...normalizeSshTarget(data.ssh_target),
                             network_origin: data.ssh_target.network_origin || 'core' };
@@ -10090,15 +10762,22 @@
                         state.termName = data.term || state.termName;
                         state.connectedAt = new Date();
                         state.needsReplay = false;
+                        recordTelnetHistory(state.lastConnection);
                         if (successfulSshDraft) {
                             recordSuccessfulSshConnection(successfulSshDraft)
                                 .catch(err => setSshSessionMessage(err.message || t('connection.history_failed'), true));
                         }
                         requestOperatorObservationState(state);
                         if (state.id === activeTerminalId) {
+                            setSshSessionMessage('');
                             updateActiveTerminalUi();
                             fitAndNotifyResize();
-                            setTimeout(() => state.term.focus(), 100);
+                            // Leave the connection form and any newly focused control alone.
+                            const focusTarget = document.activeElement;
+                            setTimeout(() => {
+                                if (state.connected && state === getActiveTerminalState()
+                                        && [focusTarget, document.body].includes(document.activeElement)) state.term.focus();
+                            }, 100);
                             scheduleAgentViewportSnapshot(state);
                         } else {
                             updateTabState(state);
@@ -10116,9 +10795,11 @@
                         state.sftpEndpoint = null;
                         state.connectedAt = null;
                         resetAgentClientState(state);
+                        state.closeNotice = data.error_code === 'ssh_connection_lost' ? t('connection.ssh_lost')
+                            : (data.message || t('browser.chrome.terminal_closed'));
                         if (state.id === activeTerminalId) {
                             updateActiveTerminalUi();
-                            showError(data.message || t('browser.chrome.terminal_closed'));
+                            showError(state.closeNotice);
                         } else {
                             updateTabState(state);
                         }
@@ -11940,6 +12621,7 @@
                 openSftpPip(state);
             }
 
+            const OPEN_DIALOG_SELECTOR = '#settings-modal.open, #paste-review-modal.open, #session-recovery-modal.open, #browser-auth-help-modal.open, #agent-tunnel-dialog[open], #agent-connect-dialog[open], #ssh-tunnels-dialog[open]';
             const contextMenu = document.getElementById('context-menu');
             const urlOverlay = document.getElementById('url-overlay');
             const openOption = document.getElementById('open-overlay-option');
@@ -11947,6 +12629,12 @@
             const pipOption = document.getElementById('pip-option');
             const sftpSendOption = document.getElementById('sftp-send-option');
             const menuSepSel = document.getElementById('menu-sep-sel');
+            const copyOption = document.getElementById('copy-option');
+            const searchTerminalOption = document.getElementById('search-terminal-option');
+            let contextMenuFocus = null;
+            contextMenu.setAttribute('role', 'menu');
+            contextMenu.querySelectorAll('.menu-item').forEach(item => { item.setAttribute('role', 'menuitem'); item.tabIndex = -1; });
+            contextMenu.querySelectorAll('.menu-separator').forEach(item => item.setAttribute('role', 'separator'));
             const overlayIframe = document.getElementById('overlay-iframe');
             const overlayImg = document.getElementById('overlay-img');
             const overlayFallback = document.getElementById('overlay-fallback');
@@ -11956,15 +12644,19 @@
             const OVERLAY_MIN_WIDTH = 200;
             const OVERLAY_MIN_HEIGHT = 150;
             const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.bmp'];
-            function showContextMenu(x, y, target = null) {
+            function showContextMenu(x, y, target = null, focusFirst = false) {
+                contextMenuFocus = document.activeElement;
                 pipOption.textContent = usesBrowserPopup() ? t('browser.chrome.popout_menu') : t('browser.chrome.pip_menu');
                 pipOption.title = usesBrowserPopup() ? t('browser.chrome.pip_hint') : '';
+                if (useDesktopFloatingWindows) openOption.textContent = t('browser.chrome.open_browser_menu');
                 const activeTerm = getActiveTerm();
                 const targetTab = target && target.closest ? target.closest('.terminal-tab') : null;
                 contextMenuTerminalId = targetTab ? targetTab.dataset.terminalId : activeTerminalId;
                 const contextState = terminals.get(contextMenuTerminalId);
                 const sel = activeTerm ? activeTerm.getSelection().trim() : '';
                 const hasSel = !!sel;
+                copyOption.classList.toggle('hidden', !activeTerm?.hasSelection());
+                searchTerminalOption.classList.toggle('hidden', !canSearchTerminal());
                 openOption.classList.toggle('hidden', !hasSel); searchOption.classList.toggle('hidden', !hasSel); menuSepSel.style.display = hasSel ? 'block' : 'none';
                 pipOption.classList.toggle('hidden', !canMoveActiveTerminalToPip());
                 const showSftp = shouldShowSftpAction(contextState);
@@ -11987,26 +12679,189 @@
                 ));
                 if (hasSel) { openOption.dataset.url = sel; searchOption.dataset.query = sel; }
                 contextMenu.style.left = `${x}px`; contextMenu.style.top = `${y}px`; contextMenu.style.display = 'block';
-                requestAnimationFrame(() => { const r = contextMenu.getBoundingClientRect(); if (r.right > window.innerWidth) contextMenu.style.left = `${x - r.width}px`; if (r.bottom > window.innerHeight) contextMenu.style.top = `${y - r.height}px`; });
+                requestAnimationFrame(() => { const r = contextMenu.getBoundingClientRect(); if (r.right > window.innerWidth) contextMenu.style.left = `${Math.max(0, x - r.width)}px`; if (r.bottom > window.innerHeight) contextMenu.style.top = `${Math.max(0, Math.min(y, window.innerHeight) - r.height)}px`; });
+                if (focusFirst) getContextMenuItems()[0]?.focus();
             }
+            function getContextMenuItems() {
+                return [...contextMenu.querySelectorAll('.menu-item')].filter(item => item.getClientRects().length);
+            }
+            function closeContextMenu() {
+                // Actions such as Paste check that focus still belongs to the original target.
+                if (contextMenu.contains(document.activeElement) && contextMenuFocus?.isConnected) contextMenuFocus.focus();
+                contextMenu.style.display = 'none';
+            }
+            window.addEventListener('keydown', event => {
+                if (contextMenu.style.display !== 'block' || event.isComposing) return;
+                const items = getContextMenuItems();
+                const index = items.indexOf(document.activeElement);
+                const next = { ArrowDown: index + 1, ArrowUp: index < 0 ? items.length - 1 : index - 1, Home: 0, End: items.length - 1 }[event.key];
+                if (next !== undefined) items[(next + items.length) % items.length].focus();
+                else if (index >= 0 && ['Enter', ' '].includes(event.key)) {
+                    if (items[index].classList.contains('disabled')) { event.preventDefault(); event.stopPropagation(); return; }
+                    closeContextMenu();
+                    items[index].click();
+                } else {
+                    // Escape and Tab only close the menu; other keys still reach the terminal.
+                    if (!['Control', 'Shift', 'Alt', 'Meta'].includes(event.key)) closeContextMenu();
+                    if (!['Escape', 'Tab'].includes(event.key)) return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+            }, true);
+            let menuKeyPressed = false;
+            window.addEventListener('keydown', event => { menuKeyPressed = event.key === 'ContextMenu'; }, true);
+            window.addEventListener('pointerdown', () => { menuKeyPressed = false; }, true);
             window.addEventListener('contextmenu', (e) => { 
-                if (e.shiftKey || !prefs.useCustomMenu) return; 
+                if (e.shiftKey || !(prefs.useCustomMenu || useDesktopFloatingWindows)) return;
                 e.preventDefault(); 
-                setTimeout(() => showContextMenu(e.clientX, e.clientY, e.target), 50);
+                // Chromium reports -1 for the menu key; other browsers report an ordinary button.
+                const fromKeyboard = e.button === -1 || menuKeyPressed;
+                setTimeout(() => showContextMenu(e.clientX, e.clientY, e.target, fromKeyboard), 50);
             });
             window.addEventListener('mousedown', (e) => { if (!contextMenu.contains(e.target)) contextMenu.style.display = 'none'; });
             
             window.addEventListener('mouseup', (e) => {
-                if (e.button === 0) {
-                    setTimeout(() => {
+                // Search selects each match; using its controls must not copy and clear that selection.
+                if (e.button === 0 && !terminalSearch.contains(e.target)) {
+                    setTimeout(async () => {
                         const activeTerm = getActiveTerm();
                         const sel = activeTerm ? activeTerm.getSelection().trim() : '';
-                        if (prefs.copyOnSelect && sel) { copyToClipboard(sel); activeTerm.clearSelection(); }
+                        // Keep the selection after a failure so it can still be copied another way.
+                        if (prefs.copyOnSelect && sel && await copyToClipboard(sel)
+                            && activeTerm.getSelection().trim() === sel) activeTerm.clearSelection();
                     }, 50);
                 }
             });
 
-            document.getElementById('native-menu-option').onclick = (e) => {
+            async function copyTerminalSelection(clear = false) {
+                const state = getActiveTerminalState();
+                const text = state?.term.getSelection();
+                if (!text) return;
+                if (!await copyToClipboard(text)) alert(t('browser.chrome.copy_failed'));
+                else if (clear && state.term.getSelection() === text) state.term.clearSelection();
+                if (state === getActiveTerminalState() && state.connected) state.term.focus();
+            }
+            copyOption.onclick = event => {
+                event.stopPropagation();
+                closeContextMenu();
+                void copyTerminalSelection();
+            };
+
+            const terminalSearch = document.getElementById('terminal-search');
+            const terminalSearchInput = document.getElementById('terminal-search-input');
+            const terminalSearchStatus = document.getElementById('terminal-search-status');
+            const TERMINAL_SEARCH_COLORS = { matchBackground: '#665500', matchOverviewRuler: '#ffcc00',
+                activeMatchBackground: '#c04f00', activeMatchBorder: '#ff9f0a', activeMatchColorOverviewRuler: '#ff9f0a' };
+            function canSearchTerminal() {
+                const state = getActiveTerminalState();
+                return typeof SearchAddon !== 'undefined' && !!state && !state.inPip && state.connected;
+            }
+            function positionTerminalSearch() {
+                if (!terminalSearchState) return;
+                const rect = terminalSearchState.surface.getBoundingClientRect();
+                terminalSearch.style.top = `${rect.top + 8}px`;
+                terminalSearch.style.right = `${Math.max(8, window.innerWidth - rect.right + 20)}px`;
+            }
+            function renderTerminalSearchStatus(result = null) {
+                terminalSearchStatus.textContent = !terminalSearchInput.value ? ''
+                    : !result?.resultCount ? t('browser.search.none')
+                        : result.resultIndex < 0 ? t('browser.search.many', { total: result.resultCount })
+                            : t('browser.search.position', { current: result.resultIndex + 1, total: result.resultCount });
+            }
+            function openTerminalSearch() {
+                if (!canSearchTerminal()) return;
+                const state = getActiveTerminalState();
+                if (terminalSearchState !== state) {
+                    closeTerminalSearch(false);
+                    terminalSearchState = state;
+                    if (!state.searchAddon) {
+                        state.searchAddon = new SearchAddon.SearchAddon();
+                        state.term.loadAddon(state.searchAddon);
+                        state.searchAddon.onDidChangeResults(result => {
+                            if (terminalSearchState === state) renderTerminalSearchStatus(result);
+                        });
+                    }
+                    const selection = state.term.getSelection();
+                    if (selection && !/[\r\n]/.test(selection)) terminalSearchInput.value = selection;
+                }
+                terminalSearch.hidden = false;
+                positionTerminalSearch();
+                terminalSearchInput.focus();
+                terminalSearchInput.select();
+                if (terminalSearchInput.value) runTerminalSearch('restart');
+            }
+            function closeTerminalSearch(focus = true) {
+                const state = terminalSearchState;
+                if (!state) return;
+                terminalSearchState = null;
+                terminalSearch.hidden = true;
+                state.searchAddon.clearDecorations();
+                if (focus && state === getActiveTerminalState() && state.connected) state.term.focus();
+            }
+            function runTerminalSearch(direction) {
+                const state = terminalSearchState;
+                if (!state) return;
+                const query = terminalSearchInput.value;
+                if (direction === 'restart') state.term.clearSelection();
+                if (!query) {
+                    state.searchAddon.clearDecorations();
+                    renderTerminalSearchStatus();
+                    return;
+                }
+                // Start from the latest output and move toward older lines.
+                const options = { decorations: TERMINAL_SEARCH_COLORS };
+                if (direction === 'newer') state.searchAddon.findNext(query, options);
+                else state.searchAddon.findPrevious(query, options);
+            }
+            terminalSearchInput.oninput = () => runTerminalSearch('restart');
+            document.getElementById('terminal-search-older').onclick = () => runTerminalSearch('older');
+            document.getElementById('terminal-search-newer').onclick = () => runTerminalSearch('newer');
+            document.getElementById('terminal-search-close').onclick = () => closeTerminalSearch();
+            terminalSearch.addEventListener('keydown', event => {
+                if (event.isComposing) return;
+                if (event.key === 'Escape') closeTerminalSearch();
+                else if (event.key === 'Enter' && event.target === terminalSearchInput) runTerminalSearch(event.shiftKey ? 'newer' : 'older');
+                else return;
+                event.preventDefault();
+            });
+            window.addEventListener('resize', () => requestAnimationFrame(positionTerminalSearch));
+            searchTerminalOption.onclick = event => {
+                event.stopPropagation();
+                closeContextMenu();
+                openTerminalSearch();
+            };
+
+            let copyKeyHeld = false;
+            window.addEventListener('keyup', event => { if (event.code === 'KeyC') copyKeyHeld = false; }, true);
+            window.addEventListener('blur', () => { copyKeyHeld = false; });
+            window.addEventListener('keydown', event => {
+                if (event.isComposing || event.metaKey && !isApplePlatform() || document.querySelector(OPEN_DIALOG_SELECTOR)) return;
+                const { ctrlKey: ctrl, altKey: alt, shiftKey: shift, metaKey: meta, code } = event;
+                let action = null;
+                if (code === 'KeyF' && !alt && (ctrl && shift && !meta || meta && !ctrl && !shift) && canSearchTerminal()) action = openTerminalSearch;
+                // Holding Ctrl+C after a copy must not interrupt the program.
+                else if (code === 'KeyC' && event.repeat && copyKeyHeld) action = () => {};
+                // Ctrl+C clears the selection, so pressing it again interrupts. macOS copies with Cmd+C.
+                else if (code === 'KeyC' && ctrl && !alt && !meta && (shift || !isApplePlatform()) && getActiveTerm()?.hasSelection()
+                    && [document.body, getActiveTerm().textarea].includes(document.activeElement)) {
+                    copyKeyHeld = true;
+                    action = () => copyTerminalSelection(!shift);
+                }
+                else if (ctrl && alt && !shift && !meta && ['PageUp', 'PageDown'].includes(code)) action = () => cycleTerminal(code === 'PageUp' ? -1 : 1);
+                // Browsers reserve Ctrl+Tab for their own tabs.
+                else if (useDesktopFloatingWindows && ctrl && !alt && !meta && code === 'Tab') action = () => cycleTerminal(shift ? -1 : 1);
+                if (!action) return;
+                event.preventDefault();
+                event.stopPropagation();
+                action();
+            }, true);
+
+            const nativeMenuOption = document.getElementById('native-menu-option');
+            // Desktop has no browser context menu to fall back to, so a stored opt-out is ignored there.
+            document.getElementById('pref-useCustomMenu').closest('.settings-row').style.display = useDesktopFloatingWindows ? 'none' : '';
+            nativeMenuOption.classList.toggle('hidden', useDesktopFloatingWindows);
+            nativeMenuOption.previousElementSibling.hidden = useDesktopFloatingWindows;
+            nativeMenuOption.onclick = (e) => {
                 e.stopPropagation();
                 contextMenu.style.display = 'none';
                 prefs.useCustomMenu = false;
@@ -12030,25 +12885,17 @@
 
             function openUrlInOverlay(url) {
                 if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+                if (useDesktopFloatingWindows) {
+                    // Desktop blocks embedded external pages; its native prompt shows the destination.
+                    openExternalUrl(url);
+                    return;
+                }
                 clearOverlayFallbackTimer();
                 document.getElementById('external-link').onclick = () => openExternalUrl(url);
                 overlayFallback.style.display = 'none';
                 overlayFallbackUrl.innerText = url;
                 overlayFallbackOpen.onclick = () => openExternalUrl(url);
                 overlayFallbackPopup.onclick = () => openUrlPopup(url);
-                if (useDesktopFloatingWindows) {
-                    document.getElementById('overlay-fallback-message').textContent = 'External previews are disabled in Desktop. Open this link in your browser.';
-                    document.getElementById('external-link').title = 'Open in browser';
-                    overlayIframe.src = 'about:blank';
-                    overlayImg.removeAttribute('src');
-                    overlayIframe.style.display = 'none';
-                    overlayImg.style.display = 'none';
-                    overlayFallbackPopup.style.display = 'none';
-                    overlayFallbackOpen.textContent = 'Open in browser \u2197';
-                    overlayFallback.style.display = 'flex';
-                    urlOverlay.style.display = 'flex';
-                    return;
-                }
                 const isImg = IMAGE_EXTENSIONS.some(ext => url.toLowerCase().includes(ext));
                 if (isImg && !prefs.enablePicPreview) { openExternalUrl(url); return; }
                 overlayIframe.style.display = isImg ? 'none' : 'block';
@@ -12109,7 +12956,7 @@
                 return !!request && request.state === getActiveTerminalState()
                     && isCurrentTerminalState(request.state) && !request.state.inPip && request.state.connected && socket.connected
                     && document.activeElement === request.focus
-                    && !document.querySelector('#settings-modal.open, #paste-review-modal.open, #session-recovery-modal.open, #browser-auth-help-modal.open, #agent-tunnel-dialog[open], #agent-connect-dialog[open], #ssh-tunnels-dialog[open]');
+                    && !document.querySelector(OPEN_DIALOG_SELECTOR);
             }
             document.addEventListener('focusin', () => {
                 if (pendingContextPaste && document.activeElement !== pendingContextPaste.focus) pendingContextPaste = null;
@@ -12217,7 +13064,10 @@
                 );
                 if (state.pipAgentBtn) {
                     state.pipAgentBtn.disabled = !usable;
-                    state.pipAgentBtn.innerText = t(showing ? 'agent.panel.hide' : 'agent.panel.show');
+                    const reviewApproval = !showing && hasPendingAgentApproval(state);
+                    state.pipAgentBtn.classList.toggle('approval-pending', reviewApproval);
+                    state.pipAgentBtn.innerText = t(reviewApproval ? 'agent.approval.review'
+                        : showing ? 'agent.panel.hide' : 'agent.panel.show');
                     state.pipAgentBtn.title = usable ? state.pipAgentBtn.innerText : t('browser.chrome.agent_connect');
                 }
                 const agent = state.agent;
@@ -12256,6 +13106,7 @@
             function restoreAgentPanelToMainDocument() {
                 if (agentPanel.ownerDocument === document) return;
                 document.body.appendChild(agentPanel);
+                updateSettingsBackground();
                 applyAgentPanelPosition();
             }
 
@@ -12276,6 +13127,7 @@
                 agentPanelTerminalIdOverride = state.id;
                 agentPanelVisible = true;
                 state.pipWindow.document.body.appendChild(agentPanel);
+                updateSettingsBackground();
                 updateAgentPanel();
                 updatePipStatus(state);
             }
@@ -13034,11 +13886,38 @@
                 }
             }
             document.getElementById('pref-colorScheme').onchange = renderColorSchemePreview;
+            const settingsBox = settingsModal.querySelector('.settings-box');
+            const settingsBackground = ['terminal-tabs', 'controls', 'terminal', 'status-bar', 'agent-panel'].map(id => document.getElementById(id));
+            let settingsBaseline = '';
+            let settingsReturnFocus = null;
+            function updateSettingsBackground() {
+                // Keep keystrokes, including delayed terminal focus requests, out of the page behind the dialog.
+                // The Agent panel stays usable while it is hosted by a PiP window.
+                const open = settingsModal.classList.contains('open');
+                if (open) closeConnectionPickers();
+                settingsBackground.forEach(element => { element.inert = open && element.ownerDocument === document; });
+            }
+            const readSettingsDraft = () => JSON.stringify([...settingsModal.querySelectorAll('[id^="pref-"]')]
+                .map(control => control.type === 'checkbox' ? control.checked : control.value));
+            const closeSettings = () => {
+                settingsModal.classList.remove('open');
+                updateSettingsBackground();
+                const state = getActiveTerminalState();
+                if (state?.connected && !state.inPip) state.term.focus();
+                else if (settingsReturnFocus?.isConnected) settingsReturnFocus.focus();
+                settingsReturnFocus = null;
+            };
             const openSettings = () => {
+                // Desktop can request Settings again while a draft is open.
+                if (settingsModal.classList.contains('open')) {
+                    if (!settingsBox.contains(document.activeElement)) settingsBox.focus({ preventScroll: true });
+                    return;
+                }
                 resetFontRecommendations();
                 document.getElementById('pref-uiLanguage').value = prefs.uiLanguage;
                 document.getElementById('pref-useCustomMenu').checked = prefs.useCustomMenu;
                 document.getElementById('pref-copyOnSelect').checked = prefs.copyOnSelect;
+                document.getElementById('pref-scrollback').value = String(prefs.scrollback);
                 document.getElementById('pref-enablePicPreview').checked = prefs.enablePicPreview;
                 document.getElementById('pref-enableShellImages').checked = prefs.enableShellImages;
                 document.getElementById('pref-allowAgentImagePreview').checked = prefs.allowAgentImagePreview;
@@ -13049,6 +13928,8 @@
                 document.getElementById('pref-cjkWideAmbiguous').checked = prefs.cjkWideAmbiguous;
                 document.getElementById('pref-urlClickAction').value = prefs.urlClickAction;
                 document.getElementById('pref-agentAccessMintMode').value = prefs.agentAccessMintMode;
+                Object.keys(AGENT_CHOICES).forEach(key => { document.getElementById(`pref-${key}`).value = prefs[key]; });
+                document.getElementById('pref-agentCommandResults').checked = prefs.agentCommandResults;
                 document.getElementById('pref-colorScheme').value = prefs.colorScheme;
                 renderColorSchemePreview();
                 document.getElementById('pref-fontFace').value = prefs.fontFace;
@@ -13065,7 +13946,12 @@
                 document.getElementById('pref-showTerminalTitleInStatusBar').checked = prefs.showTerminalTitleInStatusBar;
                 syncSshProfileEditorContext();
                 renderSshProfileManager();
+                createTelnetProfileDraft();
+                settingsBaseline = readSettingsDraft();
+                settingsReturnFocus = document.activeElement;
                 settingsModal.classList.add('open');
+                updateSettingsBackground();
+                settingsBox.focus({ preventScroll: true });
                 renderConnectionDiagnostics();
                 requestServerSettingsSnapshot();
                 requestPlatformRecoveryStatus();
@@ -13129,7 +14015,7 @@
                     switch (action) {
                         case 'settings': openSettings(); break;
                         case 'newTab': newTerminalTab(); break;
-                        case 'closeTab': closeTerminalState(state); break;
+                        case 'closeTab': requestCloseTerminal(state); break;
                         case 'closeAll': closeAllTerminalTabs(); break;
                         case 'files': await openSftpPip(state); break;
                         case 'agentPanel': toggleMainAgentPanel(); break;
@@ -13144,9 +14030,15 @@
                 },
             });
             document.getElementById('settings-close').onclick = () => {
+                if (readSettingsDraft() !== settingsBaseline && !window.confirm(t('settings.confirm_discard'))) return;
                 resetFontRecommendations();
-                settingsModal.classList.remove('open');
+                closeSettings();
             };
+            settingsModal.addEventListener('keydown', event => {
+                if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+                event.preventDefault();
+                document.getElementById('settings-close').click();
+            });
             if (sessionRecoveryForm) {
                 sessionRecoveryForm.onsubmit = event => {
                     event.preventDefault();
@@ -13283,9 +14175,32 @@
             if (connectionDiagnosticsClearBtn) {
                 connectionDiagnosticsClearBtn.onclick = clearConnectionDiagnostics;
             }
-            document.querySelectorAll('.settings-nav-item').forEach(item => {
+            const settingsNavItems = [...document.querySelectorAll('.settings-nav-item')];
+            settingsNavItems[0].parentElement.setAttribute('role', 'tablist');
+            settingsNavItems.forEach((item, index) => {
+                const panel = document.getElementById('tab-' + item.dataset.tab);
+                item.id = 'settings-nav-' + item.dataset.tab;
+                item.setAttribute('role', 'tab');
+                item.setAttribute('aria-controls', panel.id);
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', item.id);
+                const markSelected = () => settingsNavItems.forEach(other => {
+                    other.setAttribute('aria-selected', String(other === item));
+                    other.tabIndex = other === item ? 0 : -1;
+                });
+                if (item.classList.contains('active')) markSelected();
+                item.onkeydown = event => {
+                    const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1,
+                        Home: 0, End: settingsNavItems.length - 1, Enter: index, ' ': index }[event.key];
+                    if (next === undefined) return;
+                    const target = settingsNavItems[(next + settingsNavItems.length) % settingsNavItems.length];
+                    target.click();
+                    target.focus();
+                    event.preventDefault();
+                };
                 item.onclick = () => {
-                    document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+                    markSelected();
+                    settingsNavItems.forEach(i => i.classList.remove('active'));
                     document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
                     item.classList.add('active'); document.getElementById('tab-' + item.dataset.tab).classList.add('active');
                     if (item.dataset.tab === 'ssh-sessions') renderSshProfileManager();
@@ -13305,9 +14220,10 @@
             };
             document.getElementById('settings-save').onclick = () => {
                 resetFontRecommendations();
-                prefs.uiLanguage = window.StandTermI18n.normalizeLocale(document.getElementById('pref-uiLanguage').value);
+                prefs.uiLanguage = window.StandTermI18n.normalizeLocale(document.getElementById('pref-uiLanguage').value, window.StandTermMessages);
                 prefs.useCustomMenu = document.getElementById('pref-useCustomMenu').checked;
                 prefs.copyOnSelect = document.getElementById('pref-copyOnSelect').checked;
+                prefs.scrollback = normalizeScrollback(document.getElementById('pref-scrollback').value, prefs.scrollback);
                 prefs.enablePicPreview = document.getElementById('pref-enablePicPreview').checked;
                 prefs.enableShellImages = document.getElementById('pref-enableShellImages').checked;
                 prefs.allowAgentImagePreview = document.getElementById('pref-allowAgentImagePreview').checked;
@@ -13317,6 +14233,10 @@
                 prefs.showDetailedSshLabels = document.getElementById('pref-showDetailedSshLabels').checked;
                 prefs.cjkWideAmbiguous = document.getElementById('pref-cjkWideAmbiguous').checked;
                 prefs.urlClickAction = document.getElementById('pref-urlClickAction').value;
+                Object.keys(AGENT_CHOICES).forEach(key => {
+                    prefs[key] = normalizeAgentChoice(key, document.getElementById(`pref-${key}`).value, prefs[key]);
+                });
+                prefs.agentCommandResults = document.getElementById('pref-agentCommandResults').checked;
                 prefs.agentAccessMintMode = normalizeAgentAccessMintMode(
                     document.getElementById('pref-agentAccessMintMode').value,
                     prefs.agentAccessMintMode
@@ -13335,6 +14255,7 @@
                 savePrefs(prefs);
                 terminals.forEach(state => {
                     configureTerminalImages(state);
+                    state.term.options.scrollback = prefs.scrollback;
                     state.term.options.cursorStyle = prefs.cursorStyle;
                     state.term.options.cursorBlink = prefs.cursorBlink;
                     state.cursorHint.update();
@@ -13352,9 +14273,13 @@
                         applyCjkWidthPreference(state.agentTerminalMirror);
                     }
                 });
-                updateActiveTerminalUi(); fitAndNotifyResize(); applyDetectUrls(); settingsModal.classList.remove('open');
+                updateActiveTerminalUi(); fitAndNotifyResize(); applyDetectUrls(); closeSettings();
+                if (prefs.uiLanguage !== uiText.locale) {
+                    const next = window.StandTermI18n.create(window.StandTermMessages, prefs.uiLanguage);
+                    if (window.confirm(next.t('settings.language.confirm_reload', { language: next.t('language.name') }))) location.reload();
+                }
             };
-            document.getElementById('settings-reset').onclick = () => { prefs = { ...PREF_DEFAULTS }; savePrefs(prefs); location.reload(); };
+            document.getElementById('settings-reset').onclick = () => { if (!window.confirm(t('settings.confirm_reset'))) return; prefs = { ...PREF_DEFAULTS }; savePrefs(prefs); location.reload(); };
             setTimeout(fitAndNotifyResize, 500);
         }
         initApp();

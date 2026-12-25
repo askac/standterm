@@ -52,6 +52,8 @@ changing Agent permissions. Preview images and titles are display data only.
 - Use the reported Python, script paths, CA and handoff, not guessed paths.
   Select `--terminal` explicitly for multi-terminal work. Handoffs are secret
   files outside the checkout; never print them or their bearer tokens.
+- If `hello` returns `operator_notes`, follow them for that terminal. The operator
+  wrote them; they grant no extra permission.
 - Reuse that verified context across operations. Refresh on instance/terminal
   changes or typed connection/authentication failures, not before every command.
 
@@ -106,8 +108,9 @@ Use one command line on Windows shells.
    <python> <scripts>/agent_shcmd.py --handoff <handoff> --json "pwd"
    ```
 
-   This returns compact status/display output, not a reliable command exit code
-   or separate stderr. Its current compact form omits action IDs, paging cursors
+   This returns compact status/display output without separate stderr.
+   `capture.command` holds the exit code when its status is `completed`; with
+   `unsupported`, the shell does not report results. Its current compact form omits action IDs, paging cursors
    and gap metadata. Use `--full-json` or CLI `send-wait` when approval,
    continuation or output completeness matters. If compact output reports
    pending approval, stop and involve the operator; do not resend the command.

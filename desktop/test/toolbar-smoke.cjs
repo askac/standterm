@@ -18,7 +18,7 @@ async function run(win, contents, browserAccess) {
     }
   };
   const menu = Menu.getApplicationMenu();
-  assert.deepEqual(menu.items.map(item => item.id), ['standterm', 'edit', 'agent-menu', 'view', 'diagnostics']);
+  assert.deepEqual(menu.items.map(item => item.id), ['standterm', 'edit', 'agent-menu', 'view', 'help']);
   assert.deepEqual(await win.webContents.executeJavaScript(`({
     menusHidden: document.getElementById('menus').hidden,
     hasTitle: !!document.getElementById('mac-title'),
@@ -109,6 +109,8 @@ async function run(win, contents, browserAccess) {
   win.focus(); contents.focus();
   await until(() => BrowserWindow.getFocusedWindow() === win, 'restored main focus');
   await until(() => menu.getMenuItemById('ui-closeTab').enabled, 'Close Tab enabled');
+  // Connected tabs ask before closing; a native prompt would block this smoke.
+  await evaluate('window.smokeConfirm = window.confirm; window.confirm = () => true; void 0');
   assert.equal(await win.webContents.executeJavaScript("window.desktopToolbar.invoke('layout-vertical')"), true);
   menu.getMenuItemById('ui-closeTab').click();
   await until(async () => await evaluate('window.terminalTest.getTerminalTabsState().tabs.length') === original, 'Tab closed');
@@ -117,6 +119,7 @@ async function run(win, contents, browserAccess) {
     menu.getMenuItemById('ui-closeTab').click();
     await until(async () => await evaluate('window.terminalTest.getTerminalTabsState().tabs.length') === remaining - 1, 'Close remaining tab');
   }
+  await evaluate('window.confirm = window.smokeConfirm; delete window.smokeConfirm');
   assert.equal(await evaluate('window.standtermUi.snapshot().layout'), 'single');
   await until(() => win.webContents.executeJavaScript(`['layout-vertical', 'layout-horizontal'].every(id => document.getElementById(id).disabled)
     && document.getElementById('layout-full').getAttribute('aria-pressed') === 'true'`), 'single tab restores Full toolbar');
@@ -195,6 +198,8 @@ async function run(win, contents, browserAccess) {
   const originalLanguage = await evaluate('window.standtermUi.snapshot().uiLanguage');
   const originalTerminal = await evaluate('window.standtermUi.snapshot().terminalId');
   await evaluate('window.desktopLocaleSmokeSentinel = true');
+  // Decline the offered reload: it opens a native dialog that would block this check.
+  await evaluate('window.confirm = () => { window.localeReloadOffers = (window.localeReloadOffers || 0) + 1; return false; }; true');
   assert.ok(!Menu.getApplicationMenu().getMenuItemById('desktop-language'));
   for (const locale of [originalLanguage === 'en' ? 'zh-TW' : 'en', originalLanguage]) {
     const { t } = require('../i18n.js').create(locale);
@@ -211,6 +216,8 @@ async function run(win, contents, browserAccess) {
     assert.equal(await evaluate('window.standtermUi.snapshot().terminalId'), originalTerminal);
     assert.deepEqual(JSON.parse(await fs.readFile(path.join(app.getPath('userData'), 'language.json'), 'utf8')), { version: 1, locale });
   }
+  // Returning to the page's own language needs no reload.
+  assert.equal(await evaluate('window.localeReloadOffers'), 1);
   console.log('Desktop locale smoke: saved Core Settings update native menus, toolbar and startup cache without reloading Core.');
   console.log(`Desktop toolbar smoke: isolated SVG toolbar, focus guards, native Settings/tab actions and compact layout passed (${directory}).`);
 }

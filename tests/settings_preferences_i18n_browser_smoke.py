@@ -8,7 +8,7 @@ import agent_browser_smoke as fixture
 from settings_transfer_i18n_browser_smoke import message, new_page, snapshot
 
 
-TABS = ['general','appearance','ssh-sessions','server','diagnostics']
+TABS = ['general','appearance','ssh-sessions','telnet-profiles','server','diagnostics']
 CUSTOM_FONT = '"Fixture <b>& {font}", monospace'
 ACCESS_MUTATIONS = {'agent_mode_set','agent_attach','agent_detach','agent_pause',
                     'agent_external_token_create','start_ssh','stop_ssh'}
@@ -65,7 +65,7 @@ def assert_ambiguous_character_width(page, width):
         }""", arg={'mirror':mirror,'expected':expected})
 
 
-def test_close_discards_draft_and_save_applies_without_reload(browser, url):
+def test_close_discards_draft_and_declined_language_reload_keeps_page(browser, url):
     for locale in ['en','zh-TW']:
         context, page, key = new_page(browser, url, locale)
         try:
@@ -76,6 +76,13 @@ def test_close_discards_draft_and_save_applies_without_reload(browser, url):
             next_locale = 'zh-TW' if locale == 'en' else 'en'
             edit_preferences(page, next_locale)
             assert page.evaluate('() => window.terminalTest.getActiveTerminalOptions()') == before_options
+            prompts = []
+            page.once('dialog', lambda dialog: (prompts.append(dialog.message), dialog.dismiss()))
+            page.click('#settings-close')
+            assert prompts == [message(page, 'settings.confirm_discard')]
+            assert page.locator('#settings-modal.open').is_visible(), 'Declining discarded the draft'
+            assert page.input_value('#pref-fontSize') == '22'
+            page.once('dialog', lambda dialog: dialog.accept())
             page.click('#settings-close')
             page.wait_for_selector('#settings-modal.open', state='hidden')
             page.click('#quick-settings')
@@ -99,8 +106,10 @@ def test_close_discards_draft_and_save_applies_without_reload(browser, url):
 
             edit_preferences(page, next_locale)
             page.evaluate('() => window.terminalTest.clearEmitted()')
+            page.once('dialog', lambda dialog: (prompts.append(dialog.message), dialog.dismiss()))
             page.click('#settings-save')
             page.wait_for_selector('#settings-modal.open', state='hidden')
+            assert prompts[1:] == [reload_question(page, next_locale)]
             saved = snapshot(page)
             expected = dict(before_preferences, uiLanguage=next_locale, copyOnSelect=True,
                             useCustomMenu=False, urlClickAction='newtab',agentAccessMintMode='observe',
@@ -133,6 +142,63 @@ def test_close_discards_draft_and_save_applies_without_reload(browser, url):
             fixture.close_context(context)
 
 
+def reload_question(page, locale):
+    return page.evaluate("""locale => {
+        const { t } = StandTermI18n.create(StandTermMessages, locale);
+        return t('settings.language.confirm_reload', {language: t('language.name')});
+    }""", locale)
+
+
+def test_accepted_language_reload_translates_page_and_keeps_terminals(browser, url):
+    context, page = fixture.new_page(browser, url, ui_language=None)
+    # Each line holds the shell's own process id, so a replaced shell cannot match.
+    shown = """text => {
+        const rows = [];
+        const count = window.terminalTest?.getTerminalTabsState().tabs[0]?.rows || 0;
+        for (let row = 0; row < count; row += 1) rows.push(
+            (window.terminalTest.getActiveTerminalBufferCellsForTest(row) || []).map(cell => cell.chars || ' ').join('').trim());
+        window.shownRows = rows.filter(Boolean);
+        const line = rows.findLast(row => row.startsWith(text) && /\\d+$/.test(row));
+        return line || null;
+    }"""
+    def report(name):
+        page.locator('.terminal-pane.active textarea.xterm-helper-textarea').first.focus()
+        page.keyboard.type(f'echo {name}-$$')
+        page.keyboard.press('Enter')
+        try:
+            return page.wait_for_function(shown, arg=f'{name}-').json_value().removeprefix(f'{name}-')
+        except fixture.load_playwright()[1]:
+            raise AssertionError(f"{name} was not echoed: {page.evaluate('window.shownRows')}") from None
+    prompts = []
+    page.on('dialog', lambda dialog: (prompts.append(dialog.message), dialog.accept()))
+    try:
+        page.wait_for_function('() => window.terminalTest.getActiveAgentState().connected === true')
+        shell = report('before')
+        for locale in ['ja', 'ko', 'zh-CN', 'zh-TW', 'en']:
+            page.click('#quick-settings')
+            page.select_option('#pref-uiLanguage', locale)
+            question = reload_question(page, locale)
+            prompts.clear()
+            with page.expect_navigation(wait_until='domcontentloaded'):
+                page.click('#settings-save')
+            assert prompts == [question]
+            page.wait_for_function('() => window.terminalTest?.getActiveAgentState().connected === true')
+            assert page.locator('html').get_attribute('lang') == locale
+            assert page.text_content('#agent-connect-title') == message(page, 'agent.connection.title')
+            assert page.wait_for_function(shown, arg='before-').json_value() == f'before-{shell}', \
+                'Recent output was not restored'
+            assert page.locator('label[for="pref-uiLanguage"]').text_content() == '🌐 Language/語言'
+            page.click('#quick-settings')
+            assert page.text_content('#settings-title') == message(page, 'settings.title')
+            # Saving again without changing the language asks nothing.
+            page.click('#settings-save')
+            page.wait_for_selector('#settings-modal.open', state='hidden')
+            assert len(prompts) == 1
+        assert report('after') == shell, 'Changing the language replaced the shell'
+    finally:
+        fixture.close_context(context)
+
+
 def test_reset_reloads_only_preference_defaults(browser, url):
     baseline_context = browser.new_context(locale='en-US')
     try:
@@ -149,6 +215,12 @@ def test_reset_reloads_only_preference_defaults(browser, url):
             page.evaluate("() => localStorage.setItem('fixture.unrelated', 'Keep <b>& {value}')")
             before = snapshot(page)
             assert preferences(page) != defaults
+            prompts = []
+            page.once('dialog', lambda dialog: (prompts.append(dialog.message), dialog.dismiss()))
+            page.click('#settings-reset')
+            assert prompts == [message(page, 'settings.confirm_reset')]
+            assert snapshot(page) == before, 'Declining the reset changed stored preferences'
+            page.once('dialog', lambda dialog: dialog.accept())
             with page.expect_navigation(wait_until='domcontentloaded'):
                 page.click('#settings-reset')
             page.wait_for_function('() => !!window.terminalTest')
@@ -228,7 +300,8 @@ def main():
         with fixture.load_playwright()[0]() as playwright:
             browser = playwright.chromium.launch(headless=True)
             try:
-                for test in [test_close_discards_draft_and_save_applies_without_reload,
+                for test in [test_close_discards_draft_and_declined_language_reload_keeps_page,
+                             test_accepted_language_reload_translates_page_and_keeps_terminals,
                              test_reset_reloads_only_preference_defaults,
                              test_navigation_labels_and_footer_guidance_fit_both_widths]:
                     test(browser, url)

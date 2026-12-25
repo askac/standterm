@@ -3,6 +3,8 @@
 # POSIX launchers must keep LF line endings, even when cloned on Windows.
 *.sh text eol=lf
 *.bash text eol=lf
+*.zsh text eol=lf
+.zshenv text eol=lf
 
 # Windows launchers may use CRLF on checkout.
 *.bat text eol=crlf

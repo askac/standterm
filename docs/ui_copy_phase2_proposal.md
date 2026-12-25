@@ -1,7 +1,7 @@
 # Browser access and Agent approval copy proposal
 
 Status: accepted proposal snapshot. The browser access/recovery and Agent
-approval/transfer messages are now integrated through `ui_copy_review.tsv`.
+approval/transfer messages are now integrated through `locales/core/`.
 Authorization, recovery eligibility and transfer control rules are unchanged. The companion `ui_copy_phase2_proposal.tsv`
 contains 40 candidate rows: 39 proposed messages and one decorative removal.
 This is a focused decision set, not a claim of complete string coverage.
@@ -87,7 +87,7 @@ No unresolved authorization-policy choice remains in this proposal.
 ## Translation handoff and validation
 
 This proposal file is not the runtime catalog. Reused keys are intentional:
-some candidates already exist in `ui_copy_review.tsv`; merge by key after review,
+some candidates already exist in `locales/core/`; merge by key after review,
 never append duplicate rows. Keep approved runtime rows unchanged until that
 merge is deliberate. For a translation handoff, approve English first, then
 allow edits only to target-language cells. Validate the returned key set and

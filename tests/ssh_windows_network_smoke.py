@@ -1,7 +1,9 @@
 """Exercise real SSH through Windows networking with disposable WSL OpenSSH servers."""
 
+import contextlib
 import functools
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 from unittest.mock import patch
@@ -10,9 +12,35 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ssh_jump_smoke as fixture
 from terminal_backends.windows_network import windows_network_executable, WindowsNetworkSocket
 
+START_SERVER = fixture.server
+PROBE = '''$watch = [Diagnostics.Stopwatch]::StartNew()
+while ($watch.ElapsedMilliseconds -lt 5000) {
+    $client = New-Object Net.Sockets.TcpClient
+    try { $client.Connect('127.0.0.1', %d); exit 0 } catch { } finally { $client.Close() }
+}
+exit 1'''
+
+
+@contextlib.contextmanager
+def server_reachable_from_windows(*args, **kwargs):
+    """WSL forwards a new port to Windows after a delay, and now and then not at all."""
+    for _ in range(5):
+        with START_SERVER(*args, **kwargs) as server:
+            probe = subprocess.run(
+                [windows_network_executable(), '-NoProfile', '-NonInteractive', '-Command', PROBE % server['port']],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            if probe.returncode == 0:
+                yield server
+                return
+    raise RuntimeError('WSL did not forward any test port to Windows.')
+
 
 @unittest.skipUnless(windows_network_executable(), 'Requires WSL interoperability and Windows PowerShell')
 class WindowsSSHTests(fixture.SSHJumpTests):
+    def setUp(self):
+        super().setUp()
+        self.stack.enter_context(patch.object(fixture, 'server', server_reachable_from_windows))
+
     def bridge(self, servers):
         bridge = super().bridge(servers)
         bridge.connect = functools.partial(bridge.connect, network_origin='windows')

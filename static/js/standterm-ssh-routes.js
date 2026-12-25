@@ -9,6 +9,9 @@
     const PREFIX = 'routes-v2:';
     const META = `${PREFIX}catalog`;
     const ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
+    // Agent settings are stored on profiles, not on history. Core enforces the limit.
+    const AGENT_NOTES_MAX_LENGTH = 2000;
+    const AGENT_MODE_LIMITS = ['direct_active', 'approval_pending', 'observe'];
     const clone = value => JSON.parse(JSON.stringify(value));
     const id = () => `node-${typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`}`;
 
@@ -186,6 +189,13 @@
         return state;
     }
 
+    // An unknown limit becomes the strictest one.
+    function agentSettings(value) {
+        const limit = value?.agentModeLimit ?? AGENT_MODE_LIMITS[0];
+        return { agentNotes: typeof value?.agentNotes === 'string' ? value.agentNotes.slice(0, AGENT_NOTES_MAX_LENGTH) : '',
+            agentModeLimit: AGENT_MODE_LIMITS.includes(limit) ? limit : 'observe' };
+    }
+
     function sanitize(value) {
         const entry = item => ({
             id: item.id, name: String(item.name || '').slice(0, 64), startNodeId: item.startNodeId,
@@ -195,7 +205,7 @@
             keyTarget: item.keyTarget ? endpoint(item.keyTarget) : null
         });
         return project({ version: 2, revision: value.revision, nodes: value.nodes.map(publicNode),
-            profiles: value.profiles.map(entry), history: value.history.map(entry) });
+            profiles: value.profiles.map(item => ({ ...entry(item), ...agentSettings(item) })), history: value.history.map(entry) });
     }
 
     function networkOrigin(value) {
@@ -345,7 +355,7 @@
         });
     }
 
-    return { MAX_JUMPS, id, clone, endpoint, endpointKey, publicNode, resolve, checkedPath, routeKey,
+    return { MAX_JUMPS, AGENT_NOTES_MAX_LENGTH, agentSettings, id, clone, endpoint, endpointKey, publicNode, resolve, checkedPath, routeKey,
         references, copyPath, replaceNode, repairCandidates, applyRepair, validate, project,
         migrate, sanitize, syncLegacyEdits, exportState, importState, load, save };
 });

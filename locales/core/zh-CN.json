@@ -1,0 +1,3658 @@
+{
+  "browser.auth.required": {
+    "en": "Browser authorization required",
+    "text": "需要浏览器授权"
+  },
+  "browser.auth.instructions": {
+    "en": "Paste a browser authorization URL to continue.",
+    "text": "粘贴浏览器授权网址以继续。"
+  },
+  "agent.access.grant": {
+    "en": "Authorize agent",
+    "text": "授权 Agent"
+  },
+  "agent.connection.title": {
+    "en": "Agent connection",
+    "text": "Agent 连接"
+  },
+  "agent.connection.copy": {
+    "en": "Copy Prompt",
+    "text": "复制连接指引"
+  },
+  "agent.permission.observe": {
+    "en": "Read only",
+    "text": "只读"
+  },
+  "agent.permission.approval": {
+    "en": "Approval required",
+    "text": "需批准"
+  },
+  "agent.permission.direct": {
+    "en": "Direct input",
+    "text": "直接输入"
+  },
+  "agent.permission.observe_hint": {
+    "en": "Read terminal output without sending input.",
+    "text": "读取终端输出，不发送输入。"
+  },
+  "agent.permission.approval_hint": {
+    "en": "Approve each input before it is sent. File copies require separate approval.",
+    "text": "每次输入都需经您批准后才会发送。文件复制需另行批准。"
+  },
+  "agent.permission.direct_hint": {
+    "en": "Allow input without individual approval. File copies still require approval.",
+    "text": "允许直接输入，无需逐次批准。文件复制仍需批准。"
+  },
+  "agent.token.create": {
+    "en": "Create token",
+    "text": "创建令牌"
+  },
+  "agent.token.expired": {
+    "en": "Token expired. Renew it to continue.",
+    "text": "令牌已过期。请更新令牌以继续。"
+  },
+  "agent.token.idle_remaining": {
+    "en": "Token expires in {seconds}s without activity.",
+    "text": "若无活动，令牌将在 {seconds} 秒后过期。"
+  },
+  "agent.copy.replace": {
+    "en": "Replace the existing file ({size}).",
+    "text": "将覆盖现有文件（{size}）。"
+  },
+  "agent.copy.keep_both": {
+    "en": "Copy to the destination shown; keep the existing file.",
+    "text": "复制到显示的目标位置，并保留现有文件。"
+  },
+  "agent.transfer.stop": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "agent.transfer.committing": {
+    "en": "Finishing the copy; it can no longer be stopped.",
+    "text": "正在完成复制，已无法停止。"
+  },
+  "settings.language.hint": {
+    "en": "Changing the language reloads this page after you confirm. Some areas remain in English.",
+    "text": "更改语言后，经您确认即重新加载此页面。部分区域仍显示英文。"
+  },
+  "settings.language.confirm_reload": {
+    "en": "Reload this page now to use {language}?\n\nTerminals stay connected and show their recent output. Temporary SSH tunnels, Agent access and file transfers on this page stop. Cancel applies the language the next time this page loads.",
+    "text": "要立即重新加载此页面，改用{language}吗？\n\n终端连接会保留，并重新显示最近的输出。此页面的临时 SSH 隧道、Agent 访问与文件传输会停止。点击“取消”则在下次加载页面时应用。"
+  },
+  "settings.agent.legend": {
+    "en": "Agent access",
+    "text": "Agent 访问"
+  },
+  "settings.agent.permission": {
+    "en": "Default Agent permission",
+    "text": "Agent 默认权限"
+  },
+  "settings.agent.hint": {
+    "en": "Authorize agent applies this permission and lifetime to the current tab. Every token also ends when the tab disconnects, the page closes or Agent access is disabled.",
+    "text": "“授权 Agent”会将此权限与期限应用于当前标签页。标签页断开连接、页面关闭或停用 Agent 访问时，令牌一律失效。"
+  },
+  "settings.agent.lifetime": {
+    "en": "Token lifetime",
+    "text": "令牌期限"
+  },
+  "settings.agent.lifetime_standard": {
+    "en": "Standard idle time",
+    "text": "标准空闲期限"
+  },
+  "settings.agent.lifetime_extended": {
+    "en": "3× idle time",
+    "text": "3 倍空闲期限"
+  },
+  "settings.agent.lifetime_session": {
+    "en": "Until the tab closes",
+    "text": "直到标签页关闭"
+  },
+  "settings.agent.history": {
+    "en": "Output an agent can read back",
+    "text": "Agent 可回读的输出量"
+  },
+  "settings.agent.history_standard": {
+    "en": "Standard (about 200 KB)",
+    "text": "标准（约 200 KB）"
+  },
+  "settings.agent.history_large": {
+    "en": "Large (about 1 MB)",
+    "text": "大（约 1 MB）"
+  },
+  "settings.agent.history_maximum": {
+    "en": "Maximum (about 4 MB)",
+    "text": "最大（约 4 MB）"
+  },
+  "settings.agent.command_results": {
+    "en": "Report command results from Local Shell",
+    "text": "报告 Local Shell 的命令结果"
+  },
+  "settings.agent.connection_hint": {
+    "en": "Agents can then see when a bash, zsh or PowerShell command ends and its exit code. Output size and command results apply to new connections. For SSH hosts, see the user guide.",
+    "text": "启用后，Agent 可得知 bash、zsh 或 PowerShell 命令何时结束及其退出码。输出量与命令结果对新连接生效。SSH 主机的设置方式请见使用说明。"
+  },
+  "settings.agent.observe": {
+    "en": "Read only + token",
+    "text": "只读 + 令牌"
+  },
+  "settings.agent.approval": {
+    "en": "Approval required + token",
+    "text": "需批准 + 令牌"
+  },
+  "settings.agent.direct": {
+    "en": "Direct input + token",
+    "text": "直接输入 + 令牌"
+  },
+  "common.close": {
+    "en": "Close",
+    "text": "关闭"
+  },
+  "common.refresh": {
+    "en": "Refresh Status",
+    "text": "刷新状态"
+  },
+  "common.copy_url": {
+    "en": "Copy URL",
+    "text": "复制网址"
+  },
+  "agent.name": {
+    "en": "Agent",
+    "text": "Agent"
+  },
+  "agent.panel.show": {
+    "en": "Show Agent Panel",
+    "text": "显示 Agent 面板"
+  },
+  "agent.panel.hide": {
+    "en": "Hide Agent Panel",
+    "text": "隐藏 Agent 面板"
+  },
+  "agent.panel.open": {
+    "en": "Open Agent Panel",
+    "text": "打开 Agent 面板"
+  },
+  "agent.panel.pending": {
+    "en": "{count} pending",
+    "text": "{count} 项待批准"
+  },
+  "agent.permission.label": {
+    "en": "Agent permission",
+    "text": "Agent 权限"
+  },
+  "agent.permission.paused": {
+    "en": "Paused",
+    "text": "已暂停"
+  },
+  "agent.permission.off": {
+    "en": "Off",
+    "text": "已停用"
+  },
+  "agent.permission.paused_hint": {
+    "en": "Agent access is paused. Choose a permission to resume, or disable access.",
+    "text": "Agent 访问已暂停。选择权限以恢复访问，或停用访问。"
+  },
+  "agent.permission.disabled_hint": {
+    "en": "Enable Agent access to choose its permission.",
+    "text": "启用 Agent 访问后即可选择权限。"
+  },
+  "agent.permission.limited": {
+    "en": "This connection profile limits the agent to: {limit}.",
+    "text": "此连接配置将 Agent 权限限制为：{limit}。"
+  },
+  "agent.profile.notes": {
+    "en": "Notes for AI agents (optional)",
+    "text": "给 AI 的说明（可选）"
+  },
+  "agent.profile.notes_placeholder": {
+    "en": "Example: Cisco IOS. Run terminal length 0 first. Production device, do not reload.",
+    "text": "例如：Cisco IOS，请先执行 terminal length 0。生产环境，请勿 reload。"
+  },
+  "agent.profile.limit": {
+    "en": "Agent permission limit",
+    "text": "Agent 权限上限"
+  },
+  "agent.profile.no_limit": {
+    "en": "No limit",
+    "text": "不限制"
+  },
+  "agent.profile.help": {
+    "en": "Authorized agents receive the notes when they connect to this tab. Notes are guidance only; the limit is enforced. Do not enter passwords.",
+    "text": "已授权的 Agent 连接到此标签页时会收到说明。说明仅供参考，权限上限则会强制执行。请勿填写密码。"
+  },
+  "agent.access.enable": {
+    "en": "Enable external agent",
+    "text": "启用外部 Agent"
+  },
+  "agent.access.disable": {
+    "en": "Disable external agent",
+    "text": "停用外部 Agent"
+  },
+  "agent.access.enable_title": {
+    "en": "Enable Agent access in Read only mode",
+    "text": "以只读模式启用 Agent 访问"
+  },
+  "agent.access.disable_title": {
+    "en": "Disable Agent access for this terminal",
+    "text": "停用此终端的 Agent 访问"
+  },
+  "agent.access.starting": {
+    "en": "Starting…",
+    "text": "正在启动…"
+  },
+  "agent.access.grant_title": {
+    "en": "Authorize {permission} access and create a standard token for {target}",
+    "text": "授权 Agent 以“{permission}”权限访问 {target}，并创建标准令牌"
+  },
+  "agent.access.current_tab": {
+    "en": "the current tab",
+    "text": "当前标签页"
+  },
+  "agent.token.creating": {
+    "en": "Creating token…",
+    "text": "正在创建令牌…"
+  },
+  "agent.token.create_3x": {
+    "en": "Create token 3×",
+    "text": "创建令牌 3×"
+  },
+  "agent.token.renew": {
+    "en": "Renew token",
+    "text": "更新令牌"
+  },
+  "agent.token.renew_3x": {
+    "en": "Renew token 3×",
+    "text": "更新令牌 3×"
+  },
+  "agent.token.connect_required": {
+    "en": "Connect a terminal before creating a token.",
+    "text": "请先连接终端，再创建令牌。"
+  },
+  "agent.token.resume_required": {
+    "en": "Resume Agent access before creating a token.",
+    "text": "请先恢复 Agent 访问，再创建令牌。"
+  },
+  "agent.token.enable_required": {
+    "en": "Enable external agent before creating a token.",
+    "text": "请先启用外部 Agent，再创建令牌。"
+  },
+  "agent.token.revoked": {
+    "en": "Token revoked. Renew it to continue.",
+    "text": "令牌已撤销。请更新令牌以继续。"
+  },
+  "agent.token.ready": {
+    "en": "Token created for this terminal and permission.",
+    "text": "已为此终端与权限创建令牌。"
+  },
+  "agent.token.invalidated": {
+    "en": "Token invalidated. Create a new token to continue.",
+    "text": "令牌已失效。请创建新令牌以继续。"
+  },
+  "agent.token.local_hint": {
+    "en": "Create a local-only token for this terminal and permission.",
+    "text": "为此终端与权限创建仅限本机使用的令牌。"
+  },
+  "agent.token.target_title": {
+    "en": "Create a standard token for {target}",
+    "text": "为 {target} 创建标准令牌"
+  },
+  "agent.token.target_3x_title": {
+    "en": "Create a token with 3× idle time for {target}",
+    "text": "为 {target} 创建空闲期限为标准 3 倍的令牌"
+  },
+  "agent.token.command": {
+    "en": "Agent command",
+    "text": "Agent 命令"
+  },
+  "agent.token.command_output": {
+    "en": "Command output",
+    "text": "命令输出"
+  },
+  "agent.token.tab_active": {
+    "en": "Agent token active ({permission}); {seconds}s remaining without activity",
+    "text": "Agent 令牌有效（{permission}）；若无活动，将在 {seconds} 秒后过期"
+  },
+  "agent.token.tab_session": {
+    "en": "Agent token active ({permission}) until this tab closes",
+    "text": "Agent 令牌有效（{permission}），直到此标签页关闭"
+  },
+  "agent.token.tab_expired": {
+    "en": "Agent token expired; create a new token to continue",
+    "text": "Agent 令牌已过期；请创建新令牌以继续"
+  },
+  "agent.pause.action": {
+    "en": "Pause Agent",
+    "text": "暂停 Agent"
+  },
+  "agent.pause.target": {
+    "en": "Pause Agent access for {target}",
+    "text": "暂停 {target} 的 Agent 访问"
+  },
+  "agent.connection.tooltip": {
+    "en": "View Agent connection info for the current tab's environment",
+    "text": "查看当前标签页环境的 Agent 连接信息"
+  },
+  "agent.connection.summary": {
+    "en": "Copy the Agent Info URL and give it to the agent in the current tab’s environment.",
+    "text": "复制 Agent 信息网址，交给当前标签页环境中的 Agent。"
+  },
+  "agent.connection.read_more": {
+    "en": "Read more",
+    "text": "了解更多"
+  },
+  "agent.connection.environment": {
+    "en": "Run the agent where Core runs (WSL if Core runs in WSL). It can access only individually authorized tabs.",
+    "text": "请在 Core 所在环境运行 Agent（若 Core 在 WSL 中运行，Agent 也须在 WSL 中运行）。Agent 只能访问已单独授权的标签页。"
+  },
+  "agent.connection.step_authorize": {
+    "en": "Choose the default permission in Settings, then Authorize agent on each intended tab. Adjust an authorized tab in the Agent panel.",
+    "text": "先在“设置”中选择默认权限，再在每个要开放的标签页上选择“授权 Agent”。已授权标签页的权限可在 Agent 面板调整。"
+  },
+  "agent.connection.step_copy": {
+    "en": "Copy the prompt to the agent running on the Core host.",
+    "text": "将连接指引复制给在 Core 主机上运行的 Agent。"
+  },
+  "agent.connection.step_confirm": {
+    "en": "Run discover, then hello. Authenticated requests appear below.",
+    "text": "先运行 discover，再运行 hello。通过验证的请求会显示在下方。"
+  },
+  "agent.connection.url": {
+    "en": "Agent Info URL",
+    "text": "Agent 信息网址"
+  },
+  "agent.connection.prompt": {
+    "en": "Agent connection prompt",
+    "text": "Agent 连接指引"
+  },
+  "agent.connection.request_at": {
+    "en": "last authenticated request {time}",
+    "text": "最近一次通过验证的请求：{time}"
+  },
+  "agent.connection.waiting": {
+    "en": "waiting for agent",
+    "text": "等待 Agent"
+  },
+  "agent.connection.no_grants": {
+    "en": "No active grants. Authorize the intended tabs first.",
+    "text": "目前没有有效授权。请先授权要开放的标签页。"
+  },
+  "agent.connection.copied": {
+    "en": "Copied. Paste this to the agent in the indicated environment.",
+    "text": "已复制。请粘贴给在指定环境中运行的 Agent。"
+  },
+  "agent.connection.copy_failed": {
+    "en": "Not copied. Text selected; press {shortcut} to copy it manually.",
+    "text": "复制失败，已选中文本。请按 {shortcut} 手动复制。"
+  },
+  "agent.connection.disconnected": {
+    "en": "Core is disconnected. Reconnect before copying connection info.",
+    "text": "Core 连接已断开。请重新连接后再复制连接信息。"
+  },
+  "agent.connection.loading": {
+    "en": "Loading connection info…",
+    "text": "正在加载连接信息…"
+  },
+  "agent.connection.ready": {
+    "en": "Copy Prompt to the agent running on the Core host. Its first authenticated request confirms access.",
+    "text": "点击“复制连接指引”，再粘贴给在 Core 主机上运行的 Agent。收到其首个通过验证的请求即表示访问成功。"
+  },
+  "agent.connection.unavailable": {
+    "en": "Connection info unavailable.",
+    "text": "无法获取连接信息。"
+  },
+  "browser.auth.submit": {
+    "en": "Authorize browser",
+    "text": "授权浏览器"
+  },
+  "browser.auth.opening": {
+    "en": "Opening authorization URL…",
+    "text": "正在打开授权网址…"
+  },
+  "browser.auth.download": {
+    "en": "Download authorization file",
+    "text": "下载授权文件"
+  },
+  "browser.connection.unavailable": {
+    "en": "Cannot reach StandTerm",
+    "text": "无法连接到 StandTerm"
+  },
+  "browser.connection.retry": {
+    "en": "Reconnect now",
+    "text": "立即重新连接"
+  },
+  "browser.connection.unavailable_hint": {
+    "en": "This page will keep trying to reconnect. If StandTerm restarted, use the access token from its current launcher.",
+    "text": "此页面会持续尝试重新连接。若 StandTerm 已重新启动，请使用当前启动器提供的访问令牌。"
+  },
+  "browser.recovery.title": {
+    "en": "Restore StandTerm access",
+    "text": "恢复 StandTerm 访问"
+  },
+  "browser.recovery.hint": {
+    "en": "Use a device registered for this hostname and enabled for a still-valid session, or enter the current launcher’s access token. After StandTerm restarts, use the current access token.",
+    "text": "使用已在此主机名下注册、且已为仍有效的会话启用恢复功能的设备，或输入当前启动器提供的访问令牌。StandTerm 重新启动后，请使用当前的访问令牌。"
+  },
+  "browser.recovery.token_label": {
+    "en": "Access token",
+    "text": "访问令牌"
+  },
+  "browser.recovery.submit": {
+    "en": "Use access token",
+    "text": "使用访问令牌"
+  },
+  "browser.recovery.device": {
+    "en": "Verify with device",
+    "text": "使用设备验证"
+  },
+  "browser.recovery.saved": {
+    "en": "Use saved access token",
+    "text": "使用已保存的访问令牌"
+  },
+  "browser.access.required": {
+    "en": "StandTerm access required",
+    "text": "需要 StandTerm 访问权限"
+  },
+  "browser.access.instructions": {
+    "en": "Enter the launcher’s access token, or open its full Access URL.",
+    "text": "输入启动器提供的访问令牌，或打开其完整的 Access URL。"
+  },
+  "browser.connection.reconnecting": {
+    "en": "Reconnecting…",
+    "text": "正在重新连接…"
+  },
+  "browser.recovery.checking": {
+    "en": "Checking access token…",
+    "text": "正在验证访问令牌…"
+  },
+  "browser.recovery.checking_saved": {
+    "en": "Checking saved access token…",
+    "text": "正在验证已保存的访问令牌…"
+  },
+  "browser.recovery.verifying_device": {
+    "en": "Waiting for device verification…",
+    "text": "等待设备验证…"
+  },
+  "browser.recovery.token_rejected": {
+    "en": "Access token was not accepted.",
+    "text": "访问令牌未通过验证。"
+  },
+  "common.or": {
+    "en": "or",
+    "text": "或"
+  },
+  "browser.auth.url_label": {
+    "en": "Browser authorization URL",
+    "text": "浏览器授权网址"
+  },
+  "browser.auth.url_placeholder": {
+    "en": "Paste browser authorization URL",
+    "text": "粘贴浏览器授权网址"
+  },
+  "browser.auth.invalid_url": {
+    "en": "Enter a complete browser authorization URL.",
+    "text": "请输入完整的浏览器授权网址。"
+  },
+  "browser.auth.invalid_scheme": {
+    "en": "Browser authorization URLs must use HTTP or HTTPS.",
+    "text": "浏览器授权网址必须使用 HTTP 或 HTTPS。"
+  },
+  "browser.auth.missing_grant": {
+    "en": "This URL has no one-time browser authorization code.",
+    "text": "此网址缺少一次性浏览器授权码。"
+  },
+  "browser.auth.authorizing": {
+    "en": "Authorizing this browser…",
+    "text": "正在授权此浏览器…"
+  },
+  "browser.auth.authorized": {
+    "en": "Browser authorized. Loading connection options…",
+    "text": "浏览器已授权。正在加载连接选项…"
+  },
+  "browser.auth.preparing": {
+    "en": "Preparing browser authorization…",
+    "text": "正在准备浏览器授权…"
+  },
+  "browser.auth.requesting_file": {
+    "en": "Requesting authorization file…",
+    "text": "正在请求授权文件…"
+  },
+  "browser.auth.downloaded": {
+    "en": "Downloaded {filename}. Move it to {directory} on the StandTerm host. This page checks for it automatically.",
+    "text": "已下载 {filename}。请移至 StandTerm 主机上的 {directory}。此页面会自动检查。"
+  },
+  "browser.auth.no_response": {
+    "en": "No authorization response. Refresh this page, then download the file again.",
+    "text": "未收到授权响应。请刷新此页面，再次下载授权文件。"
+  },
+  "browser.auth.file_not_accepted": {
+    "en": "Authorization is still required. Check the file location, then download a fresh file to retry.",
+    "text": "仍需授权。请检查文件位置，再下载新的授权文件重试。"
+  },
+  "browser.auth.disconnected": {
+    "en": "Wait for the StandTerm connection, then try again.",
+    "text": "请等待 StandTerm 连接完成后再试一次。"
+  },
+  "browser.auth.help_title": {
+    "en": "Manual browser authorization",
+    "text": "手动授权浏览器"
+  },
+  "browser.auth.help_button": {
+    "en": "How to use the authorization file",
+    "text": "授权文件使用方法"
+  },
+  "browser.auth.help_download": {
+    "en": "Download the authorization file for this browser.",
+    "text": "下载此浏览器的授权文件。"
+  },
+  "browser.auth.help_move": {
+    "en": "Move the file to this directory on the StandTerm host:",
+    "text": "将授权文件移至 StandTerm 主机上的此目录："
+  },
+  "browser.auth.help_wait": {
+    "en": "Keep this page open. StandTerm checks for the file automatically and enables connection options when it is accepted.",
+    "text": "请保持此页面打开。StandTerm 会自动检查授权文件，接受后即可使用连接选项。"
+  },
+  "browser.auth.ca_title": {
+    "en": "HTTPS certificate warning?",
+    "text": "出现 HTTPS 证书警告？"
+  },
+  "browser.auth.ca_download": {
+    "en": "Download StandTerm CA",
+    "text": "下载 StandTerm CA"
+  },
+  "browser.auth.ca_import": {
+    "en": "Import it into the browser host’s trusted root certificates.",
+    "text": "将其导入浏览器所在主机的受信任根证书。"
+  },
+  "browser.connection.connected": {
+    "en": "Connected",
+    "text": "已连接"
+  },
+  "browser.connection.required": {
+    "en": "Access token required",
+    "text": "需要访问令牌"
+  },
+  "browser.connection.retrying": {
+    "en": "Cannot reach StandTerm (reconnecting)",
+    "text": "无法连接到 StandTerm（正在重连）"
+  },
+  "browser.connection.connecting": {
+    "en": "Connecting…",
+    "text": "正在连接…"
+  },
+  "browser.recovery.current_token": {
+    "en": "Enter the access token from the current StandTerm launcher.",
+    "text": "请输入当前 StandTerm 启动器提供的访问令牌。"
+  },
+  "browser.recovery.expired": {
+    "en": "Session expired. Use the current launcher’s access token.",
+    "text": "会话已失效。请使用当前启动器提供的访问令牌。"
+  },
+  "browser.recovery.failed": {
+    "en": "Device recovery failed.",
+    "text": "设备恢复失败。"
+  },
+  "browser.recovery.cancelled_or_failed": {
+    "en": "Device verification was cancelled or failed.",
+    "text": "设备验证已取消或失败。"
+  },
+  "browser.recovery.device_cancelled": {
+    "en": "Device verification was cancelled or no matching passkey is available.",
+    "text": "设备验证已取消，或没有匹配的通行密钥。"
+  },
+  "browser.recovery.not_configured": {
+    "en": "No device recovery is registered for this hostname. Use the current launcher’s access token.",
+    "text": "此主机名尚未注册设备恢复功能。请使用当前启动器提供的访问令牌。"
+  },
+  "browser.recovery.no_live_session": {
+    "en": "No valid session is enabled for this device. Use the current launcher’s access token.",
+    "text": "此设备没有已启用恢复功能的有效会话。请使用当前启动器提供的访问令牌。"
+  },
+  "browser.access.ca_hint": {
+    "en": "For Windows browsers connecting to a WSL IP over HTTPS, the browser may also require trusting the StandTerm local CA.",
+    "text": "Windows 浏览器通过 HTTPS 连接 WSL IP 时，可能还需要信任 StandTerm 本地 CA。"
+  },
+  "browser.access.load_failed": {
+    "en": "Unable to load StandTerm.",
+    "text": "无法加载 StandTerm。"
+  },
+  "browser.access.unlock_failed": {
+    "en": "Cannot restore access. Check the connection and try again.",
+    "text": "无法恢复访问。请检查连接后再试一次。"
+  },
+  "agent.approval.input": {
+    "en": "Approve input",
+    "text": "批准输入"
+  },
+  "agent.approval.copy": {
+    "en": "Approve copy",
+    "text": "批准复制"
+  },
+  "agent.approval.reject": {
+    "en": "Reject",
+    "text": "拒绝"
+  },
+  "agent.approval.pause": {
+    "en": "Pause Agent",
+    "text": "暂停 Agent"
+  },
+  "agent.approval.needed": {
+    "en": "Approval needed",
+    "text": "等待批准"
+  },
+  "agent.approval.review": {
+    "en": "Review approval",
+    "text": "查看待批准项"
+  },
+  "agent.approval.newline": {
+    "en": "Ends with newline",
+    "text": "以换行结尾"
+  },
+  "agent.approval.control": {
+    "en": "Contains control characters",
+    "text": "含控制字符"
+  },
+  "agent.copy.source": {
+    "en": "From",
+    "text": "来源"
+  },
+  "agent.copy.destination": {
+    "en": "To",
+    "text": "目标位置"
+  },
+  "agent.copy.size": {
+    "en": "Size",
+    "text": "大小"
+  },
+  "agent.copy.replace_missing": {
+    "en": "Replace requested; no destination file existed when checked.",
+    "text": "已请求覆盖；检查时目标位置没有文件。"
+  },
+  "agent.transfer.stopping": {
+    "en": "Stopping…",
+    "text": "正在停止…"
+  },
+  "agent.transfer.stopped": {
+    "en": "Stopped",
+    "text": "已停止"
+  },
+  "agent.transfer.dismiss": {
+    "en": "Dismiss",
+    "text": "隐藏此项"
+  },
+  "agent.copy.result_unknown": {
+    "en": "Copy result unknown. The destination may have changed; check it before retrying.",
+    "text": "无法确认复制结果。目标位置可能已更改，请先检查再重试。"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "text": "是"
+  },
+  "common.no": {
+    "en": "No",
+    "text": "否"
+  },
+  "agent.transfer.starting": {
+    "en": "Starting",
+    "text": "准备开始"
+  },
+  "agent.transfer.finishing": {
+    "en": "Finishing",
+    "text": "正在完成"
+  },
+  "agent.transfer.completed": {
+    "en": "Completed",
+    "text": "已完成"
+  },
+  "agent.transfer.failed": {
+    "en": "Failed",
+    "text": "失败"
+  },
+  "agent.transfer.amount": {
+    "en": "{copied} of {total}",
+    "text": "{copied} / {total}"
+  },
+  "agent.transfer.stop_hint": {
+    "en": "Stop transfer",
+    "text": "停止传输"
+  },
+  "agent.transfer.dismiss_file": {
+    "en": "Dismiss {filename}",
+    "text": "隐藏 {filename}"
+  },
+  "agent.copy.destination_exists": {
+    "en": "Destination exists. Approval reports the conflict; no file is copied.",
+    "text": "目标位置已有文件。批准后只会报告冲突，不会复制文件。"
+  },
+  "agent.copy.after_approval": {
+    "en": "After approval",
+    "text": "批准后"
+  },
+  "agent.approval.target": {
+    "en": "Target",
+    "text": "目标"
+  },
+  "agent.approval.bytes": {
+    "en": "Bytes",
+    "text": "字节"
+  },
+  "agent.approval.lines": {
+    "en": "Lines",
+    "text": "行数"
+  },
+  "agent.approval.status": {
+    "en": "Status",
+    "text": "状态"
+  },
+  "agent.transfer.queue": {
+    "en": "Transfer Queue",
+    "text": "传输队列"
+  },
+  "agent.transfer.clear_finished": {
+    "en": "Dismiss finished",
+    "text": "隐藏已结束项"
+  },
+  "agent.transfer.close_queue": {
+    "en": "Close Transfer Queue",
+    "text": "关闭传输队列"
+  },
+  "agent.approval.details": {
+    "en": "Agent action details",
+    "text": "Agent 操作详情"
+  },
+  "connection.local_shell": {
+    "en": "Local Shell",
+    "text": "本地 Shell"
+  },
+  "connection.local_shell_hint": {
+    "en": "Runs on the StandTerm host.",
+    "text": "在 StandTerm 主机上运行。"
+  },
+  "connection.direct": {
+    "en": "Direct connect",
+    "text": "直接连接"
+  },
+  "connection.routes": {
+    "en": "Saved routes",
+    "text": "已保存的路由"
+  },
+  "connection.host": {
+    "en": "Host",
+    "text": "主机"
+  },
+  "connection.port": {
+    "en": "Port",
+    "text": "端口"
+  },
+  "connection.username": {
+    "en": "Username",
+    "text": "用户名"
+  },
+  "connection.password": {
+    "en": "Password (optional)",
+    "text": "密码（可选）"
+  },
+  "connection.history_profiles": {
+    "en": "History & Profiles",
+    "text": "历史与配置"
+  },
+  "connection.host_identity": {
+    "en": "Host identity",
+    "text": "主机身份"
+  },
+  "connection.host_alias": {
+    "en": "Host key alias (optional)",
+    "text": "主机密钥别名（可选）"
+  },
+  "connection.saved_route": {
+    "en": "Saved route",
+    "text": "已保存的路由"
+  },
+  "connection.edit_route": {
+    "en": "Edit route...",
+    "text": "编辑路由…"
+  },
+  "connection.save_history": {
+    "en": "Save history",
+    "text": "保存连接历史"
+  },
+  "connection.save_profile": {
+    "en": "Save connection profile",
+    "text": "保存连接配置"
+  },
+  "connection.shell": {
+    "en": "Shell",
+    "text": "Shell"
+  },
+  "connection.uart_port": {
+    "en": "UART port",
+    "text": "串口"
+  },
+  "connection.baud": {
+    "en": "Baud rate",
+    "text": "波特率"
+  },
+  "connection.uart_example": {
+    "en": "COM3 or /dev/ttyUSB0",
+    "text": "COM3 或 /dev/ttyUSB0"
+  },
+  "connection.connect_route": {
+    "en": "Connect via {name}",
+    "text": "通过 {name} 连接"
+  },
+  "connection.select_route": {
+    "en": "Select a route to connect",
+    "text": "选择要连接的路由"
+  },
+  "connection.connect_direct": {
+    "en": "Connect directly",
+    "text": "直接连接"
+  },
+  "connection.connect_local": {
+    "en": "Connect to Local Shell",
+    "text": "连接到本地 Shell"
+  },
+  "connection.connect_uart": {
+    "en": "Connect to UART",
+    "text": "连接到 UART"
+  },
+  "connection.connect_terminal": {
+    "en": "Connect to Terminal",
+    "text": "连接到终端"
+  },
+  "connection.choose_route": {
+    "en": "Choose a saved route...",
+    "text": "选择已保存的路由…"
+  },
+  "connection.no_routes": {
+    "en": "No saved routes",
+    "text": "没有已保存的路由"
+  },
+  "connection.invalid_route": {
+    "en": "Invalid route",
+    "text": "路由无效"
+  },
+  "connection.jump": {
+    "en": "{count} jump",
+    "text": "{count} 个跳板"
+  },
+  "connection.jumps": {
+    "en": "{count} jumps",
+    "text": "{count} 个跳板"
+  },
+  "connection.direct_route": {
+    "en": "Direct",
+    "text": "直接连接"
+  },
+  "connection.none_selected": {
+    "en": "None selected",
+    "text": "尚未选择"
+  },
+  "connection.repair_route": {
+    "en": "Invalid route — edit before connecting.",
+    "text": "路由无效，请先编辑再连接。"
+  },
+  "connection.route_hint": {
+    "en": "Select a saved route, or use Edit route to create one.",
+    "text": "选择已保存的路由，或使用“编辑路由”创建路由。"
+  },
+  "connection.will_save": {
+    "en": "Will save on Connect.",
+    "text": "将在连接时保存。"
+  },
+  "connection.temporary_route": {
+    "en": "Temporary route — not saved.",
+    "text": "临时路由，未保存。"
+  },
+  "connection.cancelled": {
+    "en": "Connection cancelled.",
+    "text": "已取消连接。"
+  },
+  "connection.profile_modified": {
+    "en": "Based on: {name} (modified)",
+    "text": "基于配置：{name}（已修改）"
+  },
+  "connection.profile": {
+    "en": "Profile: {name}",
+    "text": "连接配置：{name}"
+  },
+  "connection.direct_profiles": {
+    "en": "Direct Profiles",
+    "text": "直接连接配置"
+  },
+  "connection.direct_history": {
+    "en": "Direct History",
+    "text": "直接连接历史"
+  },
+  "connection.empty_history": {
+    "en": "No saved profiles or successful SSH connections yet.",
+    "text": "尚无已保存的连接配置或成功的 SSH 连接记录。"
+  },
+  "connection.history_updated": {
+    "en": "SSH history updated.",
+    "text": "已更新 SSH 连接历史。"
+  },
+  "connection.history_failed": {
+    "en": "SSH history could not be saved.",
+    "text": "无法保存 SSH 连接历史。"
+  },
+  "connection.manual_port": {
+    "en": "Manual port…",
+    "text": "手动输入串口…"
+  },
+  "connection.connecting": {
+    "en": "Connecting...",
+    "text": "连接中…"
+  },
+  "connection.disconnected": {
+    "en": "Disconnected",
+    "text": "已断开连接"
+  },
+  "connection.last_connection": {
+    "en": "Last connection in this tab",
+    "text": "此标签页上次的连接"
+  },
+  "connection.reconnect": {
+    "en": "Reconnect",
+    "text": "重新连接"
+  },
+  "connection.edit_details": {
+    "en": "Edit details",
+    "text": "编辑连接信息"
+  },
+  "connection.enter_password": {
+    "en": "Enter the password, then connect.",
+    "text": "请输入密码后连接。"
+  },
+  "connection.ssh_lost": {
+    "en": "The SSH connection closed without an exit status. The network or server may have dropped it.",
+    "text": "SSH 连接已关闭，但没有收到退出状态。可能是网络或服务器中断了连接。"
+  },
+  "connection.setup_key": {
+    "en": "Setting up key...",
+    "text": "正在设置密钥…"
+  },
+  "connection.route_ready": {
+    "en": "Route ready. Connect to log in at each site.",
+    "text": "路由已就绪。点击连接后，将依次登录各站点。"
+  },
+  "connection.failed": {
+    "en": "Connection failed.",
+    "text": "连接失败。"
+  },
+  "connection.verify_authenticate": {
+    "en": "Verifying host and authenticating",
+    "text": "正在验证主机与身份"
+  },
+  "connection.progress": {
+    "en": "SSH {hop}/{total}: {host}:{port} — {phase}",
+    "text": "SSH {hop}/{total}：{host}:{port} — {phase}"
+  },
+  "connection.role_direct": {
+    "en": "Direct",
+    "text": "直接连接"
+  },
+  "ssh.login.progress": {
+    "en": "SSH connection progress",
+    "text": "SSH 连接进度"
+  },
+  "ssh.login.waiting": {
+    "en": "Waiting",
+    "text": "等待中"
+  },
+  "ssh.login.connecting": {
+    "en": "Connecting",
+    "text": "连接中"
+  },
+  "ssh.login.forwarding": {
+    "en": "Opening next hop",
+    "text": "正在连接下一站"
+  },
+  "ssh.login.verifying": {
+    "en": "Verifying host",
+    "text": "正在验证主机"
+  },
+  "ssh.login.local_keys": {
+    "en": "Trying local keys",
+    "text": "正在尝试本地密钥"
+  },
+  "ssh.login.host_key": {
+    "en": "Confirm host key",
+    "text": "确认主机密钥"
+  },
+  "ssh.login.password_required": {
+    "en": "Requires password",
+    "text": "需要密码"
+  },
+  "ssh.login.authenticating": {
+    "en": "Authenticating",
+    "text": "身份验证中"
+  },
+  "ssh.login.authenticated": {
+    "en": "Authenticated",
+    "text": "已验证"
+  },
+  "ssh.login.opening_terminal": {
+    "en": "Opening terminal",
+    "text": "正在打开终端"
+  },
+  "ssh.login.complete": {
+    "en": "Complete",
+    "text": "已完成"
+  },
+  "ssh.login.failed": {
+    "en": "Failed",
+    "text": "失败"
+  },
+  "ssh.login.target": {
+    "en": "Target",
+    "text": "目标主机"
+  },
+  "ssh.login.node": {
+    "en": "Node {number}",
+    "text": "节点 {number}"
+  },
+  "ssh.login.cancel": {
+    "en": "Cancel connection",
+    "text": "取消连接"
+  },
+  "ssh.login.back": {
+    "en": "Back to connection settings",
+    "text": "返回连接设置"
+  },
+  "ssh.login.password": {
+    "en": "Password",
+    "text": "密码"
+  },
+  "ssh.login.password_for_node": {
+    "en": "{role} password",
+    "text": "{role} 密码"
+  },
+  "ssh.login.submit": {
+    "en": "Log in",
+    "text": "登录"
+  },
+  "ssh.login.remember_host_key": {
+    "en": "Remember this host key?",
+    "text": "记住此主机密钥？"
+  },
+  "ssh.login.trust": {
+    "en": "Trust and continue",
+    "text": "信任并继续"
+  },
+  "ssh.key.use_for_node": {
+    "en": "{role} Use key",
+    "text": "{role} 使用密钥"
+  },
+  "ssh.key.use": {
+    "en": "Use key",
+    "text": "使用密钥"
+  },
+  "ssh.key.public_for_node": {
+    "en": "{role} Public key",
+    "text": "{role} 公钥"
+  },
+  "ssh.key.no_key": {
+    "en": "No key for this endpoint",
+    "text": "此端点没有密钥"
+  },
+  "ssh.key.copy_public": {
+    "en": "Copy public key",
+    "text": "复制公钥"
+  },
+  "ssh.key.browser_for_node": {
+    "en": "{role} Browser key",
+    "text": "{role} 浏览器密钥"
+  },
+  "ssh.key.choose_saved": {
+    "en": "Choose a saved key...",
+    "text": "选择已保存的密钥…"
+  },
+  "ssh.key.saved_unavailable": {
+    "en": "Saved key unavailable for this endpoint",
+    "text": "已保存的密钥无法用于此端点"
+  },
+  "ssh.key.creating": {
+    "en": "Creating key…",
+    "text": "正在创建密钥…"
+  },
+  "ssh.key.requires_authorization": {
+    "en": "Key authentication requires localhost or an authorized HTTPS connection.",
+    "text": "密钥验证需要 localhost 或已授权的 HTTPS 连接。"
+  },
+  "ssh.key.temporary": {
+    "en": "Temporary key. Save the connection profile or route to keep it.",
+    "text": "临时密钥。保存连接配置或路由即可保留。"
+  },
+  "ssh.key.saved": {
+    "en": "Saved key. Copy it to the remote account’s authorized_keys if needed.",
+    "text": "已保存的密钥。如有需要，请将其复制到远程账号的 authorized_keys。"
+  },
+  "ssh.key.selection_unavailable": {
+    "en": "The selected key is unavailable. Choose a saved key or turn Use key off and on to create one.",
+    "text": "所选密钥不可用。请选择已保存的密钥，或关闭再打开“使用密钥”以创建新密钥。"
+  },
+  "ssh.key.choose_hint": {
+    "en": "Choose which saved key to use.",
+    "text": "选择要使用的已保存密钥。"
+  },
+  "ssh.key.create_hint": {
+    "en": "Select Use key to create a key for this endpoint.",
+    "text": "勾选“使用密钥”以为此端点创建密钥。"
+  },
+  "ssh.key.creation_failed": {
+    "en": "Browser key creation failed.",
+    "text": "浏览器密钥创建失败。"
+  },
+  "ssh.host_identity.check": {
+    "en": "Check saved fingerprint",
+    "text": "检查已保存的指纹"
+  },
+  "ssh.host_identity.forget": {
+    "en": "Forget saved fingerprint…",
+    "text": "删除已保存的指纹…"
+  },
+  "ssh.host_identity.hint": {
+    "en": "Check the saved fingerprint for this host identity.",
+    "text": "检查此主机身份已保存的指纹。"
+  },
+  "ssh.host_identity.no_fingerprint": {
+    "en": "No saved fingerprint.",
+    "text": "没有已保存的指纹。"
+  },
+  "ssh.host_identity.verify_on_connect": {
+    "en": "The server will be verified when connecting.",
+    "text": "将在连接时验证服务器。"
+  },
+  "ssh.host_identity.checking": {
+    "en": "Checking host identity…",
+    "text": "正在检查主机身份…"
+  },
+  "ssh.host_identity.stale": {
+    "en": "SSH host identity reply is stale. Check again.",
+    "text": "SSH 主机身份响应已过时。请重新检查。"
+  },
+  "ssh.host_identity.unavailable": {
+    "en": "SSH host identity is unavailable.",
+    "text": "无法获取 SSH 主机身份。"
+  },
+  "ssh.host_identity.forget_now": {
+    "en": "Forget now",
+    "text": "立即删除"
+  },
+  "ssh.host_identity.keep": {
+    "en": "Keep fingerprint",
+    "text": "保留指纹"
+  },
+  "connection.trust_key": {
+    "en": "Trust key",
+    "text": "信任密钥"
+  },
+  "connection.forget_key": {
+    "en": "Forget key",
+    "text": "删除密钥"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "text": "取消"
+  },
+  "ssh.profiles.title": {
+    "en": "SSH profiles",
+    "text": "SSH 连接配置"
+  },
+  "ssh.profiles.stored": {
+    "en": "Profiles are stored only in this browser.",
+    "text": "连接配置只保存在此浏览器中。"
+  },
+  "ssh.profiles.move_up": {
+    "en": "Move Up",
+    "text": "上移"
+  },
+  "ssh.profiles.move_down": {
+    "en": "Move Down",
+    "text": "下移"
+  },
+  "ssh.profiles.move_up_label": {
+    "en": "Move profile up",
+    "text": "上移连接配置"
+  },
+  "ssh.profiles.move_down_label": {
+    "en": "Move profile down",
+    "text": "下移连接配置"
+  },
+  "ssh.profiles.name": {
+    "en": "Profile name",
+    "text": "配置名称"
+  },
+  "ssh.profiles.edit": {
+    "en": "Edit connection…",
+    "text": "编辑连接…"
+  },
+  "ssh.profiles.create": {
+    "en": "New profile",
+    "text": "新建连接配置"
+  },
+  "ssh.profiles.delete": {
+    "en": "Delete",
+    "text": "删除"
+  },
+  "ssh.profiles.history": {
+    "en": "History",
+    "text": "连接历史"
+  },
+  "ssh.profiles.clear_history": {
+    "en": "Clear History",
+    "text": "清除连接历史"
+  },
+  "ssh.profiles.from_tab": {
+    "en": "New direct profile from the current SSH tab. Select a saved profile to edit it.",
+    "text": "用当前 SSH 标签页新建直接连接配置；选中已保存的配置即可编辑。"
+  },
+  "ssh.profiles.from_form": {
+    "en": "New profile from the connection form. Select a saved profile to edit it.",
+    "text": "用连接表单新建配置；选中已保存的配置即可编辑。"
+  },
+  "ssh.profiles.changed_elsewhere": {
+    "en": "SSH settings changed in another window. Reload before editing.",
+    "text": "SSH 设置已在其他窗口更改。请重新加载后再编辑。"
+  },
+  "ssh.profiles.removed_edit": {
+    "en": "This SSH entry was removed. Reload before editing.",
+    "text": "此 SSH 连接配置已移除。请重新加载后再编辑。"
+  },
+  "ssh.profiles.wait": {
+    "en": "Wait for the SSH settings to finish loading or saving.",
+    "text": "请等待 SSH 设置加载或保存完成。"
+  },
+  "ssh.profiles.empty": {
+    "en": "No saved SSH profiles.",
+    "text": "没有已保存的 SSH 连接配置。"
+  },
+  "ssh.profiles.select_or_create": {
+    "en": "Select a saved profile, or create a new one.",
+    "text": "选择已保存的连接配置，或新建配置。"
+  },
+  "ssh.profiles.add_jump": {
+    "en": "Add jump node…",
+    "text": "添加跳板节点…"
+  },
+  "ssh.profiles.save": {
+    "en": "Save",
+    "text": "保存"
+  },
+  "ssh.profiles.save_help": {
+    "en": "Save stores the name, connection settings, selected key and AI agent settings. Changes apply to the next connection.",
+    "text": "“保存”会存储名称、连接设置、所选密钥与 AI 相关设置，更改在下次连接时生效。"
+  },
+  "ssh.profiles.rename_help": {
+    "en": "Save stores the name and AI agent settings. Edit connection opens all route nodes and their key settings.",
+    "text": "“保存”会存储名称与 AI 相关设置。“编辑连接”可编辑整条路由的节点与密钥设置。"
+  },
+  "ssh.profiles.storage_unavailable": {
+    "en": "SSH profile storage is unavailable.",
+    "text": "SSH 连接配置的存储空间不可用。"
+  },
+  "ssh.profiles.choose_key": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "请为此节点选择或创建浏览器密钥。"
+  },
+  "ssh.profiles.removed_save": {
+    "en": "This SSH entry was removed. Reload before saving.",
+    "text": "此 SSH 连接配置已移除。请重新加载后再保存。"
+  },
+  "ssh.profiles.confirm_clear": {
+    "en": "Clear all SSH connection history?",
+    "text": "清除所有 SSH 连接历史？"
+  },
+  "ssh.profiles.history_cleared": {
+    "en": "SSH history cleared.",
+    "text": "已清除 SSH 连接历史。"
+  },
+  "ssh.profiles.order_updated": {
+    "en": "Profile order updated.",
+    "text": "已更新连接配置顺序。"
+  },
+  "ssh.profiles.connection_changed": {
+    "en": "The connection changed. Cancel and reopen the route editor.",
+    "text": "连接已更改。请取消并重新打开路由编辑器。"
+  },
+  "ssh.profiles.new_hint": {
+    "en": "New direct profile. Save creates a new entry.",
+    "text": "新的直接连接配置。点击“保存”即可创建。"
+  },
+  "ssh.profiles.edit_failed": {
+    "en": "Profile could not be edited.",
+    "text": "无法编辑连接配置。"
+  },
+  "ssh.profiles.save_failed": {
+    "en": "Profile could not be saved.",
+    "text": "无法保存连接配置。"
+  },
+  "ssh.profiles.delete_failed": {
+    "en": "Profile could not be deleted.",
+    "text": "无法删除连接配置。"
+  },
+  "ssh.profiles.move_failed": {
+    "en": "Profile could not be moved.",
+    "text": "无法移动连接配置。"
+  },
+  "ssh.profiles.clear_failed": {
+    "en": "SSH history could not be cleared.",
+    "text": "无法清除 SSH 连接历史。"
+  },
+  "ssh.profiles.selected": {
+    "en": "Selected {name}.",
+    "text": "已选中 {name}。"
+  },
+  "ssh.profiles.saved_next": {
+    "en": "Saved {name}. Changes apply to the next connection.",
+    "text": "已保存 {name}，更改在下次连接时生效。"
+  },
+  "ssh.profiles.new_direct": {
+    "en": "New direct profile: {username}@{host}:{port}",
+    "text": "新的直接连接配置：{username}@{host}:{port}"
+  },
+  "ssh.profiles.history_count": {
+    "en": "{count} / {limit} recent successful connections",
+    "text": "最近成功连接：{count} / {limit} 条"
+  },
+  "ssh.profiles.name_max": {
+    "en": "Profile name must be {limit} characters or fewer.",
+    "text": "配置名称不得超过 {limit} 个字符。"
+  },
+  "ssh.profiles.name_length": {
+    "en": "Profile name must be 1–{limit} characters.",
+    "text": "配置名称须为 1 至 {limit} 个字符。"
+  },
+  "ssh.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "已保存 {name}。"
+  },
+  "ssh.profiles.confirm_delete_key": {
+    "en": "Delete SSH profile {name} and its non-recoverable browser private key?",
+    "text": "删除 SSH 连接配置 {name} 及其无法恢复的浏览器私钥？"
+  },
+  "ssh.profiles.confirm_delete": {
+    "en": "Delete SSH profile {name}?",
+    "text": "删除 SSH 连接配置 {name}？"
+  },
+  "ssh.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "已删除 {name}。"
+  },
+  "ssh.profiles.key_dependents": {
+    "en": "Browser key is used by: {entries}. Change those routes before removing or rebinding the key.",
+    "text": "以下连接配置正在使用此浏览器密钥：{entries}。请先修改这些路由，再移除或重新绑定密钥。"
+  },
+  "ssh.profiles.route_repair": {
+    "en": "Route needs repair",
+    "text": "路由需要修复"
+  },
+  "ssh.editor.field_for_node": {
+    "en": "{role} {label}",
+    "text": "{role} {label}"
+  },
+  "ssh.editor.save_route": {
+    "en": "Save route",
+    "text": "保存路由"
+  },
+  "ssh.editor.done": {
+    "en": "Done",
+    "text": "完成"
+  },
+  "ssh.editor.title": {
+    "en": "SSH route",
+    "text": "SSH 路由"
+  },
+  "ssh.editor.entry_name": {
+    "en": "Entry name",
+    "text": "配置名称"
+  },
+  "ssh.editor.scope": {
+    "en": "Edit scope",
+    "text": "编辑范围"
+  },
+  "ssh.editor.scope_entry": {
+    "en": "Only this Entry",
+    "text": "仅此配置"
+  },
+  "ssh.editor.scope_all": {
+    "en": "Apply node edits to all references",
+    "text": "将节点修改应用于所有引用配置"
+  },
+  "ssh.editor.save_failed": {
+    "en": "SSH route could not be saved.",
+    "text": "无法保存 SSH 路由。"
+  },
+  "ssh.editor.core_host": {
+    "en": "Core host",
+    "text": "Core 主机"
+  },
+  "ssh.editor.review_before_reorder": {
+    "en": "Select {action} to review the invalid link before changing card order.",
+    "text": "更改卡片顺序前，请选择“{action}”以检查无效链接。"
+  },
+  "ssh.editor.cycle_rejected": {
+    "en": "{path} → {host}: cycle rejected. Choose an explicit target or cancel.",
+    "text": "{path} → {host}：无法使用含循环的路由。请明确选择目标主机或取消。"
+  },
+  "ssh.editor.remove_loop": {
+    "en": "Remove loop",
+    "text": "移除循环"
+  },
+  "ssh.editor.stop_before_back_edge": {
+    "en": "Stop before back edge",
+    "text": "在回环前停止"
+  },
+  "ssh.editor.repair_candidate": {
+    "en": "{rule}: {path}; target {target}",
+    "text": "{rule}：{path}；目标主机 {target}"
+  },
+  "ssh.editor.repair_selected": {
+    "en": "Repair selected. Review the target, then select {action}.",
+    "text": "已选择修复方式。请检查目标主机，再选择“{action}”。"
+  },
+  "ssh.editor.add_jump": {
+    "en": "Add jump node",
+    "text": "添加跳板节点"
+  },
+  "ssh.editor.jump": {
+    "en": "Jump {number}",
+    "text": "跳板 {number}"
+  },
+  "ssh.editor.reorder_node": {
+    "en": "Reorder {role}",
+    "text": "重新排序 {role}"
+  },
+  "ssh.editor.reorder_hint": {
+    "en": "Drag to reorder, or use the arrow keys",
+    "text": "拖动以重新排序，或使用方向键"
+  },
+  "ssh.editor.edit_node": {
+    "en": "Edit {role}",
+    "text": "编辑 {role}"
+  },
+  "ssh.editor.move_up": {
+    "en": "Move up",
+    "text": "上移"
+  },
+  "ssh.editor.move_down": {
+    "en": "Move down",
+    "text": "下移"
+  },
+  "ssh.editor.remove": {
+    "en": "Remove",
+    "text": "移除"
+  },
+  "ssh.editor.remove_node": {
+    "en": "Remove {role}",
+    "text": "移除 {role}"
+  },
+  "ssh.editor.advanced_node": {
+    "en": "Advanced node settings",
+    "text": "高级节点设置"
+  },
+  "ssh.editor.references": {
+    "en": "Referenced by: {entries}",
+    "text": "引用此节点：{entries}"
+  },
+  "ssh.editor.this_entry": {
+    "en": "This Entry",
+    "text": "此配置"
+  },
+  "ssh.editor.next_route_for_node": {
+    "en": "{role} Next route",
+    "text": "{role} 后续路由"
+  },
+  "ssh.editor.choose_next_route": {
+    "en": "Choose the next route...",
+    "text": "选择后续路由…"
+  },
+  "ssh.editor.append_hint": {
+    "en": "Replaces this node's following route. Copied nodes keep their key references.",
+    "text": "会取代此节点原有的后续路由。复制的节点保留原密钥引用。"
+  },
+  "ssh.editor.copy_route": {
+    "en": "Copy route after this node",
+    "text": "在此节点后接上路由副本"
+  },
+  "ssh.editor.reference_route": {
+    "en": "Reference route after this node",
+    "text": "在此节点后引用路由"
+  },
+  "ssh.editor.choose_route_to_append": {
+    "en": "Choose a route to append.",
+    "text": "选择要接续的路由。"
+  },
+  "ssh.editor.repair_before_copy": {
+    "en": "Repair the selected route before copying it.",
+    "text": "请先修复所选路由，再进行复制。"
+  },
+  "ssh.editor.route_appended": {
+    "en": "Route appended. Review the final target, then select {action} to check the links.",
+    "text": "已接续路由。请检查最终目标主机，再选择“{action}”以检查链接。"
+  },
+  "ssh.editor.enter_host": {
+    "en": "Enter host",
+    "text": "输入主机"
+  },
+  "ssh.editor.password": {
+    "en": "Password",
+    "text": "密码"
+  },
+  "ssh.editor.key": {
+    "en": "Key",
+    "text": "密钥"
+  },
+  "ssh.editor.key_unavailable": {
+    "en": "Key unavailable",
+    "text": "密钥不可用"
+  },
+  "ssh.editor.alias": {
+    "en": "Alias: {alias}",
+    "text": "别名：{alias}"
+  },
+  "ssh.editor.save_on_connect": {
+    "en": "Save route on Connect",
+    "text": "连接时保存路由"
+  },
+  "ssh.editor.key_required": {
+    "en": "Choose or create a browser key for this node.",
+    "text": "请为此节点选择或创建浏览器密钥。"
+  },
+  "ssh.editor.saving": {
+    "en": "Saving route…",
+    "text": "正在保存路由…"
+  },
+  "ssh.editor.entry_name_optional": {
+    "en": "Entry name (optional)",
+    "text": "配置名称（可选）"
+  },
+  "ssh.editor.advanced_sharing": {
+    "en": "Advanced sharing",
+    "text": "高级共享设置"
+  },
+  "ssh.editor.scope_notice": {
+    "en": "Node edits also affect: {entries}. Reordering and removing cards only change this Entry.",
+    "text": "节点编辑也会影响：{entries}。重新排序与移除卡片只会更改此配置。"
+  },
+  "ssh.editor.order_help": {
+    "en": "Connect from Core through the cards, top to bottom. The last card is the Target. Drag the handle or use ↑ / ↓. Up to {max} jumps.",
+    "text": "从 Core 按卡片由上到下连接。最后一张卡片是目标主机。可拖动手柄或使用 ↑ / ↓。最多 {max} 个跳板。"
+  },
+  "ssh.editor.manage_help": {
+    "en": "Save route stores all nodes and selected keys. Changes apply to the next connection.",
+    "text": "“保存路由”会保存所有节点及所选密钥。更改将应用于下次连接。"
+  },
+  "ssh.editor.prepare_help": {
+    "en": "Done updates the connection draft without saving. Connect saves only when Save route is selected.",
+    "text": "“完成”只更新连接草稿，不会保存。仅在勾选“保存路由”时，才会在连接时保存。"
+  },
+  "settings.transfer.section": {
+    "en": "Import & Export",
+    "text": "导入与导出"
+  },
+  "settings.transfer.hint": {
+    "en": "Export browser preferences, Agent panel position, SSH profiles and routes, Telnet profiles, and history. SSH keys and key bindings are excluded.",
+    "text": "导出浏览器偏好设置、Agent 面板位置、SSH 连接配置与路由、Telnet 连接配置以及连接历史。不包含 SSH 密钥或密钥绑定。"
+  },
+  "settings.transfer.export": {
+    "en": "Export settings",
+    "text": "导出设置"
+  },
+  "settings.transfer.import": {
+    "en": "Import settings",
+    "text": "导入设置"
+  },
+  "settings.transfer.exported": {
+    "en": "Settings download started. SSH keys are not included.",
+    "text": "已开始下载设置文件，不包含 SSH 密钥。"
+  },
+  "settings.transfer.confirm": {
+    "en": "File contains {preferences} preferences, {profiles} SSH profiles, {history} SSH history entries, {telnet_profiles} Telnet profiles and {telnet_history} Telnet history entries.\n\nProvided preferences and layout settings replace matching browser values; others stay unchanged. SSH and Telnet profiles are added, not overwritten. Each history keeps existing entries first, up to {limit}.\n\nExisting SSH keys stay unchanged. Imported browser-key routes need their keys selected again.\n\nReloads this page and stops its temporary SSH tunnels. Import these settings?",
+    "text": "文件包含 {preferences} 项偏好设置、{profiles} 个 SSH 连接配置、{history} 条 SSH 连接历史、{telnet_profiles} 个 Telnet 连接配置和 {telnet_history} 条 Telnet 连接历史。\n\n文件中的偏好设置与布局设置会覆盖浏览器中的对应值，其他设置不变。SSH 与 Telnet 连接配置会新增，不会覆盖。两种连接历史都优先保留现有条目，各最多 {limit} 条。\n\n现有 SSH 密钥不变。导入的浏览器密钥路由需重新选择密钥。\n\n此页面将重新加载，并停止其临时 SSH 隧道。要导入这些设置吗？"
+  },
+  "settings.transfer.imported": {
+    "en": "Settings imported. Reloading this page…",
+    "text": "已导入设置，正在重新加载页面…"
+  },
+  "settings.transfer.export_failed": {
+    "en": "Could not export settings.",
+    "text": "无法导出设置。"
+  },
+  "settings.transfer.import_failed": {
+    "en": "Could not import settings.",
+    "text": "无法导入设置。"
+  },
+  "settings.transfer.file_size_invalid": {
+    "en": "Settings file is invalid or too large.",
+    "text": "设置文件无效或过大。"
+  },
+  "settings.transfer.envelope_unsupported": {
+    "en": "Unsupported settings envelope.",
+    "text": "不支持此设置封装。"
+  },
+  "settings.transfer.payload_unsupported": {
+    "en": "Unsupported settings payload.",
+    "text": "不支持此设置数据。"
+  },
+  "settings.transfer.archive_size_invalid": {
+    "en": "Settings archive size is invalid.",
+    "text": "设置压缩包大小无效。"
+  },
+  "settings.transfer.archive_one_file": {
+    "en": "Settings archive must contain exactly one file.",
+    "text": "设置压缩包必须只包含一个文件。"
+  },
+  "settings.transfer.archive_directory_invalid": {
+    "en": "Settings archive directory is invalid.",
+    "text": "设置压缩包目录无效。"
+  },
+  "settings.transfer.archive_directory_truncated": {
+    "en": "Settings archive directory is truncated.",
+    "text": "设置压缩包目录不完整。"
+  },
+  "settings.transfer.archive_format_unsupported": {
+    "en": "Unsupported settings archive format.",
+    "text": "不支持此设置压缩包格式。"
+  },
+  "settings.transfer.archive_entry_invalid": {
+    "en": "Settings archive entry is invalid.",
+    "text": "设置压缩包条目无效。"
+  },
+  "settings.transfer.archive_truncated": {
+    "en": "Settings archive is truncated.",
+    "text": "设置压缩包不完整。"
+  },
+  "settings.transfer.archive_entry_name_invalid": {
+    "en": "Settings archive entry name is invalid.",
+    "text": "设置压缩包条目名称无效。"
+  },
+  "settings.transfer.archive_checksum_failed": {
+    "en": "Settings archive checksum failed.",
+    "text": "设置压缩包校验失败。"
+  },
+  "settings.transfer.partial_failure": {
+    "en": "SSH settings were saved, but browser settings could not be fully applied. Check settings before importing again to avoid duplicate profiles. Details: {detail}",
+    "text": "SSH 设置已保存，但浏览器设置未能完整应用。如需再次导入，请先检查设置，以免产生重复的连接配置。详细信息：{detail}"
+  },
+  "settings.title": {
+    "en": "Settings",
+    "text": "设置"
+  },
+  "settings.close": {
+    "en": "Close settings",
+    "text": "关闭设置"
+  },
+  "settings.nav.general": {
+    "en": "General",
+    "text": "通用"
+  },
+  "settings.nav.appearance": {
+    "en": "Appearance",
+    "text": "外观"
+  },
+  "settings.nav.server": {
+    "en": "Server",
+    "text": "服务器"
+  },
+  "settings.nav.diagnostics": {
+    "en": "Diagnostics",
+    "text": "诊断"
+  },
+  "settings.save": {
+    "en": "Save preferences",
+    "text": "保存偏好设置"
+  },
+  "settings.reset": {
+    "en": "Reset preferences",
+    "text": "重置偏好设置"
+  },
+  "settings.save_scope_hint": {
+    "en": "Saves General and Appearance preferences. Other settings have separate actions.",
+    "text": "保存“通用”与“外观”的偏好设置。其他设置请单独操作。"
+  },
+  "settings.reset_hint": {
+    "en": "Restores default browser preferences and reloads this page. Unsaved edits are lost and this page's temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "恢复浏览器默认偏好并重新加载页面。未保存的编辑将丢失，此页面的临时 SSH 隧道会停止；已保存的 SSH 连接配置与密钥会保留。"
+  },
+  "settings.confirm_reset": {
+    "en": "Reset all browser preferences to their defaults? This page reloads and its temporary SSH tunnels stop. Saved SSH profiles and keys remain.",
+    "text": "要将所有浏览器偏好设置恢复为默认值吗？此页面会重新加载，临时 SSH 隧道会停止。已保存的 SSH 连接配置与密钥会保留。"
+  },
+  "settings.confirm_discard": {
+    "en": "Discard unsaved preference changes?",
+    "text": "要放弃未保存的偏好设置更改吗？"
+  },
+  "settings.theme_preview_hint": {
+    "en": "Preview only. Save preferences applies this theme.",
+    "text": "仅供预览。点击“保存偏好设置”后应用此配色。"
+  },
+  "ssh.tunnels.action": {
+    "en": "Tunnels",
+    "text": "隧道"
+  },
+  "ssh.tunnels.tooltip": {
+    "en": "Manage TCP forwarding for this SSH tab",
+    "text": "管理此 SSH 标签页的 TCP 转发"
+  },
+  "ssh.tunnels.title": {
+    "en": "SSH tunnels for this tab",
+    "text": "此标签页的 SSH 隧道"
+  },
+  "ssh.tunnels.policy": {
+    "en": "TCP only. Core host is where Core runs, including WSL. SSH remote is the final SSH host in this tab’s route. Closing this dialog keeps tunnels running. They stop when this SSH connection closes or this page disconnects, including a reload.",
+    "text": "仅支持 TCP。Core 主机是运行 Core 的环境，包括 WSL；SSH 远端是此标签页路由中的最后一台 SSH 主机。关闭此窗口不会停止隧道。当此 SSH 连接关闭或此页面断开连接（包括重新加载）时，隧道会停止。"
+  },
+  "ssh.tunnels.empty": {
+    "en": "No tunnels to show.",
+    "text": "没有可显示的隧道。"
+  },
+  "ssh.tunnels.add": {
+    "en": "Add tunnel",
+    "text": "添加隧道"
+  },
+  "ssh.tunnels.name": {
+    "en": "Name (optional)",
+    "text": "名称（可选）"
+  },
+  "ssh.tunnels.direction": {
+    "en": "Direction",
+    "text": "方向"
+  },
+  "ssh.tunnels.local_direction": {
+    "en": "Listen on Core host (-L)",
+    "text": "在 Core 主机监听（-L）"
+  },
+  "ssh.tunnels.remote_direction": {
+    "en": "Listen on SSH remote (-R)",
+    "text": "在 SSH 远端监听（-R）"
+  },
+  "ssh.tunnels.local_listen": {
+    "en": "Core listening port (0 = automatic)",
+    "text": "Core 监听端口（0 表示自动）"
+  },
+  "ssh.tunnels.remote_listen": {
+    "en": "Remote listening port (0 = automatic)",
+    "text": "远端监听端口（0 表示自动）"
+  },
+  "ssh.tunnels.local_target_host": {
+    "en": "Target host, reached from SSH remote",
+    "text": "目标主机，由 SSH 远端连接"
+  },
+  "ssh.tunnels.remote_target_host": {
+    "en": "Target host, reached from Core host",
+    "text": "目标主机，由 Core 主机连接"
+  },
+  "ssh.tunnels.target_port": {
+    "en": "Target port",
+    "text": "目标端口"
+  },
+  "ssh.tunnels.start": {
+    "en": "Start tunnel",
+    "text": "启动隧道"
+  },
+  "ssh.tunnels.local_bind": {
+    "en": "Listens on Core host’s 127.0.0.1.",
+    "text": "在 Core 主机的 127.0.0.1 监听。"
+  },
+  "ssh.tunnels.remote_bind": {
+    "en": "Requests 127.0.0.1 on the SSH remote; non-loopback clients are rejected. The SSH server controls the actual listening interfaces.",
+    "text": "请求在 SSH 远端的 127.0.0.1 监听，并拒绝非回环地址的客户端。实际监听接口由 SSH 服务器控制。"
+  },
+  "ssh.tunnels.refresh": {
+    "en": "Refresh status",
+    "text": "刷新状态"
+  },
+  "ssh.tunnels.view_changed": {
+    "en": "The SSH connection or viewer changed. Reopen Tunnels after reconnecting.",
+    "text": "SSH 连接或查看端已更改。重新连接后，请重新打开“隧道”。"
+  },
+  "ssh.tunnels.viewer_unavailable": {
+    "en": "Status unavailable for this viewer.",
+    "text": "此查看端无法获取状态。"
+  },
+  "ssh.tunnels.stop": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "ssh.tunnels.automatic": {
+    "en": "automatic",
+    "text": "自动"
+  },
+  "ssh.tunnels.local_name": {
+    "en": "Core-side tunnel (-L)",
+    "text": "Core 端隧道（-L）"
+  },
+  "ssh.tunnels.remote_name": {
+    "en": "Remote tunnel (-R)",
+    "text": "远端隧道（-R）"
+  },
+  "ssh.tunnels.local_route": {
+    "en": "Core host 127.0.0.1:{port} → SSH remote → {host}:{target_port}",
+    "text": "Core 主机 127.0.0.1:{port} → SSH 远端 → {host}:{target_port}"
+  },
+  "ssh.tunnels.remote_route": {
+    "en": "Requested SSH remote listener 127.0.0.1:{port} → Core host → {host}:{target_port}",
+    "text": "请求的 SSH 远端监听地址 127.0.0.1:{port} → Core 主机 → {host}:{target_port}"
+  },
+  "ssh.tunnels.status_starting": {
+    "en": "Starting",
+    "text": "启动中"
+  },
+  "ssh.tunnels.status_listening": {
+    "en": "Listening",
+    "text": "监听中"
+  },
+  "ssh.tunnels.status_stopped": {
+    "en": "Stopped",
+    "text": "已停止"
+  },
+  "ssh.tunnels.status_failed": {
+    "en": "Failed",
+    "text": "失败"
+  },
+  "ssh.tunnels.status_unknown": {
+    "en": "Unknown",
+    "text": "未知"
+  },
+  "ssh.tunnels.details": {
+    "en": "{status} · Active connections: {connections} · To target {sent} · From target {received}",
+    "text": "{status} · 当前连接：{connections} · 发送至目标 {sent} · 来自目标 {received}"
+  },
+  "ssh.tunnels.cleanup_pending": {
+    "en": "Cleanup pending",
+    "text": "等待清理"
+  },
+  "ssh.tunnels.timeout": {
+    "en": "Tunnel request timed out; the result is unconfirmed. Refresh status before retrying.",
+    "text": "隧道请求超时，结果尚未确认。请先刷新状态，再决定是否重试。"
+  },
+  "ssh.tunnels.request_failed": {
+    "en": "Tunnel request failed.",
+    "text": "隧道请求失败。"
+  },
+  "ssh.tunnels.start_requested": {
+    "en": "Start requested. Check the tunnel status.",
+    "text": "已请求启动。请查看隧道状态。"
+  },
+  "ssh.tunnels.stop_requested": {
+    "en": "Stop requested. Check the tunnel status.",
+    "text": "已请求停止。请查看隧道状态。"
+  },
+  "ssh.tunnels.carrier": {
+    "en": "SSH tab: {title} ({id}). Uses this route’s final SSH connection.",
+    "text": "SSH 标签页：{title}（{id}）。使用此路由的最后一段 SSH 连接。"
+  },
+  "agent.tunnel.title": {
+    "en": "Agent Tunnel",
+    "text": "Agent 隧道"
+  },
+  "agent.tunnel.tooltip": {
+    "en": "Set up Agent access from this SSH host",
+    "text": "设置从此 SSH 主机使用的 Agent 访问"
+  },
+  "agent.tunnel.step_permissions": {
+    "en": "In each intended tab’s Agent panel, enable access and choose its permission.",
+    "text": "在每个要开放的标签页中，于 Agent 面板启用访问并选择权限。"
+  },
+  "agent.tunnel.step_start": {
+    "en": "Click Start / Renew Access to start or update this tunnel’s access. Valid tokens keep their expiry; separate local tokens are not required.",
+    "text": "点击“启动/更新访问”创建或更新此隧道的访问权限。有效令牌的期限保持不变，无需另建本机令牌。"
+  },
+  "agent.tunnel.step_copy": {
+    "en": "Once ready, click Copy Prompt and paste it to the agent on this SSH host.",
+    "text": "就绪后，点击“复制连接指引”，再粘贴给此 SSH 主机上的 Agent。"
+  },
+  "agent.tunnel.requirements": {
+    "en": "A new tunnel copies the current helpers and skills to a private temporary directory on this SSH host. Requires Python 3.9+, SFTP, remote forwarding and listener inspection; checks support Linux, FreeBSD and macOS.",
+    "text": "创建新隧道时，会将当前的辅助工具与技能复制到此 SSH 主机的私有临时目录。需要 Python 3.9 以上、SFTP、远程转发与监听检查功能；目前的检查支持 Linux、FreeBSD 与 macOS。"
+  },
+  "agent.tunnel.lifecycle_hint": {
+    "en": "This tunnel follows this page’s tab permissions, including tabs enabled later. Close keeps it running. Stop revokes this tunnel’s access. It stops when its SSH connection closes or this page disconnects, including a reload.",
+    "text": "此隧道遵循本页各标签页的权限，包括稍后启用的标签页。关闭窗口后仍会运行；停止隧道会撤销其访问权限。SSH 连接关闭或本页断开连接（包括重新加载）时，隧道会停止。"
+  },
+  "agent.tunnel.check_hint": {
+    "en": "Check Tunnel verifies the remote loopback listener, helpers, and connection to this Core instance. Failure stops this tunnel and revokes its access.",
+    "text": "“检查隧道”会验证远端回环监听、辅助工具及与此 Core 实例的连接。检查失败会停止此隧道并撤销其访问权限。"
+  },
+  "agent.tunnel.targets_hint": {
+    "en": "Refresh Status updates this list; it does not check the tunnel.",
+    "text": "“刷新状态”会更新此列表，不会检查隧道。"
+  },
+  "agent.tunnel.manage": {
+    "en": "Manage Tunnel",
+    "text": "管理隧道"
+  },
+  "agent.tunnel.check": {
+    "en": "Check Tunnel",
+    "text": "检查隧道"
+  },
+  "agent.tunnel.stop": {
+    "en": "Stop Tunnel",
+    "text": "停止隧道"
+  },
+  "agent.tunnel.apply": {
+    "en": "Start / Renew Access",
+    "text": "启动/更新访问"
+  },
+  "agent.tunnel.stopped_restart": {
+    "en": "Tunnel stopped. Start it again before copying the connection prompt.",
+    "text": "隧道已停止。请重新启动后再复制连接指引。"
+  },
+  "agent.tunnel.targets_empty": {
+    "en": "No tabs enabled. Enable access in each intended tab’s Agent panel.",
+    "text": "尚未启用任何标签页。请在要开放的标签页中，于 Agent 面板启用访问。"
+  },
+  "agent.tunnel.target_row": {
+    "en": "{title} ({id}) · {permission}",
+    "text": "{title}（{id}）· {permission}"
+  },
+  "agent.tunnel.remote_access_ready": {
+    "en": "remote access included",
+    "text": "已包含远程访问"
+  },
+  "agent.tunnel.carrier_context": {
+    "en": "Agent environment — SSH host: {context}",
+    "text": "Agent 运行环境 — SSH 主机：{context}"
+  },
+  "agent.tunnel.carrier_tab": {
+    "en": "Agent environment — SSH host: {title} (tab {id})",
+    "text": "Agent 运行环境 — SSH 主机：{title}（标签页 {id}）"
+  },
+  "agent.tunnel.ready": {
+    "en": "Copy Prompt to the agent on this SSH host. The URL works on that host. Agent activity is shown separately.",
+    "text": "点击“复制连接指引”，再粘贴给此 SSH 主机上的 Agent。此网址供该主机使用；Agent 活动会另行显示。"
+  },
+  "agent.tunnel.cleanup_pending": {
+    "en": "This tunnel’s access is revoked. Remote cleanup is pending.",
+    "text": "此隧道的访问权限已撤销，远端清理尚未完成。"
+  },
+  "agent.tunnel.stopped": {
+    "en": "Tunnel stopped.",
+    "text": "隧道已停止。"
+  },
+  "agent.tunnel.setup_failed": {
+    "en": "Tunnel setup failed.",
+    "text": "隧道设置失败。"
+  },
+  "agent.tunnel.verified_at": {
+    "en": "Last tunnel verification: {time}",
+    "text": "最近一次隧道验证：{time}"
+  },
+  "agent.tunnel.preparing": {
+    "en": "Preparing Agent access…",
+    "text": "正在准备 Agent 访问…"
+  },
+  "agent.tunnel.checking": {
+    "en": "Checking the remote listener, helpers, and connection to Core…",
+    "text": "正在检查远端监听、辅助工具及与 Core 的连接…"
+  },
+  "agent.tunnel.updating": {
+    "en": "Updating tunnel status…",
+    "text": "正在更新隧道状态…"
+  },
+  "agent.tunnel.loading": {
+    "en": "Loading tunnel status…",
+    "text": "正在加载隧道状态…"
+  },
+  "agent.tunnel.connection_unavailable": {
+    "en": "SSH connection unavailable. Start a new tunnel after reconnecting.",
+    "text": "SSH 连接不可用。重新连接后，请启动新隧道。"
+  },
+  "settings.general.custom_menu": {
+    "en": "Use StandTerm context menu",
+    "text": "使用 StandTerm 右键菜单"
+  },
+  "settings.general.copy_on_select": {
+    "en": "Copy terminal selection automatically",
+    "text": "自动复制选中的终端文本"
+  },
+  "settings.general.scrollback": {
+    "en": "Scrollback lines",
+    "text": "回滚行数"
+  },
+  "settings.general.scrollback_hint": {
+    "en": "Applies to every tab. Higher values use more memory; lowering the value removes older lines.",
+    "text": "应用于所有标签页。数值越高，占用内存越多；调低会移除较旧的内容。"
+  },
+  "settings.general.copy_on_select_hint": {
+    "en": "On mouse release, copies terminal selection without surrounding whitespace, then clears it.",
+    "text": "松开鼠标后复制选中的终端文本，去除首尾空白并清除选区。"
+  },
+  "settings.general.picture_preview": {
+    "en": "Preview image links in page overlay",
+    "text": "在页面内预览图片链接"
+  },
+  "settings.general.detect_urls": {
+    "en": "Make terminal URLs clickable",
+    "text": "将终端网址设为可点击链接"
+  },
+  "settings.general.detailed_ssh_labels": {
+    "en": "Show detailed SSH labels",
+    "text": "显示详细 SSH 标签"
+  },
+  "settings.general.cjk_width": {
+    "en": "Use wide ambiguous characters (BBS)",
+    "text": "不定宽度字符使用两格（BBS）"
+  },
+  "settings.general.cjk_width_hint": {
+    "en": "Render ambiguous-width characters, such as box drawing and symbols, as two cells. Enable only when the BBS or terminal layout requires it.",
+    "text": "将框线、符号等不定宽度字符显示为两格。仅在 BBS 或终端布局需要时启用。"
+  },
+  "settings.general.url_action": {
+    "en": "Open clicked terminal links in",
+    "text": "点击终端链接时打开于"
+  },
+  "settings.general.url_overlay": {
+    "en": "Page overlay",
+    "text": "页面内预览"
+  },
+  "settings.general.url_popup": {
+    "en": "Popup window",
+    "text": "弹出窗口"
+  },
+  "settings.general.url_newtab": {
+    "en": "New tab",
+    "text": "新标签页"
+  },
+  "settings.appearance.color_scheme": {
+    "en": "Color scheme",
+    "text": "配色方案"
+  },
+  "settings.appearance.group_custom": {
+    "en": "StandTerm",
+    "text": "StandTerm"
+  },
+  "settings.appearance.group_windows_terminal": {
+    "en": "Windows Terminal",
+    "text": "Windows Terminal"
+  },
+  "settings.appearance.preview": {
+    "en": "Color scheme preview",
+    "text": "配色方案预览"
+  },
+  "settings.appearance.cursor_preview": {
+    "en": "Cursor",
+    "text": "光标"
+  },
+  "settings.appearance.sample_ready": {
+    "en": "Ready",
+    "text": "就绪"
+  },
+  "settings.appearance.sample_warning": {
+    "en": "Warning",
+    "text": "警告"
+  },
+  "settings.appearance.sample_error": {
+    "en": "Error",
+    "text": "错误"
+  },
+  "settings.appearance.font_face": {
+    "en": "Font family",
+    "text": "字体"
+  },
+  "settings.appearance.powerline_symbols": {
+    "en": "Use bundled Powerline symbols",
+    "text": "使用内置 Powerline 符号"
+  },
+  "settings.appearance.powerline_hint": {
+    "en": "Use the bundled font for prompt symbols such as the branch icon.",
+    "text": "使用内置字体显示命令提示符中的符号，例如分支图标。"
+  },
+  "settings.appearance.font_size": {
+    "en": "Font size",
+    "text": "字号"
+  },
+  "settings.appearance.font_weight": {
+    "en": "Font weight",
+    "text": "字重"
+  },
+  "settings.appearance.font_weight_hint": {
+    "en": "Heavier weights can make thin text appear brighter, especially with macOS grayscale antialiasing.",
+    "text": "较粗的字重可使细字看起来更明亮，尤其在 macOS 灰阶抗锯齿显示下。"
+  },
+  "settings.appearance.weight_normal": {
+    "en": "Normal (400)",
+    "text": "标准（400）"
+  },
+  "settings.appearance.weight_medium": {
+    "en": "Medium (500)",
+    "text": "中等（500）"
+  },
+  "settings.appearance.weight_semibold": {
+    "en": "Semibold (600)",
+    "text": "半粗体（600）"
+  },
+  "settings.appearance.weight_bold": {
+    "en": "Bold (700)",
+    "text": "粗体（700）"
+  },
+  "settings.appearance.cursor_style": {
+    "en": "Cursor style",
+    "text": "光标样式"
+  },
+  "settings.appearance.cursor_blink": {
+    "en": "Blink cursor",
+    "text": "光标闪烁"
+  },
+  "settings.appearance.cursor_hint": {
+    "en": "Show cursor hint",
+    "text": "显示光标提示"
+  },
+  "settings.appearance.cursor_hint_color": {
+    "en": "Cursor hint color",
+    "text": "光标提示颜色"
+  },
+  "settings.appearance.cursor_hint_dot": {
+    "en": "Upper-left dot",
+    "text": "左上角圆点"
+  },
+  "settings.appearance.cursor_hint_style": {
+    "en": "Cursor hint style",
+    "text": "光标提示样式"
+  },
+  "settings.appearance.cursor_hint_triangle": {
+    "en": "Lower-left triangle",
+    "text": "左下角三角形"
+  },
+  "settings.appearance.cursor_block": {
+    "en": "Block",
+    "text": "方块"
+  },
+  "settings.appearance.cursor_underline": {
+    "en": "Underline",
+    "text": "下划线"
+  },
+  "settings.appearance.cursor_bar": {
+    "en": "Bar",
+    "text": "竖线"
+  },
+  "settings.appearance.terminal_title": {
+    "en": "Show application title in status bar",
+    "text": "在状态栏显示程序标题"
+  },
+  "settings.appearance.palette_normal": {
+    "en": "Normal",
+    "text": "标准"
+  },
+  "settings.appearance.palette_bright": {
+    "en": "Bright",
+    "text": "亮色"
+  },
+  "settings.appearance.color_black": {
+    "en": "black",
+    "text": "黑色"
+  },
+  "settings.appearance.color_red": {
+    "en": "red",
+    "text": "红色"
+  },
+  "settings.appearance.color_green": {
+    "en": "green",
+    "text": "绿色"
+  },
+  "settings.appearance.color_yellow": {
+    "en": "yellow",
+    "text": "黄色"
+  },
+  "settings.appearance.color_blue": {
+    "en": "blue",
+    "text": "蓝色"
+  },
+  "settings.appearance.color_magenta": {
+    "en": "magenta",
+    "text": "品红色"
+  },
+  "settings.appearance.color_cyan": {
+    "en": "cyan",
+    "text": "青色"
+  },
+  "settings.appearance.color_white": {
+    "en": "white",
+    "text": "白色"
+  },
+  "settings.appearance.swatch": {
+    "en": "{color}: {hex}",
+    "text": "{color}：{hex}"
+  },
+  "settings.appearance.swatch_bright": {
+    "en": "Bright {color}: {hex}",
+    "text": "亮{color}：{hex}"
+  },
+  "settings.server.loading": {
+    "en": "Loading server settings…",
+    "text": "正在加载服务器设置…"
+  },
+  "settings.server.runtime": {
+    "en": "Core environment",
+    "text": "Core 运行环境"
+  },
+  "settings.server.version": {
+    "en": "Settings revision",
+    "text": "设置修订号"
+  },
+  "settings.server.default_connection": {
+    "en": "Default connection",
+    "text": "默认连接"
+  },
+  "settings.server.forced_connection": {
+    "en": "Forced connection",
+    "text": "强制使用的连接"
+  },
+  "settings.server.https": {
+    "en": "HTTPS",
+    "text": "HTTPS"
+  },
+  "settings.server.mutable_settings": {
+    "en": "Low-risk runtime settings",
+    "text": "低风险运行时设置"
+  },
+  "settings.server.apply_hint": {
+    "en": "Use each Apply button. Changes are shared across this Core instance and last until Core restarts. Connection defaults do not alter existing connections.",
+    "text": "请使用各项设置的“应用”按钮。更改由此 Core 实例共享，并保留到 Core 重新启动为止。连接默认值不会更改现有连接。"
+  },
+  "settings.server.schema": {
+    "en": "Settings schema",
+    "text": "设置架构"
+  },
+  "settings.server.capabilities": {
+    "en": "Permissions",
+    "text": "权限"
+  },
+  "settings.server.cap_view": {
+    "en": "View settings",
+    "text": "查看设置"
+  },
+  "settings.server.cap_update_low": {
+    "en": "Update low-risk settings",
+    "text": "更新低风险设置"
+  },
+  "settings.server.cap_update_high": {
+    "en": "Update high-risk settings",
+    "text": "更新高风险设置"
+  },
+  "settings.server.cap_manage_grants": {
+    "en": "Manage settings grants",
+    "text": "管理设置授权"
+  },
+  "settings.server.connections": {
+    "en": "Connections",
+    "text": "连接类型"
+  },
+  "settings.server.allowed": {
+    "en": "Allowed",
+    "text": "允许"
+  },
+  "settings.server.denied": {
+    "en": "Denied",
+    "text": "不允许"
+  },
+  "settings.server.apply": {
+    "en": "Apply",
+    "text": "应用"
+  },
+  "settings.server.no_mutable_settings": {
+    "en": "No low-risk runtime settings are available.",
+    "text": "目前没有可用的低风险运行时设置。"
+  },
+  "settings.server.none": {
+    "en": "None",
+    "text": "无"
+  },
+  "settings.server.unknown": {
+    "en": "Unknown",
+    "text": "未知"
+  },
+  "settings.server.unavailable": {
+    "en": "Server settings unavailable.",
+    "text": "无法获取服务器设置。"
+  },
+  "settings.server.read_only": {
+    "en": "Runtime settings are read-only",
+    "text": "运行时设置为只读"
+  },
+  "settings.server.writable": {
+    "en": "Low-risk updates allowed",
+    "text": "允许更新低风险设置"
+  },
+  "settings.server.enabled": {
+    "en": "Enabled",
+    "text": "已启用"
+  },
+  "settings.server.disabled": {
+    "en": "Disabled",
+    "text": "已停用"
+  },
+  "settings.server.authorization_available": {
+    "en": "Authorization available",
+    "text": "可申请授权"
+  },
+  "settings.server.applied": {
+    "en": "Applied",
+    "text": "已应用"
+  },
+  "settings.server.update_failed": {
+    "en": "Server settings update failed.",
+    "text": "服务器设置更新失败。"
+  },
+  "settings.server.update_denied": {
+    "en": "Low-risk settings updates are not allowed.",
+    "text": "不允许更新低风险设置。"
+  },
+  "settings.server.applying": {
+    "en": "Applying…",
+    "text": "正在应用…"
+  },
+  "settings.server.disconnected": {
+    "en": "Disconnected from Core.",
+    "text": "与 Core 的连接已断开。"
+  },
+  "settings.server.risk_low": {
+    "en": "Low risk",
+    "text": "低风险"
+  },
+  "settings.server.risk_medium": {
+    "en": "Medium risk",
+    "text": "中风险"
+  },
+  "settings.server.risk_high": {
+    "en": "High risk",
+    "text": "高风险"
+  },
+  "settings.server.scope_live": {
+    "en": "Live",
+    "text": "即时生效"
+  },
+  "settings.server.scope_next_connection": {
+    "en": "Next connection",
+    "text": "后续连接"
+  },
+  "settings.server.scope_restart": {
+    "en": "After restart",
+    "text": "重新启动后生效"
+  },
+  "settings.server.mutable": {
+    "en": "Runtime-mutable",
+    "text": "可在运行时更改"
+  },
+  "settings.server.schema_read_only": {
+    "en": "Read-only",
+    "text": "只读"
+  },
+  "browser.server_access.title": {
+    "en": "Access recovery",
+    "text": "访问恢复"
+  },
+  "browser.server_access.url": {
+    "en": "Access URL",
+    "text": "访问网址"
+  },
+  "browser.server_access.show": {
+    "en": "Show URL",
+    "text": "显示网址"
+  },
+  "browser.server_access.hint": {
+    "en": "Access URL is fetched only when requested.",
+    "text": "仅在请求时获取访问网址。"
+  },
+  "browser.server_access.expired": {
+    "en": "Session expired.",
+    "text": "会话已过期。"
+  },
+  "browser.server_access.unavailable": {
+    "en": "Access URL unavailable.",
+    "text": "无法获取访问网址。"
+  },
+  "browser.server_access.fetching": {
+    "en": "Fetching access URL…",
+    "text": "正在获取访问网址…"
+  },
+  "browser.server_access.shown": {
+    "en": "Access URL is visible for 30 seconds.",
+    "text": "访问网址会显示 30 秒。"
+  },
+  "browser.server_access.copied": {
+    "en": "Access URL copied.",
+    "text": "已复制访问网址。"
+  },
+  "browser.server_access.copy_failed": {
+    "en": "Access URL was not copied. Try Show URL and copy it manually.",
+    "text": "未能复制访问网址。请点击“显示网址”后手动复制。"
+  },
+  "browser.server_access.confirm_show": {
+    "en": "Show the full Access URL for 30 seconds?",
+    "text": "要显示完整访问网址 30 秒吗？"
+  },
+  "browser.platform.title": {
+    "en": "Device session recovery",
+    "text": "设备会话恢复"
+  },
+  "browser.platform.loading": {
+    "en": "Loading device recovery status…",
+    "text": "正在加载设备恢复状态…"
+  },
+  "browser.platform.register": {
+    "en": "Register device passkey",
+    "text": "注册设备通行密钥"
+  },
+  "browser.platform.arm": {
+    "en": "Enable recovery with existing passkey",
+    "text": "使用现有通行密钥启用恢复"
+  },
+  "browser.platform.revoke": {
+    "en": "Revoke recovery",
+    "text": "撤销恢复授权"
+  },
+  "browser.platform.hint": {
+    "en": "Windows Hello, Touch ID, or another device passkey can restore a session only while it remains live in this StandTerm process. Recovery does not persist access or session tokens.",
+    "text": "Windows Hello、Touch ID 或其他设备通行密钥，只能恢复此 StandTerm 进程中仍有效的会话。恢复功能不会持久保存访问令牌或会话令牌。"
+  },
+  "browser.platform.unsupported": {
+    "en": "Device passkeys are unavailable in this browser context.",
+    "text": "当前的浏览器环境无法使用设备通行密钥。"
+  },
+  "browser.platform.status": {
+    "en": "Registered: {configured}. Enabled for this live session: {armed}. RP ID: {rp_id}",
+    "text": "已注册：{configured}。已为此有效会话启用：{armed}。RP ID：{rp_id}"
+  },
+  "browser.platform.origin_unavailable": {
+    "en": "Device recovery is unavailable for this origin.",
+    "text": "此来源无法使用设备恢复。"
+  },
+  "browser.platform.registering": {
+    "en": "Waiting for device registration…",
+    "text": "正在等待设备注册…"
+  },
+  "browser.platform.armed": {
+    "en": "Device recovery is enabled for this live session.",
+    "text": "已为此有效会话启用设备恢复。"
+  },
+  "browser.platform.confirm_revoke": {
+    "en": "Revoke all device recovery registrations for this hostname? Passkeys may remain in the operating system.",
+    "text": "要撤销此主机名的所有设备恢复注册吗？通行密钥可能仍保留在操作系统中。"
+  },
+  "browser.platform.revoking": {
+    "en": "Revoking device recovery registrations…",
+    "text": "正在撤销设备恢复注册…"
+  },
+  "browser.diagnostics.empty": {
+    "en": "No connection events.",
+    "text": "没有连接事件。"
+  },
+  "browser.diagnostics.clear": {
+    "en": "Clear",
+    "text": "清除"
+  },
+  "browser.diagnostics.copy": {
+    "en": "Copy log",
+    "text": "复制日志"
+  },
+  "browser.diagnostics.log": {
+    "en": "Connection diagnostics log",
+    "text": "连接诊断日志"
+  },
+  "browser.diagnostics.count": {
+    "en": "Connection events: {count}",
+    "text": "连接事件：{count}"
+  },
+  "browser.diagnostics.copied": {
+    "en": "Copied {count} connection events.",
+    "text": "已复制 {count} 条连接事件。"
+  },
+  "browser.diagnostics.copy_failed": {
+    "en": "Log was not copied. Select it and copy manually.",
+    "text": "未能复制日志。请选中内容后手动复制。"
+  },
+  "browser.diagnostics.copying": {
+    "en": "Copying…",
+    "text": "正在复制…"
+  },
+  "browser.paste.title": {
+    "en": "Review paste",
+    "text": "检查粘贴内容"
+  },
+  "browser.paste.preview": {
+    "en": "Paste preview",
+    "text": "粘贴内容预览"
+  },
+  "browser.paste.metadata": {
+    "en": "{target} · Lines: {lines}",
+    "text": "{target} · 行数：{lines}"
+  },
+  "browser.paste.clipboard_prompt": {
+    "en": "Paste text here:",
+    "text": "请在此粘贴文本："
+  },
+  "browser.chrome.paste": {
+    "en": "Paste",
+    "text": "粘贴"
+  },
+  "browser.chrome.loading": {
+    "en": "Initializing StandTerm…",
+    "text": "正在初始化 StandTerm…"
+  },
+  "browser.chrome.overlay_title": {
+    "en": "Link preview",
+    "text": "链接预览"
+  },
+  "browser.chrome.new_tab": {
+    "en": "Open in new tab",
+    "text": "在新标签页打开"
+  },
+  "browser.chrome.close_overlay": {
+    "en": "Close preview",
+    "text": "关闭预览"
+  },
+  "browser.chrome.overlay_unavailable": {
+    "en": "Preview unavailable. Open the link in a new tab or window.",
+    "text": "无法显示预览。请在新标签页或窗口打开链接。"
+  },
+  "browser.chrome.popup_link": {
+    "en": "Open in window ⧉",
+    "text": "在窗口打开 ⧉"
+  },
+  "browser.chrome.new_tab_link": {
+    "en": "Open in new tab ↗",
+    "text": "在新标签页打开 ↗"
+  },
+  "browser.chrome.paste_menu": {
+    "en": "📋 Paste",
+    "text": "📋 粘贴"
+  },
+  "browser.chrome.copy_menu": {
+    "en": "📄 Copy",
+    "text": "📄 复制"
+  },
+  "browser.chrome.copy_failed": {
+    "en": "The selection was not copied. Check the clipboard permission for this page.",
+    "text": "未能复制选中的文本。请检查此页面的剪贴板权限。"
+  },
+  "browser.search.menu": {
+    "en": "🔎 Find in terminal",
+    "text": "🔎 在终端中查找"
+  },
+  "browser.search.label": {
+    "en": "Find in terminal",
+    "text": "在终端中查找"
+  },
+  "browser.search.older": {
+    "en": "Older match (Enter)",
+    "text": "较旧的匹配项（Enter）"
+  },
+  "browser.search.newer": {
+    "en": "Newer match (Shift+Enter)",
+    "text": "较新的匹配项（Shift+Enter）"
+  },
+  "browser.search.close": {
+    "en": "Close search (Esc)",
+    "text": "关闭查找（Esc）"
+  },
+  "browser.search.none": {
+    "en": "No matches",
+    "text": "没有匹配项"
+  },
+  "browser.search.position": {
+    "en": "{current} of {total}",
+    "text": "第 {current} 项，共 {total} 项"
+  },
+  "browser.search.many": {
+    "en": "{total}+ matches",
+    "text": "超过 {total} 项"
+  },
+  "browser.chrome.overlay_menu": {
+    "en": "🔗 Preview link",
+    "text": "🔗 预览链接"
+  },
+  "browser.chrome.open_browser_menu": {
+    "en": "🔗 Open in browser",
+    "text": "🔗 在浏览器打开"
+  },
+  "browser.chrome.search_google": {
+    "en": "🔍 Search Google",
+    "text": "🔍 使用 Google 搜索"
+  },
+  "browser.chrome.pip_menu": {
+    "en": "⧉ Terminal to PiP",
+    "text": "⧉ 将终端移至画中画"
+  },
+  "browser.chrome.files_menu": {
+    "en": "📁 Files…",
+    "text": "📁 文件…"
+  },
+  "browser.chrome.settings_menu": {
+    "en": "⚙️ Settings",
+    "text": "⚙️ 设置"
+  },
+  "browser.chrome.native_menu": {
+    "en": "🚪 Use browser context menu",
+    "text": "🚪 使用浏览器右键菜单"
+  },
+  "browser.chrome.close_tabs": {
+    "en": "Close all terminal tabs…",
+    "text": "关闭所有终端标签页…"
+  },
+  "browser.chrome.new_terminal": {
+    "en": "New terminal tab",
+    "text": "新建终端标签页"
+  },
+  "browser.chrome.tabs_left": {
+    "en": "Scroll tabs left",
+    "text": "向左滚动标签页"
+  },
+  "browser.chrome.tabs_right": {
+    "en": "Scroll tabs right",
+    "text": "向右滚动标签页"
+  },
+  "browser.chrome.more_actions": {
+    "en": "More terminal actions",
+    "text": "更多终端操作"
+  },
+  "browser.chrome.socket": {
+    "en": "Core connection",
+    "text": "Core 连接"
+  },
+  "browser.chrome.session": {
+    "en": "Session",
+    "text": "终端连接"
+  },
+  "browser.chrome.size": {
+    "en": "Size",
+    "text": "尺寸"
+  },
+  "browser.chrome.uptime": {
+    "en": "Connected",
+    "text": "连接时长"
+  },
+  "browser.chrome.session_id": {
+    "en": "Session ID: {id}",
+    "text": "会话 ID：{id}"
+  },
+  "browser.chrome.close_terminal": {
+    "en": "Close terminal tab",
+    "text": "关闭终端标签页"
+  },
+  "browser.chrome.confirm_close_tabs": {
+    "en": "Close all terminal tabs?",
+    "text": "要关闭所有终端标签页吗？"
+  },
+  "browser.chrome.confirm_close_terminal": {
+    "en": "Close “{target}”? This disconnects the session and may stop programs running in it.",
+    "text": "要关闭“{target}”吗？这会断开连接，正在运行的程序可能会停止。"
+  },
+  "browser.chrome.files_open": {
+    "en": "Open Files",
+    "text": "打开文件窗口"
+  },
+  "browser.chrome.files_unavailable": {
+    "en": "Files not available",
+    "text": "无法使用文件功能"
+  },
+  "browser.chrome.pip_hint": {
+    "en": "Open a separate browser window; it may not stay on top.",
+    "text": "打开独立的浏览器窗口；不一定会保持在最前面。"
+  },
+  "browser.chrome.clipboard_denied": {
+    "en": "Clipboard access was denied. Use your terminal paste shortcut (Ctrl+Shift+V or Cmd+V).",
+    "text": "无法访问剪贴板。请使用终端的粘贴快捷键（Ctrl+Shift+V 或 Cmd+V）。"
+  },
+  "browser.chrome.agent_connect": {
+    "en": "Connect this terminal before using the Agent panel.",
+    "text": "请先连接此终端，再使用 Agent 面板。"
+  },
+  "browser.chrome.pause_input": {
+    "en": "Pause Agent terminal input",
+    "text": "暂停 Agent 终端输入"
+  },
+  "browser.chrome.pause_unavailable": {
+    "en": "Agent pause is not available",
+    "text": "无法暂停 Agent"
+  },
+  "browser.chrome.restore_before_files": {
+    "en": "Restore the terminal from its floating window before opening Files.",
+    "text": "请先将终端从独立窗口移回，再打开文件窗口。"
+  },
+  "browser.chrome.close_files_before_popout": {
+    "en": "Close Files before moving a terminal to its own window.",
+    "text": "请先关闭文件窗口，再将终端移至独立窗口。"
+  },
+  "browser.chrome.popup_blocked": {
+    "en": "Floating window was blocked.",
+    "text": "独立窗口被阻止。"
+  },
+  "browser.chrome.popup_failed": {
+    "en": "Could not open the floating window. Allow pop-up windows for this site, then click the control again.",
+    "text": "无法打开独立窗口。请允许此网站的弹出式窗口，再点击一次。"
+  },
+  "browser.chrome.host_key_done": {
+    "en": "SSH host key action completed.",
+    "text": "SSH 主机密钥操作已完成。"
+  },
+  "browser.chrome.local_key_reconnect": {
+    "en": "Localhost key setup completed. Reconnecting…",
+    "text": "本机密钥设置已完成，正在重新连接…"
+  },
+  "browser.chrome.local_key_done": {
+    "en": "Localhost key setup completed.",
+    "text": "本机密钥设置已完成。"
+  },
+  "browser.chrome.terminal_closed": {
+    "en": "Terminal session closed.",
+    "text": "终端会话已关闭。"
+  },
+  "browser.chrome.ssh_changed_confirm": {
+    "en": "SSH settings changed while confirming the host. Reload before connecting.",
+    "text": "确认主机时 SSH 设置已更改。请重新加载后再连接。"
+  },
+  "browser.chrome.ssh_changed": {
+    "en": "SSH connection settings changed. Review them and connect again.",
+    "text": "SSH 连接设置已更改。请检查后重新连接。"
+  },
+  "browser.chrome.choose_route": {
+    "en": "Choose a saved route before connecting.",
+    "text": "请先选择已保存的路由，再连接。"
+  },
+  "browser.chrome.entry_removed": {
+    "en": "The SSH entry was removed. Reload the settings.",
+    "text": "SSH 条目已移除。请重新加载设置。"
+  },
+  "browser.chrome.ssh_other_window": {
+    "en": "SSH settings changed in another window. Reload before connecting.",
+    "text": "SSH 设置已在其他窗口更改。请重新加载后再连接。"
+  },
+  "browser.chrome.key_policy": {
+    "en": "Browser SSH keys require localhost or authorized HTTPS.",
+    "text": "浏览器 SSH 密钥需要 localhost 或已授权的 HTTPS 连接。"
+  },
+  "browser.chrome.key_policy_connection": {
+    "en": "Browser keys require localhost or an authorized HTTPS connection.",
+    "text": "浏览器密钥需要 localhost 或已授权的 HTTPS 连接。"
+  },
+  "browser.chrome.key_not_ready": {
+    "en": "Choose a key or wait for key creation before connecting.",
+    "text": "请先选择密钥或等待密钥创建完成，再连接。"
+  },
+  "browser.chrome.core_disconnected": {
+    "en": "StandTerm is disconnected.",
+    "text": "与 StandTerm 的连接已断开。"
+  },
+  "browser.chrome.identity_timeout": {
+    "en": "SSH host identity request timed out.",
+    "text": "SSH 主机身份请求超时。"
+  },
+  "browser.chrome.agent_unavailable": {
+    "en": "Agent access is unavailable for this terminal.",
+    "text": "此终端无法使用 Agent 访问。"
+  },
+  "browser.chrome.agent_timeout": {
+    "en": "Timed out while applying Agent access permission.",
+    "text": "应用 Agent 访问权限时超时。"
+  },
+  "browser.chrome.native_disabled": {
+    "en": "Custom menu disabled. Restore it in Settings > General.",
+    "text": "已停用自定义菜单。可在“设置 > 通用”中重新启用。"
+  },
+  "browser.chrome.popout_menu": {
+    "en": "⧉ Pop out terminal",
+    "text": "⧉ 将终端移至独立窗口"
+  },
+  "browser.chrome.script_failed": {
+    "en": "Failed to load {url}",
+    "text": "无法加载 {url}"
+  },
+  "browser.chrome.key_endpoint": {
+    "en": "SSH node {index}: choose a browser key bound to this endpoint, or turn Use key off.",
+    "text": "SSH 节点 {index}：请选择绑定此端点的浏览器密钥，或关闭“使用密钥”。"
+  },
+  "browser.chrome.secure_required": {
+    "en": "Browser authorization requires WebCrypto and IndexedDB in a secure browser context. Current origin: {origin}.{hint}",
+    "text": "浏览器授权需要在安全的浏览器环境中使用 WebCrypto 与 IndexedDB。当前来源：{origin}。{hint}"
+  },
+  "browser.chrome.secure_url": {
+    "en": " Open {url} or the HTTPS Access URL printed by the launcher.",
+    "text": "请打开 {url}，或启动器显示的 HTTPS 访问网址。"
+  },
+  "browser.chrome.secure_https": {
+    "en": " Open the HTTPS Access URL printed by the launcher.",
+    "text": "请打开启动器显示的 HTTPS 访问网址。"
+  },
+  "browser.chrome.advanced": {
+    "en": "Advanced tools",
+    "text": "高级工具"
+  },
+  "browser.chrome.observe": {
+    "en": "Observe user",
+    "text": "观察用户操作"
+  },
+  "browser.chrome.stop_observing": {
+    "en": "Stop",
+    "text": "停止"
+  },
+  "browser.chrome.mark_observation": {
+    "en": "Mark",
+    "text": "标记"
+  },
+  "browser.chrome.mock_send": {
+    "en": "Send",
+    "text": "发送"
+  },
+  "browser.chrome.provider_run": {
+    "en": "Run",
+    "text": "运行"
+  },
+  "browser.chrome.unavailable": {
+    "en": "Unavailable",
+    "text": "不可用"
+  },
+  "browser.chrome.off": {
+    "en": "Off",
+    "text": "关闭"
+  },
+  "browser.chrome.observing": {
+    "en": "Observing · {count}",
+    "text": "观察中 · {count}"
+  },
+  "browser.chrome.privacy": {
+    "en": "Privacy: {value}",
+    "text": "隐私状态：{value}"
+  },
+  "browser.chrome.human_seconds": {
+    "en": "Human input: locked {seconds}s",
+    "text": "人工输入：锁定 {seconds} 秒"
+  },
+  "browser.chrome.last_action": {
+    "en": "Last: {status} · {type} · {id}",
+    "text": "最近操作：{status} · {type} · {id}"
+  },
+  "browser.chrome.error": {
+    "en": "Error: {code}",
+    "text": "错误：{code}"
+  },
+  "browser.chrome.written": {
+    "en": "Written: {bytes}",
+    "text": "已写入：{bytes}"
+  },
+  "browser.chrome.copied": {
+    "en": "Copied: {bytes}{total}",
+    "text": "已复制：{bytes}{total}"
+  },
+  "browser.chrome.bytes": {
+    "en": "Bytes: {bytes}",
+    "text": "字节数：{bytes}"
+  },
+  "browser.chrome.human_locked": {
+    "en": "human input: locked",
+    "text": "人工输入：锁定"
+  },
+  "browser.chrome.human_idle": {
+    "en": "human input: idle",
+    "text": "人工输入：空闲"
+  },
+  "browser.chrome.pause_on": {
+    "en": "pause: on",
+    "text": "暂停：开启"
+  },
+  "browser.chrome.pause_off": {
+    "en": "pause: off",
+    "text": "暂停：关闭"
+  },
+  "browser.chrome.last_none": {
+    "en": "last: none",
+    "text": "最近操作：无"
+  },
+  "browser.chrome.error_none": {
+    "en": "error: none",
+    "text": "错误：无"
+  },
+  "browser.files.title": {
+    "en": "StandTerm - Files",
+    "text": "StandTerm - 文件"
+  },
+  "browser.files.preparing": {
+    "en": "Preparing…",
+    "text": "正在准备…"
+  },
+  "browser.files.download_started": {
+    "en": "Download started",
+    "text": "已开始下载"
+  },
+  "browser.files.download": {
+    "en": "Download",
+    "text": "下载"
+  },
+  "browser.files.cancel_upload": {
+    "en": "Cancel upload",
+    "text": "取消上传"
+  },
+  "browser.files.cancelling": {
+    "en": "Cancelling…",
+    "text": "正在取消…"
+  },
+  "browser.files.publishing": {
+    "en": "Finalizing…",
+    "text": "正在完成…"
+  },
+  "browser.files.cancel_copy": {
+    "en": "Cancel copy",
+    "text": "取消复制"
+  },
+  "browser.files.one_file": {
+    "en": "Select one file at a time.",
+    "text": "一次只能选择一个文件。"
+  },
+  "browser.files.ready_upload": {
+    "en": "Ready to upload.",
+    "text": "已就绪，可开始上传。"
+  },
+  "browser.files.select_file": {
+    "en": "Select a file.",
+    "text": "请选择文件。"
+  },
+  "browser.files.filename_required": {
+    "en": "Enter a file name.",
+    "text": "请输入文件名。"
+  },
+  "browser.files.filename_no_path": {
+    "en": "Enter a file name without a path.",
+    "text": "请输入不含路径的文件名。"
+  },
+  "browser.files.filename_too_long": {
+    "en": "The file name is too long.",
+    "text": "文件名过长。"
+  },
+  "browser.files.filename_exists": {
+    "en": "A file or folder with this name already exists.",
+    "text": "已有同名文件或文件夹。"
+  },
+  "browser.files.name": {
+    "en": "Name",
+    "text": "名称"
+  },
+  "browser.files.size": {
+    "en": "Size",
+    "text": "大小"
+  },
+  "browser.files.date": {
+    "en": "Date modified",
+    "text": "修改时间"
+  },
+  "browser.files.empty": {
+    "en": "No subfolders or files.",
+    "text": "没有子文件夹或文件。"
+  },
+  "browser.files.truncated": {
+    "en": "Directory list is incomplete.",
+    "text": "文件夹列表未完整显示。"
+  },
+  "browser.files.opening_directory": {
+    "en": "Opening folder…",
+    "text": "正在打开文件夹…"
+  },
+  "browser.files.open_failed": {
+    "en": "Could not open the folder.",
+    "text": "无法打开文件夹。"
+  },
+  "browser.files.choose_folder": {
+    "en": "Choose this folder or browse to another destination.",
+    "text": "选择此文件夹，或浏览其他目标位置。"
+  },
+  "browser.files.choose_action": {
+    "en": "Choose a file action or drop a file to upload.",
+    "text": "选择文件操作，或拖放文件以上传。"
+  },
+  "browser.files.destination_filename_invalid": {
+    "en": "Enter a valid destination file name.",
+    "text": "请输入有效的目标文件名。"
+  },
+  "browser.files.checking_upload": {
+    "en": "Checking upload destination…",
+    "text": "正在检查上传目标位置…"
+  },
+  "browser.files.upload_lifecycle": {
+    "en": "Uploading through the browser. Use Cancel upload to stop the request.",
+    "text": "正在通过浏览器上传。点击“取消上传”可停止请求。"
+  },
+  "browser.files.upload_finished": {
+    "en": "Upload finished. Close returns to the previous pane.",
+    "text": "上传已完成。点击“关闭”可返回上一个窗格。"
+  },
+  "browser.files.upload_stopped": {
+    "en": "Upload stopped. Check the destination before retrying.",
+    "text": "上传已停止。重试前请先检查目标位置。"
+  },
+  "browser.files.upload_failed": {
+    "en": "File upload failed.",
+    "text": "文件上传失败。"
+  },
+  "browser.files.upload_interrupted": {
+    "en": "Upload connection interrupted. Check the destination before retrying.",
+    "text": "上传连接已中断。重试前请先检查目标位置。"
+  },
+  "browser.files.upload_request_stopped": {
+    "en": "Upload request stopped. Check the destination before retrying.",
+    "text": "上传请求已停止。重试前请先检查目标位置。"
+  },
+  "browser.files.upload_request_cancelled": {
+    "en": "Upload request cancelled. Check the destination before retrying.",
+    "text": "上传请求已取消。重试前请先检查目标位置。"
+  },
+  "browser.files.choose_conflict": {
+    "en": "Choose how to handle the existing file.",
+    "text": "请选择如何处理现有文件。"
+  },
+  "browser.files.upload_prepare_failed": {
+    "en": "Could not prepare the upload.",
+    "text": "无法准备上传。"
+  },
+  "browser.files.download_url_invalid": {
+    "en": "Invalid download URL.",
+    "text": "下载网址无效。"
+  },
+  "browser.files.download_prepare_failed": {
+    "en": "Could not prepare the download.",
+    "text": "无法准备下载。"
+  },
+  "browser.files.renaming": {
+    "en": "Renaming file…",
+    "text": "正在重命名文件…"
+  },
+  "browser.files.deleting": {
+    "en": "Permanently deleting file…",
+    "text": "正在永久删除文件…"
+  },
+  "browser.files.rename_failed": {
+    "en": "File rename failed.",
+    "text": "文件重命名失败。"
+  },
+  "browser.files.delete_failed": {
+    "en": "File deletion failed.",
+    "text": "文件删除失败。"
+  },
+  "browser.files.cancel_wait": {
+    "en": "Cancellation requested. Wait for confirmation before closing Files.",
+    "text": "已请求取消。请等待确认后再关闭“文件”。"
+  },
+  "browser.files.cancel_upload_first": {
+    "en": "Cancel the upload before returning to the previous pane.",
+    "text": "请先取消上传，再返回上一个窗格。"
+  },
+  "browser.files.publishing_wait": {
+    "en": "Finalizing cannot be cancelled. Wait for the result before closing Files.",
+    "text": "正在完成的操作无法取消。请等待结果后再关闭“文件”。"
+  },
+  "browser.files.cancel_copy_first": {
+    "en": "Cancel the copy first. Closing Files does not cancel it.",
+    "text": "请先取消复制。关闭“文件”不会取消复制。"
+  },
+  "browser.files.choose_session": {
+    "en": "Choose another connected Files tab.",
+    "text": "请选择另一个已连接且可使用“文件”的标签页。"
+  },
+  "browser.files.preparing_copy": {
+    "en": "Preparing the copy. Keep Files open.",
+    "text": "正在准备复制。请保持“文件”打开。"
+  },
+  "browser.files.checking_copy": {
+    "en": "Checking copy destination…",
+    "text": "正在检查复制目标位置…"
+  },
+  "browser.files.cancelling_copy": {
+    "en": "Requesting cancellation before the file is finalized…",
+    "text": "正在请求在文件完成前取消…"
+  },
+  "browser.files.conflict_lifecycle": {
+    "en": "Choose how to handle the conflict, or cancel this destination pane.",
+    "text": "请选择冲突处理方式，或取消此目标窗格。"
+  },
+  "browser.files.publishing_file": {
+    "en": "Finalizing copied file…",
+    "text": "正在完成复制的文件…"
+  },
+  "browser.files.publishing_started": {
+    "en": "Finalizing has started and cannot be cancelled. Wait for the result before closing Files.",
+    "text": "已开始完成文件，无法取消。请等待结果后再关闭“文件”。"
+  },
+  "browser.files.copy_running": {
+    "en": "Keep Files open until finished, or use Cancel copy.",
+    "text": "请保持“文件”打开直到完成，或点击“取消复制”。"
+  },
+  "browser.files.copy_finished": {
+    "en": "Copy finished. You can close Files or start another copy.",
+    "text": "复制已完成。可关闭“文件”或开始另一次复制。"
+  },
+  "browser.files.copy_cancelled_lifecycle": {
+    "en": "Cancelled before the file was finalized. You can close Files.",
+    "text": "已在文件完成前取消。可关闭“文件”。"
+  },
+  "browser.files.copy_cancelled": {
+    "en": "File copy cancelled before finalizing.",
+    "text": "文件复制已在完成前取消。"
+  },
+  "browser.files.copy_stopped": {
+    "en": "Copy stopped. Check the destination before retrying.",
+    "text": "复制已停止。重试前请先检查目标位置。"
+  },
+  "browser.files.copy_unknown": {
+    "en": "Copy result unknown. Check the destination before retrying.",
+    "text": "复制结果不明。重试前请先检查目标位置。"
+  },
+  "browser.files.copy_failed": {
+    "en": "File copy failed.",
+    "text": "文件复制失败。"
+  },
+  "browser.files.no_destination": {
+    "en": "No connected Files destination is available.",
+    "text": "没有已连接且可使用“文件”的目标位置。"
+  },
+  "browser.files.another_tab": {
+    "en": "Open another SSH or Local Shell tab to copy this file.",
+    "text": "请打开另一个 SSH 或 Local Shell 标签页，以复制此文件。"
+  },
+  "browser.files.destination_title": {
+    "en": "Choose destination",
+    "text": "选择目标位置"
+  },
+  "browser.files.source_file": {
+    "en": "Source file",
+    "text": "源文件"
+  },
+  "browser.files.destination_session": {
+    "en": "Destination tab",
+    "text": "目标标签页"
+  },
+  "browser.files.direct_endpoint": {
+    "en": "Connected endpoint",
+    "text": "连接端点"
+  },
+  "browser.files.endpoint_hint": {
+    "en": "Uses this tab’s SSH or Local Shell endpoint. SSH sessions started inside the terminal are not used.",
+    "text": "使用此标签页的 SSH 或 Local Shell 端点，不使用在终端内另行启动的 SSH 连接。"
+  },
+  "browser.files.home": {
+    "en": "Home folder",
+    "text": "主目录"
+  },
+  "browser.files.parent": {
+    "en": "Parent folder",
+    "text": "上一级文件夹"
+  },
+  "browser.files.refresh": {
+    "en": "Refresh file list",
+    "text": "刷新文件列表"
+  },
+  "browser.files.folder": {
+    "en": "Folder path",
+    "text": "文件夹路径"
+  },
+  "browser.files.destination_folder": {
+    "en": "Destination folder",
+    "text": "目标文件夹"
+  },
+  "browser.files.go": {
+    "en": "Go",
+    "text": "前往"
+  },
+  "browser.files.listing": {
+    "en": "Folders and files",
+    "text": "文件夹与文件"
+  },
+  "browser.files.destination_listing": {
+    "en": "Destination folders and files",
+    "text": "目标文件夹与文件"
+  },
+  "browser.files.filename": {
+    "en": "File name",
+    "text": "文件名"
+  },
+  "browser.files.destination_filename": {
+    "en": "Destination file name",
+    "text": "目标文件名"
+  },
+  "browser.files.keep_both": {
+    "en": "Keep both",
+    "text": "保留两者"
+  },
+  "browser.files.replace": {
+    "en": "Replace",
+    "text": "替换"
+  },
+  "browser.files.choose_destination": {
+    "en": "Choose a destination.",
+    "text": "请选择目标位置。"
+  },
+  "browser.files.cancel_before_copy": {
+    "en": "Before copying starts, Cancel returns to the previous pane.",
+    "text": "复制开始前，点击“取消”可返回上一个窗格。"
+  },
+  "browser.files.copy": {
+    "en": "Copy",
+    "text": "复制"
+  },
+  "browser.files.actions": {
+    "en": "File actions",
+    "text": "文件操作"
+  },
+  "browser.files.copy_to": {
+    "en": "Copy to…",
+    "text": "复制到…"
+  },
+  "browser.files.rename_action": {
+    "en": "Rename…",
+    "text": "重命名…"
+  },
+  "browser.files.delete_action": {
+    "en": "Delete…",
+    "text": "删除…"
+  },
+  "browser.files.new_filename": {
+    "en": "New file name",
+    "text": "新文件名"
+  },
+  "browser.files.rename": {
+    "en": "Rename",
+    "text": "重命名"
+  },
+  "browser.files.delete_title": {
+    "en": "Permanent file deletion",
+    "text": "永久删除文件"
+  },
+  "browser.files.delete_question": {
+    "en": "Delete this file?",
+    "text": "要删除此文件吗？"
+  },
+  "browser.files.delete_final": {
+    "en": "This permanently deletes the file. StandTerm cannot undo it. Continue?",
+    "text": "这会永久删除文件，StandTerm 无法恢复。要继续吗？"
+  },
+  "browser.files.delete_confirm": {
+    "en": "Permanently delete",
+    "text": "永久删除"
+  },
+  "browser.files.dont_delete": {
+    "en": "Don't delete",
+    "text": "不删除"
+  },
+  "browser.files.drop": {
+    "en": "Drop one file here or click to choose",
+    "text": "将一个文件拖放至此，或点击以选择"
+  },
+  "browser.files.send": {
+    "en": "Upload",
+    "text": "上传"
+  },
+  "browser.files.opening": {
+    "en": "Opening Files…",
+    "text": "正在打开“文件”…"
+  },
+  "browser.files.copy_cancelled_idle": {
+    "en": "Copy cancelled.",
+    "text": "已取消复制。"
+  },
+  "browser.files.upload_cancelled_idle": {
+    "en": "Upload cancelled.",
+    "text": "已取消上传。"
+  },
+  "browser.files.detailed_bytes": {
+    "en": "{size} ({bytes} bytes)",
+    "text": "{size}（{bytes} 字节）"
+  },
+  "browser.files.upload_limit": {
+    "en": "File exceeds the upload limit of {limit}.",
+    "text": "文件超过 {limit} 的上传限制。"
+  },
+  "browser.files.sort": {
+    "en": "Sort by {column}",
+    "text": "按{column}排序"
+  },
+  "browser.files.folder_label": {
+    "en": "Folder {name}.",
+    "text": "文件夹：{name}。"
+  },
+  "browser.files.folder_modified": {
+    "en": "Folder {name}, modified {time}.",
+    "text": "文件夹：{name}，修改时间：{time}。"
+  },
+  "browser.files.file_label": {
+    "en": "File {name}, {size}, modified {time}. Open file actions.",
+    "text": "文件：{name}，{size}，修改时间：{time}。打开文件操作。"
+  },
+  "browser.files.existing_file": {
+    "en": "Existing file {name}, {size}, modified {time}.",
+    "text": "现有文件：{name}，{size}，修改时间：{time}。"
+  },
+  "browser.files.sending_to": {
+    "en": "Uploading to {path}…",
+    "text": "正在上传到 {path}…"
+  },
+  "browser.files.sending_progress": {
+    "en": "Uploading {sent} / {total}…",
+    "text": "正在上传 {sent} / {total}…"
+  },
+  "browser.files.uploaded": {
+    "en": "Uploaded to {path}.",
+    "text": "已上传到 {path}。"
+  },
+  "browser.files.conflict": {
+    "en": "{path} already exists ({size}).",
+    "text": "{path} 已存在（{size}）。"
+  },
+  "browser.files.preparing_download": {
+    "en": "Preparing download for {name}…",
+    "text": "正在准备下载 {name}…"
+  },
+  "browser.files.download_requested": {
+    "en": "Download started: {name}.",
+    "text": "已开始下载：{name}。"
+  },
+  "browser.files.download_ready": {
+    "en": "Selected {name}. Click Download to save it.",
+    "text": "已选择 {name}。点击“下载”即可保存。"
+  },
+  "browser.files.renamed": {
+    "en": "Renamed to {name}.",
+    "text": "已重命名为 {name}。"
+  },
+  "browser.files.deleted": {
+    "en": "Permanently deleted {name}.",
+    "text": "已永久删除 {name}。"
+  },
+  "browser.files.copy_progress": {
+    "en": "Copying {percent}% · {copied} / {total}…",
+    "text": "正在复制 {percent}% · {copied} / {total}…"
+  },
+  "browser.files.copied": {
+    "en": "Copied to {path}.",
+    "text": "已复制到 {path}。"
+  },
+  "browser.files.copy_unknown_detail": {
+    "en": "{detail} Check the destination before retrying.",
+    "text": "{detail} 重试前请先检查目标位置。"
+  },
+  "browser.chrome.key_unavailable": {
+    "en": "The browser SSH key is unavailable.",
+    "text": "无法使用浏览器 SSH 密钥。"
+  },
+  "browser.chrome.terminal": {
+    "en": "Terminal",
+    "text": "终端"
+  },
+  "browser.chrome.file_transfer": {
+    "en": "File transfer",
+    "text": "文件传输"
+  },
+  "connection.network_hint": {
+    "en": "First hop only. Saved with the SSH profile. With Windows selected, localhost means the Windows host.",
+    "text": "仅影响第一站，会随 SSH 连接配置保存。选择 Windows 时，localhost 指 Windows 主机。"
+  },
+  "connection.advanced": {
+    "en": "Advanced",
+    "text": "高级"
+  },
+  "connection.use_windows_network": {
+    "en": "Use Windows networking (preview)",
+    "text": "使用 Windows 网络（试用）"
+  },
+  "connection.telnet_encoding": {
+    "en": "Encoding",
+    "text": "文字编码"
+  },
+  "connection.telnet_network_hint": {
+    "en": "With Windows selected, localhost means the Windows host.",
+    "text": "选择 Windows 时，localhost 指 Windows 主机。"
+  },
+  "connection.telnet_plaintext": {
+    "en": "Telnet sends credentials in plaintext. Use a trusted network or tunnel.",
+    "text": "Telnet 会以明文传送登录信息。请使用可信网络或隧道。"
+  },
+  "telnet.profiles.title": {
+    "en": "Telnet profiles",
+    "text": "Telnet 连接配置"
+  },
+  "telnet.profiles.invalid": {
+    "en": "Enter a profile name, a valid host and port, and choose an encoding.",
+    "text": "请填写配置名称、有效的主机与端口，并选择编码。"
+  },
+  "telnet.profiles.duplicate": {
+    "en": "A profile with that name already exists.",
+    "text": "已有相同名称的连接配置。"
+  },
+  "telnet.profiles.storage_unavailable": {
+    "en": "Telnet profiles could not be read or saved.",
+    "text": "无法读取或保存 Telnet 连接配置。"
+  },
+  "telnet.profiles.changed_elsewhere": {
+    "en": "The profile changed in another window. Select it again before editing.",
+    "text": "此配置已在其他窗口更改，请重新选择后再编辑。"
+  },
+  "telnet.profiles.confirm_delete": {
+    "en": "Delete Telnet profile {name}?",
+    "text": "删除 Telnet 连接配置 {name}？"
+  },
+  "telnet.profiles.saved": {
+    "en": "Saved {name}.",
+    "text": "已保存 {name}。"
+  },
+  "telnet.profiles.deleted": {
+    "en": "Deleted {name}.",
+    "text": "已删除 {name}。"
+  },
+  "telnet.profiles.invalid_target": {
+    "en": "Enter a valid host and port to save this connection profile.",
+    "text": "请输入有效的主机与端口，才能保存连接配置。"
+  },
+  "telnet.profiles.history": {
+    "en": "Telnet history",
+    "text": "Telnet 连接历史"
+  },
+  "telnet.profiles.empty": {
+    "en": "No saved Telnet profiles.",
+    "text": "没有已保存的 Telnet 连接配置。"
+  },
+  "telnet.profiles.empty_history": {
+    "en": "No saved profiles or successful Telnet connections yet.",
+    "text": "尚无已保存的连接配置或成功的 Telnet 连接记录。"
+  },
+  "telnet.profiles.history_failed": {
+    "en": "Telnet history could not be saved.",
+    "text": "无法保存 Telnet 连接历史。"
+  },
+  "telnet.profiles.history_cleared": {
+    "en": "Telnet history cleared.",
+    "text": "已清除 Telnet 连接历史。"
+  },
+  "telnet.profiles.confirm_clear": {
+    "en": "Clear all Telnet connection history?",
+    "text": "清除所有 Telnet 连接历史？"
+  },
+  "telnet.profiles.new_from_form": {
+    "en": "New profile from the current Telnet settings. Select a saved profile to edit it.",
+    "text": "用当前的 Telnet 设置新建连接配置；选中已保存的配置即可编辑。"
+  },
+  "telnet.profiles.save_help": {
+    "en": "Changes apply to the next connection.",
+    "text": "更改在下次连接时生效。"
+  },
+  "telnet.options.terminal_type": {
+    "en": "Terminal type",
+    "text": "终端类型"
+  },
+  "telnet.options.enter_key": {
+    "en": "Enter key sends",
+    "text": "Enter 键发送"
+  },
+  "telnet.options.enter_auto": {
+    "en": "Automatic (CR LF)",
+    "text": "自动（CR LF）"
+  },
+  "telnet.options.backspace": {
+    "en": "Backspace key sends",
+    "text": "Backspace 键发送"
+  },
+  "telnet.options.local_echo": {
+    "en": "Local echo",
+    "text": "本地回显"
+  },
+  "telnet.options.echo_auto": {
+    "en": "When the server does not echo",
+    "text": "服务器未回显时"
+  },
+  "telnet.options.negotiation": {
+    "en": "Option negotiation",
+    "text": "选项协商"
+  },
+  "telnet.options.negotiation_active": {
+    "en": "Start on connect",
+    "text": "连接后主动开始"
+  },
+  "telnet.options.negotiation_passive": {
+    "en": "Wait for the server",
+    "text": "等待服务器开始"
+  },
+  "telnet.options.keepalive": {
+    "en": "Keepalive",
+    "text": "保持连接"
+  },
+  "telnet.options.seconds": {
+    "en": "Every {seconds} seconds",
+    "text": "每 {seconds} 秒"
+  },
+  "telnet.options.off": {
+    "en": "Off",
+    "text": "关闭"
+  },
+  "settings.fonts.title": {
+    "en": "Font recommendations",
+    "text": "字体推荐"
+  },
+  "settings.fonts.goal": {
+    "en": "Prefer",
+    "text": "优先考虑"
+  },
+  "settings.fonts.capacity": {
+    "en": "More cells",
+    "text": "更多字符格"
+  },
+  "settings.fonts.aspect": {
+    "en": "Cell ratio near 2.0",
+    "text": "字符格比例接近 2.0"
+  },
+  "settings.fonts.measure": {
+    "en": "Measure fonts",
+    "text": "测量字体"
+  },
+  "settings.fonts.hint": {
+    "en": "Compares the current font and a few candidates at the draft size and weight in the active terminal's viewport. Missing fonts may use fallbacks; installation and glyph coverage are not verified. Use a font, then save preferences to apply it.",
+    "text": "以设置中的字号与字重，在当前终端大小下比较现用字体与少量候选。缺少的字体可能使用后备字体；测量不验证安装状态或字符完整性。选择字体后，保存偏好设置才会应用。"
+  },
+  "settings.fonts.stale": {
+    "en": "Settings or display changed. Measure fonts again.",
+    "text": "设置或显示环境已更改，请重新测量字体。"
+  },
+  "settings.fonts.failed": {
+    "en": "Font measurement unavailable. Your current font is unchanged.",
+    "text": "无法测量字体。当前字体保持不变。"
+  },
+  "settings.fonts.preview_caption": {
+    "en": "Preview: {font}. Circle and square assume a cell height/width ratio of 2.0.",
+    "text": "预览：{font}。圆形与正方形以字符格高/宽比 2.0 绘制。"
+  },
+  "settings.fonts.preview_failed": {
+    "en": "Preview unavailable. Check the font before saving preferences.",
+    "text": "无法预览。保存偏好设置前请确认字体。"
+  },
+  "settings.fonts.metrics": {
+    "en": "{cols} columns × {rows} rows = {capacity} cells; cell {width} × {height} px; height/width {aspect}",
+    "text": "{cols} 列 × {rows} 行 = {capacity} 格；每格 {width} × {height} px；高/宽 {aspect}"
+  },
+  "settings.fonts.recommended": {
+    "en": "Recommended for this preference",
+    "text": "符合此偏好的推荐"
+  },
+  "settings.fonts.preview": {
+    "en": "Preview",
+    "text": "预览"
+  },
+  "settings.fonts.use": {
+    "en": "Use font",
+    "text": "使用字体"
+  },
+  "settings.fonts.selected": {
+    "en": "Font selected in the draft. Save preferences to apply it.",
+    "text": "已选入设置草稿。保存偏好设置才会应用。"
+  },
+  "settings.fonts.candidate_failed": {
+    "en": "Measurement failed; this candidate cannot be selected.",
+    "text": "测量失败，无法选择此候选。"
+  },
+  "settings.fonts.context": {
+    "en": "Viewport {width} × {height} px; font {size} px, weight {weight}; {renderer}; DPR {dpr}. Font availability unverified.",
+    "text": "终端区域 {width} × {height} px；字号 {size} px，字重 {weight}；{renderer}；DPR {dpr}。字体安装状态未验证。"
+  },
+  "settings.fonts.measuring": {
+    "en": "Measuring fonts…",
+    "text": "正在测量字体…"
+  },
+  "terminal.layout.auto_width": {
+    "en": "Automatically fit terminal width",
+    "text": "自动调整终端列宽"
+  },
+  "terminal.layout.width_hint": {
+    "en": "In split view, turn this off to keep each terminal’s current columns and scroll horizontally. Height still follows its pane.",
+    "text": "分屏显示时，关闭此选项可保留各终端当前列数，并以水平滚动查看。高度仍随窗格调整。"
+  },
+  "terminal.layout.focused": {
+    "en": "Active",
+    "text": "操作中"
+  },
+  "terminal.layout.resize": {
+    "en": "Resize adjacent terminal panes",
+    "text": "调整相邻终端窗格大小"
+  },
+  "terminal.layout.actions": {
+    "en": "Terminal actions",
+    "text": "终端操作"
+  },
+  "settings.images.shell": {
+    "en": "Show images in local shells (experimental)",
+    "text": "在本地 Shell 显示图片（实验功能）"
+  },
+  "settings.images.remote": {
+    "en": "Show images in remote connections (coming later)",
+    "text": "在远程连接显示图片（尚未提供）"
+  },
+  "settings.images.hint": {
+    "en": "Display SIXEL and iTerm2 images from local shell programs. Save to apply to all local shell tabs. Remote connections and Kitty images are not supported yet.",
+    "text": "显示本地 Shell 程序输出的 SIXEL 与 iTerm2 图片。保存后应用于所有本地 Shell 标签页。目前尚不支持远程连接与 Kitty 图片。"
+  },
+  "settings.preview.allow": {
+    "en": "Allow agents to show images",
+    "text": "允许 Agent 显示图片"
+  },
+  "settings.preview.size": {
+    "en": "Image preview size",
+    "text": "图片预览大小"
+  },
+  "settings.preview.large": {
+    "en": "Large",
+    "text": "大"
+  },
+  "settings.preview.medium": {
+    "en": "Medium",
+    "text": "中"
+  },
+  "settings.preview.small": {
+    "en": "Small",
+    "text": "小"
+  },
+  "settings.preview.hint": {
+    "en": "Allow local scripts to send PNG/JPEG previews to this page without an Agent token. Save to apply.",
+    "text": "允许本机脚本将 PNG/JPEG 预览发送到此页面，无需 Agent 令牌。保存后应用。"
+  },
+  "preview.title": {
+    "en": "Image preview",
+    "text": "图片预览"
+  },
+  "preview.close": {
+    "en": "Close image preview",
+    "text": "关闭图片预览"
+  }
+}

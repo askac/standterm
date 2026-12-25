@@ -2,6 +2,16 @@
 
 const { allowedFloatingWindow, allowedFilesDownload, allowedNavigation } = require('./policy.cjs');
 
+// Closing the active window otherwise leaves the keyboard with no StandTerm window at all.
+function returnFocus(child, owner) {
+  let active = false;
+  child.on('close', () => { active = child.isFocused(); });
+  child.once('closed', () => setImmediate(() => {
+    if (!active || owner.isDestroyed() || !owner.isVisible() || owner.isMinimized()) return;
+    if (!require('electron').BrowserWindow.getFocusedWindow()) owner.focus();
+  }));
+}
+
 function installFloatingWindows(opener, origin, openExternal = () => {}, contents = opener.webContents,
   downloadDone = () => {}) {
   const children = new Set();
@@ -47,6 +57,7 @@ function installFloatingWindows(opener, origin, openExternal = () => {}, content
   });
   contents.on('did-create-window', child => {
     children.add(child);
+    returnFocus(child, opener);
     child.removeMenu();
     child.webContents.setWindowOpenHandler(details => download(child.webContents, details));
     // These windows host adopted DOM, not documents loaded through navigation.
@@ -71,4 +82,4 @@ function installFloatingWindows(opener, origin, openExternal = () => {}, content
   contents.once('render-process-gone', closeChildren);
 }
 
-module.exports = { installFloatingWindows };
+module.exports = { installFloatingWindows, returnFocus };

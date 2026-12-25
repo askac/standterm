@@ -44,6 +44,7 @@ test('floating children deny navigation/nesting and close with opener lifecycle'
   child.webContents.setWindowOpenHandler = fn => { child.handler = fn; };
   child.webContents.downloadURL = url => downloads.push(['child', url]);
   child.removeMenu = () => {};
+  child.isFocused = () => false;
   child.isDestroyed = () => !!child.closed;
   child.close = () => { child.closed = true; child.emit('closed'); };
   opener.webContents.emit('did-create-window', child);

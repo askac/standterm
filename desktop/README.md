@@ -6,18 +6,15 @@ source-run workflow, an unsigned Windows x64 evaluation installer and a native
 Apple Silicon macOS evaluation app/DMG. It is not
 a production release or a replacement for `run.sh` / `run.bat`.
 
-The published [Windows 0.5.5-dev / Core 2.16.0 evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.5.5-dev-2.16.0)
-adds split layouts and experimental shell images, with packaged startup checks
-for Windows and WSL modes. The [macOS 0.5.4-dev / Core 2.15.0-dev evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.5.4-dev-2.15.0-dev)
-remains the latest Mac package. Its full packaged capture smoke did not pass,
-and the prior window-position drift remains unresolved. See each release's notes
+The published [0.6.0-dev / Core 2.19.0 evaluation](https://github.com/askac/standterm/releases/tag/desktop-v0.6.0-dev-2.19.0)
+provides installers for Windows x64 and Apple Silicon Macs. See its release notes
 for validation and signing limits.
 
 Desktop copy and localization are planned in the
-[review plan](../docs/desktop_ui_review_plan.md), with a separate
-[translation review table](../docs/desktop_ui_copy_review.tsv).
+[review plan](../docs/desktop_ui_review_plan.md). The text is in `locales/desktop/`;
+see the [translation guide](../docs/translations.md).
 
-Choose English or Traditional Chinese (Taiwan) in Core **Settings**. After Save,
+Choose the language in Core **Settings**. After Save,
 Desktop follows that stored preference through its existing Core status polling;
 the separate Desktop language menu is removed. Menus, toolbar and capture status
 update without restarting Core or interrupting recording. Core's page text retains
@@ -76,13 +73,11 @@ language. Installer-wide summary/error dialogs use the common language of the
 selected modes, or English when they differ. Uninstall considers both Windows
 and WSL; missing or invalid preferences use the usual English fallback. This
 does not write a shared preference. Raw technical errors, early startup/legacy
-installer messages and the external installer UI remain English; native role
-labels follow the platform.
+installer messages and the external installer UI remain English.
 
-Edit reviewed messages in the table, then generate the independent shell
-catalog with `python scripts/build_ui_messages.py --desktop` from the repository
-root. Add `--check` to detect a stale catalog without writing. The regular
-headless smoke runner checks both Desktop and Core catalogs. The toolbar DOM
+Edit messages in `locales/desktop/`, then run `python scripts/build_ui_messages.py`
+from the repository root. Add `--check` to detect a stale catalog without writing.
+The regular headless smoke runner checks both Desktop and Core catalogs. The toolbar DOM
 check, `desktop/test/toolbar-i18n-browser-smoke.py`, uses the existing Playwright
 development environment and mocked native IPC; it does not qualify native
 menus, dialogs or installers.
@@ -111,7 +106,7 @@ The published [Windows **0.5.1 / Core 2.13.0-dev** evaluation](https://github.co
 includes ordered SSH jump routes, per-site login cards, shared Direct/node key
 controls and opt-in
 profile/route saving on Connect. It retains its original development identity.
-The current Windows **0.5.5-dev / Core 2.16.0** installer has been built and
+The Windows **0.5.5-dev / Core 2.16.0** installer was built and
 validated with that exact Core identity. The 0.5.0 candidates remain local.
 
 Staging writes `release-identity.json` from the staged package/lock versions and
@@ -203,8 +198,8 @@ remain enabled. Real device/OS permission behavior still needs manual acceptance
 
 ## Advanced Core source and recovery
 
-Packaged Desktop builds expose **StandTerm > Core source (Advanced)...** in the
-native app menu. Bundled Core remains the default. Git mode is optional and
+Packaged Desktop builds expose **Help > Core source (Advanced)...** after you turn on
+**Help > Show developer items**. It also stays visible while Git Core is in use. Bundled Core remains the default. Git mode is optional and
 requires an already installed, usable Git in the selected Windows, macOS or WSL
 environment. Installing Git on Windows does not satisfy WSL mode. Management and
 recovery use the selected base Python; they do not require a working Core or its
@@ -343,7 +338,7 @@ their `StandTermDesktopEvaluation` profile path. The new executable is
 This evaluation is **unsigned**; publisher trust/SmartScreen acceptance is not
 yet production-qualified. Save work and quit Desktop, including tray windows,
 before changing or removing the installation. Setup refuses to terminate running
-Desktop processes. There is no automatic update service, and silent installation
+Desktop processes. Updates are never installed automatically, and silent installation
 is unsupported because environment selection/consent is required.
 
 The setup helper holds a Windows process handle to the owning installer. Loss of
@@ -564,8 +559,10 @@ on another machine.
 - A second launch focuses the existing app in the same packaged backend mode.
 - With a supported system tray, closing the window hides it and keeps the
   backend and connections alive. Use the tray's **Open StandTerm** to return.
+  Windows shows one tray notice per run the first time this happens.
 - **Quit StandTerm** or Ctrl/Cmd+Q ends the owned backend and terminal bridges.
-- Without a usable tray, closing the last window exits the app.
+  It asks first while Core reports open terminals, including Browser Access ones.
+- Without a usable tray, closing the window quits the app with the same prompt.
 - A parent crash closes the control pipe; the Python process detects EOF and
   cleans up its bridges. Browser-window reload can reattach while the parent
   remains alive. This prototype does not preserve sessions across app exit.
@@ -807,9 +804,29 @@ published 0.4.1 installer and the earlier macOS 0.4.2 candidate; they require a
 new build. The integrated macOS candidate retains native setup, login shells
 and arm64 DMG packaging alongside these additions.
 
-The native **Diagnostics** menu shows the actual backend URL (IP and port),
-backend mode, Desktop version and web-settings storage mode. It opens
-the current mode's diagnostic log folder without exposing an access-token URL.
+### Help menu
+
+- **Check for updates…** asks GitHub for the published releases once. A newer
+  Desktop, or the same Desktop with a newer Core, offers its release page.
+  StandTerm never downloads or installs it.
+- **Check for updates daily** is off by default. When on, Desktop checks after
+  startup and at most once every 24 hours. A new version is announced once in the
+  toolbar; a dot stays on **Help** until you update. Failed checks stay silent.
+- **Open diagnostics log folder** is always available.
+- **Show developer items** is off by default. It adds the items below, **Core
+  source**, and the raw access URL and token under **Browser access**. The choice is
+  saved per backend mode.
+- **Web window (experimental)** is a developer item and off by default. See
+  [Experimental web window](#experimental-web-window).
+- **About** shows the versions. **Copy details** copies the full build information
+  for a bug report.
+
+The update request carries no cookie, version or identifier. It uses the system
+proxy and a separate temporary session.
+
+With developer items on, **Help** shows the actual backend URL (IP and port),
+backend mode, Desktop version and web-settings storage mode. The log folder opens
+the current mode's diagnostics without exposing an access-token URL.
 Startup records use a fixed field/event allowlist: port checks, verification
 attempts, elapsed times and typed errors. Raw backend output, page console data,
 terminal content and authentication/SSH credentials are never collected. Logs
@@ -824,7 +841,7 @@ without recording the response or token values. The error dialog also shows the
 reason and field. A later `backend_exit` with `expected: true` can be cleanup
 after this failure; inspect the preceding control event first.
 
-Since 0.4.0, **Diagnostics > Status and recent events...** opens an isolated,
+**Help > Status and recent events...** opens an isolated,
 read-only page with the actual URL, backend mode/process state, Electron /
 Chromium / Node versions, profile and port-settings paths, and up to 200 typed
 events from this run. Use its **View > Refresh** (Ctrl/Cmd+R) to take another
@@ -833,11 +850,11 @@ no Node/preload bridge and no network access. Paths may identify your OS account
 review the page before sharing. Previous-run logs remain in the log folder.
 
 **Copy backend URL** copies the current Core origin for diagnostics. It is
-available in the main Diagnostics menu and the diagnostic window's View menu.
+available in the Help menu and the diagnostic window's View menu.
 For agent setup, use Core's **Agent Info for Current Tab** and **Copy Prompt**;
 Diagnostics does not provide a separate AgentInfo copy action.
 
-**Diagnostics > Developer Tools...** requires explicit confirmation each time.
+**Help > Developer Tools...** requires explicit confirmation each time.
 Use the Console or Sources snippets for trusted frontend JavaScript diagnostics
 without rebuilding or reinstalling. It does not load external main-process
 plugins, patch the packaged backend, open a remote debugging port or grant Node
@@ -883,23 +900,47 @@ limited to the owned loopback HTTP/WebSocket origin and local data/blob images.
 Other navigation, arbitrary page-created child windows, webviews and device permissions are denied.
 There is no certificate-error bypass.
 
-Desktop link previews show **Open in browser** immediately instead of attempting
-blocked external embedding. The preview header button, fallback action and
-HTTP(S) links opened from Terminal PiP use a native destination confirmation,
-defaulting to Cancel, before handing the canonical URL to the OS default browser.
+Desktop skips the in-page link preview because external embedding is blocked.
+HTTP(S) links opened from the terminal, its context menu or Terminal PiP go
+straight to a native destination confirmation, defaulting to Cancel, before
+handing the canonical URL to the OS default browser. A refused address, such as
+a loopback link, shows a toolbar notice instead.
 Windows Electron + WSL therefore opens the Windows browser. Its login/cookies
 are separate; Desktop does not append its access token or transfer credentials.
 The URL itself can contain private information, so review it before approval.
 Non-HTTP(S), credential-bearing URLs, loopback links and POST popups are rejected;
 pending confirmations are coalesced and owner lifetime is checked again after
 approval. Owned Files download tickets retain their existing download path.
-Completed Files downloads show the actual saved path in a native dialog with a
-**Show in folder** button. The folder belongs to the Desktop computer, including
-when Core runs in WSL or the source is an SSH host. Cancelled downloads do not
-show a completion notice; interrupted downloads offer a retry hint.
+Completed Files downloads show the saved file name in the toolbar for ten seconds
+with a **Show in folder** button. If StandTerm is in the background, the latest
+result appears when its window is active again. The folder belongs to the Desktop
+computer, including when Core runs in WSL or the source is an SSH host. Cancelled
+downloads do not show a notice; interrupted downloads open a dialog with a retry hint.
 An OS browser-launch failure displays an error. Normal Web preview/popup behavior
 is unchanged. This follows the restrictive handling required by
 [Electron's external-link security guidance](https://www.electronjs.org/docs/latest/tutorial/security#15-do-not-use-shellopenexternal-with-untrusted-content).
+
+### Experimental web window
+
+With **Help > Show developer items** and **Web window (experimental)** on, the link
+confirmation adds **Open in StandTerm**. Core is unchanged; it only asks to open a
+link, as it does in any browser. Turning either option off closes the window.
+
+- There is one window. Links that ask for a new window replace the current page.
+  The title always starts with the page's address.
+- Each window has its own temporary session. Cookies and sign-ins are gone when it
+  closes, and it never shares the Core session, token or cookies.
+- Pages have no Node, preload or developer tools. Device, location, notification,
+  clipboard and other permissions and client certificates are refused.
+- Every download asks where to save, and nothing opens by itself. Windows files keep
+  the mark that makes the system warn before running a downloaded program. A download
+  continues after the window closes, but stops when StandTerm quits.
+- Requests to `localhost`, loopback addresses and local files are blocked,
+  including those from scripts, redirects and names that resolve to this computer.
+  Devices on your network still open.
+- Invalid certificates and HTTP password prompts are not supported. The notice
+  offers your browser instead.
+- A page on a remote host's `localhost` needs a tunnel and is not supported.
 
 Since 0.3.2, Terminal PiP and Files use one controlled, always-on-top native
 floating window in Desktop. The Core launcher advertises this typed capability;

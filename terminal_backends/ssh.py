@@ -28,6 +28,8 @@ SSH_MAX_JUMP_HOSTS = 3
 SSH_CONNECT_TIMEOUT_SECONDS = 15
 SSH_AUTH_TIMEOUT_SECONDS = 45
 SSH_FORWARD_TIMEOUT_SECONDS = 15
+# Keeps idle sessions inside common NAT and firewall timeouts; replies are not tracked.
+SSH_KEEPALIVE_SECONDS = 30
 SSH_LOGIN_TIMEOUT_SECONDS = 180
 SSH_LOGIN_PASSWORD_ATTEMPTS = 3
 SSH_LOGIN_MAX_PASSWORD_BYTES = 4096
@@ -1090,6 +1092,10 @@ class SSHBridge(TerminalBridge):
         )
         self.auth_method = 'browser-key'
 
+    @staticmethod
+    def _start_keepalive(client):
+        client.get_transport().set_keepalive(SSH_KEEPALIVE_SECONDS)
+
     def _own_connection_resource(self, resource):
         with self._connection_lock:
             if self._connection_cancelled.is_set():
@@ -1247,6 +1253,7 @@ class SSHBridge(TerminalBridge):
                     timeout=SSH_CONNECT_TIMEOUT_SECONDS, banner_timeout=SSH_CONNECT_TIMEOUT_SECONDS,
                     auth_timeout=SSH_AUTH_TIMEOUT_SECONDS, channel_timeout=SSH_FORWARD_TIMEOUT_SECONDS,
                     **auth_options)
+                self._start_keepalive(client)
                 previous = client
                 self.auth_method = 'browser-key' if key else 'password'
                 self._connection_progress(node, index, len(route), 'authenticated')
@@ -1349,6 +1356,7 @@ class SSHBridge(TerminalBridge):
                 )
                 self.auth_method = 'password'
 
+            self._start_keepalive(self.ssh)
             self.channel = self.ssh.invoke_shell(term=self._ssh_term, width=cols, height=rows)
             self.channel.setblocking(0)
             self._sftp_endpoint = {
@@ -1396,6 +1404,10 @@ class SSHBridge(TerminalBridge):
                                 else 'Remember this host key?'),
         }
 
+    def _connection_lost(self):
+        # A finished shell reports its status before the channel closes. EOF alone may still precede it.
+        return not self.closing and self.channel.exit_status_ready() and self.channel.exit_status == -1
+
     def read_loop(self):
         log_message(f"[*] Starting SSH read loop for {self.sid}")
         while True:
@@ -1430,10 +1442,12 @@ class SSHBridge(TerminalBridge):
 
                 if eof or (self.channel.exit_status_ready() and not self.channel.recv_ready()):
                     log_message(f"[*] SSH session exited for {self.sid}")
-                    self.emit_output({
-                        'message_type': 'ssh_closed',
-                        'message': 'SSH session closed.',
-                    })
+                    closed = {'message_type': 'ssh_closed', 'message': 'SSH session closed.'}
+                    if self._connection_lost():
+                        closed.update(error_code='ssh_connection_lost',
+                                      message='The SSH connection closed without an exit status. '
+                                              'The network or server may have dropped it.')
+                    self.emit_output(closed)
                     break
                 if not chunks:
                     self.runtime.sleep(SSH_READ_IDLE_SECONDS)

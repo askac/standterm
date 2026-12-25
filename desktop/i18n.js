@@ -4,8 +4,10 @@
 })(globalThis, function (messages) {
   'use strict';
 
-  const normalizeLocale = value => value === 'zh-TW' ? 'zh-TW' : 'en';
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  // The generated catalog defines which languages exist.
+  const supportedLocale = value => typeof value === 'string' && own(messages, value);
+  const normalizeLocale = value => supportedLocale(value) ? value : 'en';
   function create(requestedLocale) {
     const locale = normalizeLocale(requestedLocale);
     const english = messages.en || {};
@@ -25,5 +27,5 @@
     }
     return { locale, t, apply };
   }
-  return { normalizeLocale, create };
+  return { supportedLocale, normalizeLocale, create };
 });

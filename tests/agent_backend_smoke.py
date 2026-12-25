@@ -1135,6 +1135,62 @@ def test_external_agent_screen_falls_back_to_headless_grid_without_browser_snaps
     client.disconnect()
 
 
+def test_connection_profile_limits_agent_permission_and_supplies_notes():
+    def parse(**fields):
+        return standterm.validate_start_ssh_payload(
+            {'connection_type': 'telnet', 'terminal_id': 'main', 'host': '127.0.0.1', 'port': '23', **fields},
+            '127.0.0.1',
+        )
+
+    for fields, error_code in (
+        ({'agent_notes': 'x' * (standterm.AGENT_NOTES_MAX_CHARS + 1)}, 'invalid_agent_notes'),
+        ({'agent_notes': 'bell\x07'}, 'invalid_agent_notes'),
+        ({'agent_notes': ['note']}, 'invalid_agent_notes'),
+        ({'agent_mode_limit': 'disabled'}, 'invalid_agent_mode_limit'),
+        ({'agent_mode_limit': ['observe']}, 'invalid_agent_mode_limit'),
+    ):
+        payload, error = parse(**fields)
+        assert payload is None and error['error_code'] == error_code, (fields, error)
+    payload, error = parse(agent_notes=' Line 1\r\nLine 2 ', agent_mode_limit='approval_pending')
+    assert error is None and payload['agent_notes'] == 'Line 1\nLine 2'
+    assert payload['agent_mode_limit'] == standterm.AGENT_MODE_APPROVAL_PENDING
+    payload, _error = parse(agent_notes='', agent_mode_limit='direct_active')
+    assert 'agent_notes' not in payload and 'agent_mode_limit' not in payload
+
+    client = make_client()
+    session_token = current_session_token()
+    bridge = add_dummy_bridge(session_token)
+    bridge.agent_notes = 'Do not reload.'
+    bridge.agent_mode_limit = standterm.AGENT_MODE_APPROVAL_PENDING
+    main = {'terminal_id': standterm.TERMINAL_ID_MAIN}
+    mode = lambda: standterm.get_agent_state(session_token, 'main', current_sid_for_session(session_token)).mode
+    listed, = standterm.build_terminal_list(session_token)
+    assert listed['agent_mode_limit'] == bridge.metadata()['agent_mode_limit'] == 'approval_pending'
+
+    client.emit(standterm.AGENT_EVENT_MODE_SET, {**main, 'mode': 'approval_pending'})
+    assert mode() == standterm.AGENT_MODE_APPROVAL_PENDING
+    client.get_received()
+    client.emit(standterm.AGENT_EVENT_MODE_SET, {**main, 'mode': 'direct_active'})
+    assert mode() == standterm.AGENT_MODE_APPROVAL_PENDING
+    assert any(event['args'][0].get('error_code') == standterm.AGENT_ERROR_MODE_LIMITED
+               for event in client.get_received() if event['args'])
+    client.emit(standterm.AGENT_EVENT_PAUSE, main)
+    client.emit(standterm.AGENT_EVENT_RESUME, {**main, 'mode': 'direct_active'})
+    assert mode() == standterm.AGENT_MODE_PAUSED
+    client.emit(standterm.AGENT_EVENT_RESUME, {**main, 'mode': 'approval_pending'})
+    assert mode() == standterm.AGENT_MODE_APPROVAL_PENDING
+
+    token, _record, error_code = standterm.mint_external_agent_attach_token(
+        session_token, standterm.TERMINAL_ID_MAIN, current_sid_for_session(session_token))
+    assert error_code is None
+    hello = standterm.process_external_agent_command({'op': 'hello', 'token': token})
+    assert hello['state']['operator_notes'] == 'Do not reload.'
+    bridge.agent_notes = ''
+    state = standterm.process_external_agent_command({'op': 'state', 'token': token, **main})
+    assert 'operator_notes' not in state
+    client.disconnect()
+
+
 def test_external_agent_screen_tail_lines_and_region_reduce_viewport_payload():
     client = make_client()
     session_token = current_session_token()
@@ -2293,6 +2349,86 @@ def test_external_agent_send_wait_strip_ansi_formats_capture_only_when_requested
     client.disconnect()
 
 
+def test_external_agent_waits_for_the_command_end_reported_by_the_shell():
+    client = make_client()
+    session_token = current_session_token()
+    bridge = add_dummy_bridge(session_token)
+    main = {'terminal_id': standterm.TERMINAL_ID_MAIN}
+    client.emit(standterm.AGENT_EVENT_MODE_SET, {**main, 'mode': 'direct'})
+    token, _record, error_code = standterm.mint_external_agent_attach_token(
+        session_token, standterm.TERMINAL_ID_MAIN, current_sid_for_session(session_token))
+    assert error_code is None
+    mark = lambda value: f'\x1b]133;{value}\x1b\\'
+
+    def output(data):
+        bridge.emit_output({'message_type': 'terminal', 'data': data})
+
+    def send(outputs, **fields):
+        result = {}
+        before = len(bridge.writes)
+        thread = threading.Thread(target=lambda: result.update(standterm.process_external_agent_command({
+            'op': 'send-wait', 'token': token, **main, 'data': 'make\n', 'until': 'command',
+            'settle_ms': 10, 'wait_ms': 2000, 'strip_ansi': True, **fields})))
+        thread.start()
+        wait_until(lambda: len(bridge.writes) > before, 'send-wait did not write input')
+        for data in outputs:
+            time.sleep(0.05)
+            output(data)
+        thread.join(timeout=4)
+        assert not thread.is_alive()
+        return result['capture']
+
+    # Without marks the quiet interval still decides.
+    capture = send(['plain\r\n'])
+    assert capture['command'] == {'status': 'unsupported', 'exit_code': None}
+    assert capture['status'] == 'ok' and capture['timed_out'] is False
+
+    output(mark('D;0') + mark('A') + '$ ')
+    capture = send(['make\r\n' + mark('C'), 'step 1\r\n', 'step 2\r\n', mark('D;2') + mark('A') + '$ '])
+    assert (capture['command']['status'], capture['command']['exit_code']) == ('completed', 2)
+    text = ''.join(event['data'] for event in capture['events'])
+    assert 'step 1' in text and 'step 2' in text and capture['timed_out'] is False
+
+    capture = send([mark('C') + 'working'], wait_ms=200)
+    assert (capture['command']['status'], capture['command']['exit_code']) == ('running', None)
+    assert capture['timed_out'] is True and capture['status'] == 'timeout'
+    sent_at = capture['before_output_seq']
+
+    # Input to a program that is still running cannot be matched to a shell command.
+    assert send(['answer\r\n'])['command']['status'] == 'unsupported'
+    wait = {'op': 'wait', 'token': token, **main, 'condition': 'command', 'wait_ms': 20}
+    timeout = standterm.process_external_agent_command({**wait, 'since_output_seq': sent_at})
+    assert timeout['wait']['status'] == 'timeout' and timeout['wait']['timed_out'] is True
+    output(mark('D;0'))
+    done = standterm.process_external_agent_command({**wait, 'since_output_seq': sent_at})
+    assert done['wait']['status'] == 'completed' and done['wait']['command']['exit_code'] == 0
+    state = standterm.process_external_agent_command({'op': 'state', 'token': token, **main})
+    assert state['terminal_session']['shell_command']['completed_count'] == 2
+    for invalid in ({**wait}, {**wait, 'since_output_seq': '1'},
+                    {'op': 'send', 'token': token, **main, 'data': 'x', 'until': 'command'},
+                    {'op': 'send-wait', 'token': token, **main, 'data': 'x', 'until': 'prompt'}):
+        assert standterm.process_external_agent_command(invalid)['error_code'] == standterm.AGENT_ERROR_ACTION_INVALID_DATA
+    client.disconnect()
+
+
+def test_agent_history_size_does_not_change_browser_replay():
+    client = make_client()
+    bridge = add_dummy_bridge(current_session_token())
+    bridge.history_scale = standterm.AGENT_HISTORY_SCALES['large']
+    for index in range(standterm.MAX_TERMINAL_REPLAY_EVENTS + 500):
+        bridge.emit_output({'message_type': 'terminal', 'data': f'{index}\n'})
+    tail = standterm.build_external_agent_tail_payload(bridge, since_output_seq=0)
+    assert tail['gap']['detected'] is False and tail['events'][0]['data'] == '0\n'
+    client.get_received()
+    client.emit('replay_terminal', {'terminal_id': standterm.TERMINAL_ID_MAIN})
+    replayed = [event['args'][0]['data'] for event in client.get_received()
+                if event['name'] == 'ssh_output' and event['args'][0].get('replay')]
+    assert len(replayed) == standterm.MAX_TERMINAL_REPLAY_EVENTS
+    assert (replayed[0], replayed[-1]) == ('500\n', '1499\n')
+    assert standterm.parse_agent_history('huge')[1]['error_code'] == 'invalid_agent_history'
+    client.disconnect()
+
+
 def test_external_agent_send_wait_times_out_without_output():
     client = make_client()
     session_token = current_session_token()
@@ -3289,6 +3425,15 @@ def test_external_agent_token_route_supports_bounded_three_x_idle_timeout():
             assert payload['security']['idle_timeout_seconds'] == (
                 standterm.AGENT_EXTERNAL_ATTACH_TOKEN_IDLE_TIMEOUT_SECONDS * 3
             )
+
+            session = flask_client.post('/agent/external/token', json={
+                **request_payload, 'idle_timeout_multiplier': 1, 'token_lifetime': 'session'}).get_json()
+            assert session['external_agent_token']['token_lifetime'] == 'session'
+            assert session['external_agent_token']['expires_at'] is None
+            for invalid_lifetime in ('forever', None, ['session']):
+                rejected = flask_client.post('/agent/external/token', json={
+                    **request_payload, 'token_lifetime': invalid_lifetime})
+                assert rejected.status_code == 400
 
             for invalid_multiplier in (0, 2, 4, True, '3'):
                 request_payload['idle_timeout_multiplier'] = invalid_multiplier
@@ -8473,6 +8618,31 @@ def test_capability_queries_are_authorized_and_not_human_input():
     client.disconnect()
 
 
+def test_numbered_ssh_input_is_written_in_order():
+    client = make_client()
+    session_token = current_session_token()
+    bridge = add_dummy_bridge(session_token)
+
+    def send(sequence, data):
+        client.emit('ssh_input', {'terminal_id': standterm.TERMINAL_ID_MAIN, 'data': data, 'sequence': sequence})
+
+    for sequence, data in ((2, 'b'), (3, 'c'), (1, 'a'), (4, None), (5, 'd'), (3, 'repeated')):
+        send(sequence, data)
+    assert bridge.writes == ['a', 'b', 'c', 'd']
+    with patch.object(standterm.terminal_input_order, 'MAX_GAP_SECONDS', -1):
+        send(8, 'after a gap')
+    send(9, 'next')
+    assert bridge.writes[4:] == ['after a gap', 'next']
+    client.disconnect()
+    assert not standterm.terminal_input_order._queues
+    # A new connection starts counting again.
+    client = make_client()
+    bridge = add_dummy_bridge(current_session_token())
+    send(1, 'reconnected')
+    assert bridge.writes == ['reconnected']
+    client.disconnect()
+
+
 def test_ssh_input_records_agent_metadata_after_validation():
     client = make_client()
     session_token = current_session_token()
@@ -8838,6 +9008,8 @@ def main():
         test_external_agent_structured_text_and_keys_send_use_backend_input_kind,
         test_external_agent_direct_send_capture_returns_tail_after_write,
         test_external_agent_send_wait_strip_ansi_formats_capture_only_when_requested,
+        test_external_agent_waits_for_the_command_end_reported_by_the_shell,
+        test_agent_history_size_does_not_change_browser_replay,
         test_external_agent_send_wait_times_out_without_output,
         test_external_agent_send_capture_bounds_settle_and_preserves_written_result,
         test_external_agent_approval_send_capture_is_pending_without_capture,
@@ -8940,6 +9112,7 @@ def main():
         test_stale_mode_version_cannot_approve_action,
         test_stale_privacy_version_cannot_approve_action,
         test_mode_change_cancels_pending_action,
+        test_connection_profile_limits_agent_permission_and_supplies_notes,
         test_agent_reject_uses_stale_and_pending_checks,
         test_terminal_close_invalidates_pending_action,
         test_disconnect_invalidates_agent_state,
@@ -8948,6 +9121,7 @@ def main():
         test_transcript_retains_batched_terminal_output_and_utf8_boundaries,
         test_terminal_bridge_tracks_shared_session_metadata,
         test_ssh_target_metadata_is_structured_and_access_scoped,
+        test_numbered_ssh_input_is_written_in_order,
         test_ssh_input_records_agent_metadata_after_validation,
         test_capability_queries_are_authorized_and_not_human_input,
         test_agent_input_metadata_bounds_and_sanitized_preview,

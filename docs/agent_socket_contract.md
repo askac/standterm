@@ -193,6 +193,9 @@ changes. The default idle timeout is five minutes and can be changed with
 1x and optional 3x mints. `POST /agent/external/token` accepts the structured
 `idle_timeout_multiplier` field only when it is the integer `1` or `3`; the 3x
 choice multiplies the configured base timeout without changing other tokens.
+`token_lifetime: "session"` instead mints a token without an idle timeout: its
+`token_lifetime` is `session` and `expires_at` is `null`. It still ends on every
+other event listed above.
 
 The browser mints tokens through `POST /agent/external/token` using the current
 authenticated StandTerm session cookie and public Agent state fields for the active
@@ -323,7 +326,9 @@ terminal display payloads.
 For backend-level synchronization without returning display payloads by
 default, clients can call `op: "wait"` with `condition: "output"` or
 `condition: "quiet"`. The response contains a typed `wait` object with status,
-timeout, and sequence metadata.
+timeout, and sequence metadata. `condition: "command"` with `since_output_seq`
+waits for a command that ends after that point, when the shell reports it (see
+[Command Results](#command-results)).
 For bounded multi-step automation, clients can call `op: "sequence"` with a
 fixed `steps` array. Sequence steps inherit the outer token and terminal and may
 use `state`, `screen`, `render`, `tail`, `wait`, `send`, or `send-wait`. The
@@ -387,9 +392,10 @@ The command is still written into the attached terminal, so the browser
 operator sees the same command and output. The helper returns captured terminal
 output as stdout by default, or a compact `{status, stdout, capture}` JSON
 object with `--json`. Use `--full-json` for the raw backend response. This is a
-terminal helper rather than a subprocess exec API: it does not provide a
-reliable shell exit code or separate stderr, and captured text remains display
-data rather than StandTerm control state.
+terminal helper rather than a subprocess exec API: it does not provide separate
+stderr, and captured text remains display data rather than StandTerm control
+state. It requests `until: "command"`, so `capture.command` holds the exit code
+when the shell reports one. The helper's own exit code is unchanged.
 
 For direct backend file copies, use the dedicated `scripts/agent_scp.py`
 wrapper. It supports SSH-to-SSH, SSH-to-Local-Shell, Local-Shell-to-SSH, and
@@ -584,6 +590,9 @@ token revocation, expiry, terminal disconnect, or disabled/paused Agent state.
 object when the terminal bridge is still present. It includes the current
 `output_seq`, `last_output_at`, and `terminal_quiet_ms` so CLI clients can
 distinguish an idle terminal from a slow task without scraping display text.
+When the operator's connection profile has notes, they also include
+`operator_notes`. The operator wrote this text for the agent; it is guidance and
+grants no permission.
 They also include `external_agent_token` with typed idle-timeout metadata:
 `token_lifetime`, `idle_timeout_seconds`, `expires_at`, `last_used_at`,
 `remaining_idle_ms`, and `recommended_keepalive_ms`. These fields are not
@@ -1038,6 +1047,28 @@ events remain the default. Capture returns terminal output after
 `before_output_seq`; it does not prove that every returned byte was causally
 produced by the sent input.
 
+#### Command Results
+
+Shells that emit OSC 133 marks report where each command starts and ends. Core
+reads only these marks, not prompt or output text. Local Shell can load them
+through **Settings > General > Report command results from Local Shell**; other
+hosts can load a file from `scripts/shell-integration/`.
+
+Add `"until": "command"` to `send-wait`, or to `send` with `capture: true`, to
+return when the next command ends. `wait_ms` still bounds the wait.
+`capture.command.status` is:
+
+- `completed`: `exit_code` holds the reported code, or `null` if none was sent.
+- `running`: `wait_ms` passed first. Continue with `wait`, `condition:
+  "command"` and the original `before_output_seq`; do not send the input again.
+- `unsupported`: no marks have been seen, or another program such as `ssh` was
+  already running in the foreground. `settle_ms` decided when to return.
+
+Send one command at a time, because the first command that ends completes the
+wait. `terminal_session.shell_command` in `state` holds the latest report. Marks
+arrive through the terminal and a remote program can forge them, so they are
+labeled `untrusted: true`. Do not use them for authorization.
+
 Revoke:
 
 ```json
@@ -1087,6 +1118,9 @@ Allowed client mode values:
 - `direct` or `direct_active`
 
 Changing mode increments `control_epoch` and cancels pending actions.
+
+A connection profile may set `agent_mode_limit` in `start_ssh`. Core then rejects
+`agent_mode_set` and `agent_resume` above that limit with `agent_mode_limited`.
 
 ### `agent_privacy_set`
 
@@ -1412,6 +1446,7 @@ explicit `error_code`.
 - `agent_action_not_writable`
 - `terminal_not_found`
 - `agent_invalid_mode`
+- `agent_mode_limited`
 - `agent_mode_not_writable`
 - `agent_action_not_pending`
 - `agent_snapshot_invalid`

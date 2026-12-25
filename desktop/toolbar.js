@@ -5,12 +5,14 @@ let i18n = window.StandTermDesktopI18n.create('en');
 let appliedLocale;
 let lastNoticeId = 0;
 let noticeTimer;
-function showNotice(message, error = false) {
+function showNotice(message, error = false, action = false, actionLabel = null) {
   clearTimeout(noticeTimer);
   const area = byId('notice-area');
   byId('notice').textContent = message;
   byId('notice-indicator').textContent = error ? '!' : '\u2713';
   area.title = message;
+  byId('notice-action').hidden = !action;
+  byId('notice-action').textContent = actionLabel || i18n.t('desktop.download.show_in_folder');
   area.classList.toggle('error', error);
   area.classList.add('visible');
   noticeTimer = setTimeout(() => {
@@ -19,8 +21,9 @@ function showNotice(message, error = false) {
       byId('notice').textContent = '';
       byId('notice-indicator').textContent = '';
       area.title = '';
+      byId('notice-action').hidden = true;
     }, 350);
-  }, error ? 10000 : 5000);
+  }, error || action ? 10000 : 5000);
 }
 for (const button of document.querySelectorAll('[data-action], [data-menu]')) {
   button.addEventListener('click', () => {
@@ -32,6 +35,9 @@ for (const button of document.querySelectorAll('[data-action], [data-menu]')) {
     });
   });
 }
+document.addEventListener('pointerup', event => {
+  if (!event.target.closest('button:not(:disabled)')) window.desktopToolbar.invoke('focus').catch(() => {});
+});
 window.desktopToolbar.onState(state => {
   if (typeof state.layoutAvailable === 'boolean') {
     for (const button of document.querySelectorAll('[data-layout]')) {
@@ -48,9 +54,12 @@ window.desktopToolbar.onState(state => {
   if (typeof state.mac === 'boolean') {
     byId('menus').hidden = state.mac;
   }
+  const help = byId('menu-help');
+  help.classList.toggle('attention', state.updateAvailable === true);
+  help.title = state.updateAvailable === true ? i18n.t('desktop.update.help_hint') : '';
   if (typeof state.notice === 'string' && Number.isSafeInteger(state.noticeId) && state.noticeId !== lastNoticeId) {
     lastNoticeId = state.noticeId;
-    showNotice(state.notice, state.error === true);
+    showNotice(state.notice, state.error === true, state.noticeAction === true, state.noticeActionLabel);
   }
   if (!['idle', 'starting', 'recording', 'paused', 'stopping'].includes(state.state)) return;
   const active = state.state !== 'idle';

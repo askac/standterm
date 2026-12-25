@@ -8,12 +8,14 @@ button { font: inherit; color: inherit; background: transparent; border: 0; bord
 #menus[hidden] + #edit-tools { border-left: 0; padding-left: 0; }
 button:hover { background: #414141; }
 button:focus-visible { outline: 2px solid #5ea8ff; outline-offset: -2px; }
+#menu-help.attention::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: #5ea8ff; vertical-align: middle; }
 button:disabled { opacity: .4; cursor: default; }
 [hidden] { display: none !important; }
 #notice-area { flex: 1; min-width: 26px; height: 26px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 7px; border: 1px solid #45617b; border-radius: 4px; background: #283a4a; color: #d6eaff; opacity: 0; visibility: hidden; transition: opacity 350ms ease, visibility 0s linear 350ms; }
 #notice-area.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
 #notice-area.error { border-color: #995453; background: #4b2c2d; color: #ffd9d6; }
 #notice { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#notice-action { flex-shrink: 0; height: 20px; padding: 0 6px; background: #3b556d; white-space: nowrap; }
 #notice-indicator { flex-shrink: 0; font-weight: bold; }
 #recording-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ff9393; }
 #capture-tools { border-left: 1px solid #555; padding-left: 6px; margin-left: auto; }

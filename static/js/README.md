@@ -11,6 +11,7 @@ Current sources:
 - `xterm-addon-fit.js`: `@xterm/addon-fit` 0.11.0
 - `xterm-addon-web-links.js`: `@xterm/addon-web-links` 0.12.0
 - `xterm-addon-image.js`: `@xterm/addon-image` 0.9.0
+- `xterm-addon-search.js`: `@xterm/addon-search` 0.16.0 (unmodified)
 
 Source checkout:
 

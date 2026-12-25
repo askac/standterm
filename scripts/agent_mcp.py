@@ -91,7 +91,7 @@ TOOLS = [
     {
         'name': 'standterm_hello',
         'title': 'Hello StandTerm Agent',
-        'description': 'Validate the external-agent attachment and return typed capabilities and public state.',
+        'description': 'Validate the external-agent attachment and return typed capabilities, public state, and any operator_notes for this terminal.',
         'inputSchema': schema_object({'terminal_id': TERMINAL_ID_PROPERTY}),
         'annotations': {
             'readOnlyHint': True,
@@ -177,13 +177,13 @@ TOOLS = [
     {
         'name': 'standterm_wait',
         'title': 'Wait For StandTerm Terminal State',
-        'description': 'Wait for typed output or quiet conditions. By default this avoids returning display payload.',
+        'description': 'Wait for typed output, quiet, or command-end conditions. By default this avoids returning display payload.',
         'inputSchema': schema_object({
             'terminal_id': TERMINAL_ID_PROPERTY,
             'condition': {
                 'type': 'string',
-                'enum': ['output', 'quiet'],
-                'description': 'Wait for output after since_output_seq, or wait for terminal quiet.',
+                'enum': ['output', 'quiet', 'command'],
+                'description': 'Wait for output after since_output_seq, for terminal quiet, or for a command reported by the shell to end after since_output_seq.',
             },
             'since_output_seq': {
                 'type': 'integer',
@@ -240,6 +240,11 @@ TOOLS = [
             'capture': {
                 'type': 'boolean',
                 'description': 'Return output after sending, equivalent to send-wait.',
+            },
+            'until': {
+                'type': 'string',
+                'enum': ['command'],
+                'description': 'With capture, return when the shell reports that the command ended. See capture.command for its status and exit_code.',
             },
             'wait_ms': WAIT_MS_PROPERTY,
             'settle_ms': {
@@ -532,8 +537,8 @@ def build_observe_command(arguments):
 
 def build_wait_command(arguments):
     condition = arguments.get('condition')
-    if condition not in {'output', 'quiet'}:
-        raise ValueError('condition must be output or quiet')
+    if condition not in {'output', 'quiet', 'command'}:
+        raise ValueError('condition must be output, quiet, or command')
     command = backend_command('wait', {
         'condition': condition,
         'wait_ms': arguments.get('wait_ms'),
@@ -545,6 +550,8 @@ def build_wait_command(arguments):
             command['include_events'] = True
         if arguments.get('strip_ansi'):
             command['strip_ansi'] = True
+    elif condition == 'command':
+        command['since_output_seq'] = int(arguments.get('since_output_seq', 0))
     else:
         if arguments.get('quiet_ms') is None:
             raise ValueError('quiet_ms is required when condition=quiet')
@@ -562,6 +569,7 @@ def build_send_command(arguments):
         'submit_after': bool(arguments.get('submit_after')) if arguments.get('submit_after') is not None else None,
         'wait_ms': arguments.get('wait_ms'),
         'settle_ms': arguments.get('settle_ms'),
+        'until': arguments.get('until'),
         'limit': arguments.get('limit'),
         'strip_ansi': bool(arguments.get('strip_ansi')) if arguments.get('strip_ansi') is not None else None,
     }, terminal_id=arguments.get('terminal_id'))

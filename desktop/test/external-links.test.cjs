@@ -43,6 +43,21 @@ test('browser handoff requires approval, coalesces requests and rechecks lifetim
   assert.deepEqual(opened, ['https://example.com/']);
 });
 
+test('refused destinations are reported without opening or prompting', async () => {
+  let refused = 0;
+  let current = origin;
+  const source = { isDestroyed: () => false, getURL: () => current };
+  const unexpected = async () => { throw new Error('must not run'); };
+  const request = createExternalOpener({ origin, owner: source, confirm: unexpected, open: unexpected,
+    notify: unexpected, reject: () => { refused++; } });
+  assert.equal(await request('http://localhost:3000', source), false);
+  assert.equal(await request('file:///tmp/test', source), false);
+  assert.equal(refused, 2);
+  current = 'https://foreign.invalid';
+  assert.equal(await request('http://localhost:3000', source), false);
+  assert.equal(refused, 2);
+});
+
 test('failed OS browser launch reports a fixed error and releases the pending prompt', async () => {
   let notices = 0;
   const source = { isDestroyed: () => false, getURL: () => origin };

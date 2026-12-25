@@ -14,7 +14,7 @@ function validateAccessUrl(value, origin, authorization = false) {
   return url;
 }
 
-function createBrowserAccess({ origin, session, launcherToken, available, confirm, copy, open, notify, t = create('en').t }) {
+function createBrowserAccess({ origin, session, launcherToken, available, confirm, copy, open, notify, developer = () => false, t = create('en').t }) {
   const base = new URL(origin);
   if (base.origin !== origin || base.protocol !== 'http:' || base.hostname !== '127.0.0.1'
       || !base.port || typeof launcherToken !== 'string' || !launcherToken) throw new Error('Invalid browser access authority.');
@@ -72,9 +72,9 @@ function createBrowserAccess({ origin, session, launcherToken, available, confir
     get menu() { return { label: t('desktop.browser_access.menu'), submenu: [
       { label: t('desktop.browser_access.open'), click: () => run('open') },
       { label: t('desktop.browser_access.copy_authorization'), click: () => run('copy-auth') },
-      { type: 'separator' },
-      { label: t('desktop.browser_access.copy_url'), click: () => run('copy-url') },
-      { label: t('desktop.browser_access.copy_token'), click: () => run('copy-token') },
+      ...(developer() ? [{ type: 'separator' },
+        { label: t('desktop.browser_access.copy_url'), click: () => run('copy-url') },
+        { label: t('desktop.browser_access.copy_token'), click: () => run('copy-token') }] : []),
     ] }; },
   };
 }

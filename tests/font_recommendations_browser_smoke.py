@@ -72,6 +72,7 @@ def test_live_geometry_and_explicit_save(browser, url):
             assert runtime(page) == baseline and storage(page) == stored
             assert page.locator('#font-recommendation-preview .xterm').count() == 0
             assert_no_terminal_mutations(page)
+            page.once('dialog', lambda dialog: dialog.accept())
             page.click('#settings-close')
             open_appearance(page)
             assert page.input_value('#pref-fontFace') == baseline['fontFamily'].removeprefix('"StandTerm Powerline Symbols", ')
@@ -121,6 +122,7 @@ def test_missing_font_invalidation_and_cancellation(browser, url):
         page.evaluate('() => {document.fonts.load = () => new Promise(() => {});}')
         page.click(MEASURE)
         assert page.locator(MEASURE).is_disabled()
+        page.once('dialog', lambda dialog: dialog.accept())
         page.click('#settings-close')
         page.wait_for_function("document.querySelectorAll('.font-measurement-host').length === 0")
         open_appearance(page)

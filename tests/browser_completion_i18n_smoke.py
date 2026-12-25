@@ -278,7 +278,8 @@ def test_paste_chrome_keeps_payload_and_terminal_target(browser, url, locale):
             button.evaluate("element => {element.textContent = 'Display <b>& {action}';}")
             button.click()
             events = fixture.get_emitted(page, 'ssh_input')
-            assert [event['args'][0] for event in events] == ([dict(terminal_id='main',data=raw)] if approve else [])
+            assert [(event['args'][0]['terminal_id'], event['args'][0]['data']) for event in events] == (
+                [('main', raw)] if approve else [])
             page.wait_for_function('() => window.terminalTest.activeTerminalHasFocus()')
             if not approve:
                 page.locator('#paste-review-cancel').evaluate("element => {element.textContent = StandTermI18n.create(StandTermMessages,document.documentElement.lang).t(element.dataset.i18n);}")

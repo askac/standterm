@@ -187,6 +187,31 @@ def test_saved_node_keys_survive_reload_and_authenticate_each_hop(browser, url, 
             signatures = page.evaluate('() => window.terminalTest.getEmitted().filter(item => item.event === "ssh_browser_sign_response").map(item => item.args[0])')
             assert len(signatures) == 3 and all(item['status'] == 'ok' and item.get('credential_id') for item in signatures)
             assert len({item['credential_id'] for item in signatures}) == 3
+
+            # Reconnect signs again with the saved keys, and stops working once they are gone.
+            def end_session():
+                page.locator('.terminal-pane.active .xterm-screen').click()
+                page.keyboard.type('exit\n')
+                page.locator('#reconnect-box').wait_for()
+                assert page.locator('#errorBox').inner_text() == 'SSH session closed.'
+            end_session()
+            page.click('#reconnect-btn')
+            page.wait_for_function('() => window.terminalTest.getActiveAgentState().connected === true')
+            signed = page.evaluate('() => window.terminalTest.getEmitted().filter(item => item.event === "ssh_browser_sign_response").length')
+            assert signed == 6
+            end_session()
+            page.evaluate("""async () => {
+                const db = await openSshSessionsDb();
+                const tx = db.transaction('keys', 'readwrite');
+                tx.objectStore('keys').clear();
+                await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = reject; });
+                db.close();
+            }""")
+            page.click('#reconnect-btn')
+            page.wait_for_function('''() => window.terminalTest.getEmitted().some(
+                item => item.event === "ssh_browser_sign_response" && item.args[0].status === "failed")''')
+            page.locator('#ssh-login-panel .ssh-login-card[data-phase="failed"]').wait_for()
+            assert page.evaluate('() => window.terminalTest.getActiveAgentState().connected') is False
         finally:
             fixture.close_context(context)
 

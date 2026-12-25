@@ -20,10 +20,8 @@ async function run(contents, coreOverlay = false) {
   const click = async () => {
     if (coreOverlay) {
       await contents.executeJavaScript(`document.getElementById('open-overlay-option').dataset.url = ${JSON.stringify(url)};
-        document.getElementById('open-overlay-option').click();
-        document.getElementById('overlay-fallback-open').click();`, true);
-      assert.equal(await contents.executeJavaScript("document.getElementById('overlay-fallback').style.display"), 'flex');
-      assert.equal(await contents.executeJavaScript("document.getElementById('overlay-iframe').getAttribute('src')"), 'about:blank');
+        document.getElementById('open-overlay-option').click(); void 0`, true);
+      assert.notEqual(await contents.executeJavaScript("document.getElementById('url-overlay').style.display"), 'flex');
     } else await contents.executeJavaScript(`window.open(${JSON.stringify(url)}, '_blank', 'noopener,noreferrer'); void 0`, true);
     await new Promise(resolve => setTimeout(resolve, 150));
   };
@@ -38,7 +36,6 @@ async function run(contents, coreOverlay = false) {
     await contents.executeJavaScript("window.open('file:///C:/Windows/notepad.exe'); void 0", true);
     await new Promise(resolve => setTimeout(resolve, 100));
     assert.equal(prompts, 2);
-    if (coreOverlay) await contents.executeJavaScript("document.getElementById('close-overlay').click()");
   } finally { dialog.showMessageBox = originalDialog; shell.openExternal = originalOpen; }
 }
 

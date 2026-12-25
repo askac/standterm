@@ -767,6 +767,7 @@ def test_shcmd_payload_sends_command_line_with_plain_capture_defaults():
         'capture': True,
         'wait_ms': 4000,
         'settle_ms': 250,
+        'until': 'command',
         'limit': 25,
         'strip_ansi': True,
     }
@@ -808,6 +809,7 @@ def test_shcmd_stdin_preserves_existing_newline_and_raw_ansi_choice():
         'capture': True,
         'wait_ms': 3000,
         'settle_ms': 300,
+        'until': 'command',
     }
 
 
@@ -892,6 +894,7 @@ def test_shcmd_run_prints_capture_text_and_posts_send_wait():
                 'capture': True,
                 'wait_ms': 3000,
                 'settle_ms': 300,
+                'until': 'command',
                 'strip_ansi': True,
             },
             'dev_mode': False,

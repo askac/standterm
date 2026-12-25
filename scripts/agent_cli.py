@@ -69,8 +69,8 @@ def parse_args():
     wait_quiet_parser.add_argument('--quiet-ms', type=int, required=True, help='Required terminal quiet time before returning screen')
 
     wait_parser = subparsers.add_parser('wait')
-    wait_parser.add_argument('--for', dest='condition', choices=('output', 'quiet'), required=True, help='Structured wait condition')
-    wait_parser.add_argument('--since', type=int, default=0, help='For output waits, only consider events after this output_seq')
+    wait_parser.add_argument('--for', dest='condition', choices=('output', 'quiet', 'command'), required=True, help='Structured wait condition')
+    wait_parser.add_argument('--since', type=int, default=0, help='For output and command waits, only consider events after this output_seq')
     wait_parser.add_argument('--limit', type=int, default=50, help='Maximum events to include when --include-events is used')
     wait_parser.add_argument('--wait-ms', type=int, required=True, help='Maximum wait time')
     wait_parser.add_argument('--quiet-ms', type=int, help='For quiet waits, required terminal quiet time')
@@ -101,6 +101,7 @@ def parse_args():
     send_wait_parser.add_argument('--wait-ms', type=int, help='Maximum capture wait time')
     send_wait_parser.add_argument('--settle-ms', type=int, help='Output idle time before capture returns')
     send_wait_parser.add_argument('--limit', type=int, help='Maximum captured tail events to return')
+    send_wait_parser.add_argument('--until', choices=('command',), help='Return when the shell reports that the command ended; falls back to --settle-ms')
     send_wait_parser.add_argument('--strip-ansi', action='store_true', help='Strip ANSI/control sequences from captured terminal data')
 
     key_parser = subparsers.add_parser('key')
@@ -301,6 +302,8 @@ def command_payload(args):
             if args.quiet_ms is None:
                 raise SystemExit('wait --for quiet requires --quiet-ms')
             payload['quiet_ms'] = args.quiet_ms
+        else:
+            payload['since_output_seq'] = args.since
     elif command == 'render':
         payload['render_mode'] = args.mode.replace('-', '_')
         payload['wait_ms'] = args.wait_ms
@@ -316,6 +319,8 @@ def command_payload(args):
             payload['capture'] = True
         elif getattr(args, 'capture', False):
             payload['capture'] = True
+        if getattr(args, 'until', None):
+            payload['until'] = args.until
         if getattr(args, 'submit', False):
             if getattr(args, 'key', None):
                 raise SystemExit('--submit can only be used with --text or --stdin')
