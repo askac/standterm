@@ -140,3 +140,24 @@ test('background results wait for focus and show the latest one', async () => {
   f.refocus();
   assert.equal(f.sent.length, before + 1);
 });
+
+test('toolbar actions and window activation return the keyboard to the Core page', async () => {
+  for (const [documentFocused, coreFocused, expected] of [
+    [true, true, ['core']],
+    // Electron can count Core as focused after a page dialog while its document is not.
+    [false, true, ['core', 'toolbar', 'core']],
+    [false, false, ['core']],
+  ]) {
+    const f = fixture(), focused = [];
+    f.win.isFocused = () => true;
+    f.contents.focus = () => focused.push('toolbar');
+    Object.assign(f.core.webContents, { isDestroyed: () => false, isFocused: () => coreFocused,
+      focus: () => focused.push('core'), executeJavaScript: async () => documentFocused });
+    for (const act of [() => f.invoke('focus'), () => f.invoke('record'), () => f.win.emit('focus')]) {
+      focused.length = 0;
+      await act();
+      await new Promise(setImmediate);
+      assert.deepEqual(focused, expected);
+    }
+  }
+});

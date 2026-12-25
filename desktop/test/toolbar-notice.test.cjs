@@ -18,10 +18,11 @@ function fixture(action = 'screenshot-file') {
   elements.get('save').dataset = action.startsWith('menu:') ? { menu: action.slice(5) } : { action };
   const timers = new Map();
   const calls = [];
-  let time = 0, next = 0, receive, fail = false, result = true;
+  let time = 0, next = 0, pointerUp, receive, fail = false, result = true;
   const source = fs.readFileSync(path.join(__dirname, '..', 'toolbar.js'), 'utf8');
   vm.runInNewContext(source, {
     document: { documentElement: {}, getElementById: id => elements.get(id),
+      addEventListener: (type, handler) => { if (type === 'pointerup') pointerUp = handler; },
       querySelectorAll: selector => selector === '[data-action], [data-menu]' ? [elements.get('save')] : [] },
     window: { StandTermDesktopI18n: require('../i18n.js'), desktopToolbar: { onState: callback => { receive = callback; },
       invoke: action => {
@@ -32,7 +33,7 @@ function fixture(action = 'screenshot-file') {
     clearTimeout: id => timers.delete(id),
   });
   return { element: id => elements.get(id), receive, calls, fail: () => { fail = true; },
-    result: value => { result = value; },
+    result: value => { result = value; }, pointerUp: button => pointerUp({ target: { closest: () => button } }),
     tick: ms => {
       const end = time + ms;
       for (;;) {
@@ -134,4 +135,12 @@ test('an actionable notice keeps its button for ten seconds and removes it with 
   f.receive({ notice: 'Downloaded b.txt', noticeId: 2, noticeAction: true });
   f.receive({ notice: 'Copied.', noticeId: 3, noticeAction: false });
   assert.equal(button.hidden, true);
+});
+
+test('clicking the toolbar outside an available button returns the keyboard to Core', () => {
+  const f = fixture();
+  f.pointerUp(f.element('save'));
+  assert.deepEqual(f.calls, ['ready']);
+  f.pointerUp(null);
+  assert.deepEqual(f.calls, ['ready', 'focus']);
 });

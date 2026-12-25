@@ -53,10 +53,20 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
     coreView.setBounds({ x: 0, y: TOOLBAR_HEIGHT, width, height: Math.max(0, height - TOOLBAR_HEIGHT) });
   };
   win.contentView.addChildView(coreView);
-  win.on('focus', () => {
-    // Restore Core's editing target when the native window becomes active.
-    if (!coreView.webContents.isDestroyed()) coreView.webContents.focus();
-  });
+  const focusCore = () => {
+    const core = coreView.webContents;
+    if (core.isDestroyed()) return;
+    core.focus();
+    // After a page dialog Electron can count Core as focused while its document is not, and
+    // then ignores focus(). The answer arrives once the page runs again; moving away first works.
+    core.executeJavaScript('document.hasFocus()').then(focused => {
+      if (focused || win.isDestroyed() || core.isDestroyed() || !win.isFocused() || !core.isFocused()) return;
+      contents.focus();
+      core.focus();
+    }).catch(() => { /* The page was replaced or closed. */ });
+  };
+  // Restore Core's editing target when the native window becomes active.
+  win.on('focus', focusCore);
   win.on('resize', layout);
   win.contentView.on('bounds-changed', layout);
   layout();
@@ -73,6 +83,9 @@ function installToolbar(win, coreView, capture, commands, locale = 'en') {
         || event.senderFrame.url !== TOOLBAR_URL || typeof action !== 'string' || win.isDestroyed()) return false;
     if (action === 'ready') { send(state); await refreshLayout(); return true; }
     if (BrowserWindow.getFocusedWindow() !== win || !win.isVisible() || win.isMinimized()) return false;
+    // A click moved keyboard focus to the toolbar, which has nothing to type into.
+    focusCore();
+    if (action === 'focus') return true;
     if (action.startsWith('menu:')) {
       const id = action.slice(5);
       if (!TOOLBAR_MENUS.includes(id)) return false;

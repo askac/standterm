@@ -1,5 +1,9 @@
 """Check find, copy, scrollback, keyboard control and the compact Agent button."""
 
+import tempfile
+import time
+from pathlib import Path
+
 import agent_browser_smoke as fixture
 from interaction_safety_browser_smoke import (
     active_id, answer_dialog, connect_new_tab, focus_terminal, input_events, start_server, tab, text)
@@ -341,6 +345,82 @@ def test_compact_agent_button(browser, url, locale):
         fixture.close_context(context)
 
 
+def test_fast_typing_keeps_its_order(browser, url):
+    context, page = fixture.new_page(browser, url)
+    text_sent = 'abcdefghijklmnopqrstuvwxyz0123456789\n' * 60
+    with tempfile.TemporaryDirectory() as folder:
+        received = Path(folder, 'typed.txt')
+        try:
+            connect_new_tab(page)
+            run_command(page, 'stty -echo', 'quiet')
+            page.keyboard.type(f"cat > '{received}'\n", delay=15)
+            deadline = time.monotonic() + 10
+            while not received.exists() and time.monotonic() < deadline:
+                page.wait_for_timeout(50)
+            page.evaluate("""text => {
+                const input = document.querySelector('.terminal-pane.active .xterm-helper-textarea');
+                for (const char of text) {
+                    const enter = char === '\\n';
+                    input.dispatchEvent(new KeyboardEvent('keydown', { key: enter ? 'Enter' : char,
+                        keyCode: enter ? 13 : char.toUpperCase().charCodeAt(0), bubbles: true, cancelable: true }));
+                }
+            }""", text_sent)
+            deadline = time.monotonic() + 20
+            while received.stat().st_size < len(text_sent) and time.monotonic() < deadline:
+                page.wait_for_timeout(50)
+            assert received.read_text() == text_sent, 'Typed characters changed their order'
+        finally:
+            fixture.close_context(context)
+
+
+def test_agent_tunnel_workflow_keeps_the_keyboard(browser, url):
+    context, page = fixture.new_page(browser, url)
+    terminal_focused = 'window.terminalTest.activeTerminalHasFocus()'
+    try:
+        fixture.attach_agent(page)
+        page.evaluate("""() => {
+            window.terminalTest.captureTerminalIoForTest();
+            window.terminalTest.applyTerminalListForTest({terminals: [
+                {terminal_id: 'main', connected: true, connection_type: 'ssh', terminal_label: 'Agent host'},
+                {terminal_id: 'second', connected: true, connection_type: 'ssh', terminal_label: 'Target host'}
+            ]});
+        }""")
+
+        def typed_after(*selectors, key=None):
+            for selector in selectors:
+                page.click(selector)
+            if key:
+                page.keyboard.press(key)
+            page.wait_for_function(terminal_focused, timeout=3000)
+            page.evaluate('() => window.terminalTest.clearEmitted()')
+            page.keyboard.type('z')
+            page.wait_for_function("""() => window.terminalTest.getEmitted()
+                .some(item => item.event === 'ssh_input' && item.args[0]?.data === 'z')""", timeout=3000)
+
+        # Grant access in the panel, set up the tunnel, copy its details, then type again.
+        typed_after('#agent-toggle-btn')
+        typed_after('#agent-panel [data-agent-mode="observe"]')
+        typed_after('#agent-panel-close-btn')
+        for button, dialog in [('#agent-tunnel-btn', '#agent-tunnel'), ('#ssh-tunnels-btn', '#ssh-tunnels')]:
+            typed_after(button, dialog + '-close')
+            typed_after(button, key='Escape')
+        # Controls inside an open dialog keep the keyboard.
+        page.click('#agent-tunnel-btn')
+        page.wait_for_selector('#agent-tunnel-apply:not([disabled])')
+        page.click('#agent-tunnel-refresh')
+        page.wait_for_timeout(100)
+        assert not page.evaluate(terminal_focused)
+        page.keyboard.press('Escape')
+        page.wait_for_function(terminal_focused)
+        # Keyboard users keep their place among the controls.
+        page.focus('#agent-toggle-btn')
+        page.keyboard.press('Enter')
+        page.wait_for_timeout(100)
+        assert page.evaluate('document.activeElement.id') == 'agent-toggle-btn'
+    finally:
+        fixture.close_context(context)
+
+
 def main():
     with fixture.load_playwright()[0]() as playwright:
         browser = playwright.chromium.launch(headless=True)
@@ -355,6 +435,8 @@ def main():
                         test_find_keeps_matches_with_copy_on_select(browser, url)
                         test_scrollback_setting(browser, url)
                         test_copy_shortcut_and_mouse_programs(browser, url)
+                        test_agent_tunnel_workflow_keeps_the_keyboard(browser, url)
+                        test_fast_typing_keeps_its_order(browser, url)
                     test_keyboard_control(browser, url, desktop)
                 finally:
                     fixture.stop_server(process)

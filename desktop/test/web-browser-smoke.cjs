@@ -111,8 +111,11 @@ async function run(owner, origin, contents) {
 
     await evaluate("document.cookie = 'fixture=1'; window.onbeforeunload = () => 'stay'; 1");
     assert.equal((await contents.session.cookies.get({ name: 'fixture' })).length, 0);
+    browser.window().focus();
+    await until(() => browser.window().isFocused(), 'web window focus');
     browser.close();
     await until(() => browser.window() === null, 'window closed');
+    await until(() => owner.isFocused(), 'main window focus after the web window closed');
     browser.open(`${SITE}/three`);
     await until(() => browser.window().getTitle() === `${SITE} - /three`, 'reopened window');
     assert.deepEqual(await browser.window().webContents.session.cookies.get({}), []);

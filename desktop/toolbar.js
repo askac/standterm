@@ -35,6 +35,9 @@ for (const button of document.querySelectorAll('[data-action], [data-menu]')) {
     });
   });
 }
+document.addEventListener('pointerup', event => {
+  if (!event.target.closest('button:not(:disabled)')) window.desktopToolbar.invoke('focus').catch(() => {});
+});
 window.desktopToolbar.onState(state => {
   if (typeof state.layoutAvailable === 'boolean') {
     for (const button of document.querySelectorAll('[data-layout]')) {

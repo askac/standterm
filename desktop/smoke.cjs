@@ -169,6 +169,11 @@ async function run(win, origin, contents = win.webContents, browserAccess) {
       await waitFor(contents, `window.terminalTest.getEmitted().some(item =>
         item.event === 'ssh_input' && item.args[0]?.data === 'z')`);
     }
+    // A click on the toolbar leaves the keyboard there until its action returns it.
+    win.webContents.focus();
+    await waitFor(contents, '!document.hasFocus()');
+    assert.equal(await win.webContents.executeJavaScript("window.desktopToolbar.invoke('focus')"), true);
+    await restored();
     win.minimize();
     await waitFor(contents, 'document.visibilityState === "hidden"');
     win.restore(); win.focus();

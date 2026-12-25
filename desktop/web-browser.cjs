@@ -5,6 +5,7 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { create } = require('./i18n.js');
 const { externalUrl, loopbackHost } = require('./external-links.cjs');
+const { returnFocus } = require('./floating-windows.cjs');
 
 const ABORTED = -3; // net::ERR_ABORTED, also reported when another navigation replaces this one.
 
@@ -82,6 +83,7 @@ function createWebBrowser({ owner, origin, openExternal, copyText, showItem, t =
     const target = new BrowserWindow({ title: t('desktop.web.title'), width: 1100, height: 800, show: false,
       webPreferences: { session: isolated, sandbox: true, contextIsolation: true, nodeIntegration: false,
         webviewTag: false, devTools: false, spellcheck: false, safeDialogs: true } });
+    returnFocus(target, owner);
     const contents = target.webContents;
     const report = (message, url) => { offerSystemBrowser(target, message, url).catch(() => {}); };
     const go = raw => {

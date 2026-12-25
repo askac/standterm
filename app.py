@@ -2546,6 +2546,59 @@ pending_terminal_start_context = {}
 # whose lifetime is the owned backend process, not a browser idle timeout.
 active_sessions = {}
 socket_session_tokens = {}
+
+
+class TerminalInputOrder:
+    """Write the terminal input of one browser connection in the order it was sent.
+
+    Every Socket.IO event runs in its own thread, so adjacent keystrokes can
+    otherwise reach the terminal swapped. Whichever thread arrives first writes
+    everything that is due; the others only leave their input here.
+    """
+
+    # The transport is ordered, so after this long a missing input will never come.
+    MAX_GAP_SECONDS = 2.0
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._queues = {}
+
+    def submit(self, sid, terminal_id, sequence, data, write):
+        key = (sid, terminal_id)
+        with self._lock:
+            queue = self._queues.setdefault(
+                key, {'next': 1, 'pending': {}, 'writing': False, 'progress_at': time.monotonic()})
+            pending = queue['pending']
+            if sequence < queue['next']:
+                return
+            if not pending:
+                queue['progress_at'] = time.monotonic()
+            pending[sequence] = data
+            if queue['next'] not in pending and time.monotonic() - queue['progress_at'] > self.MAX_GAP_SECONDS:
+                queue['next'] = min(pending)
+            if queue['writing']:
+                return
+            queue['writing'] = True
+        while True:
+            with self._lock:
+                if queue['next'] not in pending:
+                    queue['writing'] = False
+                    return
+                data = pending.pop(queue['next'])
+                queue['next'] += 1
+                queue['progress_at'] = time.monotonic()
+            try:
+                write(data)
+            except Exception as exc:
+                log_message(f'[!] Terminal input failed: {exc}')
+
+    def discard(self, sid):
+        with self._lock:
+            for key in [key for key in self._queues if key[0] == sid]:
+                del self._queues[key]
+
+
+terminal_input_order = TerminalInputOrder()
 socket_client_ips = {}
 socket_browser_identities = {}
 socket_browser_authorized = {}
@@ -11695,6 +11748,15 @@ def on_ssh_input(data):
     terminal_id = validate_terminal_id_payload(data)
     if not session_token or not terminal_id:
         return
+    sequence = data.get('sequence')
+    if type(sequence) is not int or sequence < 1:
+        write_terminal_input(session_token, terminal_id, data)
+        return
+    terminal_input_order.submit(request.sid, terminal_id, sequence, data,
+                                lambda item: write_terminal_input(session_token, terminal_id, item))
+
+
+def write_terminal_input(session_token, terminal_id, data):
     bridge = get_allowed_bridge(session_token, terminal_id, request.sid, emit_error=True)
     if not bridge:
         return
@@ -11777,6 +11839,7 @@ def on_disconnect(reason=None):
     with image_preview_lock:
         image_preview_viewers.pop(request.sid, None)
     session_token = socket_session_tokens.pop(request.sid, None)
+    terminal_input_order.discard(request.sid)
     client_ip = socket_client_ips.pop(request.sid, 'unknown')
     socket_browser_identities.pop(request.sid, None)
     socket_browser_authorized.pop(request.sid, None)

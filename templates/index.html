@@ -5031,10 +5031,22 @@
                 updateAgentDebugState('agent.privacy_set_requested', state);
             }
 
+            // Core handles events in parallel; the number keeps keystrokes in order for each connection.
+            const terminalInputSequence = { socketId: null, sent: new Map() };
+            function nextTerminalInputSequence(terminalId) {
+                if (terminalInputSequence.socketId !== socket.id) {
+                    terminalInputSequence.socketId = socket.id;
+                    terminalInputSequence.sent.clear();
+                }
+                const sequence = (terminalInputSequence.sent.get(terminalId) || 0) + 1;
+                terminalInputSequence.sent.set(terminalId, sequence);
+                return sequence;
+            }
+
             function sendTerminalInput(state, data) {
                 if (!isCurrentTerminalState(state)) return;
                 if (!socket || !socket.connected || !state || !state.connected || typeof data !== 'string' || !data) return;
-                socket.emit('ssh_input', { terminal_id: state.id, data });
+                socket.emit('ssh_input', { terminal_id: state.id, data, sequence: nextTerminalInputSequence(state.id) });
             }
 
             function focusTerminalAfterPaste(state) {
@@ -7129,6 +7141,22 @@
             function focusActiveTerminal() {
                 const state = getActiveTerminalState();
                 if (state?.connected && !state.inPip) state.term.focus();
+            }
+
+            // Mouse only: keyboard users keep their place among the controls.
+            document.addEventListener('click', event => {
+                const button = event.detail > 0 && event.target.closest?.('#terminal-tabs button, .terminal-pane-heading button, #agent-panel button');
+                if (!button) return;
+                setTimeout(() => {
+                    if ([button, document.body].includes(document.activeElement)
+                        && !document.querySelector(OPEN_DIALOG_SELECTOR)) focusActiveTerminal();
+                }, 0);
+            }, true);
+            // A closing dialog returns focus to the button that opened it, where Enter would open it again.
+            for (const dialog of [agentConnectDialog, agentTunnelDialog, sshTunnelsDialog]) {
+                dialog.addEventListener('close', () => {
+                    if (!document.querySelector(OPEN_DIALOG_SELECTOR)) focusActiveTerminal();
+                });
             }
 
             function runTerminalPaneAction(state, sourceId) {

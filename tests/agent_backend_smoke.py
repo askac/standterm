@@ -8618,6 +8618,31 @@ def test_capability_queries_are_authorized_and_not_human_input():
     client.disconnect()
 
 
+def test_numbered_ssh_input_is_written_in_order():
+    client = make_client()
+    session_token = current_session_token()
+    bridge = add_dummy_bridge(session_token)
+
+    def send(sequence, data):
+        client.emit('ssh_input', {'terminal_id': standterm.TERMINAL_ID_MAIN, 'data': data, 'sequence': sequence})
+
+    for sequence, data in ((2, 'b'), (3, 'c'), (1, 'a'), (4, None), (5, 'd'), (3, 'repeated')):
+        send(sequence, data)
+    assert bridge.writes == ['a', 'b', 'c', 'd']
+    with patch.object(standterm.terminal_input_order, 'MAX_GAP_SECONDS', -1):
+        send(8, 'after a gap')
+    send(9, 'next')
+    assert bridge.writes[4:] == ['after a gap', 'next']
+    client.disconnect()
+    assert not standterm.terminal_input_order._queues
+    # A new connection starts counting again.
+    client = make_client()
+    bridge = add_dummy_bridge(current_session_token())
+    send(1, 'reconnected')
+    assert bridge.writes == ['reconnected']
+    client.disconnect()
+
+
 def test_ssh_input_records_agent_metadata_after_validation():
     client = make_client()
     session_token = current_session_token()
@@ -9096,6 +9121,7 @@ def main():
         test_transcript_retains_batched_terminal_output_and_utf8_boundaries,
         test_terminal_bridge_tracks_shared_session_metadata,
         test_ssh_target_metadata_is_structured_and_access_scoped,
+        test_numbered_ssh_input_is_written_in_order,
         test_ssh_input_records_agent_metadata_after_validation,
         test_capability_queries_are_authorized_and_not_human_input,
         test_agent_input_metadata_bounds_and_sanitized_preview,
