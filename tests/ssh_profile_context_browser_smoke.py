@@ -301,7 +301,7 @@ def test_inline_draft_promotes_to_route_without_saving_on_cancel(browser, url):
         assert len(state['profiles']) == 1 and state['profiles'][0]['name'] == 'New draft'
         assert len(state['nodes']) == 2, state
         assert fields.is_hidden()
-        assert page.locator('#ssh-profile-save').inner_text() == 'Save name'
+        assert page.locator('#ssh-profile-save').inner_text() == 'Save'
         assert 'jump.test' in editor(page)['summary'] and 'target.test' in editor(page)['summary']
     finally:
         fixture.close_context(context)

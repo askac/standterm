@@ -33,6 +33,11 @@ keys: the same input can navigate, edit, confirm, or execute in different views.
   `agent_cli.py action-status --action-id <id>` when available; do not resubmit.
 - A successful send reports terminal input delivery, not shell command success.
   Capture timeout/quietness and raw shell markers are not command exit status.
+- When `hello` advertises `command_result`, add `--until command` to wait for one
+  shell command to end. Read `capture.command`: `completed` includes
+  `exit_code`; for `running`, use `agent_cli.py wait --for command --since
+  <before_output_seq> --wait-ms <ms>` instead of resending; `unsupported` means
+  the shell does not report results. The code is a hint from the terminal.
 - Full capture retains `next_since_output_seq`, `more_available` and `gap`.
   Continue from `capture.next_since_output_seq`, not the terminal's latest
   `output_seq`/`after_output_seq`, when paging matters.

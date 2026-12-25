@@ -362,6 +362,67 @@ def test_desktop_links_and_context_menu(browser, url, desktop):
         fixture.close_context(context)
 
 
+def test_history_picker_keeps_the_connection_panel_still(browser, url, locale, screenshots=None):
+    """Opening a long history list must not resize, scroll or wrap the panel behind it."""
+    context, page = fixture.new_page(browser, url, ui_language=locale)
+    measure = """() => {
+        const rect = id => document.getElementById(id).getBoundingClientRect().toJSON();
+        const controls = document.getElementById('controls');
+        return { controls: rect('controls'), toggle: rect('ssh-session-picker-toggle'),
+            scrollHeight: controls.scrollHeight, clientWidth: controls.clientWidth,
+            labels: [...document.querySelectorAll('.mode-selector label')].map(item => item.offsetHeight) };
+    }"""
+    try:
+        page.click('#new-tab-btn')
+        page.click('label[data-mode=ssh]')
+        page.evaluate("""() => window.terminalTest.setSshSessionState({ history: [], profiles:
+            Array.from({ length: 24 }, (_, i) => ({ id: `profile-${i}`, sortOrder: i, name: `Server ${i}`,
+                host: `host-${i}.example`, port: '22', username: 'user', keyId: null })) })""")
+        page.add_style_tag(content='#policy-debug-panel { display: none !important; }')
+        panel = page.locator('#ssh-session-picker-panel')
+
+        def reveal_toggle():
+            # Scrolling closes the list, so let the scroll event settle before opening it.
+            page.locator('#ssh-session-picker-toggle').scroll_into_view_if_needed()
+            page.wait_for_timeout(100)
+
+        for height in (1000, 887, 640, 480):
+            page.set_viewport_size({'width': 900, 'height': height})
+            reveal_toggle()
+            before = page.evaluate(measure)
+            assert len(set(before['labels'])) == 1 and before['labels'][0] < 45, (locale, height, before['labels'])
+            page.click('#ssh-session-picker-toggle')
+            assert panel.is_visible(), (locale, height)
+            assert page.evaluate(measure) == before, (locale, height, 'the open list changed the panel')
+            box = panel.bounding_box()
+            assert box['y'] >= 0 and box['y'] + box['height'] <= height, (locale, height, box)
+            assert box['height'] >= 120, (locale, height, box)
+            assert abs(box['x'] - before['toggle']['x']) < 1, (locale, height, box)
+            if screenshots:
+                page.screenshot(path=f'{screenshots}/picker-{locale}-{height}.png')
+            page.click('#ssh-session-picker-toggle')
+            assert not panel.is_visible(), (locale, height, 'the button did not close the list')
+
+        # The last entry is reachable and selecting it fills the form.
+        reveal_toggle()
+        page.click('#ssh-session-picker-toggle')
+        page.click('.ssh-session-picker-entry[data-entry-id=profile-23]')
+        assert page.input_value('#host') == 'host-23.example'
+        assert not panel.is_visible()
+
+        for dismiss in (lambda: page.mouse.click(5, 300),
+                        lambda: page.set_viewport_size({'width': 880, 'height': 480}),
+                        lambda: page.evaluate("document.getElementById('controls').scrollTop = 0"),
+                        lambda: page.evaluate("window.standtermUi.run('settings')")):
+            reveal_toggle()
+            page.click('#ssh-session-picker-toggle')
+            assert panel.is_visible()
+            dismiss()
+            page.wait_for_function("!document.getElementById('ssh-session-picker-panel').matches(':popover-open')")
+    finally:
+        fixture.close_context(context)
+
+
 def start_server(desktop=False):
     """Start with Local Shell as an unforced default, as a normal launch does."""
     original_popen = fixture.subprocess.Popen
@@ -389,6 +450,7 @@ def main():
                         test_settings_keeps_typing_out_of_the_terminal(browser, url)
                         for locale in ('en', 'zh-TW'):
                             test_hidden_approval_is_visible(browser, url, locale)
+                            test_history_picker_keeps_the_connection_panel_still(browser, url, locale)
                         test_closing_a_connected_tab_asks_first(browser, url)
                         test_ended_shell_can_be_reopened(browser, url)
                         test_reconnect_repeats_device_settings(browser, url)

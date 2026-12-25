@@ -18,6 +18,7 @@ EXTERNAL_AGENT_CAPABILITIES = [
     'send',
     'typed_send',
     'send_capture',
+    'command_result',
     'submit_after',
     'strip_ansi',
     'file_copy',
@@ -253,7 +254,7 @@ def parse_external_agent_wait_condition(command):
     if not isinstance(condition, str):
         return None
     condition = condition.strip().lower().replace('-', '_')
-    if condition in {'output', 'quiet'}:
+    if condition in {'output', 'quiet', 'command'}:
         return condition
     return None
 

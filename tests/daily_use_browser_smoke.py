@@ -233,7 +233,7 @@ def test_keyboard_control(browser, url, desktop):
         fixture.close_context(context)
 
 
-def test_compact_agent_button_confirms_direct_input(browser, url, locale):
+def test_compact_agent_button(browser, url, locale):
     context, page = fixture.new_page(browser, url, ui_language=locale)
     try:
         terminal = connect_new_tab(page)
@@ -242,22 +242,38 @@ def test_compact_agent_button_confirms_direct_input(browser, url, locale):
         assert close.bounding_box()['x'] - button.bounding_box()['x'] - button.bounding_box()['width'] >= 10
         requests = lambda: fixture.get_emitted(page, 'agent_mode_set')
         fixture.clear_emitted(page)
-        messages = answer_dialog(page, accept=False)
-        button.click()
-        label = tab(page, terminal).locator('.tab-title').inner_text()
-        assert messages == [text(page, 'agent.access.confirm_direct', {'target': label})]
-        page.wait_for_timeout(150)
-        assert requests() == [], 'Declining still granted access'
-        messages = answer_dialog(page, accept=True)
+        unexpected = answer_dialog(page, accept=False)
+        focus_terminal(page)
         button.click()
         fixture.wait_for_agent(page, "state.mode === 'direct_active' && state.external_token?.status === 'active'")
-        assert len(messages) == 1
+        assert unexpected == [] and len(requests()) == 1
 
-        # Renewing the same permission does not ask again.
-        unexpected = answer_dialog(page, accept=False)
+        # The terminal keeps the keyboard, so typing and input methods continue to work.
+        for click in (button.click, page.locator('#agent-pause-btn').click, page.locator('#agent-access-mint-btn').click):
+            click()
+            assert page.evaluate('window.terminalTest.activeTerminalHasFocus()')
+            page.wait_for_timeout(300)
+            assert page.evaluate('window.terminalTest.activeTerminalHasFocus()')
+        run_command(page, 'true', 'typed')
+
+        # A token that lasts until the tab closes is marked instead of counting down.
+        page.click('#quick-settings')
+        page.select_option('#pref-agentTokenLifetime', 'session')
+        page.select_option('#pref-agentHistory', 'maximum')
+        page.check('#pref-agentCommandResults')
+        page.click('#settings-save')
         button.click()
-        page.wait_for_function("window.terminalTest.getActiveAgentState()?.external_token?.status === 'active'")
-        assert unexpected == []
+        countdown = tab(page, terminal).locator('.tab-agent-countdown')
+        page.wait_for_function("element => element.textContent === '(\u221e)'", arg=countdown.element_handle())
+        assert text(page, 'agent.token.tab_session', {'permission': text(page, 'agent.permission.direct')}) \
+            in tab(page, terminal).get_attribute('title')
+
+        # New Local Shell connections report command results.
+        fixture.clear_emitted(page)
+        connect_new_tab(page)
+        started = fixture.get_emitted(page, 'start_ssh')[-1]['args'][0]
+        assert started['shell_integration'] is True and started['agent_history'] == 'maximum'
+        run_command(page, 'false', 'integrated')
     finally:
         fixture.close_context(context)
 
@@ -272,7 +288,7 @@ def main():
                     if not desktop:
                         for locale in ('en', 'zh-TW'):
                             test_find_and_copy(browser, url, locale)
-                            test_compact_agent_button_confirms_direct_input(browser, url, locale)
+                            test_compact_agent_button(browser, url, locale)
                         test_find_keeps_matches_with_copy_on_select(browser, url)
                         test_scrollback_setting(browser, url)
                     test_keyboard_control(browser, url, desktop)

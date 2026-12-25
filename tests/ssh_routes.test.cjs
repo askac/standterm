@@ -125,3 +125,16 @@ test('network preference belongs to entries and survives cross-platform exports'
     invalid.profiles[0].networkOrigin = 'unknown';
     assert.throws(() => routes.importState(empty, invalid), /Invalid SSH network origin/);
 });
+
+test('Agent settings stay with profiles and unknown limits become the strictest', () => {
+    const state = graph({ A: null }, ['A', 'A']);
+    Object.assign(state.profiles[0], { agentNotes: 'Production', agentModeLimit: 'approval_pending' });
+    state.profiles[1].agentModeLimit = 'unknown';
+    state.history.push({ ...state.profiles[0], id: 'recent' });
+    const empty = { version: 2, revision: 0, nodes: [], profiles: [], history: [] };
+    const imported = routes.importState(empty, JSON.parse(JSON.stringify(routes.exportState(state))));
+    assert.deepEqual(imported.profiles.map(entry => [entry.agentNotes, entry.agentModeLimit]),
+        [['Production', 'approval_pending'], ['', 'observe']]);
+    assert.ok(!Object.hasOwn(imported.history[0], 'agentNotes'));
+    assert.deepEqual(routes.agentSettings(undefined), { agentNotes: '', agentModeLimit: 'direct_active' });
+});

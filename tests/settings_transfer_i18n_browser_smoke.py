@@ -24,6 +24,11 @@ def message(page, key, params=None):
     return value
 
 
+TELNET_PROFILE = {'name':'Console','host':'console.test','port':'23','encoding':'utf-8','networkOrigin':'core',
+                  'terminalType':'vt220','enterKey':'cr','backspace':'bs','localEcho':'auto','negotiation':'passive','keepalive':'60',
+    'agentNotes':'','agentModeLimit':'direct_active'}
+
+
 def new_page(browser, url, locale):
     context = browser.new_context(viewport={'width':1280, 'height':800}, locale='en-US')
     page = context.new_page()
@@ -32,7 +37,8 @@ def new_page(browser, url, locale):
     page.add_init_script("""if (!localStorage.getItem('terminal.pref.v1')) {
         localStorage.setItem('terminal.pref.v1', JSON.stringify(%s));
         localStorage.setItem('agentPanelPosition.v1', JSON.stringify(%s));
-    }""" % (json.dumps(initial), json.dumps(INITIAL_POSITION)))
+        localStorage.setItem('standterm.telnetProfiles.v1', JSON.stringify([%s]));
+    }""" % (json.dumps(initial), json.dumps(INITIAL_POSITION), json.dumps(TELNET_PROFILE)))
     page.goto(fixture.debug_url(url), wait_until='domcontentloaded')
     page.wait_for_function('() => window.terminalTest?.getSocketState().connected === true')
     page.add_style_tag(content='#debug-hud, #payload-log { display:none !important; }')
@@ -66,6 +72,8 @@ def payload(locale):
     return {'format':'standterm-browser-settings','version':1,'exportedAt':'2026-09-20T00:00:00Z',
             'preferences':{'copyOnSelect':True,'saveSshHistory':True,'uiLanguage':locale},
             'ui':{'agentPanelPosition':{'left':123,'top':130}},
+            'telnet':{'profiles':[TELNET_PROFILE,{'name':'Console','host':'imported.test','port':'2323'}],
+                      'history':[{'host':'recent.test','port':'23'}]},
             'ssh':{'version':2,'revision':0,
                    'profiles':[{'id':'profile-primary','name':'Imported <b>& {profiles}','startNodeId':'import-jump'},
                                {'id':'profile-other','name':'Shared target','startNodeId':'import-target'}],
@@ -120,6 +128,7 @@ def test_export_download_keeps_data_and_excludes_keys(browser, url):
             assert inner['ssh']['profiles'][0]['id'] == 'profile-primary'
             assert inner['ssh']['profiles'][0]['name'] == PROFILE_NAME
             assert any(node['endpoint'] == {'host':'local.test','port':'2222','username':'local-user'} for node in inner['ssh']['nodes'])
+            assert inner['telnet'] == {'profiles':[TELNET_PROFILE],'history':[]}
             assert 'keys' not in inner and all('keyId' not in profile for profile in inner['ssh']['profiles'])
             keyed = [node for node in inner['ssh']['nodes'] if node['authentication']['method'] == 'browser-key']
             assert keyed and all(node['authentication']['keyRef'] is None for node in keyed)
@@ -143,7 +152,7 @@ def test_import_confirmation_cancel_preserves_all_state(browser, url):
             page.wait_for_function('() => document.getElementById("settings-import-file").value === ""')
             assert len(prompts) == 1
             assert prompts[0] == message(page, 'settings.transfer.confirm', {
-                'preferences':3,'profiles':2,'history':7,'limit':6})
+                'preferences':3,'profiles':2,'history':7,'telnet_profiles':2,'telnet_history':1,'limit':6})
             assert snapshot(page) == before
             page.wait_for_timeout(100)
             assert page.evaluate('() => window.transferDocumentMarker') == 'original'
@@ -163,7 +172,7 @@ def test_import_merges_data_and_reloads_provided_preferences(browser, url):
             if locale == 'zh-TW':
                 imported['ui']['agentPanelPosition'] = None
             expected_prompt = message(page, 'settings.transfer.confirm', {
-                'preferences':3,'profiles':2,'history':7,'limit':6})
+                'preferences':3,'profiles':2,'history':7,'telnet_profiles':2,'telnet_history':1,'limit':6})
             expected_status = message(page, 'settings.transfer.imported')
             statuses = []
             page.expose_function('recordTransferStatus', lambda value: statuses.append(value))
@@ -192,6 +201,10 @@ def test_import_merges_data_and_reloads_provided_preferences(browser, url):
             assert page.locator('#ssh-save-history').is_checked()
             position = imported['ui']['agentPanelPosition']
             assert json.loads(after['storage'].get('agentPanelPosition.v1','null')) == position
+            telnet = json.loads(after['storage']['standterm.telnetProfiles.v1'])
+            assert telnet[0] == TELNET_PROFILE
+            assert [(item['name'],item['host']) for item in telnet[1:]] == [('Console (2)','imported.test')]
+            assert [item['host'] for item in json.loads(after['storage']['standterm.telnetHistory.v1'])] == ['recent.test']
             merged = after['ssh']
             assert merged['profiles'][:2] == before['ssh']['profiles']
             assert len(merged['profiles']) == 4

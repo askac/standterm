@@ -8,7 +8,7 @@ import agent_browser_smoke as fixture
 from settings_transfer_i18n_browser_smoke import message, new_page, snapshot
 
 
-TABS = ['general','appearance','ssh-sessions','server','diagnostics']
+TABS = ['general','appearance','ssh-sessions','telnet-profiles','server','diagnostics']
 CUSTOM_FONT = '"Fixture <b>& {font}", monospace'
 ACCESS_MUTATIONS = {'agent_mode_set','agent_attach','agent_detach','agent_pause',
                     'agent_external_token_create','start_ssh','stop_ssh'}

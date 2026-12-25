@@ -8,6 +8,8 @@ from typing import Any, Optional
 
 from terminal_capabilities import CAPABILITY_RESPONSE_WINDOW, MAX_CAPABILITY_QUERIES_PER_OUTPUT
 
+from .shell_integration import ShellCommandTracker
+
 
 @dataclass(frozen=True)
 class BackendPolicyContext:
@@ -184,6 +186,11 @@ class TerminalBridge:
     connection_type = None
     terminal_kind = None
     terminal_label = None
+    # Set by the operator's connection profile. Notes are guidance; the limit is enforced by Core.
+    agent_notes = ''
+    agent_mode_limit = None
+    # Output kept for Agent reads. Browser replay always uses the runtime limits.
+    history_scale = 1
     _default_runtime = None
 
     @classmethod
@@ -205,6 +212,7 @@ class TerminalBridge:
         self.capability_epoch = secrets.token_urlsafe(12)
         self.capability_responses = {}
         self.last_output_at = None
+        self.shell_commands = ShellCommandTracker()
         self.replay_buffer = deque()
         self.replay_buffer_bytes = 0
         self.input_lock = threading.RLock()
@@ -222,6 +230,8 @@ class TerminalBridge:
             rows,
         )
         metadata['files_available'] = bool(self.files_available())
+        if self.agent_mode_limit:
+            metadata['agent_mode_limit'] = self.agent_mode_limit
         return metadata
 
     def files_available(self):
@@ -243,6 +253,7 @@ class TerminalBridge:
             'output_seq': self.output_seq,
             'last_output_at': self.last_output_at,
             'terminal_quiet_ms': terminal_quiet_ms,
+            'shell_command': self.shell_commands.public_state(),
         }
 
     def update_terminal_size(self, cols, rows):
@@ -269,6 +280,8 @@ class TerminalBridge:
                 payload.setdefault('output_seq', self.output_seq)
                 payload['capability_epoch'] = self.capability_epoch
                 self._remember_terminal_payload(payload)
+                if isinstance(payload.get('data'), str):
+                    self.shell_commands.feed(payload['data'], self.output_seq)
                 self.runtime.append_transcript(
                     self.owner_session,
                     self.terminal_id,
@@ -294,15 +307,22 @@ class TerminalBridge:
         self.replay_buffer.append(dict(payload))
         self.replay_buffer_bytes += payload_size
         while (
-            len(self.replay_buffer) > self.runtime.max_replay_events
-            or self.replay_buffer_bytes > self.runtime.max_replay_bytes
+            len(self.replay_buffer) > self.runtime.max_replay_events * self.history_scale
+            or self.replay_buffer_bytes > self.runtime.max_replay_bytes * self.history_scale
         ):
             removed = self.replay_buffer.popleft()
             removed_data = removed.get('data', '')
             self.replay_buffer_bytes -= len(removed_data.encode('utf-8', errors='ignore'))
 
     def replay_to(self, sid):
-        for payload in list(self.replay_buffer):
+        payloads = []
+        remaining = self.runtime.max_replay_bytes
+        for payload in list(self.replay_buffer)[:-self.runtime.max_replay_events - 1:-1]:
+            remaining -= len(payload['data'].encode('utf-8', errors='ignore'))
+            if remaining < 0:
+                break
+            payloads.append(payload)
+        for payload in reversed(payloads):
             self.runtime.emit_socket('ssh_output', dict(payload, replay=True), room=sid)
 
     def write_capability_response(self, epoch, output_seq, query_index, response, *, query_identity=None):

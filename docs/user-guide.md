@@ -213,6 +213,17 @@ StandTerm has four terminal backends:
 - `telnet`: Connect directly to a device Telnet console without an OS Telnet
   client. Choose UTF-8, Big5, or Latin-1; on WSL, Advanced can use the Windows
   network when the Windows TCP helper is available. Telnet sends data in plaintext.
+  History and saved profiles work as they do for SSH, and **Settings > Telnet
+  profiles** edits, reorders, and deletes them. Advanced options, saved with each
+  profile, help with older or unusual devices:
+  - **Terminal type**: The name reported to the device. Display stays xterm-compatible.
+  - **Enter key sends**: `CR LF` by default. Try `CR` if each Enter counts twice.
+  - **Backspace key sends**: Choose `BS (^H)` if Backspace prints `^?` or does nothing.
+  - **Local echo**: Shows typed text until the device echoes it. Leave it off if
+    characters appear twice.
+  - **Option negotiation**: Choose **Wait for the server** for raw TCP or serial
+    consoles that show stray characters on connect.
+  - **Keepalive**: Sends a Telnet no-operation command when idle.
 - `local_shell`: Start a shell on the StandTerm host when the browser is local or
   explicitly authorized. On WSL, the UI lets you choose `bash`, `cmd.exe`, or
   `powershell.exe`; `bash` is the default.
@@ -374,7 +385,7 @@ cancelling returns to the unchanged Direct draft. Shared nodes in other entries
 remain unchanged by default.
 
 Multi-node entries show names, ordering and full route summaries in the first
-level. **Save name** only renames the selected entry. **Edit connection…** opens
+level. **Save** stores the name and AI agent settings. **Edit connection…** opens
 all nodes in a separate editor; **Save route** stores all node and referenced
 key changes for the next connection. **New profile** starts an inline draft from
 the current SSH tab's target, or Quick Connect when no SSH tab is connected.
@@ -402,6 +413,18 @@ Use **Host identity** to assign an optional **Host key alias** when
 different locations use the same IP and port. Each alias has its own saved trust
 identity; it does not change the network address. A blank alias keeps the normal
 host/port identity. Saved profile names do not create separate trust identities.
+
+SSH and Telnet profiles have two settings for AI agents:
+
+- **Notes for AI agents**: Authorized agents receive this text when they connect
+  to the tab, for example “Cisco IOS, run `terminal length 0` first.” Notes are
+  guidance only. Do not enter passwords.
+- **Agent permission limit**: **No limit** (default), **Approval required** or
+  **Read only**. Core rejects a higher permission, and **Authorize agent** uses
+  the limit instead of a higher default. The limit applies to connections that
+  use the profile, not to other connections to the same host.
+
+Changes apply to the next connection, including **Reconnect**.
 
 ### SSH Jump Routes
 
@@ -874,7 +897,9 @@ are removed on graceful shutdown; tokens are invalid after server restart even
 if a crash leaves a stale file behind.
 
 These files contain bearer tokens with sliding idle timeouts. A standard mint
-uses five idle minutes by default; the optional 3x mint uses fifteen. Each valid
+uses five idle minutes by default; the optional 3x mint uses fifteen. **Settings >
+General > Token lifetime** selects the lifetime used by **Authorize agent**;
+**Until the tab closes** has no idle limit, and the tab shows **(∞)**. Each valid
 external-agent command extends its token by the selected idle duration. Tokens
 are still invalidated by terminal close, browser Agent detach/disconnect,
 server restart, or explicit revoke. Do not commit these files, paste them into
@@ -933,8 +958,30 @@ For one-line shell checks in an already-attached shell terminal,
 browser terminal for a human operator, while the helper returns captured
 terminal output as stdout. Use `--json` when an agent needs a structured
 `status`, `stdout`, and capture state. This is a terminal helper, not a
-subprocess exec API; it does not provide a reliable shell exit code or separate
-stderr.
+subprocess exec API, and it does not provide separate stderr.
+
+### Command Results
+
+Agents can wait for a command to end and read its exit code when the shell
+reports them. Without this, they can only wait for output to pause.
+
+- **Local Shell**: Turn on **Settings > General > Report command results from
+  Local Shell**. It is off by default and applies to new bash (4.4 or newer), zsh
+  and PowerShell connections. Your own startup files still load.
+- **SSH hosts**: Copy `standterm.bash`, `standterm.zsh` or `standterm.ps1` from
+  `scripts/shell-integration/` to the host and load it at the end of `~/.bashrc`,
+  `~/.zshrc` or `$PROFILE`, for example `. ~/standterm.bash`. Shells that already
+  send OSC 133 marks need no change.
+- **Other devices**: Switches, VAX/VMS and cmd.exe do not report results.
+
+`agent_shcmd.py --json` returns the result in `capture.command`. A remote program
+can forge these marks, so treat the exit code as a hint.
+
+**Output an agent can read back** in the same settings keeps about 200 KB, 1 MB or
+4 MB per terminal. It does not change your own scrollback. The size applies to
+new connections and uses Core memory.
+
+### File Copies and Agent Tools
 
 `agent_scp.py` copies one regular file through the StandTerm backend between
 any two attached SSH or Local Shell terminals. Both terminals need separately

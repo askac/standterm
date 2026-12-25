@@ -3,12 +3,14 @@ import os
 import secrets
 import select
 import stat
+import subprocess
 import sys
 import threading
 import time
 from pathlib import Path
 
 from .base import BackendSettingSchema, BackendStartFieldSchema, TerminalBackendPlugin, TerminalBridge
+from .shell_integration import integrate_shell, wsl_windows_path
 from .terminfo import add_local_rgb_terminfo
 from runtime_logging import log_message
 
@@ -66,6 +68,7 @@ class LocalShellBridge(TerminalBridge):
         shell_config = shell_config or get_default_local_shell_config()[0]
         self.shell = shell_config['shell_display']
         self.shell_command = shell_config['shell_command']
+        self.shell_environment = shell_config.get('shell_environment') or {}
         self.terminal_kind = shell_config['terminal_kind']
         self.terminal_label = shell_config['terminal_label']
         self._output_decoder = codecs.getincrementaldecoder('utf-8')(errors='replace')
@@ -703,6 +706,7 @@ class LocalShellBridge(TerminalBridge):
         env['TERM'] = self._ssh_term
         env['COLORTERM'] = 'truecolor'
         env['TERM_PROGRAM'] = 'StandTerm'
+        env.update(self.shell_environment)
         add_local_rgb_terminfo(env)
         return env
 
@@ -1028,7 +1032,20 @@ class LocalShellBackendPlugin(TerminalBackendPlugin):
         shell_config, shell_error = self._get_local_shell_config(requested_kind)
         if shell_error:
             return None, shell_error
+        if data.get('shell_integration') is True:
+            shell_config = self._integrate_shell(shell_config)
         return {'local_shell_config': shell_config}, None
+
+    def _integrate_shell(self, shell_config):
+        try:
+            integrated = integrate_shell(shell_config, os.environ, wsl_windows_path if self._is_wsl() else None)
+        except (OSError, subprocess.SubprocessError) as exc:
+            log_message(f'[!] Command result marks are unavailable: {exc}')
+            return shell_config
+        if not integrated:
+            return shell_config
+        command, environment = integrated
+        return {**shell_config, 'shell_command': command, 'shell_environment': environment}
 
     def create_bridge(self, session_token, terminal_id, payload):
         return self._bridge_cls(
