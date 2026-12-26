@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { releaseIdentity, stagedReleaseIdentity, artifactNames } = require('../release-identity.cjs');
+const { BUNDLE_HELPERS, bundleFiles, verifyBundle } = require('../bundle-files.cjs');
 
 function fixture(t, coreVersion = '2.11.0-dev', desktopVersion = '0.4.4') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'standterm-release-test-'));
@@ -67,7 +68,7 @@ test('release identity rejects missing, malformed and inconsistent build inputs'
 test('builder uses staged paired names without changing installer SemVer ordering', t => {
   const f = fixture(t);
   f.write('release-identity.json', releaseIdentity(f.directory));
-  for (const name of ['electron-builder.cjs', 'release-identity.cjs']) {
+  for (const name of ['electron-builder.cjs', 'release-identity.cjs', 'bundle-files.cjs']) {
     fs.copyFileSync(path.join(__dirname, '..', name), path.join(f.directory, name));
   }
   const builder = require(path.join(f.directory, 'electron-builder.cjs'));
@@ -82,10 +83,52 @@ test('builder uses staged paired names without changing installer SemVer orderin
   assert.ok(semver.lt('0.4.4-2.11.0-dev', '0.4.4'));
 });
 
+test('bundle filters reject cache paths, traversal and glob syntax even in a manifest', () => {
+  for (const file of ['__pycache__/runtime.py', 'scripts/__PYCACHE__/a.py', 'x.pyc', 'tools/x.PYO',
+    '../extra', '/extra', 'scripts/**', 'scripts/a?.py', 'a[1]', 'a\\b']) {
+    assert.throws(() => bundleFiles({ files: { [file]: 'hash' } }), /Invalid Core bundle path/);
+  }
+});
+
+test('builder copies only declared bundle files and rejects unexpected output', t => {
+  const f = fixture(t);
+  f.write('release-identity.json', releaseIdentity(f.directory));
+  for (const name of ['electron-builder.cjs', 'release-identity.cjs', 'bundle-files.cjs']) {
+    fs.copyFileSync(path.join(__dirname, '..', name), path.join(f.directory, name));
+  }
+  const root = path.join(f.directory, 'bundle');
+  for (const file of BUNDLE_HELPERS) f.write('bundle/' + file, 'helper');
+  fs.mkdirSync(path.join(root, '__pycache__'));
+  f.write('bundle/__pycache__/runtime.cpython-313.pyc', 'private path');
+  const builder = require(path.join(f.directory, 'electron-builder.cjs'));
+  const expected = ['manifest.json', ...BUNDLE_HELPERS, 'core/core_version.py'];
+  assert.deepEqual(builder.extraResources, [{ from: 'bundle', to: 'bundle', filter: expected }]);
+  const check = () => builder.afterPack({ packager: { getResourcesDir: () => f.directory } });
+  assert.throws(check, /Unexpected bundle entry: __pycache__/);
+  fs.rmSync(path.join(root, '__pycache__'), { recursive: true });
+  check();
+  f.write('bundle/core/extra.pyc', 'bytecode');
+  assert.throws(check, /Unexpected bundle entry/);
+  fs.unlinkSync(path.join(root, 'core/extra.pyc'));
+  fs.unlinkSync(path.join(root, 'runtime.py'));
+  assert.throws(check, /Missing bundle files: runtime.py/);
+});
+
+test('bundle inspection rejects empty directories and links', t => {
+  const { directory, manifest } = fixture(t);
+  const root = path.join(directory, 'bundle');
+  const inspect = () => verifyBundle(root, bundleFiles(manifest));
+  fs.mkdirSync(path.join(root, 'other'));
+  assert.throws(inspect, /Unexpected bundle entry: other/);
+  fs.rmdirSync(path.join(root, 'other'));
+  fs.symlinkSync(path.join(root, 'core'), path.join(root, 'linked'), 'junction');
+  assert.throws(inspect, /Unexpected bundle entry: linked/);
+});
+
 test('builder separates installers from intermediate output and evidence', t => {
   const f = fixture(t);
   f.write('release-identity.json', releaseIdentity(f.directory));
-  for (const name of ['electron-builder.cjs', 'release-identity.cjs']) {
+  for (const name of ['electron-builder.cjs', 'release-identity.cjs', 'bundle-files.cjs']) {
     fs.copyFileSync(path.join(__dirname, '..', name), path.join(f.directory, name));
   }
   const builder = require(path.join(f.directory, 'electron-builder.cjs'));

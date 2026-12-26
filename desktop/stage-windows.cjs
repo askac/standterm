@@ -8,6 +8,7 @@ const { createHash } = require('node:crypto');
 const { writeIcon } = require('./build-icon.cjs');
 const { coreFiles: selectCoreFiles, validateCoreFiles } = require('./core-files.cjs');
 const { releaseIdentity } = require('./release-identity.cjs');
+const { BUNDLE_HELPERS } = require('./bundle-files.cjs');
 
 const platform = process.argv.includes('--macos') ? 'macos' : 'windows';
 if (platform === 'macos' && process.platform !== 'darwin') throw new Error('Stage macOS on a native Mac.');
@@ -39,8 +40,9 @@ const shellFiles = [
   'window-state.cjs', 'startup-window.cjs',
   'test/toolbar-smoke.cjs',
   'browser-access.cjs',
-  'help-menu.cjs', 'preferences.cjs', 'updates.cjs', 'web-browser.cjs', 'context-paste.cjs', 'session-lifetime.cjs',
-  'release-identity.cjs',
+  'context-paste.cjs', 'session-lifetime.cjs',
+  'release-identity.cjs', 'bundle-files.cjs',
+  'help-menu.cjs', 'preferences.cjs', 'updates.cjs', 'web-browser.cjs',
   'core-source.cjs', 'backend-stop.cjs',
 ];
 const artifacts = path.join(__dirname, 'dist', 'artifacts');
@@ -53,13 +55,7 @@ function copy(source, destination) {
 }
 for (const file of shellFiles) copy(path.join(__dirname, file), path.join(stage, file));
 copy(path.join(root, 'LICENSE'), path.join(stage, 'LICENSE'));
-copy(path.join(__dirname, 'bootstrap.py'), path.join(stage, 'bundle', 'bootstrap.py'));
-copy(path.join(__dirname, 'windows_job.py'), path.join(stage, 'bundle', 'windows_job.py'));
-copy(path.join(__dirname, 'runtime.py'), path.join(stage, 'bundle', 'runtime.py'));
-copy(path.join(__dirname, 'runtime_cleanup.py'), path.join(stage, 'bundle', 'runtime_cleanup.py'));
-copy(path.join(__dirname, 'runtime_upgrade.py'), path.join(stage, 'bundle', 'runtime_upgrade.py'));
-copy(path.join(__dirname, 'core_manager.py'), path.join(stage, 'bundle', 'core_manager.py'));
-copy(path.join(__dirname, 'backend.py'), path.join(stage, 'bundle', 'backend.py'));
+for (const file of BUNDLE_HELPERS) copy(path.join(__dirname, file), path.join(stage, 'bundle', file));
 writeIcon(path.join(stage, 'standterm.ico'));
 if (platform === 'macos') {
   // Reuse the existing terminal glyph at native icon sizes using macOS build tools.

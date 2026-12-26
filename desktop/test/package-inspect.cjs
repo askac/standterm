@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { validateCoreFiles } = require('../core-files.cjs');
 const { stagedReleaseIdentity } = require('../release-identity.cjs');
+const { BUNDLE_HELPERS, bundleFiles, verifyBundle } = require('../bundle-files.cjs');
 const [resourcesArg, stageArg, asarModule] = process.argv.slice(2);
 if (!resourcesArg || !stageArg || !asarModule) throw new Error('Pass resources, stage and @electron/asar module paths.');
 const resources = path.resolve(resourcesArg);
@@ -17,7 +18,8 @@ const archive = path.join(resources, 'app.asar');
 const manifest = JSON.parse(fs.readFileSync(path.join(resources, 'bundle', 'manifest.json'), 'utf8'));
 const stagedManifest = JSON.parse(fs.readFileSync(path.join(stage, 'bundle', 'manifest.json'), 'utf8'));
 assert.deepEqual(manifest, stagedManifest);
-for (const file of ['bootstrap.py', 'windows_job.py', 'runtime.py', 'runtime_cleanup.py', 'runtime_upgrade.py', 'core_manager.py', 'backend.py']) {
+verifyBundle(path.join(resources, 'bundle'), bundleFiles(stagedManifest));
+for (const file of BUNDLE_HELPERS) {
   assert.deepEqual(fs.readFileSync(path.join(resources, 'bundle', file)),
     fs.readFileSync(path.join(stage, 'bundle', file)), `Bootstrap helper mismatch: ${file}`);
 }
@@ -28,7 +30,7 @@ for (const [file, expected] of Object.entries(manifest.files)) {
 }
 const names = asar.listPackage(archive).map(name => name.replaceAll('\\', '/'));
 for (const name of names) {
-  assert.ok(!/(?:node_modules|venv|handover_|base64d|\.pyc|feedback)/i.test(name), name);
+  assert.ok(!/(?:node_modules|venv|handover_|base64d|__pycache__|\.py[co]|feedback)/i.test(name), name);
   const relative = name.replace(/^\//, '');
   const input = path.join(stage, relative);
   if (fs.existsSync(input) && fs.statSync(input).isFile() && relative !== 'package.json') {
@@ -47,14 +49,5 @@ const identity = stagedReleaseIdentity(stage);
 assert.deepEqual(JSON.parse(asar.extractFile(archive, 'release-identity.json')), identity);
 assert.equal(metadata.version, identity.desktopVersion);
 assert.equal(manifest.id, identity.coreBundleId);
-const coreFiles = [];
-function walk(directory, relative = '') {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const name = relative ? relative + '/' + entry.name : entry.name;
-    if (entry.isDirectory()) walk(path.join(directory, entry.name), name);
-    else { assert.ok(entry.isFile(), name); coreFiles.push(name); }
-  }
-}
-walk(path.join(resources, 'bundle', 'core'));
-assert.deepEqual(coreFiles.sort(), Object.keys(manifest.files).sort());
+const coreFiles = Object.keys(manifest.files);
 console.log(`Package verified: Desktop ${metadata.version}, ${coreFiles.length} exact Core files, explicit shell helpers; bundle ${manifest.id}.`);

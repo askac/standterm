@@ -199,7 +199,8 @@ async function setupEnvironment(mode, installer, language) {
   let saved;
   if (native) {
     executable = await (macos ? macosPython(settings?.python, t) : windowsPython(settings?.python, t));
-    args = ['-I', path.join(bundle, 'bootstrap.py'), '--bundle', bundle];
+    // Isolated Python ignores PYTHONDONTWRITEBYTECODE. Keep the bundle read-only.
+    args = ['-B', '-I', path.join(bundle, 'bootstrap.py'), '--bundle', bundle];
     saved = { version: 1, python: executable };
   } else {
     // Preserve the selected distro from the WSL-only evaluation without migrating
